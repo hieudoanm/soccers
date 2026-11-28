@@ -1,11 +1,10 @@
 ---
 title: 'Best of the AFC Champions League Elite: a record book'
 description: |
-  'Al Ahli's back-to-back titles and the new era of Asian club football, from the ESPN import.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-26T01:30'
 order: 34
-tags: ['football', 'analysis', 'records', 'mars', 'sqlite']
+tags: [football, analysis, records, mars, sqlite]
 ---
 
 # Best of the AFC Champions League Elite: a record book

@@ -5,7 +5,7 @@ description:
   stopper from a ball-playing one?"
 author: hieudoan
 date: '2026-11-28T20:17'
-tags: ['a-look-back', 'defender', 'england', 'ferdinand']
+tags: [a-look-back, defender, england, ferdinand]
 ---
 
 # A Look Back: Rio Ferdinand

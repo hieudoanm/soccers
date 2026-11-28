@@ -5,7 +5,7 @@ description:
   a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
 date: '2026-11-28T18:24'
-tags: ['football', 'analysis', 'player', 'defender', 'mars', 'sqlite']
+tags: [football, analysis, player, defender, mars, sqlite]
 ---
 
 # A Look Back: Philipp Lahm

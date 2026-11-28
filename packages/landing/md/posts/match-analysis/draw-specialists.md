@@ -1,10 +1,12 @@
 ---
-title: 'The Draw Specialists'
-description: 'Marseille draws 45% of the time — who are football's draw merchants, and do they share a style?'
-author: 'hieudoan'
+title: The Draw Specialists
+description:
+  "Marseille draws 45% of the time — who are football's draw merchants, and do
+  they share a style?"
+author: hieudoan
 date: '2026-11-25T13:00'
 order: 11
-tags: ['football', 'analysis', 'draws', 'mars', 'sqlite']
+tags: [football, analysis, draws, mars, sqlite]
 ---
 
 # The Draw Specialists

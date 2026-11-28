@@ -1,11 +1,10 @@
 ---
 title: 'Clean sheets: the defensive record book'
 description: |
-  '15,743 team-seasons: Olympiakos' 73.5% is the record. Clean-sheet rate predicts points at rho=0.56 — and raw goals conceded beats it at 0.62.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-26T19:00'
 order: 43
-tags: ['football', 'analysis', 'clean-sheets', 'defence', 'standings']
+tags: [football, analysis, clean-sheets, defence, standings]
 ---
 
 # Clean sheets: the other way to be defensively elite

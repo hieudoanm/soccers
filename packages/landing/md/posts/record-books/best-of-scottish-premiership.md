@@ -1,12 +1,10 @@
 ---
 title: 'Best of the Scottish Premiership: every record worth knowing'
 description: |
-  'Celtic 21, Rangers 11 — the Old Firm have won every title since 1994/95.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T20:00'
 order: 24
-tags:
-  ['football', 'analysis', 'records', 'scottish-premiership', 'mars', 'sqlite']
+tags: ''
 ---
 
 # Best of the Scottish Premiership: a record book

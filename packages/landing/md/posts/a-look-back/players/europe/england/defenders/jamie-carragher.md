@@ -5,7 +5,7 @@ description:
   stopper from a ball-playing one?"
 author: hieudoan
 date: '2026-11-28T20:17'
-tags: ['a-look-back', 'defender', 'england', 'carragher']
+tags: [a-look-back, defender, england, carragher]
 ---
 
 # A Look Back: Jamie Carragher

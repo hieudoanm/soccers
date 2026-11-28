@@ -1,11 +1,10 @@
 ---
 title: 'Best of the Süper Lig: every record worth knowing'
 description: |
-  'The Big Three won 29 of 32 titles — Gala's 102 points and the 2020/21 decider for the ages.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T19:30'
 order: 23
-tags: ['football', 'analysis', 'records', 'super-lig', 'mars', 'sqlite']
+tags: [football, analysis, records, super-lig, mars, sqlite]
 ---
 
 # Best of the Süper Lig: a record book

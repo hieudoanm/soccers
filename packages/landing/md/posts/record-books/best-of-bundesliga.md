@@ -1,11 +1,10 @@
 ---
 title: 'Best of the Bundesliga: every record worth knowing'
 description: |
-  'Bayern's 23 titles, the 122-goal season, Leverkusen's Invincibles and five 8–0 wins.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T17:00'
 order: 18
-tags: ['football', 'analysis', 'records', 'bundesliga', 'mars', 'sqlite']
+tags: [football, analysis, records, bundesliga, mars, sqlite]
 ---
 
 # Best of the Bundesliga: a record book

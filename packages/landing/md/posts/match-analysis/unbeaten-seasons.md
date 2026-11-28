@@ -1,11 +1,10 @@
 ---
-title: 'Are unbeaten seasons really that impressive?'
+title: Are unbeaten seasons really that impressive?
 description: |
-  '10 unbeaten team-seasons across 28 leagues — a smooth consistency gradient, not a special category. The verdict on the romantic claim.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-26T02:30'
 order: 36
-tags: ['football', 'analysis', 'records', 'mars', 'sqlite']
+tags: [football, analysis, records, mars, sqlite]
 ---
 
 # Are unbeaten seasons really that impressive?

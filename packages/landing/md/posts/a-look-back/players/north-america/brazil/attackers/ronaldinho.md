@@ -1,11 +1,11 @@
 ---
-title: 'A Look Back: Ronaldinho'
+author: hieudoan
+date: '2026-11-28T20:17'
 description:
   "How good were Brazil's most famous attackers, and what separated a goal
   machine from a clever finisher?"
-author: hieudoan
-date: '2026-11-28T20:17'
-tags: ['a-look-back', 'striker', 'brazil', 'ronaldinho']
+tags: [a-look-back, striker, brazil, ronaldinho]
+title: 'A Look Back: Ronaldinho'
 ---
 
 # A Look Back: Ronaldinho

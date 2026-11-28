@@ -1,11 +1,10 @@
 ---
 title: 'Best of the FIFA World Cup: a record book'
 description: |
-  'France's Invincibles run, Argentina's 15-goal title, Mbappé and Messi's shared Golden Boot — the World Cup records in our data.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T21:30'
 order: 27
-tags: ['football', 'analysis', 'records', 'world-cup', 'mars', 'sqlite']
+tags: [football, analysis, records, world-cup, mars, sqlite]
 ---
 
 # Best of the FIFA World Cup: a record book

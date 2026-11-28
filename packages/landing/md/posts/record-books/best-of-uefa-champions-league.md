@@ -1,11 +1,10 @@
 ---
 title: 'Best of the UEFA Champions League: a record book'
 description: |
-  '25 editions of records — Real Madrid's 7 modern titles, Bayern's invincible treble, and six finals decided on penalties.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-26T00:00'
 order: 31
-tags: ['football', 'analysis', 'records', 'mars', 'sqlite']
+tags: [football, analysis, records, mars, sqlite]
 ---
 
 # Best of the UEFA Champions League: a record book

@@ -1,11 +1,10 @@
 ---
 title: 'Substitution patterns: when do managers pull the trigger?'
 description: |
-  '24,726 substitution events: 75% arrive after minute 60, peaking at 70-79. Teams that sub early lose more — but the subs are a symptom of losing, not a cause.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-26T16:00'
 order: 42
-tags: ['football', 'analysis', 'substitutions', 'mars', 'sqlite']
+tags: [football, analysis, substitutions, mars, sqlite]
 ---
 
 # Substitution patterns: when do managers pull the trigger?

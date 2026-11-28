@@ -1,12 +1,10 @@
 ---
-title: 'The Opening Goal Advantage'
-description:
-  'Scoring first wins 71.2% of the time — but timing matters, and the best
-  protectors and recoverers might surprise you.'
-author: 'hieudoan'
+title: The Opening Goal Advantage
+description: ''
+author: hieudoan
 date: '2026-11-25T12:30'
 order: 10
-tags: ['football', 'analysis', 'comebacks', 'mars', 'sqlite']
+tags: [football, analysis, comebacks, mars, sqlite]
 ---
 
 # The Opening Goal Advantage

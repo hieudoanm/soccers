@@ -1,11 +1,10 @@
 ---
 title: 'Best of the Premier League: every record worth knowing'
 description: |
-  '31 seasons of records — United's 12 titles, City's 100-point machine, the Invincibles and the 9–0 club.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T15:30'
 order: 15
-tags: ['football', 'analysis', 'records', 'premier-league', 'mars', 'sqlite']
+tags: [football, analysis, records, premier-league, mars, sqlite]
 ---
 
 # Best of the Premier League: a record book

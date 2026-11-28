@@ -5,15 +5,7 @@ description:
   of the Soccers match database."
 author: hieudoan
 date: '2026-11-28T20:17'
-tags:
-  [
-    'a-look-back',
-    'clubs',
-    'Liverpool',
-    'season review',
-    'match data',
-    'Soccers',
-  ]
+tags: [a-look-back, clubs, Liverpool, season review, match data, Soccers]
 ---
 
 # Liverpool 2019–20

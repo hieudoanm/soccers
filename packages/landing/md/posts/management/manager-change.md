@@ -1,13 +1,10 @@
 ---
 title: 'New manager, same table: does the bounce actually work?'
 description: |
-  'Every documented Premier League managerial change, 2015/16-2024/25 —
-  43 events analysed against 301k match results. The bounce is real but
-  oversold: +0.1 ppg on average, and it almost never saves a doomed team.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T14:00'
 order: 13
-tags: ['football', 'analysis', 'premier-league', 'managers', 'mars', 'sqlite']
+tags: [football, analysis, premier-league, managers, mars, sqlite]
 ---
 
 # Managerial changes and relegation: a Premier League analysis

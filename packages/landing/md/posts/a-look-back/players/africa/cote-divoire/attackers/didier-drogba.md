@@ -5,7 +5,7 @@ description:
   a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
 date: '2026-11-28T17:17'
-tags: ['football', 'analysis', 'player', 'attacker', 'mars', 'sqlite']
+tags: [football, analysis, player, attacker, mars, sqlite]
 ---
 
 # A Look Back: Didier Drogba

@@ -5,15 +5,7 @@ description:
   lens of the Soccers match database."
 author: hieudoan
 date: '2026-11-28T20:17'
-tags:
-  [
-    'a-look-back',
-    'clubs',
-    'FC Barcelona',
-    'season review',
-    'match data',
-    'Soccers',
-  ]
+tags: [a-look-back, clubs, FC Barcelona, season review, match data, Soccers]
 ---
 
 # FC Barcelona 2008–09

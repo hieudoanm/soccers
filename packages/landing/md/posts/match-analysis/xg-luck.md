@@ -1,13 +1,10 @@
 ---
 title: 'The xG luck index: who is fortunate and who is fooling themselves'
 description: |
-  '7,902 team-match xG rows: Barcelona Femení beats xG by +1.04 per
-  match, Croatia/Argentina/Brazil are the unluckiest elite sides, and
-  37 teams live permanently above their underlying numbers.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-28T11:00'
 order: 49
-tags: ['football', 'analysis', 'xg', 'statsbomb', 'mars', 'sqlite']
+tags: [football, analysis, xg, statsbomb, mars, sqlite]
 ---
 
 # The xG luck index: who is fortunate and who is fooling themselves

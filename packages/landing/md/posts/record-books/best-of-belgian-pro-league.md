@@ -1,12 +1,10 @@
 ---
 title: 'Best of the Belgian Pro League: every record worth knowing'
 description: |
-  'Anderlecht 11, Club Brugge 10 — and two titles decided at level points.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T19:00'
 order: 22
-tags:
-  ['football', 'analysis', 'records', 'belgian-pro-league', 'mars', 'sqlite']
+tags: ''
 ---
 
 # Best of the Belgian Pro League: a record book

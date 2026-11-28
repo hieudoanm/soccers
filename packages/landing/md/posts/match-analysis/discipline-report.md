@@ -1,14 +1,10 @@
 ---
 title: 'The discipline report: who collects cards and who concedes fouls'
 description: |
-  '152k player-match lines: forwards draw more fouls than they commit,
-  Messi has drawn 1,747, Franco Vázquez fouls 3.8 times per game, and
-  Granada averages a card per match.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-28T16:00'
 order: 54
-tags:
-  ['football', 'analysis', 'discipline', 'cards', 'statsbomb', 'mars', 'sqlite']
+tags: ''
 ---
 
 # The discipline report: who collects cards and who concedes fouls

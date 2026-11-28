@@ -1,11 +1,10 @@
 ---
 title: 'Title defences and dynasties: how often do champions retain?'
 description: |
-  '999 league-seasons: only 25.1% of champions go back-to-back. Salzburg and Bayern own the record at 11 straight; the 2010s were the dynasty decade.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-26T18:00'
 order: 41
-tags: ['football', 'analysis', 'title', 'dynasty', 'standings']
+tags: [football, analysis, title, dynasty, standings]
 ---
 
 # Title defences and dynasties: how rare is repeating?

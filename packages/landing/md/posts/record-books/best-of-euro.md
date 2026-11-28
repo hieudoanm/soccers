@@ -1,11 +1,10 @@
 ---
 title: 'Best of the UEFA European Championship: a record book'
 description: |
-  'Italy's Wembley penalty triumph and Spain's perfect 7–0 tournament — every record from the two Euros in our data.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T22:00'
 order: 28
-tags: ['football', 'analysis', 'records', 'euro', 'mars', 'sqlite']
+tags: [football, analysis, records, euro, mars, sqlite]
 ---
 
 # Best of the UEFA European Championship: a record book

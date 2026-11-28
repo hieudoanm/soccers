@@ -1,13 +1,10 @@
 ---
 title: "The price of a player: a history of football's transfer market"
 description: |
-  '5,351 disclosed fees since 2005: the median deal has doubled from
-  €2.1m to €5.0m, Mbappé''s €180M still stands, forwards cost 75%
-  more than keepers, and the Premier League sets the price.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-28T09:00'
 order: 47
-tags: ['football', 'analysis', 'transfers', 'transfermarkt', 'mars', 'sqlite']
+tags: [football, analysis, transfers, transfermarkt, mars, sqlite]
 ---
 
 # The price of a player: a history of football's transfer market

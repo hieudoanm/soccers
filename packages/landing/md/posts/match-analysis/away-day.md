@@ -1,10 +1,12 @@
 ---
-title: 'The Away-Day Nightmare'
-description: 'Are some teams genuinely worse away from home? Home/away win-rate splits across 301k matches — Meppen's +38pt gap is the extreme.'
-author: 'hieudoan'
+title: The Away-Day Nightmare
+description:
+  "Are some teams genuinely worse away from home? Home/away win-rate splits
+  across 301k matches — Meppen's +38pt gap is the extreme."
+author: hieudoan
 date: '2026-11-25T12:00'
 order: 9
-tags: ['football', 'analysis', 'home-advantage', 'mars', 'sqlite']
+tags: [football, analysis, home-advantage, mars, sqlite]
 ---
 
 # The Away-Day Nightmare

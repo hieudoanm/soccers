@@ -1,11 +1,10 @@
 ---
 title: 'Best of the Brazilian Série A: every record worth knowing'
 description: |
-  'Palmeiras and Flamengo split half of all titles — Flamengo's 90-point 2019 season tops the table.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T21:00'
 order: 26
-tags: ['football', 'analysis', 'records', 'brazilian-serie-a', 'mars', 'sqlite']
+tags: [football, analysis, records, brazilian-serie-a, mars, sqlite]
 ---
 
 # Best of the Brazilian Série A: a record book

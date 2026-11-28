@@ -5,7 +5,7 @@ description:
   statistics held in the Soccers football database.
 author: hieudoan
 date: '2026-11-28T16:06'
-tags: ['football', 'analysis', 'player', 'goalkeeper', 'mars', 'sqlite']
+tags: [football, analysis, player, goalkeeper, mars, sqlite]
 ---
 
 # A Look Back: Jasper Cillessen

@@ -1,11 +1,10 @@
 ---
 title: 'Best of the Primeira Liga: every record worth knowing'
 description: |
-  'Only four champions ever — Porto's 18 titles, three unbeaten seasons and the 10–0 Nacional massacre.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T18:30'
 order: 21
-tags: ['football', 'analysis', 'records', 'primeira-liga', 'mars', 'sqlite']
+tags: [football, analysis, records, primeira-liga, mars, sqlite]
 ---
 
 # Best of the Primeira Liga: a record book

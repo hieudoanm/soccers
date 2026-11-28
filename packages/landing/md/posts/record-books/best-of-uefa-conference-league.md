@@ -1,11 +1,10 @@
 ---
 title: 'Best of the UEFA Conference League: a record book'
 description: |
-  'Five editions, five different champions — the ultimate parity competition, from Roma to Crystal Palace.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-26T01:00'
 order: 33
-tags: ['football', 'analysis', 'records', 'mars', 'sqlite']
+tags: [football, analysis, records, mars, sqlite]
 ---
 
 # Best of the UEFA Conference League: a record book

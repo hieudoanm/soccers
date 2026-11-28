@@ -1,11 +1,10 @@
 ---
 title: 'Attack vs Defence: does defence win titles?'
 description: |
-  '33 Premier League seasons tested — the cliché is backwards: attack predicts position better, and titles go to balanced teams.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-26T02:00'
 order: 35
-tags: ['football', 'analysis', 'premier-league', 'mars', 'sqlite']
+tags: [football, analysis, premier-league, mars, sqlite]
 ---
 
 # Attack vs Defence: does defence win titles?

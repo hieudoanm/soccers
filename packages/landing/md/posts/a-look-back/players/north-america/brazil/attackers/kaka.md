@@ -1,11 +1,11 @@
 ---
-title: 'A Look Back: Kaká'
+author: hieudoan
+date: '2026-11-28T20:17'
 description:
   "How good was Brazil's most famous attacking midfielder, and what separated a
   goal machine from a clever finisher?"
-author: hieudoan
-date: '2026-11-28T20:17'
-tags: ['a-look-back', 'brazil', 'kaká']
+tags: [a-look-back, brazil, kaká]
+title: 'A Look Back: Kaká'
 ---
 
 # A Look Back: Kaká

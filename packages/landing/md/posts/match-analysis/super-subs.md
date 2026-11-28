@@ -1,14 +1,10 @@
 ---
 title: 'Super-subs: what happens when the bench comes on'
 description: |
-  '24,726 substitutions joined to player stats: subs are involved less
-  often than starters (8.2% vs 15.1%) but early subs out-produce starters
-  per 90 minutes (0.24 vs 0.21 G+A/90) while 81+ minute changes are
-  game-state moves at 0.08. Messi leads with 26 goals off the bench.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-27T10:00'
 order: 46
-tags: ['football', 'analysis', 'substitutions', 'mars', 'sqlite']
+tags: [football, analysis, substitutions, mars, sqlite]
 ---
 
 # Super-subs: what happens when the bench comes on

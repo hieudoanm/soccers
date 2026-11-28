@@ -1,11 +1,10 @@
 ---
 title: 'Best of the Copa América: a record book'
 description: |
-  'Argentina's 9–1 tournament — the most complete champion run in the series, unbeaten and barely troubled.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T23:00'
 order: 30
-tags: ['football', 'analysis', 'records', 'copa-america', 'mars', 'sqlite']
+tags: [football, analysis, records, copa-america, mars, sqlite]
 ---
 
 # Best of the Copa América: a record book

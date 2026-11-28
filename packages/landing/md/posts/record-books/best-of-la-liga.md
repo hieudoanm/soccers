@@ -1,11 +1,10 @@
 ---
 title: 'Best of La Liga: every record worth knowing'
 description: |
-  'El Clásico owns 27 of 33 titles — Madrid's 121-goal season, the 2006/07 goal-difference final and Suárez's 40-goal campaign.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T16:00'
 order: 16
-tags: ['football', 'analysis', 'records', 'la-liga', 'mars', 'sqlite']
+tags: [football, analysis, records, la-liga, mars, sqlite]
 ---
 
 # Best of the La Liga: a record book

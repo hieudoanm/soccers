@@ -1,11 +1,10 @@
 ---
-title: 'Does the first half of the season predict the final table?'
+title: Does the first half of the season predict the final table?
 description: |
-  '897 league-seasons split at the median fixture date: the mid-season leader wins the title 57% of the time, and the halfway table correlates with the final at rho=0.87 in the Premier League.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-26T20:00'
 order: 44
-tags: ['football', 'analysis', 'standings', 'mars', 'sqlite']
+tags: [football, analysis, standings, mars, sqlite]
 ---
 
 # Does the first half of the season predict the final table?

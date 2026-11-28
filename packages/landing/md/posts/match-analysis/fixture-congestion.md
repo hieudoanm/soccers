@@ -1,12 +1,10 @@
 ---
-title: 'The Fixture Congestion Effect'
-description:
-  'Does playing every three days hurt? A rest-day analysis of 300k matches finds
-  the effect is real but marginal.'
-author: 'hieudoan'
+title: The Fixture Congestion Effect
+description: ''
+author: hieudoan
 date: '2026-11-25T13:30'
 order: 12
-tags: ['football', 'analysis', 'fixtures', 'mars', 'sqlite']
+tags: [football, analysis, fixtures, mars, sqlite]
 ---
 
 # The Fixture Congestion Effect

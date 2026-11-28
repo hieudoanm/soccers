@@ -1,13 +1,10 @@
 ---
 title: "Selling vs buying clubs: the transfer market's hunters and farms"
 description: |
-  '584 clubs ranked: five of the six biggest net spenders are English,
-  Benfica takes in €1.07bn, and Nordsjælland earns 392× what it
-  spends — development companies that happen to play football.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-28T15:00'
 order: 53
-tags: ['football', 'analysis', 'transfers', 'transfermarkt', 'mars', 'sqlite']
+tags: [football, analysis, transfers, transfermarkt, mars, sqlite]
 ---
 
 # Selling vs buying clubs: the transfer market's hunters and farms

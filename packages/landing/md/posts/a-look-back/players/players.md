@@ -1,9 +1,9 @@
 ---
-title: A Look Back — Players
-description: **A Look Back — Players Edition** is a series of data-driven player studies computed live from the Soccers football database.
 author: hieudoan
 date: '2026-11-28T20:17'
-tags: ['player-analysis']
+description: **A Look Back — Players Edition** is a series of data-driven player studies computed live from the Soccers football database.
+tags: [player-analysis]
+title: A Look Back — Players
 ---
 
 # A Look Back — Players

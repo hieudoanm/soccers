@@ -1,13 +1,10 @@
 ---
 title: 'Finishing efficiency: who converts chances and who wastes them'
 description: |
-  '207 players with 30+ shots on target: Parris converts 46.7%, Agüero
-  44.9%, Messi leads G+A/90 at 1.35 — and forwards outrun midfielders
-  and defenders on every efficiency measure.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-28T12:00'
 order: 50
-tags: ['football', 'analysis', 'finishing', 'statsbomb', 'mars', 'sqlite']
+tags: [football, analysis, finishing, statsbomb, mars, sqlite]
 ---
 
 # Finishing efficiency: who converts chances and who wastes them

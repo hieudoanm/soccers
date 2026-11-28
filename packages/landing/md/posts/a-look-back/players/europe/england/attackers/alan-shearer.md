@@ -5,7 +5,7 @@ description:
   machine from a clever finisher?"
 author: hieudoan
 date: '2026-11-28T20:17'
-tags: ['a-look-back', 'striker', 'england', 'shearer']
+tags: [a-look-back, striker, england, shearer]
 ---
 
 # A Look Back: Alan Shearer

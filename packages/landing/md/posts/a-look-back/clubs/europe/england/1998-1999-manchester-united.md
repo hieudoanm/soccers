@@ -6,14 +6,7 @@ description:
 author: hieudoan
 date: '2026-11-28T20:17'
 tags:
-  [
-    'a-look-back',
-    'clubs',
-    'Manchester United',
-    'season review',
-    'match data',
-    'Soccers',
-  ]
+  [a-look-back, clubs, Manchester United, season review, match data, Soccers]
 ---
 
 # Manchester United 1998–99

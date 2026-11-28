@@ -1,11 +1,10 @@
 ---
 title: 'Greatest escapes: can a bottom-three team survive with ten games left?'
 description: |
-  '4,744 team-seasons sat bottom-three with <=10 games remaining across all competitions: 37% escaped. Aberdeen did it with one game in hand; nobody does it in a 20-team league.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-26T17:30'
 order: 40
-tags: ['football', 'analysis', 'relegation', 'standings', 'mars', 'sqlite']
+tags: [football, analysis, relegation, standings, mars, sqlite]
 ---
 
 # Greatest escapes: the teams that survived from the drop zone

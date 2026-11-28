@@ -1,11 +1,11 @@
 ---
-title: 'A Look Back: Luís Figo'
+author: hieudoan
+date: '2026-11-28T20:17'
 description:
   "How good was Portugal's most famous winger, and what separated a goal machine
   from a clever finisher?"
-author: hieudoan
-date: '2026-11-28T20:17'
-tags: ['a-look-back', 'winger', 'portugal', 'figo']
+tags: [a-look-back, winger, portugal, figo]
+title: 'A Look Back: Luís Figo'
 ---
 
 # A Look Back: Luís Figo

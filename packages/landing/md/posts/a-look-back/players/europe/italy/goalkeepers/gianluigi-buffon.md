@@ -5,7 +5,7 @@ description:
   statistics held in the Soccers football database.
 author: hieudoan
 date: '2026-11-28T20:17'
-tags: ['a-look-back', 'goalkeeper', 'gianluigi-buffon']
+tags: [a-look-back, goalkeeper, gianluigi-buffon]
 ---
 
 # A Look Back: Gianluigi Buffon

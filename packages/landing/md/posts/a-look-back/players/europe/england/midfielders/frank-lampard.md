@@ -5,7 +5,7 @@ description:
   goalscoring midfielder from a playmaker?"
 author: hieudoan
 date: '2026-11-28T20:17'
-tags: ['a-look-back', 'england', 'lampard']
+tags: [a-look-back, england, lampard]
 ---
 
 # A Look Back: Frank Lampard

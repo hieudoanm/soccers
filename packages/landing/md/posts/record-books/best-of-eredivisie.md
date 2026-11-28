@@ -1,11 +1,10 @@
 ---
 title: 'Best of the Eredivisie: every record worth knowing'
 description: |
-  'Ajax–PSV deadlocked at 14 titles each, two 10–0 wins and a 13-goal thriller.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T18:00'
 order: 20
-tags: ['football', 'analysis', 'records', 'eredivisie', 'mars', 'sqlite']
+tags: [football, analysis, records, eredivisie, mars, sqlite]
 ---
 
 # Best of the Eredivisie: a record book

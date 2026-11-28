@@ -1,13 +1,10 @@
 ---
 title: 'Transfer flows: who sells footballers and who buys them'
 description: |
-  '5,519 cross-border transfers mapped: Europe→Europe is 85% of the
-  market, England spends €5.59bn net while Germany banks €1.16bn,
-  and Portugal sells €1.21bn of talent for €284m of purchases.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-28T10:00'
 order: 48
-tags: ['football', 'analysis', 'transfers', 'transfermarkt', 'mars', 'sqlite']
+tags: [football, analysis, transfers, transfermarkt, mars, sqlite]
 ---
 
 # Transfer flows: who sells footballers and who buys them

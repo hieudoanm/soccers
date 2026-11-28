@@ -1,11 +1,10 @@
 ---
 title: 'Best of Serie A: every record worth knowing'
 description: |
-  'Juve's 16 titles, the 102-point machine, five one-point finals and Higuaín's 36-goal season.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T16:30'
 order: 17
-tags: ['football', 'analysis', 'records', 'serie-a', 'mars', 'sqlite']
+tags: [football, analysis, records, serie-a, mars, sqlite]
 ---
 
 # Best of the Serie A: a record book

@@ -1,11 +1,10 @@
 ---
 title: 'Best of the UEFA Europa League: a record book'
 description: |
-  'Sevilla's five titles, Atlético's perfect 2012 run, and the competition where outsiders actually lift trophies.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-26T00:30'
 order: 32
-tags: ['football', 'analysis', 'records', 'mars', 'sqlite']
+tags: [football, analysis, records, mars, sqlite]
 ---
 
 # Best of the UEFA Europa League: a record book

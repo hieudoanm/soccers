@@ -1,11 +1,10 @@
 ---
-title: 'Do more corners actually help you win?'
+title: Do more corners actually help you win?
 description: |
-  '166,028 matches with corner data: corner share predicts winning at rho=0.05 in the EPL — worse than possession. A great team-quality marker, a near-worthless match predictor.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-26T12:00'
 order: 38
-tags: ['football', 'analysis', 'corners', 'mars', 'sqlite']
+tags: [football, analysis, corners, mars, sqlite]
 ---
 
 # Do more corners actually help you win?

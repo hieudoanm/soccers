@@ -1,13 +1,10 @@
 ---
-title: 'Does big money buy goals? Fee vs. output'
+title: Does big money buy goals? Fee vs. output
 description: |
-  '189 transfers of €10m+: the bigger the fee the worse the return —
-  €100m+ signings lose 0.28 G+A/90 vs their prior form and only 18%
-  improve. The market overpays for peak form.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-28T14:00'
 order: 52
-tags: ['football', 'analysis', 'transfers', 'transfermarkt', 'mars', 'sqlite']
+tags: [football, analysis, transfers, transfermarkt, mars, sqlite]
 ---
 
 # Does big money buy goals? Fee vs. output

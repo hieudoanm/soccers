@@ -1,14 +1,10 @@
 ---
-title: 'Deadline day: football's most expensive 24 hours'
+title: "Deadline day: football's most expensive 24 hours"
 description: |
-  '19,436 transfers by date: 1 July is the real deadline — Jun 30/Jul 1
-  contract stamps swamp everything. Aug 31 and Jan 31 spike 5-7x, the
-  window share doubled since 2020, and deadline-day money is no bigger
-  than any other day's.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-27T09:00'
 order: 45
-tags: ['football', 'analysis', 'transfers', 'transfermarkt', 'mars', 'sqlite']
+tags: [football, analysis, transfers, transfermarkt, mars, sqlite]
 ---
 
 # Deadline day: football's most expensive 24 hours

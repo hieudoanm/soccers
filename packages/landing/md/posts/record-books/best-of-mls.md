@@ -1,11 +1,10 @@
 ---
 title: 'Best of MLS: every record worth knowing'
 description: |
-  'The most open league in the series — three dead-heat finishes and Miami's 101-goal season.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T20:30'
 order: 25
-tags: ['football', 'analysis', 'records', 'mls', 'mars', 'sqlite']
+tags: [football, analysis, records, mls, mars, sqlite]
 ---
 
 # Best of the MLS: a record book

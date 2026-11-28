@@ -1,11 +1,10 @@
 ---
 title: 'Best of the Africa Cup of Nations: a record book'
 description: |
-  'Côte d'Ivoire's impossible 2023 title — champions who lost twice, won every knockout, and conceded 8 to score 8.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T22:30'
 order: 29
-tags: ['football', 'analysis', 'records', 'afcon', 'mars', 'sqlite']
+tags: [football, analysis, records, afcon, mars, sqlite]
 ---
 
 # Best of the Africa Cup of Nations: a record book

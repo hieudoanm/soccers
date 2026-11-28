@@ -5,7 +5,7 @@ description:
   a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
 date: '2026-11-28T18:24'
-tags: ['football', 'analysis', 'player', 'attacker', 'mars', 'sqlite']
+tags: [football, analysis, player, attacker, mars, sqlite]
 ---
 
 # A Look Back: Cristiano Ronaldo

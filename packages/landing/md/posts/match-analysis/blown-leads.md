@@ -1,11 +1,10 @@
 ---
 title: 'Biggest blown leads: does an 8-point lead actually choke teams?'
 description: |
-  '311,832 matches across 1,004 league-seasons: someone led by 8+ in 71% of seasons, but only 143 non-champions blew it. The cliff is between 10 and 14 points — nobody has ever blown a 20-point lead.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-26T17:00'
 order: 39
-tags: ['football', 'analysis', 'blown-leads', 'standings', 'comebbacks']
+tags: [football, analysis, blown-leads, standings, comebbacks]
 ---
 
 # Biggest blown leads: when does a commanding lead become a choke?

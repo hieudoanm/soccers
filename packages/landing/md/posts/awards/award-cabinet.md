@@ -1,13 +1,10 @@
 ---
 title: "The award cabinet: who owns football's trophies"
 description: |
-  '11 awards, 590 finishes: Messi has 18 wins and 30 podiums, the
-  modern era is a Messi-Ronaldo duopoly, and women''s football is
-  building its own cabinet since 2017.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-28T13:00'
 order: 51
-tags: ['football', 'analysis', 'awards', 'ballon-dor', 'mars', 'sqlite']
+tags: [football, analysis, awards, ballon-dor, mars, sqlite]
 ---
 
 # The award cabinet: who owns football's trophies

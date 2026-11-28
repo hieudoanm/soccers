@@ -1,11 +1,10 @@
 ---
-title: 'Does possession actually help you win?'
+title: Does possession actually help you win?
 description: |
-  '111,836 matches with ESPN possession data: possession predicts winning at rho=0.12 — shots do it twice as well. The stat is a team-quality marker, not a match-winner.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-26T11:00'
 order: 37
-tags: ['football', 'analysis', 'possession', 'mars', 'sqlite']
+tags: [football, analysis, possession, mars, sqlite]
 ---
 
 # Does possession actually help you win?

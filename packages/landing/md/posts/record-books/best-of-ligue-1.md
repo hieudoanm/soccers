@@ -1,11 +1,10 @@
 ---
 title: 'Best of Ligue 1: every record worth knowing'
 description: |
-  'PSG's 13 titles and 102-point record season, the dead-heat deciders and Zlatan's 36 goals.'
-author: 'hieudoan'
+author: hieudoan
 date: '2026-11-25T17:30'
 order: 19
-tags: ['football', 'analysis', 'records', 'ligue-1', 'mars', 'sqlite']
+tags: [football, analysis, records, ligue-1, mars, sqlite]
 ---
 
 # Best of the Ligue 1: a record book
