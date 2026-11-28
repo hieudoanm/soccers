@@ -59,13 +59,50 @@ describe('BlogList', () => {
     expect(screen.getByRole('link', { name: /Post one/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Post two/ })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'possession' }));
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Filter by tag' }),
+      'possession'
+    );
     expect(screen.getByRole('link', { name: /Post one/ })).toBeInTheDocument();
     expect(
       screen.queryByRole('link', { name: /Post two/ })
     ).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'All' }));
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Filter by tag' }),
+      ''
+    );
+    expect(screen.getByRole('link', { name: /Post two/ })).toBeInTheDocument();
+  });
+
+  it('filters posts by series and search query', async () => {
+    const user = userEvent.setup();
+    render(
+      <BlogList
+        posts={[
+          { ...makePost('one', 1), series: 'match-analysis' },
+          { ...makePost('two', 2), series: 'transfers' },
+        ]}
+      />
+    );
+
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Filter by series' }),
+      'match-analysis'
+    );
+    expect(screen.getByRole('link', { name: /Post one/ })).toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: /Post two/ })
+    ).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Clear' }));
+    await user.type(
+      screen.getByRole('searchbox', { name: 'Search posts' }),
+      'two'
+    );
+    expect(
+      screen.queryByRole('link', { name: /Post one/ })
+    ).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Post two/ })).toBeInTheDocument();
   });
 

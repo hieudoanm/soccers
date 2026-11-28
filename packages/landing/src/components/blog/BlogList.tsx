@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { formatPostDate } from '@/lib/format';
 import type { Post } from '@/lib/blog';
@@ -8,8 +8,16 @@ import { seriesTitle } from '@/lib/series-meta';
 
 const POSTS_PER_PAGE = 10;
 const PINNED_SLUG = 'welcome-to-soccers';
+const MAX_CARD_TAGS = 4;
 
 type BlogListProps = Readonly<{ posts: Post[] }>;
+
+const seriesLabel = (slug: string): string =>
+  seriesTitle(slug) ??
+  slug
+    .split('-')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
 
 const PinnedCard = ({ post }: Readonly<{ post: Post }>) => (
   <Link
@@ -40,17 +48,57 @@ const PinnedCard = ({ post }: Readonly<{ post: Post }>) => (
 
 export default function BlogList({ posts }: BlogListProps) {
   const [currentPage, setCurrentPage] = useState(1);
+  const [query, setQuery] = useState('');
+  const [activeSeries, setActiveSeries] = useState<string | null>(null);
   const [activeTag, setActiveTag] = useState<string | null>(null);
 
   const pinned = posts.find((post) => post.slug === PINNED_SLUG);
-  const unpinned = posts.filter((post) => post.slug !== PINNED_SLUG);
-
-  const allTags = [...new Set(unpinned.flatMap((post) => post.tags))].sort(
-    (a, b) => a.localeCompare(b)
+  const unpinned = useMemo(
+    () => posts.filter((post) => post.slug !== PINNED_SLUG),
+    [posts]
   );
-  const filteredPosts = activeTag
-    ? unpinned.filter((post) => post.tags.includes(activeTag))
-    : unpinned;
+
+  const seriesFacets = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const post of unpinned) {
+      if (post.series) {
+        counts.set(post.series, (counts.get(post.series) ?? 0) + 1);
+      }
+    }
+    return [...counts.entries()]
+      .map(([slug, count]) => ({ slug, count }))
+      .sort(
+        (a, b) =>
+          seriesLabel(a.slug).localeCompare(seriesLabel(b.slug)) ||
+          b.count - a.count
+      );
+  }, [unpinned]);
+
+  const tagFacets = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const post of unpinned) {
+      for (const tag of post.tags) {
+        counts.set(tag, (counts.get(tag) ?? 0) + 1);
+      }
+    }
+    return [...counts.entries()]
+      .map(([tag, count]) => ({ tag, count }))
+      .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+  }, [unpinned]);
+
+  const q = query.trim().toLowerCase();
+  const filteredPosts = unpinned.filter((post) => {
+    if (activeSeries && post.series !== activeSeries) return false;
+    if (activeTag && !post.tags.includes(activeTag)) return false;
+    if (!q) return true;
+    return (
+      post.title.toLowerCase().includes(q) ||
+      post.description?.toLowerCase().includes(q) ||
+      post.tags.some((tag) => tag.toLowerCase().includes(q)) ||
+      (post.series !== undefined &&
+        seriesLabel(post.series).toLowerCase().includes(q))
+    );
+  });
 
   const totalPages = Math.max(
     1,
@@ -63,9 +111,20 @@ export default function BlogList({ posts }: BlogListProps) {
     startIndex + POSTS_PER_PAGE
   );
 
-  const selectTag = (tag: string | null) => {
-    setActiveTag(tag);
+  const isFiltering = q !== '' || activeSeries !== null || activeTag !== null;
+
+  const resetFilters = () => {
+    setQuery('');
+    setActiveSeries(null);
+    setActiveTag(null);
     setCurrentPage(1);
+  };
+
+  const onFilterChange = (setter: (value: string | null) => void) => {
+    return (value: string) => {
+      setter(value === '' ? null : value);
+      setCurrentPage(1);
+    };
   };
 
   if (posts.length === 0) {
@@ -76,38 +135,58 @@ export default function BlogList({ posts }: BlogListProps) {
     <>
       {pinned ? <PinnedCard post={pinned} /> : null}
 
-      {allTags.length > 1 && (
-        <div className="mb-6 flex flex-wrap items-center gap-1.5">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setCurrentPage(1);
+          }}
+          placeholder="Search posts…"
+          aria-label="Search posts"
+          className="input input-bordered border-base-300 bg-base-100 w-full sm:max-w-xs"
+        />
+        <select
+          value={activeSeries ?? ''}
+          onChange={(e) => onFilterChange(setActiveSeries)(e.target.value)}
+          aria-label="Filter by series"
+          className="select select-bordered select-sm border-base-300 bg-base-100">
+          <option value="">All series</option>
+          {seriesFacets.map(({ slug, count }) => (
+            <option key={slug} value={slug}>
+              {seriesLabel(slug)} ({count})
+            </option>
+          ))}
+        </select>
+        <select
+          value={activeTag ?? ''}
+          onChange={(e) => onFilterChange(setActiveTag)(e.target.value)}
+          aria-label="Filter by tag"
+          className="select select-bordered select-sm border-base-300 bg-base-100 max-w-48">
+          <option value="">All tags</option>
+          {tagFacets.map(({ tag, count }) => (
+            <option key={tag} value={tag}>
+              {tag} ({count})
+            </option>
+          ))}
+        </select>
+        {isFiltering ? (
           <button
             type="button"
-            onClick={() => selectTag(null)}
-            className={`badge badge-sm cursor-pointer transition ${
-              activeTag === null
-                ? 'badge-primary'
-                : 'badge-ghost hover:badge-primary'
-            }`}>
-            All
+            onClick={resetFilters}
+            className="btn btn-ghost btn-sm">
+            Clear
           </button>
-          {allTags.map((tag) => (
-            <button
-              key={tag}
-              type="button"
-              onClick={() => selectTag(activeTag === tag ? null : tag)}
-              className={`badge badge-sm cursor-pointer transition ${
-                activeTag === tag
-                  ? 'badge-primary'
-                  : 'badge-ghost hover:badge-primary'
-              }`}>
-              {tag}
-            </button>
-          ))}
-        </div>
-      )}
+        ) : null}
+      </div>
+
+      <p className="text-base-content/50 mb-4 text-xs">
+        {filteredPosts.length} {filteredPosts.length === 1 ? 'post' : 'posts'}
+      </p>
 
       {filteredPosts.length === 0 ? (
-        <p className="text-base-content/60">
-          No posts tagged &ldquo;{activeTag}&rdquo;.
-        </p>
+        <p className="text-base-content/60">No posts match the filters.</p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2">
           {paginatedPosts.map((post) => (
@@ -134,16 +213,21 @@ export default function BlogList({ posts }: BlogListProps) {
                 ) : null}
                 {post.series ? (
                   <span className="badge badge-primary badge-sm mt-3 w-fit">
-                    {seriesTitle(post.series)}
+                    {seriesLabel(post.series)}
                   </span>
                 ) : null}
                 {post.tags.length > 0 ? (
                   <div className="mt-3 flex flex-wrap gap-1.5">
-                    {post.tags.map((tag) => (
+                    {post.tags.slice(0, MAX_CARD_TAGS).map((tag) => (
                       <span key={tag} className="badge badge-ghost badge-sm">
                         {tag}
                       </span>
                     ))}
+                    {post.tags.length > MAX_CARD_TAGS ? (
+                      <span className="badge badge-ghost badge-sm">
+                        +{post.tags.length - MAX_CARD_TAGS}
+                      </span>
+                    ) : null}
                   </div>
                 ) : null}
                 <span className="text-primary mt-auto pt-4 text-sm font-medium">
