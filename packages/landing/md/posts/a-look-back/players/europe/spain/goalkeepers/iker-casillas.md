@@ -1,5 +1,11 @@
 ---
 title: 'A Look Back: Iker Casillas'
+description:
+  This study profiles **Iker Casillas**, using the per-match player statistics
+  held in the Soccers football database.
+author: hieudoan
+date: '2026-11-28T20:17'
+tags: ['a-look-back', 'goalkeeper', 'iker-casillas']
 ---
 
 # A Look Back: Iker Casillas

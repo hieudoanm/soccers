@@ -1,8 +1,11 @@
 ---
 title: 'A Look Back: Daniel Alves'
+description:
+  "How good were the era's most celebrated retired defenders, and what separated
+  a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
-tags: [football, analysis, player, defender, mars, sqlite]
 date: '2026-11-28T16:39'
+tags: ['football', 'analysis', 'player', 'defender', 'mars', 'sqlite']
 ---
 
 # A Look Back: Daniel Alves
@@ -45,16 +48,19 @@ is generated from the extracted CSVs.
 
 ## Introduction
 
-This edition of the "A Look Back (Player Edition)" series profiles 6 retired
+This edition of the "A Look Back (Player Edition)" series profiles 15 retired
 defenders — Carles Puyol, Gerard Piqué, Javier Zanetti, Mats Hummels, Jordi
-Alba, Daniel Alves — whose careers defined European football across three
-decades.
+Alba, Daniel Alves, Javier Mascherano, Kolo Touré, Philipp Lahm, Ashley Cole,
+Gary Neville, Andrea Barzagli, Fabio Cannavaro, Giorgio Chiellini, Leonardo
+Bonucci — whose careers defined European football across three decades.
 
 This edition turns to **Daniel Alves** (right-back, the Brazilian wildcard) —
 Sevilla, Barcelona, PSG, Juventus, São Paulo and Brazil's evergreen right-back,
 one of the most decorated full-backs ever — Copa América, Champions League and
 Serie A titles across two decades. He is profiled alongside Carles Puyol, Gerard
-Piqué, Javier Zanetti, Mats Hummels and Jordi Alba.
+Piqué, Javier Zanetti, Mats Hummels, Jordi Alba, Javier Mascherano, Kolo Touré,
+Philipp Lahm, Ashley Cole, Gary Neville, Andrea Barzagli, Fabio Cannavaro,
+Giorgio Chiellini and Leonardo Bonucci.
 
 Where a striker's record is measured in goals and a midfielder's in chances
 created, every career is measured in what the numbers can and cannot prove. This
@@ -74,8 +80,9 @@ The guiding question:
 evergreen right-back, one of the most decorated full-backs ever — Copa América,
 Champions League and Serie A titles across two decades. He is one of the retired
 defenders profiled in this edition of the "A Look Back (Player Edition)" series,
-alongside Carles Puyol, Gerard Piqué, Javier Zanetti, Mats Hummels and Jordi
-Alba.
+alongside Carles Puyol, Gerard Piqué, Javier Zanetti, Mats Hummels, Jordi Alba,
+Javier Mascherano, Kolo Touré, Philipp Lahm, Ashley Cole, Gary Neville, Andrea
+Barzagli, Fabio Cannavaro, Giorgio Chiellini and Leonardo Bonucci.
 
 Career totals alone are misleading for a long career, so every rate is expressed
 **per 90 minutes** and every player is benchmarked against the average defender
@@ -99,7 +106,7 @@ player per match), `matches` (fixture context: date, season, league, home/away,
 score, team ids) and `team` (club names).
 
 The analysis runs entirely in Rust inside the notebook: **polars** loads the
-CSVs and filters the 6 players' rows; plain Rust joins match context by fixture
+CSVs and filters the 15 players' rows; plain Rust joins match context by fixture
 id, derives results and clean sheets, and aggregates per player, season,
 competition and club; **plotters** renders figures as inline SVG; `mars_table`
 renders result tables.
@@ -177,8 +184,8 @@ let players = LazyCsvReader::new("data/player.csv")
     .select([col("id"), col("name"), col("position")])
     .collect()
     .expect("collect player.csv failed");
-let wanted = ["Carles Puyol i Saforcada", "Gerard Piqué Bernabéu", "Javier Aldemar Zanetti", "Mats Hummels", "Jordi Alba Ramos", "Daniel Alves da Silva"];
-let short = ["Carles Puyol", "Gerard Piqué", "Javier Zanetti", "Mats Hummels", "Jordi Alba", "Daniel Alves"];
+let wanted = ["Carles Puyol i Saforcada", "Gerard Piqué Bernabéu", "Javier Aldemar Zanetti", "Mats Hummels", "Jordi Alba Ramos", "Daniel Alves da Silva", "Javier Alejandro Mascherano", "Kolo Habib Touré", "Philipp Lahm", "Ashley Cole", "Gary Neville", "Andrea Barzagli", "Fabio Cannavaro", "Giorgio Chiellini", "Leonardo Bonucci"];
+let short = ["Carles Puyol", "Gerard Piqué", "Javier Zanetti", "Mats Hummels", "Jordi Alba", "Daniel Alves", "Javier Mascherano", "Kolo Touré", "Philipp Lahm", "Ashley Cole", "Gary Neville", "Andrea Barzagli", "Fabio Cannavaro", "Giorgio Chiellini", "Leonardo Bonucci"];
 let p_ids = col_str(&players, "id");
 let p_names = col_str(&players, "name");
 let pid_of = |name: &str| -> Option<String> {
@@ -501,6 +508,42 @@ fn duel_pct(t: &Tot) -> f64 {
 }
 ```
 
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+```
+
 ### Defensive overview
 
 ```rust
@@ -541,6 +584,60 @@ let headers = [
 mars_table(&headers, &overview);
 ```
 
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
 ### Daniel Alves: match-by-match
 
 ```rust
@@ -575,6 +672,285 @@ let headers = [
 ];
 mars_table(&headers, &mrows);
 ```
+
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-10-15 | La Liga     | A Barcelona            | 1-3   | L   | 90   | 1   | 3-3       | 73.1   | 4     | 0   |     |
+| 2007-03-03 | La Liga     | H Barcelona            | 2-1   | W   | 90   | 2   | 2-4       | 76.0   | 5     | 1   |     |
+| 2007-09-22 | La Liga     | A Barcelona            | 1-2   | L   | 81   | 1   | 3-0       | 68.4   | 3     | 0   |     |
+| 2008-02-09 | La Liga     | H Barcelona            | 1-1   | D   | 90   | 1   | 4-1       | 68.1   | 2     | 0   |     |
+| 2008-08-31 | La Liga     | A CD Numancia de Soria | 0-1   | L   | 90   | 2   | 2-2       | 76.4   | 2     | 0   |     |
+| 2008-09-13 | La Liga     | H Racing Santander     | 1-1   | D   | 85   | 2   | 1-2       | 78.4   | 2     | 0   |     |
+| 2008-09-21 | La Liga     | A Sporting Gijón       | 6-1   | W   | 90   | 1   | 1-0       | 92.3   | 2     | 0   |     |
+| 2008-09-24 | La Liga     | H Real Betis           | 3-2   | W   | 90   | 2   | 1-1       | 80.0   | 0     | 0   |     |
+| 2008-09-27 | La Liga     | A Espanyol             | 2-1   | W   | 90   | 0   | 2-1       | 74.2   | 3     | 0   |     |
+| 2008-10-25 | La Liga     | H Almeria              | 5-0   | W   | 72   | 2   | 1-3       | 81.8   | 8     | 0   | CS  |
+| 2008-11-01 | La Liga     | A Malaga               | 4-1   | W   | 90   | 2   | 5-0       | 46.0   | 2     | 0   |     |
+| 2008-11-08 | La Liga     | H Real Valladolid      | 6-0   | W   | 90   | 1   | 4-5       | 85.0   | 2     | 0   | CS  |
+| 2008-11-16 | La Liga     | A Recreativo Huelva    | 2-0   | W   | 90   | 1   | 1-2       | 80.6   | 4     | 0   | CS  |
+| 2008-11-29 | La Liga     | A Sevilla              | 3-0   | W   | 90   | 1   | 4-2       | 75.5   | 2     | 0   | CS  |
+| 2008-12-06 | La Liga     | H Valencia             | 4-0   | W   | 90   | 0   | 4-1       | 84.3   | 0     | 0   | CS  |
+| 2008-12-13 | La Liga     | H Real Madrid          | 2-0   | W   | 90   | 3   | 4-1       | 78.7   | 2     | 0   | CS  |
+| 2008-12-21 | La Liga     | A Villarreal           | 2-1   | W   | 90   | 2   | 3-3       | 71.2   | 2     | 0   |     |
+| 2009-01-11 | La Liga     | A Osasuna              | 3-2   | W   | 90   | 2   | 2-2       | 82.2   | 2     | 0   |     |
+| 2009-01-17 | La Liga     | H La Coruna            | 5-0   | W   | 90   | 2   | 1-1       | 86.3   | 0     | 0   | CS  |
+| 2009-01-24 | La Liga     | H CD Numancia de Soria | 4-1   | W   | 90   | 1   | 2-1       | 77.9   | 2     | 0   |     |
+| 2009-02-01 | La Liga     | A Racing Santander     | 2-1   | W   | 90   | 1   | 1-1       | 79.3   | 2     | 0   |     |
+| 2009-02-08 | La Liga     | H Sporting Gijón       | 3-1   | W   | 87   | 1   | 0-2       | 84.3   | 1     | 0   |     |
+| 2009-02-14 | La Liga     | A Real Betis           | 2-2   | D   | 90   | 0   | 1-0       | 73.8   | 3     | 0   |     |
+| 2009-02-21 | La Liga     | H Espanyol             | 1-2   | L   | 90   | 1   | 2-3       | 71.4   | 3     | 0   |     |
+| 2009-03-01 | La Liga     | A Atlético Madrid      | 3-4   | L   | 24   | 2   | 2-3       | 62.7   | 4     | 0   |     |
+| 2009-03-15 | La Liga     | A Almeria              | 2-0   | W   | 64   | 0   | 4-1       | 76.6   | 2     | 0   | CS  |
+| 2009-03-22 | La Liga     | H Malaga               | 6-0   | W   | 90   | 1   | 3-1       | 96.1   | 5     | 0   | CS  |
+| 2009-04-04 | La Liga     | A Real Valladolid      | 1-0   | W   | 59   | 0   | 0-1       | 82.1   | 1     | 0   | CS  |
+| 2009-04-11 | La Liga     | H Recreativo Huelva    | 2-0   | W   | 90   | 1   | 0-0       | 82.5   | 5     | 0   | CS  |
+| 2009-04-18 | La Liga     | A Getafe               | 1-0   | W   | 33   | 0   | 2-1       | 87.2   | 2     | 1   | CS  |
+| 2009-04-25 | La Liga     | A Valencia             | 2-2   | D   | 90   | 1   | 0-0       | 77.7   | 0     | 0   |     |
+| 2009-05-02 | La Liga     | A Real Madrid          | 6-2   | W   | 90   | 2   | 4-0       | 77.4   | 0     | 0   |     |
+| 2009-05-10 | La Liga     | H Villarreal           | 3-3   | D   | 90   | 3   | 1-5       | 78.1   | 4     | 0   |     |
+| 2009-09-19 | La Liga     | H Atlético Madrid      | 5-2   | W   | 90   | 3   | 2-2       | 87.5   | 1     | 0   |     |
+| 2009-09-22 | La Liga     | A Racing Santander     | 4-1   | W   | 90   | 0   | 1-0       | 83.6   | 2     | 0   |     |
+| 2009-09-26 | La Liga     | A Malaga               | 2-0   | W   | 90   | 0   | 3-0       | 83.1   | 1     | 0   | CS  |
+| 2009-10-03 | La Liga     | H Almeria              | 1-0   | W   | 90   | 2   | 2-1       | 82.1   | 6     | 0   | CS  |
+| 2009-10-17 | La Liga     | A Valencia             | 0-0   | D   | 90   | 1   | 2-1       | 76.3   | 6     | 0   | CS  |
+| 2009-11-21 | La Liga     | A Athletic Club        | 1-1   | D   | 61   | 3   | 2-1       | 76.9   | 1     | 0   |     |
+| 2009-11-29 | La Liga     | H Real Madrid          | 1-0   | W   | 90   | 4   | 3-3       | 72.9   | 1     | 0   | CS  |
+| 2009-12-02 | La Liga     | A Xerez                | 2-0   | W   | 90   | 2   | 2-2       | 81.0   | 2     | 0   | CS  |
+| 2009-12-05 | La Liga     | A La Coruna            | 3-1   | W   | 90   | 0   | 3-0       | 78.3   | 2     | 0   |     |
+| 2010-01-10 | La Liga     | A Tenerife             | 5-0   | W   | 90   | 1   | 3-0       | 77.6   | 1     | 0   | CS  |
+| 2010-01-16 | La Liga     | H Sevilla              | 4-0   | W   | 90   | 0   | 4-0       | 75.8   | 2     | 0   | CS  |
+| 2010-01-23 | La Liga     | A Real Valladolid      | 3-0   | W   | 90   | 1   | 3-1       | 80.0   | 1     | 0   | CS  |
+| 2010-02-27 | La Liga     | H Malaga               | 2-1   | W   | 90   | 3   | 3-1       | 80.0   | 1     | 0   |     |
+| 2010-03-06 | La Liga     | A Almeria              | 2-2   | D   | 90   | 2   | 4-0       | 86.6   | 0     | 0   |     |
+| 2010-03-14 | La Liga     | H Valencia             | 3-0   | W   | 90   | 1   | 4-2       | 89.0   | 4     | 0   | CS  |
+| 2010-03-21 | La Liga     | A Real Zaragoza        | 4-2   | W   | 18   | 0   | 3-3       | 75.3   | 2     | 0   |     |
+| 2010-03-24 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 2   | 3-1       | 76.2   | 1     | 1   | CS  |
+| 2010-03-27 | La Liga     | A Mallorca             | 1-0   | W   | 90   | 1   | 0-1       | 84.0   | 4     | 1   | CS  |
+| 2010-04-10 | La Liga     | A Real Madrid          | 2-0   | W   | 84   | 0   | 6-2       | 73.0   | 3     | 0   | CS  |
+| 2010-04-14 | La Liga     | H La Coruna            | 3-0   | W   | 90   | 0   | 4-2       | 85.7   | 2     | 0   | CS  |
+| 2010-04-17 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 1   | 1-0       | 79.4   | 3     | 0   | CS  |
+| 2010-05-01 | La Liga     | A Villarreal           | 4-1   | W   | 90   | 2   | 3-0       | 84.5   | 2     | 0   |     |
+| 2010-05-04 | La Liga     | H Tenerife             | 4-1   | W   | 90   | 0   | 4-1       | 85.7   | 0     | 0   |     |
+| 2010-05-08 | La Liga     | A Sevilla              | 3-2   | W   | 90   | 1   | 1-1       | 84.4   | 3     | 0   |     |
+| 2010-05-16 | La Liga     | H Real Valladolid      | 4-0   | W   | 79   | 0   | 3-1       | 88.9   | 2     | 0   | CS  |
+| 2010-08-29 | La Liga     | A Racing Santander     | 3-0   | W   | 90   | 2   | 1-2       | 82.6   | 1     | 0   | CS  |
+| 2010-09-19 | La Liga     | A Atlético Madrid      | 2-1   | W   | 90   | 0   | 1-0       | 72.2   | 2     | 0   |     |
+| 2010-10-03 | La Liga     | H Mallorca             | 1-1   | D   | 89   | 1   | 2-0       | 79.6   | 0     | 0   |     |
+| 2010-10-16 | La Liga     | H Valencia             | 2-1   | W   | 90   | 0   | 3-1       | 76.3   | 1     | 0   |     |
+| 2010-10-23 | La Liga     | A Real Zaragoza        | 2-0   | W   | 64   | 0   | 1-0       | 84.7   | 0     | 0   | CS  |
+| 2010-10-30 | La Liga     | H Sevilla              | 5-0   | W   | 90   | 1   | 2-1       | 84.5   | 2     | 0   | CS  |
+| 2010-11-07 | La Liga     | A Getafe               | 3-1   | W   | 90   | 1   | 1-2       | 84.6   | 1     | 0   |     |
+| 2010-11-13 | La Liga     | H Villarreal           | 3-1   | W   | 90   | 1   | 1-1       | 83.2   | 3     | 0   |     |
+| 2010-11-20 | La Liga     | A Almeria              | 8-0   | W   | 90   | 1   | 5-1       | 95.1   | 2     | 0   | CS  |
+| 2010-11-29 | La Liga     | H Real Madrid          | 5-0   | W   | 90   | 1   | 3-1       | 79.5   | 3     | 0   | CS  |
+| 2010-12-04 | La Liga     | A Osasuna              | 3-0   | W   | 90   | 1   | 2-1       | 87.1   | 2     | 0   | CS  |
+| 2010-12-12 | La Liga     | H Real Sociedad        | 5-0   | W   | 90   | 1   | 1-1       | 90.4   | 4     | 0   | CS  |
+| 2010-12-18 | La Liga     | A Espanyol             | 5-1   | W   | 90   | 0   | 3-1       | 75.7   | 2     | 0   |     |
+| 2011-01-16 | La Liga     | H Malaga               | 4-1   | W   | 26   | 1   | 1-0       | 100.0  | 0     | 0   |     |
+| 2011-01-29 | La Liga     | A Hercules             | 3-0   | W   | 90   | 0   | 5-1       | 86.2   | 3     | 0   | CS  |
+| 2011-02-05 | La Liga     | H Atlético Madrid      | 3-0   | W   | 90   | 0   | 2-3       | 84.8   | 2     | 0   | CS  |
+| 2011-02-12 | La Liga     | A Sporting Gijón       | 1-1   | D   | 90   | 0   | 2-1       | 91.5   | 2     | 0   |     |
+| 2011-02-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 1   | 2-0       | 85.4   | 2     | 0   |     |
+| 2011-03-02 | La Liga     | A Valencia             | 1-0   | W   | 62   | 2   | 3-0       | 70.7   | 1     | 0   | CS  |
+| 2011-03-05 | La Liga     | H Real Zaragoza        | 1-0   | W   | 90   | 0   | 1-2       | 83.1   | 4     | 0   | CS  |
+| 2011-03-13 | La Liga     | A Sevilla              | 1-1   | D   | 26   | 0   | 1-1       | 89.7   | 1     | 0   |     |
+| 2011-03-19 | La Liga     | H Getafe               | 2-1   | W   | 90   | 1   | 0-0       | 81.7   | 2     | 0   |     |
+| 2011-04-02 | La Liga     | A Villarreal           | 1-0   | W   | 27   | 2   | 0-2       | 81.6   | 2     | 0   | CS  |
+| 2011-04-09 | La Liga     | H Almeria              | 3-1   | W   | 90   | 2   | 3-1       | 84.2   | 2     | 0   |     |
+| 2011-04-16 | La Liga     | A Real Madrid          | 1-1   | D   | 90   | 0   | 4-1       | 81.8   | 4     | 0   |     |
+| 2011-04-23 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 1   | 0-3       | 77.3   | 3     | 0   | CS  |
+| 2011-05-08 | La Liga     | H Espanyol             | 2-0   | W   | 90   | 1   | 2-1       | 86.7   | 1     | 0   | CS  |
+| 2011-05-11 | La Liga     | A Levante              | 1-1   | D   | 90   | 0   | 1-0       | 90.3   | 0     | 0   |     |
+| 2011-05-28 | Europe      | H Manchester United    | 3-1   | W   | 87   | 1   | 0-0       | 80.5   | 2     | 0   |     |
+| 2011-09-10 | La Liga     | A Real Sociedad        | 2-2   | D   | 90   | 0   | 1-0       | 84.7   | 3     | 0   |     |
+| 2011-09-17 | La Liga     | H Osasuna              | 8-0   | W   | 90   | 0   | 1-0       | 83.7   | 0     | 0   | CS  |
+| 2011-09-21 | La Liga     | A Valencia             | 2-2   | D   | 62   | 1   | 2-2       | 80.5   | 2     | 0   |     |
+| 2011-09-24 | La Liga     | H Atlético Madrid      | 5-0   | W   | 90   | 0   | 5-2       | 88.5   | 3     | 0   | CS  |
+| 2011-10-02 | La Liga     | A Sporting Gijón       | 1-0   | W   | 56   | 1   | 3-2       | 93.1   | 3     | 0   | CS  |
+| 2011-10-15 | La Liga     | H Racing Santander     | 3-0   | W   | 90   | 1   | 2-1       | 86.4   | 2     | 0   | CS  |
+| 2011-10-22 | La Liga     | H Sevilla              | 0-0   | D   | 90   | 0   | 3-2       | 76.1   | 1     | 0   | CS  |
+| 2011-10-25 | La Liga     | A Granada              | 1-0   | W   | 90   | 0   | 1-1       | 84.7   | 2     | 0   | CS  |
+| 2011-10-29 | La Liga     | H Mallorca             | 5-0   | W   | 90   | 0   | 2-0       | 89.8   | 2     | 0   | CS  |
+| 2011-11-06 | La Liga     | A Athletic Club        | 2-2   | D   | 81   | 1   | 1-0       | 86.6   | 2     | 0   |     |
+| 2011-11-19 | La Liga     | H Real Zaragoza        | 4-0   | W   | 90   | 2   | 2-0       | 88.5   | 2     | 0   | CS  |
+| 2011-11-26 | La Liga     | A Getafe               | 0-1   | L   | 90   | 0   | 2-0       | 83.1   | 1     | 0   |     |
+| 2011-11-29 | La Liga     | H Rayo Vallecano       | 4-0   | W   | 90   | 1   | 1-0       | 75.0   | 1     | 0   | CS  |
+| 2011-12-03 | La Liga     | H Levante              | 5-0   | W   | 36   | 0   | 3-1       | 92.7   | 2     | 0   | CS  |
+| 2011-12-10 | La Liga     | A Real Madrid          | 3-1   | W   | 90   | 1   | 0-3       | 81.3   | 3     | 0   |     |
+| 2012-01-08 | La Liga     | A Espanyol             | 1-1   | D   | 90   | 0   | 2-1       | 79.0   | 3     | 0   |     |
+| 2012-01-22 | La Liga     | A Malaga               | 4-1   | W   | 90   | 0   | 2-1       | 84.5   | 1     | 0   |     |
+| 2012-01-28 | La Liga     | A Villarreal           | 0-0   | D   | 59   | 0   | 3-1       | 75.9   | 4     | 1   | CS  |
+| 2012-02-04 | La Liga     | H Real Sociedad        | 2-1   | W   | 90   | 3   | 0-0       | 82.8   | 1     | 0   |     |
+| 2012-02-11 | La Liga     | A Osasuna              | 2-3   | L   | 70   | 0   | 2-3       | 67.1   | 1     | 0   |     |
+| 2012-02-26 | La Liga     | A Atlético Madrid      | 2-1   | W   | 70   | 2   | 3-1       | 84.4   | 2     | 0   |     |
+| 2012-03-11 | La Liga     | A Racing Santander     | 2-0   | W   | 90   | 4   | 5-2       | 83.8   | 5     | 0   | CS  |
+| 2012-03-17 | La Liga     | A Sevilla              | 2-0   | W   | 50   | 0   | 1-0       | 72.8   | 4     | 0   | CS  |
+| 2012-03-20 | La Liga     | H Granada              | 5-3   | W   | 90   | 1   | 0-1       | 83.0   | 3     | 0   |     |
+| 2012-03-31 | La Liga     | H Athletic Club        | 2-0   | W   | 90   | 0   | 8-1       | 80.0   | 0     | 0   | CS  |
+| 2012-04-07 | La Liga     | A Real Zaragoza        | 4-1   | W   | 67   | 0   | 3-1       | 86.2   | 0     | 0   |     |
+| 2012-04-14 | La Liga     | A Levante              | 2-1   | W   | 75   | 0   | 1-1       | 81.0   | 0     | 0   |     |
+| 2012-04-21 | La Liga     | H Real Madrid          | 1-2   | L   | 74   | 2   | 2-2       | 74.5   | 1     | 0   |     |
+| 2012-04-29 | La Liga     | A Rayo Vallecano       | 7-0   | W   | 62   | 2   | 0-0       | 69.2   | 1     | 0   | CS  |
+| 2012-05-02 | La Liga     | H Malaga               | 4-1   | W   | 90   | 2   | 4-2       | 82.4   | 5     | 0   |     |
+| 2012-05-12 | La Liga     | A Real Betis           | 2-2   | D   | 59   | 0   | 0-0       | 76.0   | 4     | 0   |     |
+| 2012-08-19 | La Liga     | H Real Sociedad        | 5-1   | W   | 90   | 2   | 2-1       | 90.1   | 1     | 0   |     |
+| 2012-08-26 | La Liga     | A Osasuna              | 2-1   | W   | 90   | 0   | 4-3       | 77.0   | 2     | 0   |     |
+| 2012-09-02 | La Liga     | H Valencia             | 1-0   | W   | 45   | 0   | 1-1       | 95.0   | 1     | 0   | CS  |
+| 2012-09-22 | La Liga     | H Granada              | 2-0   | W   | 72   | 2   | 3-1       | 85.7   | 1     | 0   | CS  |
+| 2012-09-29 | La Liga     | A Sevilla              | 3-2   | W   | 78   | 0   | 3-0       | 89.4   | 0     | 0   |     |
+| 2012-10-07 | La Liga     | H Real Madrid          | 2-2   | D   | 27   | 0   | 1-0       | 93.3   | 1     | 0   |     |
+| 2012-11-11 | La Liga     | A Mallorca             | 4-2   | W   | 90   | 0   | 1-1       | 79.8   | 0     | 0   |     |
+| 2012-11-25 | La Liga     | A Levante              | 4-0   | W   | 13   | 0   | 0-0       | 94.1   | 0     | 0   | CS  |
+| 2012-12-22 | La Liga     | A Real Valladolid      | 3-1   | W   | 90   | 0   | 1-2       | 75.5   | 1     | 0   |     |
+| 2013-01-06 | La Liga     | H Espanyol             | 4-0   | W   | 90   | 2   | 2-0       | 86.9   | 1     | 0   | CS  |
+| 2013-01-13 | La Liga     | A Malaga               | 3-1   | W   | 90   | 0   | 2-0       | 76.3   | 2     | 0   |     |
+| 2013-01-19 | La Liga     | A Real Sociedad        | 2-3   | L   | 90   | 0   | 1-0       | 79.2   | 7     | 0   |     |
+| 2013-01-27 | La Liga     | H Osasuna              | 5-1   | W   | 90   | 1   | 3-2       | 84.8   | 2     | 0   |     |
+| 2013-02-03 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 1-1       | 83.7   | 3     | 0   |     |
+| 2013-02-23 | La Liga     | H Sevilla              | 2-1   | W   | 90   | 0   | 4-1       | 85.5   | 2     | 0   |     |
+| 2013-03-02 | La Liga     | A Real Madrid          | 1-2   | L   | 90   | 0   | 2-0       | 76.8   | 5     | 0   |     |
+| 2013-03-09 | La Liga     | H La Coruna            | 2-0   | W   | 90   | 0   | 6-1       | 86.8   | 5     | 0   | CS  |
+| 2013-03-30 | La Liga     | A Celta Vigo           | 2-2   | D   | 90   | 0   | 3-1       | 76.8   | 3     | 0   |     |
+| 2013-04-27 | La Liga     | A Athletic Club        | 2-2   | D   | 90   | 1   | 2-5       | 76.6   | 1     | 0   |     |
+| 2013-05-05 | La Liga     | H Real Betis           | 4-2   | W   | 90   | 1   | 1-1       | 79.8   | 4     | 0   |     |
+| 2013-05-12 | La Liga     | A Atlético Madrid      | 2-1   | W   | 41   | 1   | 0-2       | 87.2   | 1     | 0   |     |
+| 2013-08-18 | La Liga     | H Levante              | 7-0   | W   | 90   | 0   | 1-1       | 91.2   | 1     | 0   | CS  |
+| 2013-09-01 | La Liga     | A Valencia             | 3-2   | W   | 90   | 1   | 5-0       | 83.8   | 3     | 0   |     |
+| 2013-09-14 | La Liga     | H Sevilla              | 3-2   | W   | 90   | 0   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-09-24 | La Liga     | H Real Sociedad        | 4-1   | W   | 90   | 3   | 4-2       | 88.8   | 2     | 0   |     |
+| 2013-09-28 | La Liga     | A Almeria              | 2-0   | W   | 90   | 0   | 4-1       | 81.7   | 3     | 0   | CS  |
+| 2013-10-26 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-10-29 | La Liga     | A Celta Vigo           | 3-0   | W   | 90   | 3   | 2-2       | 85.4   | 4     | 0   | CS  |
+| 2013-11-01 | La Liga     | H Espanyol             | 1-0   | W   | 90   | 0   | 2-2       | 83.0   | 2     | 0   | CS  |
+| 2013-11-10 | La Liga     | A Real Betis           | 4-1   | W   | 55   | 1   | 2-3       | 70.8   | 1     | 0   |     |
+| 2014-01-11 | La Liga     | A Atlético Madrid      | 0-0   | D   | 90   | 0   | 4-0       | 89.8   | 1     | 0   | CS  |
+| 2014-01-26 | La Liga     | H Malaga               | 3-0   | W   | 90   | 3   | 1-1       | 80.8   | 2     | 0   | CS  |
+| 2014-02-01 | La Liga     | H Valencia             | 2-3   | L   | 79   | 1   | 2-0       | 89.8   | 4     | 0   |     |
+| 2014-02-15 | La Liga     | H Rayo Vallecano       | 6-0   | W   | 90   | 0   | 2-3       | 87.8   | 1     | 0   | CS  |
+| 2014-03-02 | La Liga     | H Almeria              | 4-1   | W   | 90   | 0   | 3-2       | 81.8   | 3     | 0   |     |
+| 2014-03-08 | La Liga     | A Real Valladolid      | 0-1   | L   | 90   | 2   | 1-1       | 81.8   | 1     | 0   |     |
+| 2014-03-16 | La Liga     | H Osasuna              | 7-0   | W   | 90   | 0   | 1-1       | 86.9   | 1     | 0   | CS  |
+| 2014-03-23 | La Liga     | A Real Madrid          | 4-3   | W   | 90   | 0   | 0-0       | 79.5   | 2     | 0   |     |
+| 2014-03-29 | La Liga     | A Espanyol             | 1-0   | W   | 90   | 2   | 1-0       | 84.4   | 2     | 0   | CS  |
+| 2014-04-05 | La Liga     | H Real Betis           | 3-1   | W   | 90   | 1   | 4-2       | 74.6   | 4     | 0   |     |
+| 2014-04-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 0   | 1-0       | 79.4   | 2     | 0   |     |
+| 2014-04-27 | La Liga     | A Villarreal           | 3-2   | W   | 90   | 2   | 1-0       | 85.7   | 0     | 1   |     |
+| 2014-05-03 | La Liga     | H Getafe               | 2-2   | D   | 90   | 4   | 2-1       | 82.1   | 2     | 0   |     |
+| 2014-05-11 | La Liga     | A Elche                | 0-0   | D   | 90   | 0   | 3-0       | 84.1   | 3     | 0   | CS  |
+| 2014-05-17 | La Liga     | H Atlético Madrid      | 1-1   | D   | 90   | 2   | 1-2       | 71.4   | 1     | 0   |     |
+| 2014-08-24 | La Liga     | H Elche                | 3-0   | W   | 90   | 2   | 2-2       | 89.5   | 2     | 0   | CS  |
+| 2014-08-31 | La Liga     | A Villarreal           | 1-0   | W   | 90   | 0   | 1-0       | 79.7   | 1     | 1   | CS  |
+| 2014-09-21 | La Liga     | A Levante              | 5-0   | W   | 90   | 1   | 1-0       | 82.2   | 2     | 0   | CS  |
+| 2014-09-27 | La Liga     | H Granada              | 6-0   | W   | 90   | 0   | 1-1       | 79.2   | 3     | 0   | CS  |
+| 2014-10-04 | La Liga     | A Rayo Vallecano       | 2-0   | W   | 90   | 1   | 2-3       | 73.8   | 0     | 0   | CS  |
+| 2014-10-18 | La Liga     | H Eibar                | 3-0   | W   | 90   | 1   | 0-1       | 83.9   | 1     | 0   | CS  |
+| 2014-10-25 | La Liga     | A Real Madrid          | 1-3   | L   | 90   | 0   | 4-3       | 84.7   | 0     | 0   |     |
+| 2014-11-01 | La Liga     | H Celta Vigo           | 0-1   | L   | 90   | 1   | 5-3       | 84.7   | 2     | 0   |     |
+| 2014-11-22 | La Liga     | H Sevilla              | 5-1   | W   | 90   | 2   | 3-0       | 87.9   | 2     | 0   |     |
+| 2014-11-30 | La Liga     | A Valencia             | 1-0   | W   | 90   | 1   | 3-0       | 86.1   | 3     | 0   | CS  |
+| 2014-12-07 | La Liga     | H Espanyol             | 5-1   | W   | 90   | 1   | 2-1       | 84.1   | 1     | 0   |     |
+| 2014-12-13 | La Liga     | A Getafe               | 0-0   | D   | 79   | 1   | 2-2       | 89.7   | 3     | 0   | CS  |
+| 2015-01-04 | La Liga     | A Real Sociedad        | 0-1   | L   | 69   | 0   | 0-0       | 68.2   | 2     | 0   |     |
+| 2015-01-11 | La Liga     | H Atlético Madrid      | 3-1   | W   | 90   | 0   | 4-1       | 86.9   | 3     | 0   |     |
+| 2015-01-18 | La Liga     | A La Coruna            | 4-0   | W   | 90   | 0   | 6-1       | 90.3   | 3     | 0   | CS  |
+| 2015-02-01 | La Liga     | H Villarreal           | 3-2   | W   | 90   | 1   | 2-0       | 83.2   | 3     | 0   |     |
+| 2015-02-08 | La Liga     | A Athletic Club        | 5-2   | W   | 68   | 0   | 0-0       | 87.1   | 1     | 0   |     |
+| 2015-02-21 | La Liga     | H Malaga               | 0-1   | L   | 72   | 0   | 3-1       | 86.3   | 1     | 0   |     |
+| 2015-02-28 | La Liga     | A Granada              | 3-1   | W   | 2    | 2   | 2-1       | 76.3   | 2     | 0   |     |
+| 2015-03-08 | La Liga     | H Rayo Vallecano       | 6-1   | W   | 81   | 2   | 3-2       | 77.8   | 2     | 0   |     |
+| 2015-03-22 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 4-1       | 87.8   | 2     | 0   |     |
+| 2015-04-05 | La Liga     | A Celta Vigo           | 1-0   | W   | 90   | 1   | 4-2       | 80.0   | 4     | 0   | CS  |
+| 2015-04-08 | La Liga     | H Almeria              | 4-0   | W   | 63   | 0   | 3-1       | 80.3   | 0     | 0   | CS  |
+| 2015-04-11 | La Liga     | A Sevilla              | 2-2   | D   | 90   | 2   | 3-2       | 88.0   | 0     | 0   |     |
+| 2015-04-18 | La Liga     | H Valencia             | 2-0   | W   | 90   | 1   | 7-1       | 89.7   | 7     | 0   | CS  |
+| 2015-04-25 | La Liga     | A Espanyol             | 2-0   | W   | 90   | 0   | 5-1       | 90.6   | 0     | 1   | CS  |
+| 2015-04-28 | La Liga     | H Getafe               | 6-0   | W   | 67   | 0   | 1-2       | 96.3   | 3     | 0   | CS  |
+| 2015-05-02 | La Liga     | A Cordoba              | 8-0   | W   | 90   | 1   | 2-2       | 90.2   | 1     | 0   | CS  |
+| 2015-05-09 | La Liga     | H Real Sociedad        | 2-0   | W   | 90   | 1   | 4-0       | 81.1   | 1     | 0   | CS  |
+| 2015-05-17 | La Liga     | A Atlético Madrid      | 1-0   | W   | 90   | 0   | 0-0       | 85.3   | 0     | 0   | CS  |
+| 2015-06-06 | Europe      | A Juventus             | 3-1   | W   | 90   | 0   | 2-2       | 84.6   | 2     | 0   |     |
+| 2015-08-23 | La Liga     | A Athletic Club        | 1-0   | W   | 18   | 0   | 1-0       | 100.0  | 0     | 0   | CS  |
+| 2015-09-20 | La Liga     | H Levante              | 4-1   | W   | 90   | 1   | 4-0       | 86.8   | 1     | 0   |     |
+| 2015-09-23 | La Liga     | A Celta Vigo           | 1-4   | L   | 90   | 1   | 2-1       | 81.3   | 0     | 0   |     |
+| 2015-10-03 | La Liga     | A Sevilla              | 1-2   | L   | 62   | 0   | 0-0       | 69.0   | 0     | 0   |     |
+| 2015-10-17 | La Liga     | H Rayo Vallecano       | 5-2   | W   | 77   | 4   | 1-1       | 81.8   | 0     | 0   |     |
+| 2015-10-25 | La Liga     | H Eibar                | 3-1   | W   | 90   | 3   | 0-2       | 83.3   | 1     | 0   |     |
+| 2015-10-31 | La Liga     | A Getafe               | 2-0   | W   | 90   | 3   | 2-0       | 79.2   | 0     | 0   | CS  |
+| 2015-11-08 | La Liga     | H Villarreal           | 3-0   | W   | 90   | 3   | 0-0       | 85.5   | 3     | 0   | CS  |
+| 2015-11-21 | La Liga     | A Real Madrid          | 4-0   | W   | 31   | 0   | 2-0       | 87.8   | 2     | 0   | CS  |
+| 2015-11-28 | La Liga     | H Real Sociedad        | 4-0   | W   | 61   | 1   | 4-0       | 77.1   | 2     | 0   | CS  |
+| 2015-12-05 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 3-2       | 88.2   | 2     | 0   |     |
+| 2015-12-12 | La Liga     | H La Coruna            | 2-2   | D   | 90   | 0   | 0-0       | 89.4   | 0     | 0   |     |
+| 2015-12-30 | La Liga     | H Real Betis           | 4-0   | W   | 90   | 0   | 3-3       | 81.5   | 2     | 0   | CS  |
+| 2016-01-02 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 0   | 3-0       | 87.0   | 0     | 0   | CS  |
+| 2016-01-30 | La Liga     | H Atlético Madrid      | 2-1   | W   | 81   | 0   | 3-1       | 90.5   | 2     | 0   |     |
+| 2016-02-07 | La Liga     | A Levante              | 2-0   | W   | 72   | 1   | 0-3       | 76.5   | 2     | 0   | CS  |
+| 2016-02-14 | La Liga     | H Celta Vigo           | 6-1   | W   | 60   | 4   | 1-1       | 77.6   | 4     | 0   |     |
+| 2016-02-20 | La Liga     | A Las Palmas           | 2-1   | W   | 90   | 1   | 1-0       | 90.0   | 5     | 0   |     |
+| 2016-03-06 | La Liga     | A Eibar                | 4-0   | W   | 90   | 2   | 1-1       | 84.4   | 0     | 0   | CS  |
+| 2016-03-20 | La Liga     | A Villarreal           | 2-2   | D   | 56   | 1   | 0-0       | 77.8   | 0     | 0   |     |
+| 2016-04-02 | La Liga     | H Real Madrid          | 1-2   | L   | 90   | 0   | 1-1       | 92.1   | 2     | 0   |     |
+| 2016-04-09 | La Liga     | A Real Sociedad        | 0-1   | L   | 90   | 0   | 0-2       | 87.5   | 2     | 0   |     |
+| 2016-04-20 | La Liga     | A La Coruna            | 8-0   | W   | 90   | 2   | 1-1       | 94.4   | 1     | 0   | CS  |
+| 2016-04-30 | La Liga     | A Real Betis           | 2-0   | W   | 73   | 0   | 0-0       | 86.4   | 3     | 0   | CS  |
+| 2016-05-08 | La Liga     | H Espanyol             | 5-0   | W   | 90   | 1   | 1-1       | 80.2   | 2     | 0   | CS  |
+| 2016-05-14 | La Liga     | A Granada              | 3-0   | W   | 90   | 1   | 1-2       | 78.7   | 4     | 0   | CS  |
+| 2017-06-03 | Europe      | H Real Madrid          | 1-4   | L   | 67   | 3   | 1-1       | 77.8   | 7     | 0   |     |
+| 2022-12-02 | Other       | A Cameroon             | 0-1   | L   | 90   | 0   | 4-1       | 88.8   | 5     | 0   |     |
 
 ### Daniel Alves: season-by-season
 
@@ -619,6 +995,300 @@ let sheaders = [
 mars_table(&sheaders, &srows);
 ```
 
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-10-15 | La Liga     | A Barcelona            | 1-3   | L   | 90   | 1   | 3-3       | 73.1   | 4     | 0   |     |
+| 2007-03-03 | La Liga     | H Barcelona            | 2-1   | W   | 90   | 2   | 2-4       | 76.0   | 5     | 1   |     |
+| 2007-09-22 | La Liga     | A Barcelona            | 1-2   | L   | 81   | 1   | 3-0       | 68.4   | 3     | 0   |     |
+| 2008-02-09 | La Liga     | H Barcelona            | 1-1   | D   | 90   | 1   | 4-1       | 68.1   | 2     | 0   |     |
+| 2008-08-31 | La Liga     | A CD Numancia de Soria | 0-1   | L   | 90   | 2   | 2-2       | 76.4   | 2     | 0   |     |
+| 2008-09-13 | La Liga     | H Racing Santander     | 1-1   | D   | 85   | 2   | 1-2       | 78.4   | 2     | 0   |     |
+| 2008-09-21 | La Liga     | A Sporting Gijón       | 6-1   | W   | 90   | 1   | 1-0       | 92.3   | 2     | 0   |     |
+| 2008-09-24 | La Liga     | H Real Betis           | 3-2   | W   | 90   | 2   | 1-1       | 80.0   | 0     | 0   |     |
+| 2008-09-27 | La Liga     | A Espanyol             | 2-1   | W   | 90   | 0   | 2-1       | 74.2   | 3     | 0   |     |
+| 2008-10-25 | La Liga     | H Almeria              | 5-0   | W   | 72   | 2   | 1-3       | 81.8   | 8     | 0   | CS  |
+| 2008-11-01 | La Liga     | A Malaga               | 4-1   | W   | 90   | 2   | 5-0       | 46.0   | 2     | 0   |     |
+| 2008-11-08 | La Liga     | H Real Valladolid      | 6-0   | W   | 90   | 1   | 4-5       | 85.0   | 2     | 0   | CS  |
+| 2008-11-16 | La Liga     | A Recreativo Huelva    | 2-0   | W   | 90   | 1   | 1-2       | 80.6   | 4     | 0   | CS  |
+| 2008-11-29 | La Liga     | A Sevilla              | 3-0   | W   | 90   | 1   | 4-2       | 75.5   | 2     | 0   | CS  |
+| 2008-12-06 | La Liga     | H Valencia             | 4-0   | W   | 90   | 0   | 4-1       | 84.3   | 0     | 0   | CS  |
+| 2008-12-13 | La Liga     | H Real Madrid          | 2-0   | W   | 90   | 3   | 4-1       | 78.7   | 2     | 0   | CS  |
+| 2008-12-21 | La Liga     | A Villarreal           | 2-1   | W   | 90   | 2   | 3-3       | 71.2   | 2     | 0   |     |
+| 2009-01-11 | La Liga     | A Osasuna              | 3-2   | W   | 90   | 2   | 2-2       | 82.2   | 2     | 0   |     |
+| 2009-01-17 | La Liga     | H La Coruna            | 5-0   | W   | 90   | 2   | 1-1       | 86.3   | 0     | 0   | CS  |
+| 2009-01-24 | La Liga     | H CD Numancia de Soria | 4-1   | W   | 90   | 1   | 2-1       | 77.9   | 2     | 0   |     |
+| 2009-02-01 | La Liga     | A Racing Santander     | 2-1   | W   | 90   | 1   | 1-1       | 79.3   | 2     | 0   |     |
+| 2009-02-08 | La Liga     | H Sporting Gijón       | 3-1   | W   | 87   | 1   | 0-2       | 84.3   | 1     | 0   |     |
+| 2009-02-14 | La Liga     | A Real Betis           | 2-2   | D   | 90   | 0   | 1-0       | 73.8   | 3     | 0   |     |
+| 2009-02-21 | La Liga     | H Espanyol             | 1-2   | L   | 90   | 1   | 2-3       | 71.4   | 3     | 0   |     |
+| 2009-03-01 | La Liga     | A Atlético Madrid      | 3-4   | L   | 24   | 2   | 2-3       | 62.7   | 4     | 0   |     |
+| 2009-03-15 | La Liga     | A Almeria              | 2-0   | W   | 64   | 0   | 4-1       | 76.6   | 2     | 0   | CS  |
+| 2009-03-22 | La Liga     | H Malaga               | 6-0   | W   | 90   | 1   | 3-1       | 96.1   | 5     | 0   | CS  |
+| 2009-04-04 | La Liga     | A Real Valladolid      | 1-0   | W   | 59   | 0   | 0-1       | 82.1   | 1     | 0   | CS  |
+| 2009-04-11 | La Liga     | H Recreativo Huelva    | 2-0   | W   | 90   | 1   | 0-0       | 82.5   | 5     | 0   | CS  |
+| 2009-04-18 | La Liga     | A Getafe               | 1-0   | W   | 33   | 0   | 2-1       | 87.2   | 2     | 1   | CS  |
+| 2009-04-25 | La Liga     | A Valencia             | 2-2   | D   | 90   | 1   | 0-0       | 77.7   | 0     | 0   |     |
+| 2009-05-02 | La Liga     | A Real Madrid          | 6-2   | W   | 90   | 2   | 4-0       | 77.4   | 0     | 0   |     |
+| 2009-05-10 | La Liga     | H Villarreal           | 3-3   | D   | 90   | 3   | 1-5       | 78.1   | 4     | 0   |     |
+| 2009-09-19 | La Liga     | H Atlético Madrid      | 5-2   | W   | 90   | 3   | 2-2       | 87.5   | 1     | 0   |     |
+| 2009-09-22 | La Liga     | A Racing Santander     | 4-1   | W   | 90   | 0   | 1-0       | 83.6   | 2     | 0   |     |
+| 2009-09-26 | La Liga     | A Malaga               | 2-0   | W   | 90   | 0   | 3-0       | 83.1   | 1     | 0   | CS  |
+| 2009-10-03 | La Liga     | H Almeria              | 1-0   | W   | 90   | 2   | 2-1       | 82.1   | 6     | 0   | CS  |
+| 2009-10-17 | La Liga     | A Valencia             | 0-0   | D   | 90   | 1   | 2-1       | 76.3   | 6     | 0   | CS  |
+| 2009-11-21 | La Liga     | A Athletic Club        | 1-1   | D   | 61   | 3   | 2-1       | 76.9   | 1     | 0   |     |
+| 2009-11-29 | La Liga     | H Real Madrid          | 1-0   | W   | 90   | 4   | 3-3       | 72.9   | 1     | 0   | CS  |
+| 2009-12-02 | La Liga     | A Xerez                | 2-0   | W   | 90   | 2   | 2-2       | 81.0   | 2     | 0   | CS  |
+| 2009-12-05 | La Liga     | A La Coruna            | 3-1   | W   | 90   | 0   | 3-0       | 78.3   | 2     | 0   |     |
+| 2010-01-10 | La Liga     | A Tenerife             | 5-0   | W   | 90   | 1   | 3-0       | 77.6   | 1     | 0   | CS  |
+| 2010-01-16 | La Liga     | H Sevilla              | 4-0   | W   | 90   | 0   | 4-0       | 75.8   | 2     | 0   | CS  |
+| 2010-01-23 | La Liga     | A Real Valladolid      | 3-0   | W   | 90   | 1   | 3-1       | 80.0   | 1     | 0   | CS  |
+| 2010-02-27 | La Liga     | H Malaga               | 2-1   | W   | 90   | 3   | 3-1       | 80.0   | 1     | 0   |     |
+| 2010-03-06 | La Liga     | A Almeria              | 2-2   | D   | 90   | 2   | 4-0       | 86.6   | 0     | 0   |     |
+| 2010-03-14 | La Liga     | H Valencia             | 3-0   | W   | 90   | 1   | 4-2       | 89.0   | 4     | 0   | CS  |
+| 2010-03-21 | La Liga     | A Real Zaragoza        | 4-2   | W   | 18   | 0   | 3-3       | 75.3   | 2     | 0   |     |
+| 2010-03-24 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 2   | 3-1       | 76.2   | 1     | 1   | CS  |
+| 2010-03-27 | La Liga     | A Mallorca             | 1-0   | W   | 90   | 1   | 0-1       | 84.0   | 4     | 1   | CS  |
+| 2010-04-10 | La Liga     | A Real Madrid          | 2-0   | W   | 84   | 0   | 6-2       | 73.0   | 3     | 0   | CS  |
+| 2010-04-14 | La Liga     | H La Coruna            | 3-0   | W   | 90   | 0   | 4-2       | 85.7   | 2     | 0   | CS  |
+| 2010-04-17 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 1   | 1-0       | 79.4   | 3     | 0   | CS  |
+| 2010-05-01 | La Liga     | A Villarreal           | 4-1   | W   | 90   | 2   | 3-0       | 84.5   | 2     | 0   |     |
+| 2010-05-04 | La Liga     | H Tenerife             | 4-1   | W   | 90   | 0   | 4-1       | 85.7   | 0     | 0   |     |
+| 2010-05-08 | La Liga     | A Sevilla              | 3-2   | W   | 90   | 1   | 1-1       | 84.4   | 3     | 0   |     |
+| 2010-05-16 | La Liga     | H Real Valladolid      | 4-0   | W   | 79   | 0   | 3-1       | 88.9   | 2     | 0   | CS  |
+| 2010-08-29 | La Liga     | A Racing Santander     | 3-0   | W   | 90   | 2   | 1-2       | 82.6   | 1     | 0   | CS  |
+| 2010-09-19 | La Liga     | A Atlético Madrid      | 2-1   | W   | 90   | 0   | 1-0       | 72.2   | 2     | 0   |     |
+| 2010-10-03 | La Liga     | H Mallorca             | 1-1   | D   | 89   | 1   | 2-0       | 79.6   | 0     | 0   |     |
+| 2010-10-16 | La Liga     | H Valencia             | 2-1   | W   | 90   | 0   | 3-1       | 76.3   | 1     | 0   |     |
+| 2010-10-23 | La Liga     | A Real Zaragoza        | 2-0   | W   | 64   | 0   | 1-0       | 84.7   | 0     | 0   | CS  |
+| 2010-10-30 | La Liga     | H Sevilla              | 5-0   | W   | 90   | 1   | 2-1       | 84.5   | 2     | 0   | CS  |
+| 2010-11-07 | La Liga     | A Getafe               | 3-1   | W   | 90   | 1   | 1-2       | 84.6   | 1     | 0   |     |
+| 2010-11-13 | La Liga     | H Villarreal           | 3-1   | W   | 90   | 1   | 1-1       | 83.2   | 3     | 0   |     |
+| 2010-11-20 | La Liga     | A Almeria              | 8-0   | W   | 90   | 1   | 5-1       | 95.1   | 2     | 0   | CS  |
+| 2010-11-29 | La Liga     | H Real Madrid          | 5-0   | W   | 90   | 1   | 3-1       | 79.5   | 3     | 0   | CS  |
+| 2010-12-04 | La Liga     | A Osasuna              | 3-0   | W   | 90   | 1   | 2-1       | 87.1   | 2     | 0   | CS  |
+| 2010-12-12 | La Liga     | H Real Sociedad        | 5-0   | W   | 90   | 1   | 1-1       | 90.4   | 4     | 0   | CS  |
+| 2010-12-18 | La Liga     | A Espanyol             | 5-1   | W   | 90   | 0   | 3-1       | 75.7   | 2     | 0   |     |
+| 2011-01-16 | La Liga     | H Malaga               | 4-1   | W   | 26   | 1   | 1-0       | 100.0  | 0     | 0   |     |
+| 2011-01-29 | La Liga     | A Hercules             | 3-0   | W   | 90   | 0   | 5-1       | 86.2   | 3     | 0   | CS  |
+| 2011-02-05 | La Liga     | H Atlético Madrid      | 3-0   | W   | 90   | 0   | 2-3       | 84.8   | 2     | 0   | CS  |
+| 2011-02-12 | La Liga     | A Sporting Gijón       | 1-1   | D   | 90   | 0   | 2-1       | 91.5   | 2     | 0   |     |
+| 2011-02-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 1   | 2-0       | 85.4   | 2     | 0   |     |
+| 2011-03-02 | La Liga     | A Valencia             | 1-0   | W   | 62   | 2   | 3-0       | 70.7   | 1     | 0   | CS  |
+| 2011-03-05 | La Liga     | H Real Zaragoza        | 1-0   | W   | 90   | 0   | 1-2       | 83.1   | 4     | 0   | CS  |
+| 2011-03-13 | La Liga     | A Sevilla              | 1-1   | D   | 26   | 0   | 1-1       | 89.7   | 1     | 0   |     |
+| 2011-03-19 | La Liga     | H Getafe               | 2-1   | W   | 90   | 1   | 0-0       | 81.7   | 2     | 0   |     |
+| 2011-04-02 | La Liga     | A Villarreal           | 1-0   | W   | 27   | 2   | 0-2       | 81.6   | 2     | 0   | CS  |
+| 2011-04-09 | La Liga     | H Almeria              | 3-1   | W   | 90   | 2   | 3-1       | 84.2   | 2     | 0   |     |
+| 2011-04-16 | La Liga     | A Real Madrid          | 1-1   | D   | 90   | 0   | 4-1       | 81.8   | 4     | 0   |     |
+| 2011-04-23 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 1   | 0-3       | 77.3   | 3     | 0   | CS  |
+| 2011-05-08 | La Liga     | H Espanyol             | 2-0   | W   | 90   | 1   | 2-1       | 86.7   | 1     | 0   | CS  |
+| 2011-05-11 | La Liga     | A Levante              | 1-1   | D   | 90   | 0   | 1-0       | 90.3   | 0     | 0   |     |
+| 2011-05-28 | Europe      | H Manchester United    | 3-1   | W   | 87   | 1   | 0-0       | 80.5   | 2     | 0   |     |
+| 2011-09-10 | La Liga     | A Real Sociedad        | 2-2   | D   | 90   | 0   | 1-0       | 84.7   | 3     | 0   |     |
+| 2011-09-17 | La Liga     | H Osasuna              | 8-0   | W   | 90   | 0   | 1-0       | 83.7   | 0     | 0   | CS  |
+| 2011-09-21 | La Liga     | A Valencia             | 2-2   | D   | 62   | 1   | 2-2       | 80.5   | 2     | 0   |     |
+| 2011-09-24 | La Liga     | H Atlético Madrid      | 5-0   | W   | 90   | 0   | 5-2       | 88.5   | 3     | 0   | CS  |
+| 2011-10-02 | La Liga     | A Sporting Gijón       | 1-0   | W   | 56   | 1   | 3-2       | 93.1   | 3     | 0   | CS  |
+| 2011-10-15 | La Liga     | H Racing Santander     | 3-0   | W   | 90   | 1   | 2-1       | 86.4   | 2     | 0   | CS  |
+| 2011-10-22 | La Liga     | H Sevilla              | 0-0   | D   | 90   | 0   | 3-2       | 76.1   | 1     | 0   | CS  |
+| 2011-10-25 | La Liga     | A Granada              | 1-0   | W   | 90   | 0   | 1-1       | 84.7   | 2     | 0   | CS  |
+| 2011-10-29 | La Liga     | H Mallorca             | 5-0   | W   | 90   | 0   | 2-0       | 89.8   | 2     | 0   | CS  |
+| 2011-11-06 | La Liga     | A Athletic Club        | 2-2   | D   | 81   | 1   | 1-0       | 86.6   | 2     | 0   |     |
+| 2011-11-19 | La Liga     | H Real Zaragoza        | 4-0   | W   | 90   | 2   | 2-0       | 88.5   | 2     | 0   | CS  |
+| 2011-11-26 | La Liga     | A Getafe               | 0-1   | L   | 90   | 0   | 2-0       | 83.1   | 1     | 0   |     |
+| 2011-11-29 | La Liga     | H Rayo Vallecano       | 4-0   | W   | 90   | 1   | 1-0       | 75.0   | 1     | 0   | CS  |
+| 2011-12-03 | La Liga     | H Levante              | 5-0   | W   | 36   | 0   | 3-1       | 92.7   | 2     | 0   | CS  |
+| 2011-12-10 | La Liga     | A Real Madrid          | 3-1   | W   | 90   | 1   | 0-3       | 81.3   | 3     | 0   |     |
+| 2012-01-08 | La Liga     | A Espanyol             | 1-1   | D   | 90   | 0   | 2-1       | 79.0   | 3     | 0   |     |
+| 2012-01-22 | La Liga     | A Malaga               | 4-1   | W   | 90   | 0   | 2-1       | 84.5   | 1     | 0   |     |
+| 2012-01-28 | La Liga     | A Villarreal           | 0-0   | D   | 59   | 0   | 3-1       | 75.9   | 4     | 1   | CS  |
+| 2012-02-04 | La Liga     | H Real Sociedad        | 2-1   | W   | 90   | 3   | 0-0       | 82.8   | 1     | 0   |     |
+| 2012-02-11 | La Liga     | A Osasuna              | 2-3   | L   | 70   | 0   | 2-3       | 67.1   | 1     | 0   |     |
+| 2012-02-26 | La Liga     | A Atlético Madrid      | 2-1   | W   | 70   | 2   | 3-1       | 84.4   | 2     | 0   |     |
+| 2012-03-11 | La Liga     | A Racing Santander     | 2-0   | W   | 90   | 4   | 5-2       | 83.8   | 5     | 0   | CS  |
+| 2012-03-17 | La Liga     | A Sevilla              | 2-0   | W   | 50   | 0   | 1-0       | 72.8   | 4     | 0   | CS  |
+| 2012-03-20 | La Liga     | H Granada              | 5-3   | W   | 90   | 1   | 0-1       | 83.0   | 3     | 0   |     |
+| 2012-03-31 | La Liga     | H Athletic Club        | 2-0   | W   | 90   | 0   | 8-1       | 80.0   | 0     | 0   | CS  |
+| 2012-04-07 | La Liga     | A Real Zaragoza        | 4-1   | W   | 67   | 0   | 3-1       | 86.2   | 0     | 0   |     |
+| 2012-04-14 | La Liga     | A Levante              | 2-1   | W   | 75   | 0   | 1-1       | 81.0   | 0     | 0   |     |
+| 2012-04-21 | La Liga     | H Real Madrid          | 1-2   | L   | 74   | 2   | 2-2       | 74.5   | 1     | 0   |     |
+| 2012-04-29 | La Liga     | A Rayo Vallecano       | 7-0   | W   | 62   | 2   | 0-0       | 69.2   | 1     | 0   | CS  |
+| 2012-05-02 | La Liga     | H Malaga               | 4-1   | W   | 90   | 2   | 4-2       | 82.4   | 5     | 0   |     |
+| 2012-05-12 | La Liga     | A Real Betis           | 2-2   | D   | 59   | 0   | 0-0       | 76.0   | 4     | 0   |     |
+| 2012-08-19 | La Liga     | H Real Sociedad        | 5-1   | W   | 90   | 2   | 2-1       | 90.1   | 1     | 0   |     |
+| 2012-08-26 | La Liga     | A Osasuna              | 2-1   | W   | 90   | 0   | 4-3       | 77.0   | 2     | 0   |     |
+| 2012-09-02 | La Liga     | H Valencia             | 1-0   | W   | 45   | 0   | 1-1       | 95.0   | 1     | 0   | CS  |
+| 2012-09-22 | La Liga     | H Granada              | 2-0   | W   | 72   | 2   | 3-1       | 85.7   | 1     | 0   | CS  |
+| 2012-09-29 | La Liga     | A Sevilla              | 3-2   | W   | 78   | 0   | 3-0       | 89.4   | 0     | 0   |     |
+| 2012-10-07 | La Liga     | H Real Madrid          | 2-2   | D   | 27   | 0   | 1-0       | 93.3   | 1     | 0   |     |
+| 2012-11-11 | La Liga     | A Mallorca             | 4-2   | W   | 90   | 0   | 1-1       | 79.8   | 0     | 0   |     |
+| 2012-11-25 | La Liga     | A Levante              | 4-0   | W   | 13   | 0   | 0-0       | 94.1   | 0     | 0   | CS  |
+| 2012-12-22 | La Liga     | A Real Valladolid      | 3-1   | W   | 90   | 0   | 1-2       | 75.5   | 1     | 0   |     |
+| 2013-01-06 | La Liga     | H Espanyol             | 4-0   | W   | 90   | 2   | 2-0       | 86.9   | 1     | 0   | CS  |
+| 2013-01-13 | La Liga     | A Malaga               | 3-1   | W   | 90   | 0   | 2-0       | 76.3   | 2     | 0   |     |
+| 2013-01-19 | La Liga     | A Real Sociedad        | 2-3   | L   | 90   | 0   | 1-0       | 79.2   | 7     | 0   |     |
+| 2013-01-27 | La Liga     | H Osasuna              | 5-1   | W   | 90   | 1   | 3-2       | 84.8   | 2     | 0   |     |
+| 2013-02-03 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 1-1       | 83.7   | 3     | 0   |     |
+| 2013-02-23 | La Liga     | H Sevilla              | 2-1   | W   | 90   | 0   | 4-1       | 85.5   | 2     | 0   |     |
+| 2013-03-02 | La Liga     | A Real Madrid          | 1-2   | L   | 90   | 0   | 2-0       | 76.8   | 5     | 0   |     |
+| 2013-03-09 | La Liga     | H La Coruna            | 2-0   | W   | 90   | 0   | 6-1       | 86.8   | 5     | 0   | CS  |
+| 2013-03-30 | La Liga     | A Celta Vigo           | 2-2   | D   | 90   | 0   | 3-1       | 76.8   | 3     | 0   |     |
+| 2013-04-27 | La Liga     | A Athletic Club        | 2-2   | D   | 90   | 1   | 2-5       | 76.6   | 1     | 0   |     |
+| 2013-05-05 | La Liga     | H Real Betis           | 4-2   | W   | 90   | 1   | 1-1       | 79.8   | 4     | 0   |     |
+| 2013-05-12 | La Liga     | A Atlético Madrid      | 2-1   | W   | 41   | 1   | 0-2       | 87.2   | 1     | 0   |     |
+| 2013-08-18 | La Liga     | H Levante              | 7-0   | W   | 90   | 0   | 1-1       | 91.2   | 1     | 0   | CS  |
+| 2013-09-01 | La Liga     | A Valencia             | 3-2   | W   | 90   | 1   | 5-0       | 83.8   | 3     | 0   |     |
+| 2013-09-14 | La Liga     | H Sevilla              | 3-2   | W   | 90   | 0   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-09-24 | La Liga     | H Real Sociedad        | 4-1   | W   | 90   | 3   | 4-2       | 88.8   | 2     | 0   |     |
+| 2013-09-28 | La Liga     | A Almeria              | 2-0   | W   | 90   | 0   | 4-1       | 81.7   | 3     | 0   | CS  |
+| 2013-10-26 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-10-29 | La Liga     | A Celta Vigo           | 3-0   | W   | 90   | 3   | 2-2       | 85.4   | 4     | 0   | CS  |
+| 2013-11-01 | La Liga     | H Espanyol             | 1-0   | W   | 90   | 0   | 2-2       | 83.0   | 2     | 0   | CS  |
+| 2013-11-10 | La Liga     | A Real Betis           | 4-1   | W   | 55   | 1   | 2-3       | 70.8   | 1     | 0   |     |
+| 2014-01-11 | La Liga     | A Atlético Madrid      | 0-0   | D   | 90   | 0   | 4-0       | 89.8   | 1     | 0   | CS  |
+| 2014-01-26 | La Liga     | H Malaga               | 3-0   | W   | 90   | 3   | 1-1       | 80.8   | 2     | 0   | CS  |
+| 2014-02-01 | La Liga     | H Valencia             | 2-3   | L   | 79   | 1   | 2-0       | 89.8   | 4     | 0   |     |
+| 2014-02-15 | La Liga     | H Rayo Vallecano       | 6-0   | W   | 90   | 0   | 2-3       | 87.8   | 1     | 0   | CS  |
+| 2014-03-02 | La Liga     | H Almeria              | 4-1   | W   | 90   | 0   | 3-2       | 81.8   | 3     | 0   |     |
+| 2014-03-08 | La Liga     | A Real Valladolid      | 0-1   | L   | 90   | 2   | 1-1       | 81.8   | 1     | 0   |     |
+| 2014-03-16 | La Liga     | H Osasuna              | 7-0   | W   | 90   | 0   | 1-1       | 86.9   | 1     | 0   | CS  |
+| 2014-03-23 | La Liga     | A Real Madrid          | 4-3   | W   | 90   | 0   | 0-0       | 79.5   | 2     | 0   |     |
+| 2014-03-29 | La Liga     | A Espanyol             | 1-0   | W   | 90   | 2   | 1-0       | 84.4   | 2     | 0   | CS  |
+| 2014-04-05 | La Liga     | H Real Betis           | 3-1   | W   | 90   | 1   | 4-2       | 74.6   | 4     | 0   |     |
+| 2014-04-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 0   | 1-0       | 79.4   | 2     | 0   |     |
+| 2014-04-27 | La Liga     | A Villarreal           | 3-2   | W   | 90   | 2   | 1-0       | 85.7   | 0     | 1   |     |
+| 2014-05-03 | La Liga     | H Getafe               | 2-2   | D   | 90   | 4   | 2-1       | 82.1   | 2     | 0   |     |
+| 2014-05-11 | La Liga     | A Elche                | 0-0   | D   | 90   | 0   | 3-0       | 84.1   | 3     | 0   | CS  |
+| 2014-05-17 | La Liga     | H Atlético Madrid      | 1-1   | D   | 90   | 2   | 1-2       | 71.4   | 1     | 0   |     |
+| 2014-08-24 | La Liga     | H Elche                | 3-0   | W   | 90   | 2   | 2-2       | 89.5   | 2     | 0   | CS  |
+| 2014-08-31 | La Liga     | A Villarreal           | 1-0   | W   | 90   | 0   | 1-0       | 79.7   | 1     | 1   | CS  |
+| 2014-09-21 | La Liga     | A Levante              | 5-0   | W   | 90   | 1   | 1-0       | 82.2   | 2     | 0   | CS  |
+| 2014-09-27 | La Liga     | H Granada              | 6-0   | W   | 90   | 0   | 1-1       | 79.2   | 3     | 0   | CS  |
+| 2014-10-04 | La Liga     | A Rayo Vallecano       | 2-0   | W   | 90   | 1   | 2-3       | 73.8   | 0     | 0   | CS  |
+| 2014-10-18 | La Liga     | H Eibar                | 3-0   | W   | 90   | 1   | 0-1       | 83.9   | 1     | 0   | CS  |
+| 2014-10-25 | La Liga     | A Real Madrid          | 1-3   | L   | 90   | 0   | 4-3       | 84.7   | 0     | 0   |     |
+| 2014-11-01 | La Liga     | H Celta Vigo           | 0-1   | L   | 90   | 1   | 5-3       | 84.7   | 2     | 0   |     |
+| 2014-11-22 | La Liga     | H Sevilla              | 5-1   | W   | 90   | 2   | 3-0       | 87.9   | 2     | 0   |     |
+| 2014-11-30 | La Liga     | A Valencia             | 1-0   | W   | 90   | 1   | 3-0       | 86.1   | 3     | 0   | CS  |
+| 2014-12-07 | La Liga     | H Espanyol             | 5-1   | W   | 90   | 1   | 2-1       | 84.1   | 1     | 0   |     |
+| 2014-12-13 | La Liga     | A Getafe               | 0-0   | D   | 79   | 1   | 2-2       | 89.7   | 3     | 0   | CS  |
+| 2015-01-04 | La Liga     | A Real Sociedad        | 0-1   | L   | 69   | 0   | 0-0       | 68.2   | 2     | 0   |     |
+| 2015-01-11 | La Liga     | H Atlético Madrid      | 3-1   | W   | 90   | 0   | 4-1       | 86.9   | 3     | 0   |     |
+| 2015-01-18 | La Liga     | A La Coruna            | 4-0   | W   | 90   | 0   | 6-1       | 90.3   | 3     | 0   | CS  |
+| 2015-02-01 | La Liga     | H Villarreal           | 3-2   | W   | 90   | 1   | 2-0       | 83.2   | 3     | 0   |     |
+| 2015-02-08 | La Liga     | A Athletic Club        | 5-2   | W   | 68   | 0   | 0-0       | 87.1   | 1     | 0   |     |
+| 2015-02-21 | La Liga     | H Malaga               | 0-1   | L   | 72   | 0   | 3-1       | 86.3   | 1     | 0   |     |
+| 2015-02-28 | La Liga     | A Granada              | 3-1   | W   | 2    | 2   | 2-1       | 76.3   | 2     | 0   |     |
+| 2015-03-08 | La Liga     | H Rayo Vallecano       | 6-1   | W   | 81   | 2   | 3-2       | 77.8   | 2     | 0   |     |
+| 2015-03-22 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 4-1       | 87.8   | 2     | 0   |     |
+| 2015-04-05 | La Liga     | A Celta Vigo           | 1-0   | W   | 90   | 1   | 4-2       | 80.0   | 4     | 0   | CS  |
+| 2015-04-08 | La Liga     | H Almeria              | 4-0   | W   | 63   | 0   | 3-1       | 80.3   | 0     | 0   | CS  |
+| 2015-04-11 | La Liga     | A Sevilla              | 2-2   | D   | 90   | 2   | 3-2       | 88.0   | 0     | 0   |     |
+| 2015-04-18 | La Liga     | H Valencia             | 2-0   | W   | 90   | 1   | 7-1       | 89.7   | 7     | 0   | CS  |
+| 2015-04-25 | La Liga     | A Espanyol             | 2-0   | W   | 90   | 0   | 5-1       | 90.6   | 0     | 1   | CS  |
+| 2015-04-28 | La Liga     | H Getafe               | 6-0   | W   | 67   | 0   | 1-2       | 96.3   | 3     | 0   | CS  |
+| 2015-05-02 | La Liga     | A Cordoba              | 8-0   | W   | 90   | 1   | 2-2       | 90.2   | 1     | 0   | CS  |
+| 2015-05-09 | La Liga     | H Real Sociedad        | 2-0   | W   | 90   | 1   | 4-0       | 81.1   | 1     | 0   | CS  |
+| 2015-05-17 | La Liga     | A Atlético Madrid      | 1-0   | W   | 90   | 0   | 0-0       | 85.3   | 0     | 0   | CS  |
+| 2015-06-06 | Europe      | A Juventus             | 3-1   | W   | 90   | 0   | 2-2       | 84.6   | 2     | 0   |     |
+| 2015-08-23 | La Liga     | A Athletic Club        | 1-0   | W   | 18   | 0   | 1-0       | 100.0  | 0     | 0   | CS  |
+| 2015-09-20 | La Liga     | H Levante              | 4-1   | W   | 90   | 1   | 4-0       | 86.8   | 1     | 0   |     |
+| 2015-09-23 | La Liga     | A Celta Vigo           | 1-4   | L   | 90   | 1   | 2-1       | 81.3   | 0     | 0   |     |
+| 2015-10-03 | La Liga     | A Sevilla              | 1-2   | L   | 62   | 0   | 0-0       | 69.0   | 0     | 0   |     |
+| 2015-10-17 | La Liga     | H Rayo Vallecano       | 5-2   | W   | 77   | 4   | 1-1       | 81.8   | 0     | 0   |     |
+| 2015-10-25 | La Liga     | H Eibar                | 3-1   | W   | 90   | 3   | 0-2       | 83.3   | 1     | 0   |     |
+| 2015-10-31 | La Liga     | A Getafe               | 2-0   | W   | 90   | 3   | 2-0       | 79.2   | 0     | 0   | CS  |
+| 2015-11-08 | La Liga     | H Villarreal           | 3-0   | W   | 90   | 3   | 0-0       | 85.5   | 3     | 0   | CS  |
+| 2015-11-21 | La Liga     | A Real Madrid          | 4-0   | W   | 31   | 0   | 2-0       | 87.8   | 2     | 0   | CS  |
+| 2015-11-28 | La Liga     | H Real Sociedad        | 4-0   | W   | 61   | 1   | 4-0       | 77.1   | 2     | 0   | CS  |
+| 2015-12-05 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 3-2       | 88.2   | 2     | 0   |     |
+| 2015-12-12 | La Liga     | H La Coruna            | 2-2   | D   | 90   | 0   | 0-0       | 89.4   | 0     | 0   |     |
+| 2015-12-30 | La Liga     | H Real Betis           | 4-0   | W   | 90   | 0   | 3-3       | 81.5   | 2     | 0   | CS  |
+| 2016-01-02 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 0   | 3-0       | 87.0   | 0     | 0   | CS  |
+| 2016-01-30 | La Liga     | H Atlético Madrid      | 2-1   | W   | 81   | 0   | 3-1       | 90.5   | 2     | 0   |     |
+| 2016-02-07 | La Liga     | A Levante              | 2-0   | W   | 72   | 1   | 0-3       | 76.5   | 2     | 0   | CS  |
+| 2016-02-14 | La Liga     | H Celta Vigo           | 6-1   | W   | 60   | 4   | 1-1       | 77.6   | 4     | 0   |     |
+| 2016-02-20 | La Liga     | A Las Palmas           | 2-1   | W   | 90   | 1   | 1-0       | 90.0   | 5     | 0   |     |
+| 2016-03-06 | La Liga     | A Eibar                | 4-0   | W   | 90   | 2   | 1-1       | 84.4   | 0     | 0   | CS  |
+| 2016-03-20 | La Liga     | A Villarreal           | 2-2   | D   | 56   | 1   | 0-0       | 77.8   | 0     | 0   |     |
+| 2016-04-02 | La Liga     | H Real Madrid          | 1-2   | L   | 90   | 0   | 1-1       | 92.1   | 2     | 0   |     |
+| 2016-04-09 | La Liga     | A Real Sociedad        | 0-1   | L   | 90   | 0   | 0-2       | 87.5   | 2     | 0   |     |
+| 2016-04-20 | La Liga     | A La Coruna            | 8-0   | W   | 90   | 2   | 1-1       | 94.4   | 1     | 0   | CS  |
+| 2016-04-30 | La Liga     | A Real Betis           | 2-0   | W   | 73   | 0   | 0-0       | 86.4   | 3     | 0   | CS  |
+| 2016-05-08 | La Liga     | H Espanyol             | 5-0   | W   | 90   | 1   | 1-1       | 80.2   | 2     | 0   | CS  |
+| 2016-05-14 | La Liga     | A Granada              | 3-0   | W   | 90   | 1   | 1-2       | 78.7   | 4     | 0   | CS  |
+| 2017-06-03 | Europe      | H Real Madrid          | 1-4   | L   | 67   | 3   | 1-1       | 77.8   | 7     | 0   |     |
+| 2022-12-02 | Other       | A Cameroon             | 0-1   | L   | 90   | 0   | 4-1       | 88.8   | 5     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2006   | La Liga     | 2    | 2   | 1.5     | 2.5           | 41.7       | 74.3       | 58.5       | 4.50      | 0   | 4   |
+| 2007   | La Liga     | 2    | 2   | 1.1     | 3.7           | 87.5       | 68.2       | 56.3       | 2.63      | 0   | 3   |
+| 2008   | La Liga     | 29   | 27  | 1.4     | 2.2           | 56.3       | 79.3       | 78.9       | 2.51      | 12  | 28  |
+| 2009   | La Liga     | 25   | 24  | 1.3     | 2.9           | 72.6       | 81.6       | 90.2       | 2.24      | 15  | 14  |
+| 2010   | La Liga     | 29   | 26  | 0.8     | 2.0           | 65.4       | 83.8       | 99.1       | 2.06      | 14  | 15  |
+| 2011   | La Liga     | 31   | 27  | 0.9     | 2.4           | 67.7       | 82.7       | 95.7       | 2.36      | 15  | 25  |
+| 2012   | La Liga     | 21   | 18  | 0.6     | 2.4           | 65.2       | 83.0       | 95.0       | 2.38      | 5   | 25  |
+| 2013   | La Liga     | 24   | 23  | 1.1     | 2.1           | 65.3       | 83.3       | 89.2       | 2.34      | 10  | 22  |
+| 2014   | La Liga     | 31   | 29  | 0.8     | 2.8           | 69.2       | 85.1       | 84.6       | 2.00      | 17  | 19  |
+| 2015   | La Liga     | 26   | 23  | 1.3     | 1.6           | 61.4       | 85.1       | 81.5       | 1.77      | 13  | 21  |
+| 2016   | Europe      | 1    | 1   | 4.0     | 1.3           | 50.0       | 77.8       | 72.5       | 9.40      | 0   | 4   |
+| 2022   | Other       | 1    | 1   | 0.0     | 4.0           | 80.0       | 88.8       | 80.0       | 5.00      | 0   | 1   |
+
 ### Daniel Alves: competitions
 
 ```rust
@@ -650,6 +1320,306 @@ let lheaders = [
 ];
 mars_table(&lheaders, &lrows);
 ```
+
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-10-15 | La Liga     | A Barcelona            | 1-3   | L   | 90   | 1   | 3-3       | 73.1   | 4     | 0   |     |
+| 2007-03-03 | La Liga     | H Barcelona            | 2-1   | W   | 90   | 2   | 2-4       | 76.0   | 5     | 1   |     |
+| 2007-09-22 | La Liga     | A Barcelona            | 1-2   | L   | 81   | 1   | 3-0       | 68.4   | 3     | 0   |     |
+| 2008-02-09 | La Liga     | H Barcelona            | 1-1   | D   | 90   | 1   | 4-1       | 68.1   | 2     | 0   |     |
+| 2008-08-31 | La Liga     | A CD Numancia de Soria | 0-1   | L   | 90   | 2   | 2-2       | 76.4   | 2     | 0   |     |
+| 2008-09-13 | La Liga     | H Racing Santander     | 1-1   | D   | 85   | 2   | 1-2       | 78.4   | 2     | 0   |     |
+| 2008-09-21 | La Liga     | A Sporting Gijón       | 6-1   | W   | 90   | 1   | 1-0       | 92.3   | 2     | 0   |     |
+| 2008-09-24 | La Liga     | H Real Betis           | 3-2   | W   | 90   | 2   | 1-1       | 80.0   | 0     | 0   |     |
+| 2008-09-27 | La Liga     | A Espanyol             | 2-1   | W   | 90   | 0   | 2-1       | 74.2   | 3     | 0   |     |
+| 2008-10-25 | La Liga     | H Almeria              | 5-0   | W   | 72   | 2   | 1-3       | 81.8   | 8     | 0   | CS  |
+| 2008-11-01 | La Liga     | A Malaga               | 4-1   | W   | 90   | 2   | 5-0       | 46.0   | 2     | 0   |     |
+| 2008-11-08 | La Liga     | H Real Valladolid      | 6-0   | W   | 90   | 1   | 4-5       | 85.0   | 2     | 0   | CS  |
+| 2008-11-16 | La Liga     | A Recreativo Huelva    | 2-0   | W   | 90   | 1   | 1-2       | 80.6   | 4     | 0   | CS  |
+| 2008-11-29 | La Liga     | A Sevilla              | 3-0   | W   | 90   | 1   | 4-2       | 75.5   | 2     | 0   | CS  |
+| 2008-12-06 | La Liga     | H Valencia             | 4-0   | W   | 90   | 0   | 4-1       | 84.3   | 0     | 0   | CS  |
+| 2008-12-13 | La Liga     | H Real Madrid          | 2-0   | W   | 90   | 3   | 4-1       | 78.7   | 2     | 0   | CS  |
+| 2008-12-21 | La Liga     | A Villarreal           | 2-1   | W   | 90   | 2   | 3-3       | 71.2   | 2     | 0   |     |
+| 2009-01-11 | La Liga     | A Osasuna              | 3-2   | W   | 90   | 2   | 2-2       | 82.2   | 2     | 0   |     |
+| 2009-01-17 | La Liga     | H La Coruna            | 5-0   | W   | 90   | 2   | 1-1       | 86.3   | 0     | 0   | CS  |
+| 2009-01-24 | La Liga     | H CD Numancia de Soria | 4-1   | W   | 90   | 1   | 2-1       | 77.9   | 2     | 0   |     |
+| 2009-02-01 | La Liga     | A Racing Santander     | 2-1   | W   | 90   | 1   | 1-1       | 79.3   | 2     | 0   |     |
+| 2009-02-08 | La Liga     | H Sporting Gijón       | 3-1   | W   | 87   | 1   | 0-2       | 84.3   | 1     | 0   |     |
+| 2009-02-14 | La Liga     | A Real Betis           | 2-2   | D   | 90   | 0   | 1-0       | 73.8   | 3     | 0   |     |
+| 2009-02-21 | La Liga     | H Espanyol             | 1-2   | L   | 90   | 1   | 2-3       | 71.4   | 3     | 0   |     |
+| 2009-03-01 | La Liga     | A Atlético Madrid      | 3-4   | L   | 24   | 2   | 2-3       | 62.7   | 4     | 0   |     |
+| 2009-03-15 | La Liga     | A Almeria              | 2-0   | W   | 64   | 0   | 4-1       | 76.6   | 2     | 0   | CS  |
+| 2009-03-22 | La Liga     | H Malaga               | 6-0   | W   | 90   | 1   | 3-1       | 96.1   | 5     | 0   | CS  |
+| 2009-04-04 | La Liga     | A Real Valladolid      | 1-0   | W   | 59   | 0   | 0-1       | 82.1   | 1     | 0   | CS  |
+| 2009-04-11 | La Liga     | H Recreativo Huelva    | 2-0   | W   | 90   | 1   | 0-0       | 82.5   | 5     | 0   | CS  |
+| 2009-04-18 | La Liga     | A Getafe               | 1-0   | W   | 33   | 0   | 2-1       | 87.2   | 2     | 1   | CS  |
+| 2009-04-25 | La Liga     | A Valencia             | 2-2   | D   | 90   | 1   | 0-0       | 77.7   | 0     | 0   |     |
+| 2009-05-02 | La Liga     | A Real Madrid          | 6-2   | W   | 90   | 2   | 4-0       | 77.4   | 0     | 0   |     |
+| 2009-05-10 | La Liga     | H Villarreal           | 3-3   | D   | 90   | 3   | 1-5       | 78.1   | 4     | 0   |     |
+| 2009-09-19 | La Liga     | H Atlético Madrid      | 5-2   | W   | 90   | 3   | 2-2       | 87.5   | 1     | 0   |     |
+| 2009-09-22 | La Liga     | A Racing Santander     | 4-1   | W   | 90   | 0   | 1-0       | 83.6   | 2     | 0   |     |
+| 2009-09-26 | La Liga     | A Malaga               | 2-0   | W   | 90   | 0   | 3-0       | 83.1   | 1     | 0   | CS  |
+| 2009-10-03 | La Liga     | H Almeria              | 1-0   | W   | 90   | 2   | 2-1       | 82.1   | 6     | 0   | CS  |
+| 2009-10-17 | La Liga     | A Valencia             | 0-0   | D   | 90   | 1   | 2-1       | 76.3   | 6     | 0   | CS  |
+| 2009-11-21 | La Liga     | A Athletic Club        | 1-1   | D   | 61   | 3   | 2-1       | 76.9   | 1     | 0   |     |
+| 2009-11-29 | La Liga     | H Real Madrid          | 1-0   | W   | 90   | 4   | 3-3       | 72.9   | 1     | 0   | CS  |
+| 2009-12-02 | La Liga     | A Xerez                | 2-0   | W   | 90   | 2   | 2-2       | 81.0   | 2     | 0   | CS  |
+| 2009-12-05 | La Liga     | A La Coruna            | 3-1   | W   | 90   | 0   | 3-0       | 78.3   | 2     | 0   |     |
+| 2010-01-10 | La Liga     | A Tenerife             | 5-0   | W   | 90   | 1   | 3-0       | 77.6   | 1     | 0   | CS  |
+| 2010-01-16 | La Liga     | H Sevilla              | 4-0   | W   | 90   | 0   | 4-0       | 75.8   | 2     | 0   | CS  |
+| 2010-01-23 | La Liga     | A Real Valladolid      | 3-0   | W   | 90   | 1   | 3-1       | 80.0   | 1     | 0   | CS  |
+| 2010-02-27 | La Liga     | H Malaga               | 2-1   | W   | 90   | 3   | 3-1       | 80.0   | 1     | 0   |     |
+| 2010-03-06 | La Liga     | A Almeria              | 2-2   | D   | 90   | 2   | 4-0       | 86.6   | 0     | 0   |     |
+| 2010-03-14 | La Liga     | H Valencia             | 3-0   | W   | 90   | 1   | 4-2       | 89.0   | 4     | 0   | CS  |
+| 2010-03-21 | La Liga     | A Real Zaragoza        | 4-2   | W   | 18   | 0   | 3-3       | 75.3   | 2     | 0   |     |
+| 2010-03-24 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 2   | 3-1       | 76.2   | 1     | 1   | CS  |
+| 2010-03-27 | La Liga     | A Mallorca             | 1-0   | W   | 90   | 1   | 0-1       | 84.0   | 4     | 1   | CS  |
+| 2010-04-10 | La Liga     | A Real Madrid          | 2-0   | W   | 84   | 0   | 6-2       | 73.0   | 3     | 0   | CS  |
+| 2010-04-14 | La Liga     | H La Coruna            | 3-0   | W   | 90   | 0   | 4-2       | 85.7   | 2     | 0   | CS  |
+| 2010-04-17 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 1   | 1-0       | 79.4   | 3     | 0   | CS  |
+| 2010-05-01 | La Liga     | A Villarreal           | 4-1   | W   | 90   | 2   | 3-0       | 84.5   | 2     | 0   |     |
+| 2010-05-04 | La Liga     | H Tenerife             | 4-1   | W   | 90   | 0   | 4-1       | 85.7   | 0     | 0   |     |
+| 2010-05-08 | La Liga     | A Sevilla              | 3-2   | W   | 90   | 1   | 1-1       | 84.4   | 3     | 0   |     |
+| 2010-05-16 | La Liga     | H Real Valladolid      | 4-0   | W   | 79   | 0   | 3-1       | 88.9   | 2     | 0   | CS  |
+| 2010-08-29 | La Liga     | A Racing Santander     | 3-0   | W   | 90   | 2   | 1-2       | 82.6   | 1     | 0   | CS  |
+| 2010-09-19 | La Liga     | A Atlético Madrid      | 2-1   | W   | 90   | 0   | 1-0       | 72.2   | 2     | 0   |     |
+| 2010-10-03 | La Liga     | H Mallorca             | 1-1   | D   | 89   | 1   | 2-0       | 79.6   | 0     | 0   |     |
+| 2010-10-16 | La Liga     | H Valencia             | 2-1   | W   | 90   | 0   | 3-1       | 76.3   | 1     | 0   |     |
+| 2010-10-23 | La Liga     | A Real Zaragoza        | 2-0   | W   | 64   | 0   | 1-0       | 84.7   | 0     | 0   | CS  |
+| 2010-10-30 | La Liga     | H Sevilla              | 5-0   | W   | 90   | 1   | 2-1       | 84.5   | 2     | 0   | CS  |
+| 2010-11-07 | La Liga     | A Getafe               | 3-1   | W   | 90   | 1   | 1-2       | 84.6   | 1     | 0   |     |
+| 2010-11-13 | La Liga     | H Villarreal           | 3-1   | W   | 90   | 1   | 1-1       | 83.2   | 3     | 0   |     |
+| 2010-11-20 | La Liga     | A Almeria              | 8-0   | W   | 90   | 1   | 5-1       | 95.1   | 2     | 0   | CS  |
+| 2010-11-29 | La Liga     | H Real Madrid          | 5-0   | W   | 90   | 1   | 3-1       | 79.5   | 3     | 0   | CS  |
+| 2010-12-04 | La Liga     | A Osasuna              | 3-0   | W   | 90   | 1   | 2-1       | 87.1   | 2     | 0   | CS  |
+| 2010-12-12 | La Liga     | H Real Sociedad        | 5-0   | W   | 90   | 1   | 1-1       | 90.4   | 4     | 0   | CS  |
+| 2010-12-18 | La Liga     | A Espanyol             | 5-1   | W   | 90   | 0   | 3-1       | 75.7   | 2     | 0   |     |
+| 2011-01-16 | La Liga     | H Malaga               | 4-1   | W   | 26   | 1   | 1-0       | 100.0  | 0     | 0   |     |
+| 2011-01-29 | La Liga     | A Hercules             | 3-0   | W   | 90   | 0   | 5-1       | 86.2   | 3     | 0   | CS  |
+| 2011-02-05 | La Liga     | H Atlético Madrid      | 3-0   | W   | 90   | 0   | 2-3       | 84.8   | 2     | 0   | CS  |
+| 2011-02-12 | La Liga     | A Sporting Gijón       | 1-1   | D   | 90   | 0   | 2-1       | 91.5   | 2     | 0   |     |
+| 2011-02-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 1   | 2-0       | 85.4   | 2     | 0   |     |
+| 2011-03-02 | La Liga     | A Valencia             | 1-0   | W   | 62   | 2   | 3-0       | 70.7   | 1     | 0   | CS  |
+| 2011-03-05 | La Liga     | H Real Zaragoza        | 1-0   | W   | 90   | 0   | 1-2       | 83.1   | 4     | 0   | CS  |
+| 2011-03-13 | La Liga     | A Sevilla              | 1-1   | D   | 26   | 0   | 1-1       | 89.7   | 1     | 0   |     |
+| 2011-03-19 | La Liga     | H Getafe               | 2-1   | W   | 90   | 1   | 0-0       | 81.7   | 2     | 0   |     |
+| 2011-04-02 | La Liga     | A Villarreal           | 1-0   | W   | 27   | 2   | 0-2       | 81.6   | 2     | 0   | CS  |
+| 2011-04-09 | La Liga     | H Almeria              | 3-1   | W   | 90   | 2   | 3-1       | 84.2   | 2     | 0   |     |
+| 2011-04-16 | La Liga     | A Real Madrid          | 1-1   | D   | 90   | 0   | 4-1       | 81.8   | 4     | 0   |     |
+| 2011-04-23 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 1   | 0-3       | 77.3   | 3     | 0   | CS  |
+| 2011-05-08 | La Liga     | H Espanyol             | 2-0   | W   | 90   | 1   | 2-1       | 86.7   | 1     | 0   | CS  |
+| 2011-05-11 | La Liga     | A Levante              | 1-1   | D   | 90   | 0   | 1-0       | 90.3   | 0     | 0   |     |
+| 2011-05-28 | Europe      | H Manchester United    | 3-1   | W   | 87   | 1   | 0-0       | 80.5   | 2     | 0   |     |
+| 2011-09-10 | La Liga     | A Real Sociedad        | 2-2   | D   | 90   | 0   | 1-0       | 84.7   | 3     | 0   |     |
+| 2011-09-17 | La Liga     | H Osasuna              | 8-0   | W   | 90   | 0   | 1-0       | 83.7   | 0     | 0   | CS  |
+| 2011-09-21 | La Liga     | A Valencia             | 2-2   | D   | 62   | 1   | 2-2       | 80.5   | 2     | 0   |     |
+| 2011-09-24 | La Liga     | H Atlético Madrid      | 5-0   | W   | 90   | 0   | 5-2       | 88.5   | 3     | 0   | CS  |
+| 2011-10-02 | La Liga     | A Sporting Gijón       | 1-0   | W   | 56   | 1   | 3-2       | 93.1   | 3     | 0   | CS  |
+| 2011-10-15 | La Liga     | H Racing Santander     | 3-0   | W   | 90   | 1   | 2-1       | 86.4   | 2     | 0   | CS  |
+| 2011-10-22 | La Liga     | H Sevilla              | 0-0   | D   | 90   | 0   | 3-2       | 76.1   | 1     | 0   | CS  |
+| 2011-10-25 | La Liga     | A Granada              | 1-0   | W   | 90   | 0   | 1-1       | 84.7   | 2     | 0   | CS  |
+| 2011-10-29 | La Liga     | H Mallorca             | 5-0   | W   | 90   | 0   | 2-0       | 89.8   | 2     | 0   | CS  |
+| 2011-11-06 | La Liga     | A Athletic Club        | 2-2   | D   | 81   | 1   | 1-0       | 86.6   | 2     | 0   |     |
+| 2011-11-19 | La Liga     | H Real Zaragoza        | 4-0   | W   | 90   | 2   | 2-0       | 88.5   | 2     | 0   | CS  |
+| 2011-11-26 | La Liga     | A Getafe               | 0-1   | L   | 90   | 0   | 2-0       | 83.1   | 1     | 0   |     |
+| 2011-11-29 | La Liga     | H Rayo Vallecano       | 4-0   | W   | 90   | 1   | 1-0       | 75.0   | 1     | 0   | CS  |
+| 2011-12-03 | La Liga     | H Levante              | 5-0   | W   | 36   | 0   | 3-1       | 92.7   | 2     | 0   | CS  |
+| 2011-12-10 | La Liga     | A Real Madrid          | 3-1   | W   | 90   | 1   | 0-3       | 81.3   | 3     | 0   |     |
+| 2012-01-08 | La Liga     | A Espanyol             | 1-1   | D   | 90   | 0   | 2-1       | 79.0   | 3     | 0   |     |
+| 2012-01-22 | La Liga     | A Malaga               | 4-1   | W   | 90   | 0   | 2-1       | 84.5   | 1     | 0   |     |
+| 2012-01-28 | La Liga     | A Villarreal           | 0-0   | D   | 59   | 0   | 3-1       | 75.9   | 4     | 1   | CS  |
+| 2012-02-04 | La Liga     | H Real Sociedad        | 2-1   | W   | 90   | 3   | 0-0       | 82.8   | 1     | 0   |     |
+| 2012-02-11 | La Liga     | A Osasuna              | 2-3   | L   | 70   | 0   | 2-3       | 67.1   | 1     | 0   |     |
+| 2012-02-26 | La Liga     | A Atlético Madrid      | 2-1   | W   | 70   | 2   | 3-1       | 84.4   | 2     | 0   |     |
+| 2012-03-11 | La Liga     | A Racing Santander     | 2-0   | W   | 90   | 4   | 5-2       | 83.8   | 5     | 0   | CS  |
+| 2012-03-17 | La Liga     | A Sevilla              | 2-0   | W   | 50   | 0   | 1-0       | 72.8   | 4     | 0   | CS  |
+| 2012-03-20 | La Liga     | H Granada              | 5-3   | W   | 90   | 1   | 0-1       | 83.0   | 3     | 0   |     |
+| 2012-03-31 | La Liga     | H Athletic Club        | 2-0   | W   | 90   | 0   | 8-1       | 80.0   | 0     | 0   | CS  |
+| 2012-04-07 | La Liga     | A Real Zaragoza        | 4-1   | W   | 67   | 0   | 3-1       | 86.2   | 0     | 0   |     |
+| 2012-04-14 | La Liga     | A Levante              | 2-1   | W   | 75   | 0   | 1-1       | 81.0   | 0     | 0   |     |
+| 2012-04-21 | La Liga     | H Real Madrid          | 1-2   | L   | 74   | 2   | 2-2       | 74.5   | 1     | 0   |     |
+| 2012-04-29 | La Liga     | A Rayo Vallecano       | 7-0   | W   | 62   | 2   | 0-0       | 69.2   | 1     | 0   | CS  |
+| 2012-05-02 | La Liga     | H Malaga               | 4-1   | W   | 90   | 2   | 4-2       | 82.4   | 5     | 0   |     |
+| 2012-05-12 | La Liga     | A Real Betis           | 2-2   | D   | 59   | 0   | 0-0       | 76.0   | 4     | 0   |     |
+| 2012-08-19 | La Liga     | H Real Sociedad        | 5-1   | W   | 90   | 2   | 2-1       | 90.1   | 1     | 0   |     |
+| 2012-08-26 | La Liga     | A Osasuna              | 2-1   | W   | 90   | 0   | 4-3       | 77.0   | 2     | 0   |     |
+| 2012-09-02 | La Liga     | H Valencia             | 1-0   | W   | 45   | 0   | 1-1       | 95.0   | 1     | 0   | CS  |
+| 2012-09-22 | La Liga     | H Granada              | 2-0   | W   | 72   | 2   | 3-1       | 85.7   | 1     | 0   | CS  |
+| 2012-09-29 | La Liga     | A Sevilla              | 3-2   | W   | 78   | 0   | 3-0       | 89.4   | 0     | 0   |     |
+| 2012-10-07 | La Liga     | H Real Madrid          | 2-2   | D   | 27   | 0   | 1-0       | 93.3   | 1     | 0   |     |
+| 2012-11-11 | La Liga     | A Mallorca             | 4-2   | W   | 90   | 0   | 1-1       | 79.8   | 0     | 0   |     |
+| 2012-11-25 | La Liga     | A Levante              | 4-0   | W   | 13   | 0   | 0-0       | 94.1   | 0     | 0   | CS  |
+| 2012-12-22 | La Liga     | A Real Valladolid      | 3-1   | W   | 90   | 0   | 1-2       | 75.5   | 1     | 0   |     |
+| 2013-01-06 | La Liga     | H Espanyol             | 4-0   | W   | 90   | 2   | 2-0       | 86.9   | 1     | 0   | CS  |
+| 2013-01-13 | La Liga     | A Malaga               | 3-1   | W   | 90   | 0   | 2-0       | 76.3   | 2     | 0   |     |
+| 2013-01-19 | La Liga     | A Real Sociedad        | 2-3   | L   | 90   | 0   | 1-0       | 79.2   | 7     | 0   |     |
+| 2013-01-27 | La Liga     | H Osasuna              | 5-1   | W   | 90   | 1   | 3-2       | 84.8   | 2     | 0   |     |
+| 2013-02-03 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 1-1       | 83.7   | 3     | 0   |     |
+| 2013-02-23 | La Liga     | H Sevilla              | 2-1   | W   | 90   | 0   | 4-1       | 85.5   | 2     | 0   |     |
+| 2013-03-02 | La Liga     | A Real Madrid          | 1-2   | L   | 90   | 0   | 2-0       | 76.8   | 5     | 0   |     |
+| 2013-03-09 | La Liga     | H La Coruna            | 2-0   | W   | 90   | 0   | 6-1       | 86.8   | 5     | 0   | CS  |
+| 2013-03-30 | La Liga     | A Celta Vigo           | 2-2   | D   | 90   | 0   | 3-1       | 76.8   | 3     | 0   |     |
+| 2013-04-27 | La Liga     | A Athletic Club        | 2-2   | D   | 90   | 1   | 2-5       | 76.6   | 1     | 0   |     |
+| 2013-05-05 | La Liga     | H Real Betis           | 4-2   | W   | 90   | 1   | 1-1       | 79.8   | 4     | 0   |     |
+| 2013-05-12 | La Liga     | A Atlético Madrid      | 2-1   | W   | 41   | 1   | 0-2       | 87.2   | 1     | 0   |     |
+| 2013-08-18 | La Liga     | H Levante              | 7-0   | W   | 90   | 0   | 1-1       | 91.2   | 1     | 0   | CS  |
+| 2013-09-01 | La Liga     | A Valencia             | 3-2   | W   | 90   | 1   | 5-0       | 83.8   | 3     | 0   |     |
+| 2013-09-14 | La Liga     | H Sevilla              | 3-2   | W   | 90   | 0   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-09-24 | La Liga     | H Real Sociedad        | 4-1   | W   | 90   | 3   | 4-2       | 88.8   | 2     | 0   |     |
+| 2013-09-28 | La Liga     | A Almeria              | 2-0   | W   | 90   | 0   | 4-1       | 81.7   | 3     | 0   | CS  |
+| 2013-10-26 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-10-29 | La Liga     | A Celta Vigo           | 3-0   | W   | 90   | 3   | 2-2       | 85.4   | 4     | 0   | CS  |
+| 2013-11-01 | La Liga     | H Espanyol             | 1-0   | W   | 90   | 0   | 2-2       | 83.0   | 2     | 0   | CS  |
+| 2013-11-10 | La Liga     | A Real Betis           | 4-1   | W   | 55   | 1   | 2-3       | 70.8   | 1     | 0   |     |
+| 2014-01-11 | La Liga     | A Atlético Madrid      | 0-0   | D   | 90   | 0   | 4-0       | 89.8   | 1     | 0   | CS  |
+| 2014-01-26 | La Liga     | H Malaga               | 3-0   | W   | 90   | 3   | 1-1       | 80.8   | 2     | 0   | CS  |
+| 2014-02-01 | La Liga     | H Valencia             | 2-3   | L   | 79   | 1   | 2-0       | 89.8   | 4     | 0   |     |
+| 2014-02-15 | La Liga     | H Rayo Vallecano       | 6-0   | W   | 90   | 0   | 2-3       | 87.8   | 1     | 0   | CS  |
+| 2014-03-02 | La Liga     | H Almeria              | 4-1   | W   | 90   | 0   | 3-2       | 81.8   | 3     | 0   |     |
+| 2014-03-08 | La Liga     | A Real Valladolid      | 0-1   | L   | 90   | 2   | 1-1       | 81.8   | 1     | 0   |     |
+| 2014-03-16 | La Liga     | H Osasuna              | 7-0   | W   | 90   | 0   | 1-1       | 86.9   | 1     | 0   | CS  |
+| 2014-03-23 | La Liga     | A Real Madrid          | 4-3   | W   | 90   | 0   | 0-0       | 79.5   | 2     | 0   |     |
+| 2014-03-29 | La Liga     | A Espanyol             | 1-0   | W   | 90   | 2   | 1-0       | 84.4   | 2     | 0   | CS  |
+| 2014-04-05 | La Liga     | H Real Betis           | 3-1   | W   | 90   | 1   | 4-2       | 74.6   | 4     | 0   |     |
+| 2014-04-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 0   | 1-0       | 79.4   | 2     | 0   |     |
+| 2014-04-27 | La Liga     | A Villarreal           | 3-2   | W   | 90   | 2   | 1-0       | 85.7   | 0     | 1   |     |
+| 2014-05-03 | La Liga     | H Getafe               | 2-2   | D   | 90   | 4   | 2-1       | 82.1   | 2     | 0   |     |
+| 2014-05-11 | La Liga     | A Elche                | 0-0   | D   | 90   | 0   | 3-0       | 84.1   | 3     | 0   | CS  |
+| 2014-05-17 | La Liga     | H Atlético Madrid      | 1-1   | D   | 90   | 2   | 1-2       | 71.4   | 1     | 0   |     |
+| 2014-08-24 | La Liga     | H Elche                | 3-0   | W   | 90   | 2   | 2-2       | 89.5   | 2     | 0   | CS  |
+| 2014-08-31 | La Liga     | A Villarreal           | 1-0   | W   | 90   | 0   | 1-0       | 79.7   | 1     | 1   | CS  |
+| 2014-09-21 | La Liga     | A Levante              | 5-0   | W   | 90   | 1   | 1-0       | 82.2   | 2     | 0   | CS  |
+| 2014-09-27 | La Liga     | H Granada              | 6-0   | W   | 90   | 0   | 1-1       | 79.2   | 3     | 0   | CS  |
+| 2014-10-04 | La Liga     | A Rayo Vallecano       | 2-0   | W   | 90   | 1   | 2-3       | 73.8   | 0     | 0   | CS  |
+| 2014-10-18 | La Liga     | H Eibar                | 3-0   | W   | 90   | 1   | 0-1       | 83.9   | 1     | 0   | CS  |
+| 2014-10-25 | La Liga     | A Real Madrid          | 1-3   | L   | 90   | 0   | 4-3       | 84.7   | 0     | 0   |     |
+| 2014-11-01 | La Liga     | H Celta Vigo           | 0-1   | L   | 90   | 1   | 5-3       | 84.7   | 2     | 0   |     |
+| 2014-11-22 | La Liga     | H Sevilla              | 5-1   | W   | 90   | 2   | 3-0       | 87.9   | 2     | 0   |     |
+| 2014-11-30 | La Liga     | A Valencia             | 1-0   | W   | 90   | 1   | 3-0       | 86.1   | 3     | 0   | CS  |
+| 2014-12-07 | La Liga     | H Espanyol             | 5-1   | W   | 90   | 1   | 2-1       | 84.1   | 1     | 0   |     |
+| 2014-12-13 | La Liga     | A Getafe               | 0-0   | D   | 79   | 1   | 2-2       | 89.7   | 3     | 0   | CS  |
+| 2015-01-04 | La Liga     | A Real Sociedad        | 0-1   | L   | 69   | 0   | 0-0       | 68.2   | 2     | 0   |     |
+| 2015-01-11 | La Liga     | H Atlético Madrid      | 3-1   | W   | 90   | 0   | 4-1       | 86.9   | 3     | 0   |     |
+| 2015-01-18 | La Liga     | A La Coruna            | 4-0   | W   | 90   | 0   | 6-1       | 90.3   | 3     | 0   | CS  |
+| 2015-02-01 | La Liga     | H Villarreal           | 3-2   | W   | 90   | 1   | 2-0       | 83.2   | 3     | 0   |     |
+| 2015-02-08 | La Liga     | A Athletic Club        | 5-2   | W   | 68   | 0   | 0-0       | 87.1   | 1     | 0   |     |
+| 2015-02-21 | La Liga     | H Malaga               | 0-1   | L   | 72   | 0   | 3-1       | 86.3   | 1     | 0   |     |
+| 2015-02-28 | La Liga     | A Granada              | 3-1   | W   | 2    | 2   | 2-1       | 76.3   | 2     | 0   |     |
+| 2015-03-08 | La Liga     | H Rayo Vallecano       | 6-1   | W   | 81   | 2   | 3-2       | 77.8   | 2     | 0   |     |
+| 2015-03-22 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 4-1       | 87.8   | 2     | 0   |     |
+| 2015-04-05 | La Liga     | A Celta Vigo           | 1-0   | W   | 90   | 1   | 4-2       | 80.0   | 4     | 0   | CS  |
+| 2015-04-08 | La Liga     | H Almeria              | 4-0   | W   | 63   | 0   | 3-1       | 80.3   | 0     | 0   | CS  |
+| 2015-04-11 | La Liga     | A Sevilla              | 2-2   | D   | 90   | 2   | 3-2       | 88.0   | 0     | 0   |     |
+| 2015-04-18 | La Liga     | H Valencia             | 2-0   | W   | 90   | 1   | 7-1       | 89.7   | 7     | 0   | CS  |
+| 2015-04-25 | La Liga     | A Espanyol             | 2-0   | W   | 90   | 0   | 5-1       | 90.6   | 0     | 1   | CS  |
+| 2015-04-28 | La Liga     | H Getafe               | 6-0   | W   | 67   | 0   | 1-2       | 96.3   | 3     | 0   | CS  |
+| 2015-05-02 | La Liga     | A Cordoba              | 8-0   | W   | 90   | 1   | 2-2       | 90.2   | 1     | 0   | CS  |
+| 2015-05-09 | La Liga     | H Real Sociedad        | 2-0   | W   | 90   | 1   | 4-0       | 81.1   | 1     | 0   | CS  |
+| 2015-05-17 | La Liga     | A Atlético Madrid      | 1-0   | W   | 90   | 0   | 0-0       | 85.3   | 0     | 0   | CS  |
+| 2015-06-06 | Europe      | A Juventus             | 3-1   | W   | 90   | 0   | 2-2       | 84.6   | 2     | 0   |     |
+| 2015-08-23 | La Liga     | A Athletic Club        | 1-0   | W   | 18   | 0   | 1-0       | 100.0  | 0     | 0   | CS  |
+| 2015-09-20 | La Liga     | H Levante              | 4-1   | W   | 90   | 1   | 4-0       | 86.8   | 1     | 0   |     |
+| 2015-09-23 | La Liga     | A Celta Vigo           | 1-4   | L   | 90   | 1   | 2-1       | 81.3   | 0     | 0   |     |
+| 2015-10-03 | La Liga     | A Sevilla              | 1-2   | L   | 62   | 0   | 0-0       | 69.0   | 0     | 0   |     |
+| 2015-10-17 | La Liga     | H Rayo Vallecano       | 5-2   | W   | 77   | 4   | 1-1       | 81.8   | 0     | 0   |     |
+| 2015-10-25 | La Liga     | H Eibar                | 3-1   | W   | 90   | 3   | 0-2       | 83.3   | 1     | 0   |     |
+| 2015-10-31 | La Liga     | A Getafe               | 2-0   | W   | 90   | 3   | 2-0       | 79.2   | 0     | 0   | CS  |
+| 2015-11-08 | La Liga     | H Villarreal           | 3-0   | W   | 90   | 3   | 0-0       | 85.5   | 3     | 0   | CS  |
+| 2015-11-21 | La Liga     | A Real Madrid          | 4-0   | W   | 31   | 0   | 2-0       | 87.8   | 2     | 0   | CS  |
+| 2015-11-28 | La Liga     | H Real Sociedad        | 4-0   | W   | 61   | 1   | 4-0       | 77.1   | 2     | 0   | CS  |
+| 2015-12-05 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 3-2       | 88.2   | 2     | 0   |     |
+| 2015-12-12 | La Liga     | H La Coruna            | 2-2   | D   | 90   | 0   | 0-0       | 89.4   | 0     | 0   |     |
+| 2015-12-30 | La Liga     | H Real Betis           | 4-0   | W   | 90   | 0   | 3-3       | 81.5   | 2     | 0   | CS  |
+| 2016-01-02 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 0   | 3-0       | 87.0   | 0     | 0   | CS  |
+| 2016-01-30 | La Liga     | H Atlético Madrid      | 2-1   | W   | 81   | 0   | 3-1       | 90.5   | 2     | 0   |     |
+| 2016-02-07 | La Liga     | A Levante              | 2-0   | W   | 72   | 1   | 0-3       | 76.5   | 2     | 0   | CS  |
+| 2016-02-14 | La Liga     | H Celta Vigo           | 6-1   | W   | 60   | 4   | 1-1       | 77.6   | 4     | 0   |     |
+| 2016-02-20 | La Liga     | A Las Palmas           | 2-1   | W   | 90   | 1   | 1-0       | 90.0   | 5     | 0   |     |
+| 2016-03-06 | La Liga     | A Eibar                | 4-0   | W   | 90   | 2   | 1-1       | 84.4   | 0     | 0   | CS  |
+| 2016-03-20 | La Liga     | A Villarreal           | 2-2   | D   | 56   | 1   | 0-0       | 77.8   | 0     | 0   |     |
+| 2016-04-02 | La Liga     | H Real Madrid          | 1-2   | L   | 90   | 0   | 1-1       | 92.1   | 2     | 0   |     |
+| 2016-04-09 | La Liga     | A Real Sociedad        | 0-1   | L   | 90   | 0   | 0-2       | 87.5   | 2     | 0   |     |
+| 2016-04-20 | La Liga     | A La Coruna            | 8-0   | W   | 90   | 2   | 1-1       | 94.4   | 1     | 0   | CS  |
+| 2016-04-30 | La Liga     | A Real Betis           | 2-0   | W   | 73   | 0   | 0-0       | 86.4   | 3     | 0   | CS  |
+| 2016-05-08 | La Liga     | H Espanyol             | 5-0   | W   | 90   | 1   | 1-1       | 80.2   | 2     | 0   | CS  |
+| 2016-05-14 | La Liga     | A Granada              | 3-0   | W   | 90   | 1   | 1-2       | 78.7   | 4     | 0   | CS  |
+| 2017-06-03 | Europe      | H Real Madrid          | 1-4   | L   | 67   | 3   | 1-1       | 77.8   | 7     | 0   |     |
+| 2022-12-02 | Other       | A Cameroon             | 0-1   | L   | 90   | 0   | 4-1       | 88.8   | 5     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2006   | La Liga     | 2    | 2   | 1.5     | 2.5           | 41.7       | 74.3       | 58.5       | 4.50      | 0   | 4   |
+| 2007   | La Liga     | 2    | 2   | 1.1     | 3.7           | 87.5       | 68.2       | 56.3       | 2.63      | 0   | 3   |
+| 2008   | La Liga     | 29   | 27  | 1.4     | 2.2           | 56.3       | 79.3       | 78.9       | 2.51      | 12  | 28  |
+| 2009   | La Liga     | 25   | 24  | 1.3     | 2.9           | 72.6       | 81.6       | 90.2       | 2.24      | 15  | 14  |
+| 2010   | La Liga     | 29   | 26  | 0.8     | 2.0           | 65.4       | 83.8       | 99.1       | 2.06      | 14  | 15  |
+| 2011   | La Liga     | 31   | 27  | 0.9     | 2.4           | 67.7       | 82.7       | 95.7       | 2.36      | 15  | 25  |
+| 2012   | La Liga     | 21   | 18  | 0.6     | 2.4           | 65.2       | 83.0       | 95.0       | 2.38      | 5   | 25  |
+| 2013   | La Liga     | 24   | 23  | 1.1     | 2.1           | 65.3       | 83.3       | 89.2       | 2.34      | 10  | 22  |
+| 2014   | La Liga     | 31   | 29  | 0.8     | 2.8           | 69.2       | 85.1       | 84.6       | 2.00      | 17  | 19  |
+| 2015   | La Liga     | 26   | 23  | 1.3     | 1.6           | 61.4       | 85.1       | 81.5       | 1.77      | 13  | 21  |
+| 2016   | Europe      | 1    | 1   | 4.0     | 1.3           | 50.0       | 77.8       | 72.5       | 9.40      | 0   | 4   |
+| 2022   | Other       | 1    | 1   | 0.0     | 4.0           | 80.0       | 88.8       | 80.0       | 5.00      | 0   | 1   |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Europe      | 3    | 3   | 1.5     | 1.1           | 50.0       | 81.5       | 0   | 6   |
+| La Liga     | 218  | 198 | 1.0     | 2.3           | 65.6       | 82.9       | 101 | 174 |
+| Other       | 1    | 1   | 0.0     | 4.0           | 80.0       | 88.8       | 0   | 1   |
 
 ### Daniel Alves: clubs
 
@@ -686,6 +1656,310 @@ let cheaders = [
 mars_table(&cheaders, &crows);
 ```
 
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-10-15 | La Liga     | A Barcelona            | 1-3   | L   | 90   | 1   | 3-3       | 73.1   | 4     | 0   |     |
+| 2007-03-03 | La Liga     | H Barcelona            | 2-1   | W   | 90   | 2   | 2-4       | 76.0   | 5     | 1   |     |
+| 2007-09-22 | La Liga     | A Barcelona            | 1-2   | L   | 81   | 1   | 3-0       | 68.4   | 3     | 0   |     |
+| 2008-02-09 | La Liga     | H Barcelona            | 1-1   | D   | 90   | 1   | 4-1       | 68.1   | 2     | 0   |     |
+| 2008-08-31 | La Liga     | A CD Numancia de Soria | 0-1   | L   | 90   | 2   | 2-2       | 76.4   | 2     | 0   |     |
+| 2008-09-13 | La Liga     | H Racing Santander     | 1-1   | D   | 85   | 2   | 1-2       | 78.4   | 2     | 0   |     |
+| 2008-09-21 | La Liga     | A Sporting Gijón       | 6-1   | W   | 90   | 1   | 1-0       | 92.3   | 2     | 0   |     |
+| 2008-09-24 | La Liga     | H Real Betis           | 3-2   | W   | 90   | 2   | 1-1       | 80.0   | 0     | 0   |     |
+| 2008-09-27 | La Liga     | A Espanyol             | 2-1   | W   | 90   | 0   | 2-1       | 74.2   | 3     | 0   |     |
+| 2008-10-25 | La Liga     | H Almeria              | 5-0   | W   | 72   | 2   | 1-3       | 81.8   | 8     | 0   | CS  |
+| 2008-11-01 | La Liga     | A Malaga               | 4-1   | W   | 90   | 2   | 5-0       | 46.0   | 2     | 0   |     |
+| 2008-11-08 | La Liga     | H Real Valladolid      | 6-0   | W   | 90   | 1   | 4-5       | 85.0   | 2     | 0   | CS  |
+| 2008-11-16 | La Liga     | A Recreativo Huelva    | 2-0   | W   | 90   | 1   | 1-2       | 80.6   | 4     | 0   | CS  |
+| 2008-11-29 | La Liga     | A Sevilla              | 3-0   | W   | 90   | 1   | 4-2       | 75.5   | 2     | 0   | CS  |
+| 2008-12-06 | La Liga     | H Valencia             | 4-0   | W   | 90   | 0   | 4-1       | 84.3   | 0     | 0   | CS  |
+| 2008-12-13 | La Liga     | H Real Madrid          | 2-0   | W   | 90   | 3   | 4-1       | 78.7   | 2     | 0   | CS  |
+| 2008-12-21 | La Liga     | A Villarreal           | 2-1   | W   | 90   | 2   | 3-3       | 71.2   | 2     | 0   |     |
+| 2009-01-11 | La Liga     | A Osasuna              | 3-2   | W   | 90   | 2   | 2-2       | 82.2   | 2     | 0   |     |
+| 2009-01-17 | La Liga     | H La Coruna            | 5-0   | W   | 90   | 2   | 1-1       | 86.3   | 0     | 0   | CS  |
+| 2009-01-24 | La Liga     | H CD Numancia de Soria | 4-1   | W   | 90   | 1   | 2-1       | 77.9   | 2     | 0   |     |
+| 2009-02-01 | La Liga     | A Racing Santander     | 2-1   | W   | 90   | 1   | 1-1       | 79.3   | 2     | 0   |     |
+| 2009-02-08 | La Liga     | H Sporting Gijón       | 3-1   | W   | 87   | 1   | 0-2       | 84.3   | 1     | 0   |     |
+| 2009-02-14 | La Liga     | A Real Betis           | 2-2   | D   | 90   | 0   | 1-0       | 73.8   | 3     | 0   |     |
+| 2009-02-21 | La Liga     | H Espanyol             | 1-2   | L   | 90   | 1   | 2-3       | 71.4   | 3     | 0   |     |
+| 2009-03-01 | La Liga     | A Atlético Madrid      | 3-4   | L   | 24   | 2   | 2-3       | 62.7   | 4     | 0   |     |
+| 2009-03-15 | La Liga     | A Almeria              | 2-0   | W   | 64   | 0   | 4-1       | 76.6   | 2     | 0   | CS  |
+| 2009-03-22 | La Liga     | H Malaga               | 6-0   | W   | 90   | 1   | 3-1       | 96.1   | 5     | 0   | CS  |
+| 2009-04-04 | La Liga     | A Real Valladolid      | 1-0   | W   | 59   | 0   | 0-1       | 82.1   | 1     | 0   | CS  |
+| 2009-04-11 | La Liga     | H Recreativo Huelva    | 2-0   | W   | 90   | 1   | 0-0       | 82.5   | 5     | 0   | CS  |
+| 2009-04-18 | La Liga     | A Getafe               | 1-0   | W   | 33   | 0   | 2-1       | 87.2   | 2     | 1   | CS  |
+| 2009-04-25 | La Liga     | A Valencia             | 2-2   | D   | 90   | 1   | 0-0       | 77.7   | 0     | 0   |     |
+| 2009-05-02 | La Liga     | A Real Madrid          | 6-2   | W   | 90   | 2   | 4-0       | 77.4   | 0     | 0   |     |
+| 2009-05-10 | La Liga     | H Villarreal           | 3-3   | D   | 90   | 3   | 1-5       | 78.1   | 4     | 0   |     |
+| 2009-09-19 | La Liga     | H Atlético Madrid      | 5-2   | W   | 90   | 3   | 2-2       | 87.5   | 1     | 0   |     |
+| 2009-09-22 | La Liga     | A Racing Santander     | 4-1   | W   | 90   | 0   | 1-0       | 83.6   | 2     | 0   |     |
+| 2009-09-26 | La Liga     | A Malaga               | 2-0   | W   | 90   | 0   | 3-0       | 83.1   | 1     | 0   | CS  |
+| 2009-10-03 | La Liga     | H Almeria              | 1-0   | W   | 90   | 2   | 2-1       | 82.1   | 6     | 0   | CS  |
+| 2009-10-17 | La Liga     | A Valencia             | 0-0   | D   | 90   | 1   | 2-1       | 76.3   | 6     | 0   | CS  |
+| 2009-11-21 | La Liga     | A Athletic Club        | 1-1   | D   | 61   | 3   | 2-1       | 76.9   | 1     | 0   |     |
+| 2009-11-29 | La Liga     | H Real Madrid          | 1-0   | W   | 90   | 4   | 3-3       | 72.9   | 1     | 0   | CS  |
+| 2009-12-02 | La Liga     | A Xerez                | 2-0   | W   | 90   | 2   | 2-2       | 81.0   | 2     | 0   | CS  |
+| 2009-12-05 | La Liga     | A La Coruna            | 3-1   | W   | 90   | 0   | 3-0       | 78.3   | 2     | 0   |     |
+| 2010-01-10 | La Liga     | A Tenerife             | 5-0   | W   | 90   | 1   | 3-0       | 77.6   | 1     | 0   | CS  |
+| 2010-01-16 | La Liga     | H Sevilla              | 4-0   | W   | 90   | 0   | 4-0       | 75.8   | 2     | 0   | CS  |
+| 2010-01-23 | La Liga     | A Real Valladolid      | 3-0   | W   | 90   | 1   | 3-1       | 80.0   | 1     | 0   | CS  |
+| 2010-02-27 | La Liga     | H Malaga               | 2-1   | W   | 90   | 3   | 3-1       | 80.0   | 1     | 0   |     |
+| 2010-03-06 | La Liga     | A Almeria              | 2-2   | D   | 90   | 2   | 4-0       | 86.6   | 0     | 0   |     |
+| 2010-03-14 | La Liga     | H Valencia             | 3-0   | W   | 90   | 1   | 4-2       | 89.0   | 4     | 0   | CS  |
+| 2010-03-21 | La Liga     | A Real Zaragoza        | 4-2   | W   | 18   | 0   | 3-3       | 75.3   | 2     | 0   |     |
+| 2010-03-24 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 2   | 3-1       | 76.2   | 1     | 1   | CS  |
+| 2010-03-27 | La Liga     | A Mallorca             | 1-0   | W   | 90   | 1   | 0-1       | 84.0   | 4     | 1   | CS  |
+| 2010-04-10 | La Liga     | A Real Madrid          | 2-0   | W   | 84   | 0   | 6-2       | 73.0   | 3     | 0   | CS  |
+| 2010-04-14 | La Liga     | H La Coruna            | 3-0   | W   | 90   | 0   | 4-2       | 85.7   | 2     | 0   | CS  |
+| 2010-04-17 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 1   | 1-0       | 79.4   | 3     | 0   | CS  |
+| 2010-05-01 | La Liga     | A Villarreal           | 4-1   | W   | 90   | 2   | 3-0       | 84.5   | 2     | 0   |     |
+| 2010-05-04 | La Liga     | H Tenerife             | 4-1   | W   | 90   | 0   | 4-1       | 85.7   | 0     | 0   |     |
+| 2010-05-08 | La Liga     | A Sevilla              | 3-2   | W   | 90   | 1   | 1-1       | 84.4   | 3     | 0   |     |
+| 2010-05-16 | La Liga     | H Real Valladolid      | 4-0   | W   | 79   | 0   | 3-1       | 88.9   | 2     | 0   | CS  |
+| 2010-08-29 | La Liga     | A Racing Santander     | 3-0   | W   | 90   | 2   | 1-2       | 82.6   | 1     | 0   | CS  |
+| 2010-09-19 | La Liga     | A Atlético Madrid      | 2-1   | W   | 90   | 0   | 1-0       | 72.2   | 2     | 0   |     |
+| 2010-10-03 | La Liga     | H Mallorca             | 1-1   | D   | 89   | 1   | 2-0       | 79.6   | 0     | 0   |     |
+| 2010-10-16 | La Liga     | H Valencia             | 2-1   | W   | 90   | 0   | 3-1       | 76.3   | 1     | 0   |     |
+| 2010-10-23 | La Liga     | A Real Zaragoza        | 2-0   | W   | 64   | 0   | 1-0       | 84.7   | 0     | 0   | CS  |
+| 2010-10-30 | La Liga     | H Sevilla              | 5-0   | W   | 90   | 1   | 2-1       | 84.5   | 2     | 0   | CS  |
+| 2010-11-07 | La Liga     | A Getafe               | 3-1   | W   | 90   | 1   | 1-2       | 84.6   | 1     | 0   |     |
+| 2010-11-13 | La Liga     | H Villarreal           | 3-1   | W   | 90   | 1   | 1-1       | 83.2   | 3     | 0   |     |
+| 2010-11-20 | La Liga     | A Almeria              | 8-0   | W   | 90   | 1   | 5-1       | 95.1   | 2     | 0   | CS  |
+| 2010-11-29 | La Liga     | H Real Madrid          | 5-0   | W   | 90   | 1   | 3-1       | 79.5   | 3     | 0   | CS  |
+| 2010-12-04 | La Liga     | A Osasuna              | 3-0   | W   | 90   | 1   | 2-1       | 87.1   | 2     | 0   | CS  |
+| 2010-12-12 | La Liga     | H Real Sociedad        | 5-0   | W   | 90   | 1   | 1-1       | 90.4   | 4     | 0   | CS  |
+| 2010-12-18 | La Liga     | A Espanyol             | 5-1   | W   | 90   | 0   | 3-1       | 75.7   | 2     | 0   |     |
+| 2011-01-16 | La Liga     | H Malaga               | 4-1   | W   | 26   | 1   | 1-0       | 100.0  | 0     | 0   |     |
+| 2011-01-29 | La Liga     | A Hercules             | 3-0   | W   | 90   | 0   | 5-1       | 86.2   | 3     | 0   | CS  |
+| 2011-02-05 | La Liga     | H Atlético Madrid      | 3-0   | W   | 90   | 0   | 2-3       | 84.8   | 2     | 0   | CS  |
+| 2011-02-12 | La Liga     | A Sporting Gijón       | 1-1   | D   | 90   | 0   | 2-1       | 91.5   | 2     | 0   |     |
+| 2011-02-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 1   | 2-0       | 85.4   | 2     | 0   |     |
+| 2011-03-02 | La Liga     | A Valencia             | 1-0   | W   | 62   | 2   | 3-0       | 70.7   | 1     | 0   | CS  |
+| 2011-03-05 | La Liga     | H Real Zaragoza        | 1-0   | W   | 90   | 0   | 1-2       | 83.1   | 4     | 0   | CS  |
+| 2011-03-13 | La Liga     | A Sevilla              | 1-1   | D   | 26   | 0   | 1-1       | 89.7   | 1     | 0   |     |
+| 2011-03-19 | La Liga     | H Getafe               | 2-1   | W   | 90   | 1   | 0-0       | 81.7   | 2     | 0   |     |
+| 2011-04-02 | La Liga     | A Villarreal           | 1-0   | W   | 27   | 2   | 0-2       | 81.6   | 2     | 0   | CS  |
+| 2011-04-09 | La Liga     | H Almeria              | 3-1   | W   | 90   | 2   | 3-1       | 84.2   | 2     | 0   |     |
+| 2011-04-16 | La Liga     | A Real Madrid          | 1-1   | D   | 90   | 0   | 4-1       | 81.8   | 4     | 0   |     |
+| 2011-04-23 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 1   | 0-3       | 77.3   | 3     | 0   | CS  |
+| 2011-05-08 | La Liga     | H Espanyol             | 2-0   | W   | 90   | 1   | 2-1       | 86.7   | 1     | 0   | CS  |
+| 2011-05-11 | La Liga     | A Levante              | 1-1   | D   | 90   | 0   | 1-0       | 90.3   | 0     | 0   |     |
+| 2011-05-28 | Europe      | H Manchester United    | 3-1   | W   | 87   | 1   | 0-0       | 80.5   | 2     | 0   |     |
+| 2011-09-10 | La Liga     | A Real Sociedad        | 2-2   | D   | 90   | 0   | 1-0       | 84.7   | 3     | 0   |     |
+| 2011-09-17 | La Liga     | H Osasuna              | 8-0   | W   | 90   | 0   | 1-0       | 83.7   | 0     | 0   | CS  |
+| 2011-09-21 | La Liga     | A Valencia             | 2-2   | D   | 62   | 1   | 2-2       | 80.5   | 2     | 0   |     |
+| 2011-09-24 | La Liga     | H Atlético Madrid      | 5-0   | W   | 90   | 0   | 5-2       | 88.5   | 3     | 0   | CS  |
+| 2011-10-02 | La Liga     | A Sporting Gijón       | 1-0   | W   | 56   | 1   | 3-2       | 93.1   | 3     | 0   | CS  |
+| 2011-10-15 | La Liga     | H Racing Santander     | 3-0   | W   | 90   | 1   | 2-1       | 86.4   | 2     | 0   | CS  |
+| 2011-10-22 | La Liga     | H Sevilla              | 0-0   | D   | 90   | 0   | 3-2       | 76.1   | 1     | 0   | CS  |
+| 2011-10-25 | La Liga     | A Granada              | 1-0   | W   | 90   | 0   | 1-1       | 84.7   | 2     | 0   | CS  |
+| 2011-10-29 | La Liga     | H Mallorca             | 5-0   | W   | 90   | 0   | 2-0       | 89.8   | 2     | 0   | CS  |
+| 2011-11-06 | La Liga     | A Athletic Club        | 2-2   | D   | 81   | 1   | 1-0       | 86.6   | 2     | 0   |     |
+| 2011-11-19 | La Liga     | H Real Zaragoza        | 4-0   | W   | 90   | 2   | 2-0       | 88.5   | 2     | 0   | CS  |
+| 2011-11-26 | La Liga     | A Getafe               | 0-1   | L   | 90   | 0   | 2-0       | 83.1   | 1     | 0   |     |
+| 2011-11-29 | La Liga     | H Rayo Vallecano       | 4-0   | W   | 90   | 1   | 1-0       | 75.0   | 1     | 0   | CS  |
+| 2011-12-03 | La Liga     | H Levante              | 5-0   | W   | 36   | 0   | 3-1       | 92.7   | 2     | 0   | CS  |
+| 2011-12-10 | La Liga     | A Real Madrid          | 3-1   | W   | 90   | 1   | 0-3       | 81.3   | 3     | 0   |     |
+| 2012-01-08 | La Liga     | A Espanyol             | 1-1   | D   | 90   | 0   | 2-1       | 79.0   | 3     | 0   |     |
+| 2012-01-22 | La Liga     | A Malaga               | 4-1   | W   | 90   | 0   | 2-1       | 84.5   | 1     | 0   |     |
+| 2012-01-28 | La Liga     | A Villarreal           | 0-0   | D   | 59   | 0   | 3-1       | 75.9   | 4     | 1   | CS  |
+| 2012-02-04 | La Liga     | H Real Sociedad        | 2-1   | W   | 90   | 3   | 0-0       | 82.8   | 1     | 0   |     |
+| 2012-02-11 | La Liga     | A Osasuna              | 2-3   | L   | 70   | 0   | 2-3       | 67.1   | 1     | 0   |     |
+| 2012-02-26 | La Liga     | A Atlético Madrid      | 2-1   | W   | 70   | 2   | 3-1       | 84.4   | 2     | 0   |     |
+| 2012-03-11 | La Liga     | A Racing Santander     | 2-0   | W   | 90   | 4   | 5-2       | 83.8   | 5     | 0   | CS  |
+| 2012-03-17 | La Liga     | A Sevilla              | 2-0   | W   | 50   | 0   | 1-0       | 72.8   | 4     | 0   | CS  |
+| 2012-03-20 | La Liga     | H Granada              | 5-3   | W   | 90   | 1   | 0-1       | 83.0   | 3     | 0   |     |
+| 2012-03-31 | La Liga     | H Athletic Club        | 2-0   | W   | 90   | 0   | 8-1       | 80.0   | 0     | 0   | CS  |
+| 2012-04-07 | La Liga     | A Real Zaragoza        | 4-1   | W   | 67   | 0   | 3-1       | 86.2   | 0     | 0   |     |
+| 2012-04-14 | La Liga     | A Levante              | 2-1   | W   | 75   | 0   | 1-1       | 81.0   | 0     | 0   |     |
+| 2012-04-21 | La Liga     | H Real Madrid          | 1-2   | L   | 74   | 2   | 2-2       | 74.5   | 1     | 0   |     |
+| 2012-04-29 | La Liga     | A Rayo Vallecano       | 7-0   | W   | 62   | 2   | 0-0       | 69.2   | 1     | 0   | CS  |
+| 2012-05-02 | La Liga     | H Malaga               | 4-1   | W   | 90   | 2   | 4-2       | 82.4   | 5     | 0   |     |
+| 2012-05-12 | La Liga     | A Real Betis           | 2-2   | D   | 59   | 0   | 0-0       | 76.0   | 4     | 0   |     |
+| 2012-08-19 | La Liga     | H Real Sociedad        | 5-1   | W   | 90   | 2   | 2-1       | 90.1   | 1     | 0   |     |
+| 2012-08-26 | La Liga     | A Osasuna              | 2-1   | W   | 90   | 0   | 4-3       | 77.0   | 2     | 0   |     |
+| 2012-09-02 | La Liga     | H Valencia             | 1-0   | W   | 45   | 0   | 1-1       | 95.0   | 1     | 0   | CS  |
+| 2012-09-22 | La Liga     | H Granada              | 2-0   | W   | 72   | 2   | 3-1       | 85.7   | 1     | 0   | CS  |
+| 2012-09-29 | La Liga     | A Sevilla              | 3-2   | W   | 78   | 0   | 3-0       | 89.4   | 0     | 0   |     |
+| 2012-10-07 | La Liga     | H Real Madrid          | 2-2   | D   | 27   | 0   | 1-0       | 93.3   | 1     | 0   |     |
+| 2012-11-11 | La Liga     | A Mallorca             | 4-2   | W   | 90   | 0   | 1-1       | 79.8   | 0     | 0   |     |
+| 2012-11-25 | La Liga     | A Levante              | 4-0   | W   | 13   | 0   | 0-0       | 94.1   | 0     | 0   | CS  |
+| 2012-12-22 | La Liga     | A Real Valladolid      | 3-1   | W   | 90   | 0   | 1-2       | 75.5   | 1     | 0   |     |
+| 2013-01-06 | La Liga     | H Espanyol             | 4-0   | W   | 90   | 2   | 2-0       | 86.9   | 1     | 0   | CS  |
+| 2013-01-13 | La Liga     | A Malaga               | 3-1   | W   | 90   | 0   | 2-0       | 76.3   | 2     | 0   |     |
+| 2013-01-19 | La Liga     | A Real Sociedad        | 2-3   | L   | 90   | 0   | 1-0       | 79.2   | 7     | 0   |     |
+| 2013-01-27 | La Liga     | H Osasuna              | 5-1   | W   | 90   | 1   | 3-2       | 84.8   | 2     | 0   |     |
+| 2013-02-03 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 1-1       | 83.7   | 3     | 0   |     |
+| 2013-02-23 | La Liga     | H Sevilla              | 2-1   | W   | 90   | 0   | 4-1       | 85.5   | 2     | 0   |     |
+| 2013-03-02 | La Liga     | A Real Madrid          | 1-2   | L   | 90   | 0   | 2-0       | 76.8   | 5     | 0   |     |
+| 2013-03-09 | La Liga     | H La Coruna            | 2-0   | W   | 90   | 0   | 6-1       | 86.8   | 5     | 0   | CS  |
+| 2013-03-30 | La Liga     | A Celta Vigo           | 2-2   | D   | 90   | 0   | 3-1       | 76.8   | 3     | 0   |     |
+| 2013-04-27 | La Liga     | A Athletic Club        | 2-2   | D   | 90   | 1   | 2-5       | 76.6   | 1     | 0   |     |
+| 2013-05-05 | La Liga     | H Real Betis           | 4-2   | W   | 90   | 1   | 1-1       | 79.8   | 4     | 0   |     |
+| 2013-05-12 | La Liga     | A Atlético Madrid      | 2-1   | W   | 41   | 1   | 0-2       | 87.2   | 1     | 0   |     |
+| 2013-08-18 | La Liga     | H Levante              | 7-0   | W   | 90   | 0   | 1-1       | 91.2   | 1     | 0   | CS  |
+| 2013-09-01 | La Liga     | A Valencia             | 3-2   | W   | 90   | 1   | 5-0       | 83.8   | 3     | 0   |     |
+| 2013-09-14 | La Liga     | H Sevilla              | 3-2   | W   | 90   | 0   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-09-24 | La Liga     | H Real Sociedad        | 4-1   | W   | 90   | 3   | 4-2       | 88.8   | 2     | 0   |     |
+| 2013-09-28 | La Liga     | A Almeria              | 2-0   | W   | 90   | 0   | 4-1       | 81.7   | 3     | 0   | CS  |
+| 2013-10-26 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-10-29 | La Liga     | A Celta Vigo           | 3-0   | W   | 90   | 3   | 2-2       | 85.4   | 4     | 0   | CS  |
+| 2013-11-01 | La Liga     | H Espanyol             | 1-0   | W   | 90   | 0   | 2-2       | 83.0   | 2     | 0   | CS  |
+| 2013-11-10 | La Liga     | A Real Betis           | 4-1   | W   | 55   | 1   | 2-3       | 70.8   | 1     | 0   |     |
+| 2014-01-11 | La Liga     | A Atlético Madrid      | 0-0   | D   | 90   | 0   | 4-0       | 89.8   | 1     | 0   | CS  |
+| 2014-01-26 | La Liga     | H Malaga               | 3-0   | W   | 90   | 3   | 1-1       | 80.8   | 2     | 0   | CS  |
+| 2014-02-01 | La Liga     | H Valencia             | 2-3   | L   | 79   | 1   | 2-0       | 89.8   | 4     | 0   |     |
+| 2014-02-15 | La Liga     | H Rayo Vallecano       | 6-0   | W   | 90   | 0   | 2-3       | 87.8   | 1     | 0   | CS  |
+| 2014-03-02 | La Liga     | H Almeria              | 4-1   | W   | 90   | 0   | 3-2       | 81.8   | 3     | 0   |     |
+| 2014-03-08 | La Liga     | A Real Valladolid      | 0-1   | L   | 90   | 2   | 1-1       | 81.8   | 1     | 0   |     |
+| 2014-03-16 | La Liga     | H Osasuna              | 7-0   | W   | 90   | 0   | 1-1       | 86.9   | 1     | 0   | CS  |
+| 2014-03-23 | La Liga     | A Real Madrid          | 4-3   | W   | 90   | 0   | 0-0       | 79.5   | 2     | 0   |     |
+| 2014-03-29 | La Liga     | A Espanyol             | 1-0   | W   | 90   | 2   | 1-0       | 84.4   | 2     | 0   | CS  |
+| 2014-04-05 | La Liga     | H Real Betis           | 3-1   | W   | 90   | 1   | 4-2       | 74.6   | 4     | 0   |     |
+| 2014-04-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 0   | 1-0       | 79.4   | 2     | 0   |     |
+| 2014-04-27 | La Liga     | A Villarreal           | 3-2   | W   | 90   | 2   | 1-0       | 85.7   | 0     | 1   |     |
+| 2014-05-03 | La Liga     | H Getafe               | 2-2   | D   | 90   | 4   | 2-1       | 82.1   | 2     | 0   |     |
+| 2014-05-11 | La Liga     | A Elche                | 0-0   | D   | 90   | 0   | 3-0       | 84.1   | 3     | 0   | CS  |
+| 2014-05-17 | La Liga     | H Atlético Madrid      | 1-1   | D   | 90   | 2   | 1-2       | 71.4   | 1     | 0   |     |
+| 2014-08-24 | La Liga     | H Elche                | 3-0   | W   | 90   | 2   | 2-2       | 89.5   | 2     | 0   | CS  |
+| 2014-08-31 | La Liga     | A Villarreal           | 1-0   | W   | 90   | 0   | 1-0       | 79.7   | 1     | 1   | CS  |
+| 2014-09-21 | La Liga     | A Levante              | 5-0   | W   | 90   | 1   | 1-0       | 82.2   | 2     | 0   | CS  |
+| 2014-09-27 | La Liga     | H Granada              | 6-0   | W   | 90   | 0   | 1-1       | 79.2   | 3     | 0   | CS  |
+| 2014-10-04 | La Liga     | A Rayo Vallecano       | 2-0   | W   | 90   | 1   | 2-3       | 73.8   | 0     | 0   | CS  |
+| 2014-10-18 | La Liga     | H Eibar                | 3-0   | W   | 90   | 1   | 0-1       | 83.9   | 1     | 0   | CS  |
+| 2014-10-25 | La Liga     | A Real Madrid          | 1-3   | L   | 90   | 0   | 4-3       | 84.7   | 0     | 0   |     |
+| 2014-11-01 | La Liga     | H Celta Vigo           | 0-1   | L   | 90   | 1   | 5-3       | 84.7   | 2     | 0   |     |
+| 2014-11-22 | La Liga     | H Sevilla              | 5-1   | W   | 90   | 2   | 3-0       | 87.9   | 2     | 0   |     |
+| 2014-11-30 | La Liga     | A Valencia             | 1-0   | W   | 90   | 1   | 3-0       | 86.1   | 3     | 0   | CS  |
+| 2014-12-07 | La Liga     | H Espanyol             | 5-1   | W   | 90   | 1   | 2-1       | 84.1   | 1     | 0   |     |
+| 2014-12-13 | La Liga     | A Getafe               | 0-0   | D   | 79   | 1   | 2-2       | 89.7   | 3     | 0   | CS  |
+| 2015-01-04 | La Liga     | A Real Sociedad        | 0-1   | L   | 69   | 0   | 0-0       | 68.2   | 2     | 0   |     |
+| 2015-01-11 | La Liga     | H Atlético Madrid      | 3-1   | W   | 90   | 0   | 4-1       | 86.9   | 3     | 0   |     |
+| 2015-01-18 | La Liga     | A La Coruna            | 4-0   | W   | 90   | 0   | 6-1       | 90.3   | 3     | 0   | CS  |
+| 2015-02-01 | La Liga     | H Villarreal           | 3-2   | W   | 90   | 1   | 2-0       | 83.2   | 3     | 0   |     |
+| 2015-02-08 | La Liga     | A Athletic Club        | 5-2   | W   | 68   | 0   | 0-0       | 87.1   | 1     | 0   |     |
+| 2015-02-21 | La Liga     | H Malaga               | 0-1   | L   | 72   | 0   | 3-1       | 86.3   | 1     | 0   |     |
+| 2015-02-28 | La Liga     | A Granada              | 3-1   | W   | 2    | 2   | 2-1       | 76.3   | 2     | 0   |     |
+| 2015-03-08 | La Liga     | H Rayo Vallecano       | 6-1   | W   | 81   | 2   | 3-2       | 77.8   | 2     | 0   |     |
+| 2015-03-22 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 4-1       | 87.8   | 2     | 0   |     |
+| 2015-04-05 | La Liga     | A Celta Vigo           | 1-0   | W   | 90   | 1   | 4-2       | 80.0   | 4     | 0   | CS  |
+| 2015-04-08 | La Liga     | H Almeria              | 4-0   | W   | 63   | 0   | 3-1       | 80.3   | 0     | 0   | CS  |
+| 2015-04-11 | La Liga     | A Sevilla              | 2-2   | D   | 90   | 2   | 3-2       | 88.0   | 0     | 0   |     |
+| 2015-04-18 | La Liga     | H Valencia             | 2-0   | W   | 90   | 1   | 7-1       | 89.7   | 7     | 0   | CS  |
+| 2015-04-25 | La Liga     | A Espanyol             | 2-0   | W   | 90   | 0   | 5-1       | 90.6   | 0     | 1   | CS  |
+| 2015-04-28 | La Liga     | H Getafe               | 6-0   | W   | 67   | 0   | 1-2       | 96.3   | 3     | 0   | CS  |
+| 2015-05-02 | La Liga     | A Cordoba              | 8-0   | W   | 90   | 1   | 2-2       | 90.2   | 1     | 0   | CS  |
+| 2015-05-09 | La Liga     | H Real Sociedad        | 2-0   | W   | 90   | 1   | 4-0       | 81.1   | 1     | 0   | CS  |
+| 2015-05-17 | La Liga     | A Atlético Madrid      | 1-0   | W   | 90   | 0   | 0-0       | 85.3   | 0     | 0   | CS  |
+| 2015-06-06 | Europe      | A Juventus             | 3-1   | W   | 90   | 0   | 2-2       | 84.6   | 2     | 0   |     |
+| 2015-08-23 | La Liga     | A Athletic Club        | 1-0   | W   | 18   | 0   | 1-0       | 100.0  | 0     | 0   | CS  |
+| 2015-09-20 | La Liga     | H Levante              | 4-1   | W   | 90   | 1   | 4-0       | 86.8   | 1     | 0   |     |
+| 2015-09-23 | La Liga     | A Celta Vigo           | 1-4   | L   | 90   | 1   | 2-1       | 81.3   | 0     | 0   |     |
+| 2015-10-03 | La Liga     | A Sevilla              | 1-2   | L   | 62   | 0   | 0-0       | 69.0   | 0     | 0   |     |
+| 2015-10-17 | La Liga     | H Rayo Vallecano       | 5-2   | W   | 77   | 4   | 1-1       | 81.8   | 0     | 0   |     |
+| 2015-10-25 | La Liga     | H Eibar                | 3-1   | W   | 90   | 3   | 0-2       | 83.3   | 1     | 0   |     |
+| 2015-10-31 | La Liga     | A Getafe               | 2-0   | W   | 90   | 3   | 2-0       | 79.2   | 0     | 0   | CS  |
+| 2015-11-08 | La Liga     | H Villarreal           | 3-0   | W   | 90   | 3   | 0-0       | 85.5   | 3     | 0   | CS  |
+| 2015-11-21 | La Liga     | A Real Madrid          | 4-0   | W   | 31   | 0   | 2-0       | 87.8   | 2     | 0   | CS  |
+| 2015-11-28 | La Liga     | H Real Sociedad        | 4-0   | W   | 61   | 1   | 4-0       | 77.1   | 2     | 0   | CS  |
+| 2015-12-05 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 3-2       | 88.2   | 2     | 0   |     |
+| 2015-12-12 | La Liga     | H La Coruna            | 2-2   | D   | 90   | 0   | 0-0       | 89.4   | 0     | 0   |     |
+| 2015-12-30 | La Liga     | H Real Betis           | 4-0   | W   | 90   | 0   | 3-3       | 81.5   | 2     | 0   | CS  |
+| 2016-01-02 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 0   | 3-0       | 87.0   | 0     | 0   | CS  |
+| 2016-01-30 | La Liga     | H Atlético Madrid      | 2-1   | W   | 81   | 0   | 3-1       | 90.5   | 2     | 0   |     |
+| 2016-02-07 | La Liga     | A Levante              | 2-0   | W   | 72   | 1   | 0-3       | 76.5   | 2     | 0   | CS  |
+| 2016-02-14 | La Liga     | H Celta Vigo           | 6-1   | W   | 60   | 4   | 1-1       | 77.6   | 4     | 0   |     |
+| 2016-02-20 | La Liga     | A Las Palmas           | 2-1   | W   | 90   | 1   | 1-0       | 90.0   | 5     | 0   |     |
+| 2016-03-06 | La Liga     | A Eibar                | 4-0   | W   | 90   | 2   | 1-1       | 84.4   | 0     | 0   | CS  |
+| 2016-03-20 | La Liga     | A Villarreal           | 2-2   | D   | 56   | 1   | 0-0       | 77.8   | 0     | 0   |     |
+| 2016-04-02 | La Liga     | H Real Madrid          | 1-2   | L   | 90   | 0   | 1-1       | 92.1   | 2     | 0   |     |
+| 2016-04-09 | La Liga     | A Real Sociedad        | 0-1   | L   | 90   | 0   | 0-2       | 87.5   | 2     | 0   |     |
+| 2016-04-20 | La Liga     | A La Coruna            | 8-0   | W   | 90   | 2   | 1-1       | 94.4   | 1     | 0   | CS  |
+| 2016-04-30 | La Liga     | A Real Betis           | 2-0   | W   | 73   | 0   | 0-0       | 86.4   | 3     | 0   | CS  |
+| 2016-05-08 | La Liga     | H Espanyol             | 5-0   | W   | 90   | 1   | 1-1       | 80.2   | 2     | 0   | CS  |
+| 2016-05-14 | La Liga     | A Granada              | 3-0   | W   | 90   | 1   | 1-2       | 78.7   | 4     | 0   | CS  |
+| 2017-06-03 | Europe      | H Real Madrid          | 1-4   | L   | 67   | 3   | 1-1       | 77.8   | 7     | 0   |     |
+| 2022-12-02 | Other       | A Cameroon             | 0-1   | L   | 90   | 0   | 4-1       | 88.8   | 5     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2006   | La Liga     | 2    | 2   | 1.5     | 2.5           | 41.7       | 74.3       | 58.5       | 4.50      | 0   | 4   |
+| 2007   | La Liga     | 2    | 2   | 1.1     | 3.7           | 87.5       | 68.2       | 56.3       | 2.63      | 0   | 3   |
+| 2008   | La Liga     | 29   | 27  | 1.4     | 2.2           | 56.3       | 79.3       | 78.9       | 2.51      | 12  | 28  |
+| 2009   | La Liga     | 25   | 24  | 1.3     | 2.9           | 72.6       | 81.6       | 90.2       | 2.24      | 15  | 14  |
+| 2010   | La Liga     | 29   | 26  | 0.8     | 2.0           | 65.4       | 83.8       | 99.1       | 2.06      | 14  | 15  |
+| 2011   | La Liga     | 31   | 27  | 0.9     | 2.4           | 67.7       | 82.7       | 95.7       | 2.36      | 15  | 25  |
+| 2012   | La Liga     | 21   | 18  | 0.6     | 2.4           | 65.2       | 83.0       | 95.0       | 2.38      | 5   | 25  |
+| 2013   | La Liga     | 24   | 23  | 1.1     | 2.1           | 65.3       | 83.3       | 89.2       | 2.34      | 10  | 22  |
+| 2014   | La Liga     | 31   | 29  | 0.8     | 2.8           | 69.2       | 85.1       | 84.6       | 2.00      | 17  | 19  |
+| 2015   | La Liga     | 26   | 23  | 1.3     | 1.6           | 61.4       | 85.1       | 81.5       | 1.77      | 13  | 21  |
+| 2016   | Europe      | 1    | 1   | 4.0     | 1.3           | 50.0       | 77.8       | 72.5       | 9.40      | 0   | 4   |
+| 2022   | Other       | 1    | 1   | 0.0     | 4.0           | 80.0       | 88.8       | 80.0       | 5.00      | 0   | 1   |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Europe      | 3    | 3   | 1.5     | 1.1           | 50.0       | 81.5       | 0   | 6   |
+| La Liga     | 218  | 198 | 1.0     | 2.3           | 65.6       | 82.9       | 101 | 174 |
+| Other       | 1    | 1   | 0.0     | 4.0           | 80.0       | 88.8       | 0   | 1   |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 216  | 196 | 1.0     | 2.3           | 83.0       | 101 |
+
 ### Head-to-head: the retired defenders
 
 ```rust
@@ -716,6 +1990,328 @@ let comp_headers = [
 mars_table(&comp_headers, &comp);
 ```
 
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-10-15 | La Liga     | A Barcelona            | 1-3   | L   | 90   | 1   | 3-3       | 73.1   | 4     | 0   |     |
+| 2007-03-03 | La Liga     | H Barcelona            | 2-1   | W   | 90   | 2   | 2-4       | 76.0   | 5     | 1   |     |
+| 2007-09-22 | La Liga     | A Barcelona            | 1-2   | L   | 81   | 1   | 3-0       | 68.4   | 3     | 0   |     |
+| 2008-02-09 | La Liga     | H Barcelona            | 1-1   | D   | 90   | 1   | 4-1       | 68.1   | 2     | 0   |     |
+| 2008-08-31 | La Liga     | A CD Numancia de Soria | 0-1   | L   | 90   | 2   | 2-2       | 76.4   | 2     | 0   |     |
+| 2008-09-13 | La Liga     | H Racing Santander     | 1-1   | D   | 85   | 2   | 1-2       | 78.4   | 2     | 0   |     |
+| 2008-09-21 | La Liga     | A Sporting Gijón       | 6-1   | W   | 90   | 1   | 1-0       | 92.3   | 2     | 0   |     |
+| 2008-09-24 | La Liga     | H Real Betis           | 3-2   | W   | 90   | 2   | 1-1       | 80.0   | 0     | 0   |     |
+| 2008-09-27 | La Liga     | A Espanyol             | 2-1   | W   | 90   | 0   | 2-1       | 74.2   | 3     | 0   |     |
+| 2008-10-25 | La Liga     | H Almeria              | 5-0   | W   | 72   | 2   | 1-3       | 81.8   | 8     | 0   | CS  |
+| 2008-11-01 | La Liga     | A Malaga               | 4-1   | W   | 90   | 2   | 5-0       | 46.0   | 2     | 0   |     |
+| 2008-11-08 | La Liga     | H Real Valladolid      | 6-0   | W   | 90   | 1   | 4-5       | 85.0   | 2     | 0   | CS  |
+| 2008-11-16 | La Liga     | A Recreativo Huelva    | 2-0   | W   | 90   | 1   | 1-2       | 80.6   | 4     | 0   | CS  |
+| 2008-11-29 | La Liga     | A Sevilla              | 3-0   | W   | 90   | 1   | 4-2       | 75.5   | 2     | 0   | CS  |
+| 2008-12-06 | La Liga     | H Valencia             | 4-0   | W   | 90   | 0   | 4-1       | 84.3   | 0     | 0   | CS  |
+| 2008-12-13 | La Liga     | H Real Madrid          | 2-0   | W   | 90   | 3   | 4-1       | 78.7   | 2     | 0   | CS  |
+| 2008-12-21 | La Liga     | A Villarreal           | 2-1   | W   | 90   | 2   | 3-3       | 71.2   | 2     | 0   |     |
+| 2009-01-11 | La Liga     | A Osasuna              | 3-2   | W   | 90   | 2   | 2-2       | 82.2   | 2     | 0   |     |
+| 2009-01-17 | La Liga     | H La Coruna            | 5-0   | W   | 90   | 2   | 1-1       | 86.3   | 0     | 0   | CS  |
+| 2009-01-24 | La Liga     | H CD Numancia de Soria | 4-1   | W   | 90   | 1   | 2-1       | 77.9   | 2     | 0   |     |
+| 2009-02-01 | La Liga     | A Racing Santander     | 2-1   | W   | 90   | 1   | 1-1       | 79.3   | 2     | 0   |     |
+| 2009-02-08 | La Liga     | H Sporting Gijón       | 3-1   | W   | 87   | 1   | 0-2       | 84.3   | 1     | 0   |     |
+| 2009-02-14 | La Liga     | A Real Betis           | 2-2   | D   | 90   | 0   | 1-0       | 73.8   | 3     | 0   |     |
+| 2009-02-21 | La Liga     | H Espanyol             | 1-2   | L   | 90   | 1   | 2-3       | 71.4   | 3     | 0   |     |
+| 2009-03-01 | La Liga     | A Atlético Madrid      | 3-4   | L   | 24   | 2   | 2-3       | 62.7   | 4     | 0   |     |
+| 2009-03-15 | La Liga     | A Almeria              | 2-0   | W   | 64   | 0   | 4-1       | 76.6   | 2     | 0   | CS  |
+| 2009-03-22 | La Liga     | H Malaga               | 6-0   | W   | 90   | 1   | 3-1       | 96.1   | 5     | 0   | CS  |
+| 2009-04-04 | La Liga     | A Real Valladolid      | 1-0   | W   | 59   | 0   | 0-1       | 82.1   | 1     | 0   | CS  |
+| 2009-04-11 | La Liga     | H Recreativo Huelva    | 2-0   | W   | 90   | 1   | 0-0       | 82.5   | 5     | 0   | CS  |
+| 2009-04-18 | La Liga     | A Getafe               | 1-0   | W   | 33   | 0   | 2-1       | 87.2   | 2     | 1   | CS  |
+| 2009-04-25 | La Liga     | A Valencia             | 2-2   | D   | 90   | 1   | 0-0       | 77.7   | 0     | 0   |     |
+| 2009-05-02 | La Liga     | A Real Madrid          | 6-2   | W   | 90   | 2   | 4-0       | 77.4   | 0     | 0   |     |
+| 2009-05-10 | La Liga     | H Villarreal           | 3-3   | D   | 90   | 3   | 1-5       | 78.1   | 4     | 0   |     |
+| 2009-09-19 | La Liga     | H Atlético Madrid      | 5-2   | W   | 90   | 3   | 2-2       | 87.5   | 1     | 0   |     |
+| 2009-09-22 | La Liga     | A Racing Santander     | 4-1   | W   | 90   | 0   | 1-0       | 83.6   | 2     | 0   |     |
+| 2009-09-26 | La Liga     | A Malaga               | 2-0   | W   | 90   | 0   | 3-0       | 83.1   | 1     | 0   | CS  |
+| 2009-10-03 | La Liga     | H Almeria              | 1-0   | W   | 90   | 2   | 2-1       | 82.1   | 6     | 0   | CS  |
+| 2009-10-17 | La Liga     | A Valencia             | 0-0   | D   | 90   | 1   | 2-1       | 76.3   | 6     | 0   | CS  |
+| 2009-11-21 | La Liga     | A Athletic Club        | 1-1   | D   | 61   | 3   | 2-1       | 76.9   | 1     | 0   |     |
+| 2009-11-29 | La Liga     | H Real Madrid          | 1-0   | W   | 90   | 4   | 3-3       | 72.9   | 1     | 0   | CS  |
+| 2009-12-02 | La Liga     | A Xerez                | 2-0   | W   | 90   | 2   | 2-2       | 81.0   | 2     | 0   | CS  |
+| 2009-12-05 | La Liga     | A La Coruna            | 3-1   | W   | 90   | 0   | 3-0       | 78.3   | 2     | 0   |     |
+| 2010-01-10 | La Liga     | A Tenerife             | 5-0   | W   | 90   | 1   | 3-0       | 77.6   | 1     | 0   | CS  |
+| 2010-01-16 | La Liga     | H Sevilla              | 4-0   | W   | 90   | 0   | 4-0       | 75.8   | 2     | 0   | CS  |
+| 2010-01-23 | La Liga     | A Real Valladolid      | 3-0   | W   | 90   | 1   | 3-1       | 80.0   | 1     | 0   | CS  |
+| 2010-02-27 | La Liga     | H Malaga               | 2-1   | W   | 90   | 3   | 3-1       | 80.0   | 1     | 0   |     |
+| 2010-03-06 | La Liga     | A Almeria              | 2-2   | D   | 90   | 2   | 4-0       | 86.6   | 0     | 0   |     |
+| 2010-03-14 | La Liga     | H Valencia             | 3-0   | W   | 90   | 1   | 4-2       | 89.0   | 4     | 0   | CS  |
+| 2010-03-21 | La Liga     | A Real Zaragoza        | 4-2   | W   | 18   | 0   | 3-3       | 75.3   | 2     | 0   |     |
+| 2010-03-24 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 2   | 3-1       | 76.2   | 1     | 1   | CS  |
+| 2010-03-27 | La Liga     | A Mallorca             | 1-0   | W   | 90   | 1   | 0-1       | 84.0   | 4     | 1   | CS  |
+| 2010-04-10 | La Liga     | A Real Madrid          | 2-0   | W   | 84   | 0   | 6-2       | 73.0   | 3     | 0   | CS  |
+| 2010-04-14 | La Liga     | H La Coruna            | 3-0   | W   | 90   | 0   | 4-2       | 85.7   | 2     | 0   | CS  |
+| 2010-04-17 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 1   | 1-0       | 79.4   | 3     | 0   | CS  |
+| 2010-05-01 | La Liga     | A Villarreal           | 4-1   | W   | 90   | 2   | 3-0       | 84.5   | 2     | 0   |     |
+| 2010-05-04 | La Liga     | H Tenerife             | 4-1   | W   | 90   | 0   | 4-1       | 85.7   | 0     | 0   |     |
+| 2010-05-08 | La Liga     | A Sevilla              | 3-2   | W   | 90   | 1   | 1-1       | 84.4   | 3     | 0   |     |
+| 2010-05-16 | La Liga     | H Real Valladolid      | 4-0   | W   | 79   | 0   | 3-1       | 88.9   | 2     | 0   | CS  |
+| 2010-08-29 | La Liga     | A Racing Santander     | 3-0   | W   | 90   | 2   | 1-2       | 82.6   | 1     | 0   | CS  |
+| 2010-09-19 | La Liga     | A Atlético Madrid      | 2-1   | W   | 90   | 0   | 1-0       | 72.2   | 2     | 0   |     |
+| 2010-10-03 | La Liga     | H Mallorca             | 1-1   | D   | 89   | 1   | 2-0       | 79.6   | 0     | 0   |     |
+| 2010-10-16 | La Liga     | H Valencia             | 2-1   | W   | 90   | 0   | 3-1       | 76.3   | 1     | 0   |     |
+| 2010-10-23 | La Liga     | A Real Zaragoza        | 2-0   | W   | 64   | 0   | 1-0       | 84.7   | 0     | 0   | CS  |
+| 2010-10-30 | La Liga     | H Sevilla              | 5-0   | W   | 90   | 1   | 2-1       | 84.5   | 2     | 0   | CS  |
+| 2010-11-07 | La Liga     | A Getafe               | 3-1   | W   | 90   | 1   | 1-2       | 84.6   | 1     | 0   |     |
+| 2010-11-13 | La Liga     | H Villarreal           | 3-1   | W   | 90   | 1   | 1-1       | 83.2   | 3     | 0   |     |
+| 2010-11-20 | La Liga     | A Almeria              | 8-0   | W   | 90   | 1   | 5-1       | 95.1   | 2     | 0   | CS  |
+| 2010-11-29 | La Liga     | H Real Madrid          | 5-0   | W   | 90   | 1   | 3-1       | 79.5   | 3     | 0   | CS  |
+| 2010-12-04 | La Liga     | A Osasuna              | 3-0   | W   | 90   | 1   | 2-1       | 87.1   | 2     | 0   | CS  |
+| 2010-12-12 | La Liga     | H Real Sociedad        | 5-0   | W   | 90   | 1   | 1-1       | 90.4   | 4     | 0   | CS  |
+| 2010-12-18 | La Liga     | A Espanyol             | 5-1   | W   | 90   | 0   | 3-1       | 75.7   | 2     | 0   |     |
+| 2011-01-16 | La Liga     | H Malaga               | 4-1   | W   | 26   | 1   | 1-0       | 100.0  | 0     | 0   |     |
+| 2011-01-29 | La Liga     | A Hercules             | 3-0   | W   | 90   | 0   | 5-1       | 86.2   | 3     | 0   | CS  |
+| 2011-02-05 | La Liga     | H Atlético Madrid      | 3-0   | W   | 90   | 0   | 2-3       | 84.8   | 2     | 0   | CS  |
+| 2011-02-12 | La Liga     | A Sporting Gijón       | 1-1   | D   | 90   | 0   | 2-1       | 91.5   | 2     | 0   |     |
+| 2011-02-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 1   | 2-0       | 85.4   | 2     | 0   |     |
+| 2011-03-02 | La Liga     | A Valencia             | 1-0   | W   | 62   | 2   | 3-0       | 70.7   | 1     | 0   | CS  |
+| 2011-03-05 | La Liga     | H Real Zaragoza        | 1-0   | W   | 90   | 0   | 1-2       | 83.1   | 4     | 0   | CS  |
+| 2011-03-13 | La Liga     | A Sevilla              | 1-1   | D   | 26   | 0   | 1-1       | 89.7   | 1     | 0   |     |
+| 2011-03-19 | La Liga     | H Getafe               | 2-1   | W   | 90   | 1   | 0-0       | 81.7   | 2     | 0   |     |
+| 2011-04-02 | La Liga     | A Villarreal           | 1-0   | W   | 27   | 2   | 0-2       | 81.6   | 2     | 0   | CS  |
+| 2011-04-09 | La Liga     | H Almeria              | 3-1   | W   | 90   | 2   | 3-1       | 84.2   | 2     | 0   |     |
+| 2011-04-16 | La Liga     | A Real Madrid          | 1-1   | D   | 90   | 0   | 4-1       | 81.8   | 4     | 0   |     |
+| 2011-04-23 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 1   | 0-3       | 77.3   | 3     | 0   | CS  |
+| 2011-05-08 | La Liga     | H Espanyol             | 2-0   | W   | 90   | 1   | 2-1       | 86.7   | 1     | 0   | CS  |
+| 2011-05-11 | La Liga     | A Levante              | 1-1   | D   | 90   | 0   | 1-0       | 90.3   | 0     | 0   |     |
+| 2011-05-28 | Europe      | H Manchester United    | 3-1   | W   | 87   | 1   | 0-0       | 80.5   | 2     | 0   |     |
+| 2011-09-10 | La Liga     | A Real Sociedad        | 2-2   | D   | 90   | 0   | 1-0       | 84.7   | 3     | 0   |     |
+| 2011-09-17 | La Liga     | H Osasuna              | 8-0   | W   | 90   | 0   | 1-0       | 83.7   | 0     | 0   | CS  |
+| 2011-09-21 | La Liga     | A Valencia             | 2-2   | D   | 62   | 1   | 2-2       | 80.5   | 2     | 0   |     |
+| 2011-09-24 | La Liga     | H Atlético Madrid      | 5-0   | W   | 90   | 0   | 5-2       | 88.5   | 3     | 0   | CS  |
+| 2011-10-02 | La Liga     | A Sporting Gijón       | 1-0   | W   | 56   | 1   | 3-2       | 93.1   | 3     | 0   | CS  |
+| 2011-10-15 | La Liga     | H Racing Santander     | 3-0   | W   | 90   | 1   | 2-1       | 86.4   | 2     | 0   | CS  |
+| 2011-10-22 | La Liga     | H Sevilla              | 0-0   | D   | 90   | 0   | 3-2       | 76.1   | 1     | 0   | CS  |
+| 2011-10-25 | La Liga     | A Granada              | 1-0   | W   | 90   | 0   | 1-1       | 84.7   | 2     | 0   | CS  |
+| 2011-10-29 | La Liga     | H Mallorca             | 5-0   | W   | 90   | 0   | 2-0       | 89.8   | 2     | 0   | CS  |
+| 2011-11-06 | La Liga     | A Athletic Club        | 2-2   | D   | 81   | 1   | 1-0       | 86.6   | 2     | 0   |     |
+| 2011-11-19 | La Liga     | H Real Zaragoza        | 4-0   | W   | 90   | 2   | 2-0       | 88.5   | 2     | 0   | CS  |
+| 2011-11-26 | La Liga     | A Getafe               | 0-1   | L   | 90   | 0   | 2-0       | 83.1   | 1     | 0   |     |
+| 2011-11-29 | La Liga     | H Rayo Vallecano       | 4-0   | W   | 90   | 1   | 1-0       | 75.0   | 1     | 0   | CS  |
+| 2011-12-03 | La Liga     | H Levante              | 5-0   | W   | 36   | 0   | 3-1       | 92.7   | 2     | 0   | CS  |
+| 2011-12-10 | La Liga     | A Real Madrid          | 3-1   | W   | 90   | 1   | 0-3       | 81.3   | 3     | 0   |     |
+| 2012-01-08 | La Liga     | A Espanyol             | 1-1   | D   | 90   | 0   | 2-1       | 79.0   | 3     | 0   |     |
+| 2012-01-22 | La Liga     | A Malaga               | 4-1   | W   | 90   | 0   | 2-1       | 84.5   | 1     | 0   |     |
+| 2012-01-28 | La Liga     | A Villarreal           | 0-0   | D   | 59   | 0   | 3-1       | 75.9   | 4     | 1   | CS  |
+| 2012-02-04 | La Liga     | H Real Sociedad        | 2-1   | W   | 90   | 3   | 0-0       | 82.8   | 1     | 0   |     |
+| 2012-02-11 | La Liga     | A Osasuna              | 2-3   | L   | 70   | 0   | 2-3       | 67.1   | 1     | 0   |     |
+| 2012-02-26 | La Liga     | A Atlético Madrid      | 2-1   | W   | 70   | 2   | 3-1       | 84.4   | 2     | 0   |     |
+| 2012-03-11 | La Liga     | A Racing Santander     | 2-0   | W   | 90   | 4   | 5-2       | 83.8   | 5     | 0   | CS  |
+| 2012-03-17 | La Liga     | A Sevilla              | 2-0   | W   | 50   | 0   | 1-0       | 72.8   | 4     | 0   | CS  |
+| 2012-03-20 | La Liga     | H Granada              | 5-3   | W   | 90   | 1   | 0-1       | 83.0   | 3     | 0   |     |
+| 2012-03-31 | La Liga     | H Athletic Club        | 2-0   | W   | 90   | 0   | 8-1       | 80.0   | 0     | 0   | CS  |
+| 2012-04-07 | La Liga     | A Real Zaragoza        | 4-1   | W   | 67   | 0   | 3-1       | 86.2   | 0     | 0   |     |
+| 2012-04-14 | La Liga     | A Levante              | 2-1   | W   | 75   | 0   | 1-1       | 81.0   | 0     | 0   |     |
+| 2012-04-21 | La Liga     | H Real Madrid          | 1-2   | L   | 74   | 2   | 2-2       | 74.5   | 1     | 0   |     |
+| 2012-04-29 | La Liga     | A Rayo Vallecano       | 7-0   | W   | 62   | 2   | 0-0       | 69.2   | 1     | 0   | CS  |
+| 2012-05-02 | La Liga     | H Malaga               | 4-1   | W   | 90   | 2   | 4-2       | 82.4   | 5     | 0   |     |
+| 2012-05-12 | La Liga     | A Real Betis           | 2-2   | D   | 59   | 0   | 0-0       | 76.0   | 4     | 0   |     |
+| 2012-08-19 | La Liga     | H Real Sociedad        | 5-1   | W   | 90   | 2   | 2-1       | 90.1   | 1     | 0   |     |
+| 2012-08-26 | La Liga     | A Osasuna              | 2-1   | W   | 90   | 0   | 4-3       | 77.0   | 2     | 0   |     |
+| 2012-09-02 | La Liga     | H Valencia             | 1-0   | W   | 45   | 0   | 1-1       | 95.0   | 1     | 0   | CS  |
+| 2012-09-22 | La Liga     | H Granada              | 2-0   | W   | 72   | 2   | 3-1       | 85.7   | 1     | 0   | CS  |
+| 2012-09-29 | La Liga     | A Sevilla              | 3-2   | W   | 78   | 0   | 3-0       | 89.4   | 0     | 0   |     |
+| 2012-10-07 | La Liga     | H Real Madrid          | 2-2   | D   | 27   | 0   | 1-0       | 93.3   | 1     | 0   |     |
+| 2012-11-11 | La Liga     | A Mallorca             | 4-2   | W   | 90   | 0   | 1-1       | 79.8   | 0     | 0   |     |
+| 2012-11-25 | La Liga     | A Levante              | 4-0   | W   | 13   | 0   | 0-0       | 94.1   | 0     | 0   | CS  |
+| 2012-12-22 | La Liga     | A Real Valladolid      | 3-1   | W   | 90   | 0   | 1-2       | 75.5   | 1     | 0   |     |
+| 2013-01-06 | La Liga     | H Espanyol             | 4-0   | W   | 90   | 2   | 2-0       | 86.9   | 1     | 0   | CS  |
+| 2013-01-13 | La Liga     | A Malaga               | 3-1   | W   | 90   | 0   | 2-0       | 76.3   | 2     | 0   |     |
+| 2013-01-19 | La Liga     | A Real Sociedad        | 2-3   | L   | 90   | 0   | 1-0       | 79.2   | 7     | 0   |     |
+| 2013-01-27 | La Liga     | H Osasuna              | 5-1   | W   | 90   | 1   | 3-2       | 84.8   | 2     | 0   |     |
+| 2013-02-03 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 1-1       | 83.7   | 3     | 0   |     |
+| 2013-02-23 | La Liga     | H Sevilla              | 2-1   | W   | 90   | 0   | 4-1       | 85.5   | 2     | 0   |     |
+| 2013-03-02 | La Liga     | A Real Madrid          | 1-2   | L   | 90   | 0   | 2-0       | 76.8   | 5     | 0   |     |
+| 2013-03-09 | La Liga     | H La Coruna            | 2-0   | W   | 90   | 0   | 6-1       | 86.8   | 5     | 0   | CS  |
+| 2013-03-30 | La Liga     | A Celta Vigo           | 2-2   | D   | 90   | 0   | 3-1       | 76.8   | 3     | 0   |     |
+| 2013-04-27 | La Liga     | A Athletic Club        | 2-2   | D   | 90   | 1   | 2-5       | 76.6   | 1     | 0   |     |
+| 2013-05-05 | La Liga     | H Real Betis           | 4-2   | W   | 90   | 1   | 1-1       | 79.8   | 4     | 0   |     |
+| 2013-05-12 | La Liga     | A Atlético Madrid      | 2-1   | W   | 41   | 1   | 0-2       | 87.2   | 1     | 0   |     |
+| 2013-08-18 | La Liga     | H Levante              | 7-0   | W   | 90   | 0   | 1-1       | 91.2   | 1     | 0   | CS  |
+| 2013-09-01 | La Liga     | A Valencia             | 3-2   | W   | 90   | 1   | 5-0       | 83.8   | 3     | 0   |     |
+| 2013-09-14 | La Liga     | H Sevilla              | 3-2   | W   | 90   | 0   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-09-24 | La Liga     | H Real Sociedad        | 4-1   | W   | 90   | 3   | 4-2       | 88.8   | 2     | 0   |     |
+| 2013-09-28 | La Liga     | A Almeria              | 2-0   | W   | 90   | 0   | 4-1       | 81.7   | 3     | 0   | CS  |
+| 2013-10-26 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-10-29 | La Liga     | A Celta Vigo           | 3-0   | W   | 90   | 3   | 2-2       | 85.4   | 4     | 0   | CS  |
+| 2013-11-01 | La Liga     | H Espanyol             | 1-0   | W   | 90   | 0   | 2-2       | 83.0   | 2     | 0   | CS  |
+| 2013-11-10 | La Liga     | A Real Betis           | 4-1   | W   | 55   | 1   | 2-3       | 70.8   | 1     | 0   |     |
+| 2014-01-11 | La Liga     | A Atlético Madrid      | 0-0   | D   | 90   | 0   | 4-0       | 89.8   | 1     | 0   | CS  |
+| 2014-01-26 | La Liga     | H Malaga               | 3-0   | W   | 90   | 3   | 1-1       | 80.8   | 2     | 0   | CS  |
+| 2014-02-01 | La Liga     | H Valencia             | 2-3   | L   | 79   | 1   | 2-0       | 89.8   | 4     | 0   |     |
+| 2014-02-15 | La Liga     | H Rayo Vallecano       | 6-0   | W   | 90   | 0   | 2-3       | 87.8   | 1     | 0   | CS  |
+| 2014-03-02 | La Liga     | H Almeria              | 4-1   | W   | 90   | 0   | 3-2       | 81.8   | 3     | 0   |     |
+| 2014-03-08 | La Liga     | A Real Valladolid      | 0-1   | L   | 90   | 2   | 1-1       | 81.8   | 1     | 0   |     |
+| 2014-03-16 | La Liga     | H Osasuna              | 7-0   | W   | 90   | 0   | 1-1       | 86.9   | 1     | 0   | CS  |
+| 2014-03-23 | La Liga     | A Real Madrid          | 4-3   | W   | 90   | 0   | 0-0       | 79.5   | 2     | 0   |     |
+| 2014-03-29 | La Liga     | A Espanyol             | 1-0   | W   | 90   | 2   | 1-0       | 84.4   | 2     | 0   | CS  |
+| 2014-04-05 | La Liga     | H Real Betis           | 3-1   | W   | 90   | 1   | 4-2       | 74.6   | 4     | 0   |     |
+| 2014-04-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 0   | 1-0       | 79.4   | 2     | 0   |     |
+| 2014-04-27 | La Liga     | A Villarreal           | 3-2   | W   | 90   | 2   | 1-0       | 85.7   | 0     | 1   |     |
+| 2014-05-03 | La Liga     | H Getafe               | 2-2   | D   | 90   | 4   | 2-1       | 82.1   | 2     | 0   |     |
+| 2014-05-11 | La Liga     | A Elche                | 0-0   | D   | 90   | 0   | 3-0       | 84.1   | 3     | 0   | CS  |
+| 2014-05-17 | La Liga     | H Atlético Madrid      | 1-1   | D   | 90   | 2   | 1-2       | 71.4   | 1     | 0   |     |
+| 2014-08-24 | La Liga     | H Elche                | 3-0   | W   | 90   | 2   | 2-2       | 89.5   | 2     | 0   | CS  |
+| 2014-08-31 | La Liga     | A Villarreal           | 1-0   | W   | 90   | 0   | 1-0       | 79.7   | 1     | 1   | CS  |
+| 2014-09-21 | La Liga     | A Levante              | 5-0   | W   | 90   | 1   | 1-0       | 82.2   | 2     | 0   | CS  |
+| 2014-09-27 | La Liga     | H Granada              | 6-0   | W   | 90   | 0   | 1-1       | 79.2   | 3     | 0   | CS  |
+| 2014-10-04 | La Liga     | A Rayo Vallecano       | 2-0   | W   | 90   | 1   | 2-3       | 73.8   | 0     | 0   | CS  |
+| 2014-10-18 | La Liga     | H Eibar                | 3-0   | W   | 90   | 1   | 0-1       | 83.9   | 1     | 0   | CS  |
+| 2014-10-25 | La Liga     | A Real Madrid          | 1-3   | L   | 90   | 0   | 4-3       | 84.7   | 0     | 0   |     |
+| 2014-11-01 | La Liga     | H Celta Vigo           | 0-1   | L   | 90   | 1   | 5-3       | 84.7   | 2     | 0   |     |
+| 2014-11-22 | La Liga     | H Sevilla              | 5-1   | W   | 90   | 2   | 3-0       | 87.9   | 2     | 0   |     |
+| 2014-11-30 | La Liga     | A Valencia             | 1-0   | W   | 90   | 1   | 3-0       | 86.1   | 3     | 0   | CS  |
+| 2014-12-07 | La Liga     | H Espanyol             | 5-1   | W   | 90   | 1   | 2-1       | 84.1   | 1     | 0   |     |
+| 2014-12-13 | La Liga     | A Getafe               | 0-0   | D   | 79   | 1   | 2-2       | 89.7   | 3     | 0   | CS  |
+| 2015-01-04 | La Liga     | A Real Sociedad        | 0-1   | L   | 69   | 0   | 0-0       | 68.2   | 2     | 0   |     |
+| 2015-01-11 | La Liga     | H Atlético Madrid      | 3-1   | W   | 90   | 0   | 4-1       | 86.9   | 3     | 0   |     |
+| 2015-01-18 | La Liga     | A La Coruna            | 4-0   | W   | 90   | 0   | 6-1       | 90.3   | 3     | 0   | CS  |
+| 2015-02-01 | La Liga     | H Villarreal           | 3-2   | W   | 90   | 1   | 2-0       | 83.2   | 3     | 0   |     |
+| 2015-02-08 | La Liga     | A Athletic Club        | 5-2   | W   | 68   | 0   | 0-0       | 87.1   | 1     | 0   |     |
+| 2015-02-21 | La Liga     | H Malaga               | 0-1   | L   | 72   | 0   | 3-1       | 86.3   | 1     | 0   |     |
+| 2015-02-28 | La Liga     | A Granada              | 3-1   | W   | 2    | 2   | 2-1       | 76.3   | 2     | 0   |     |
+| 2015-03-08 | La Liga     | H Rayo Vallecano       | 6-1   | W   | 81   | 2   | 3-2       | 77.8   | 2     | 0   |     |
+| 2015-03-22 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 4-1       | 87.8   | 2     | 0   |     |
+| 2015-04-05 | La Liga     | A Celta Vigo           | 1-0   | W   | 90   | 1   | 4-2       | 80.0   | 4     | 0   | CS  |
+| 2015-04-08 | La Liga     | H Almeria              | 4-0   | W   | 63   | 0   | 3-1       | 80.3   | 0     | 0   | CS  |
+| 2015-04-11 | La Liga     | A Sevilla              | 2-2   | D   | 90   | 2   | 3-2       | 88.0   | 0     | 0   |     |
+| 2015-04-18 | La Liga     | H Valencia             | 2-0   | W   | 90   | 1   | 7-1       | 89.7   | 7     | 0   | CS  |
+| 2015-04-25 | La Liga     | A Espanyol             | 2-0   | W   | 90   | 0   | 5-1       | 90.6   | 0     | 1   | CS  |
+| 2015-04-28 | La Liga     | H Getafe               | 6-0   | W   | 67   | 0   | 1-2       | 96.3   | 3     | 0   | CS  |
+| 2015-05-02 | La Liga     | A Cordoba              | 8-0   | W   | 90   | 1   | 2-2       | 90.2   | 1     | 0   | CS  |
+| 2015-05-09 | La Liga     | H Real Sociedad        | 2-0   | W   | 90   | 1   | 4-0       | 81.1   | 1     | 0   | CS  |
+| 2015-05-17 | La Liga     | A Atlético Madrid      | 1-0   | W   | 90   | 0   | 0-0       | 85.3   | 0     | 0   | CS  |
+| 2015-06-06 | Europe      | A Juventus             | 3-1   | W   | 90   | 0   | 2-2       | 84.6   | 2     | 0   |     |
+| 2015-08-23 | La Liga     | A Athletic Club        | 1-0   | W   | 18   | 0   | 1-0       | 100.0  | 0     | 0   | CS  |
+| 2015-09-20 | La Liga     | H Levante              | 4-1   | W   | 90   | 1   | 4-0       | 86.8   | 1     | 0   |     |
+| 2015-09-23 | La Liga     | A Celta Vigo           | 1-4   | L   | 90   | 1   | 2-1       | 81.3   | 0     | 0   |     |
+| 2015-10-03 | La Liga     | A Sevilla              | 1-2   | L   | 62   | 0   | 0-0       | 69.0   | 0     | 0   |     |
+| 2015-10-17 | La Liga     | H Rayo Vallecano       | 5-2   | W   | 77   | 4   | 1-1       | 81.8   | 0     | 0   |     |
+| 2015-10-25 | La Liga     | H Eibar                | 3-1   | W   | 90   | 3   | 0-2       | 83.3   | 1     | 0   |     |
+| 2015-10-31 | La Liga     | A Getafe               | 2-0   | W   | 90   | 3   | 2-0       | 79.2   | 0     | 0   | CS  |
+| 2015-11-08 | La Liga     | H Villarreal           | 3-0   | W   | 90   | 3   | 0-0       | 85.5   | 3     | 0   | CS  |
+| 2015-11-21 | La Liga     | A Real Madrid          | 4-0   | W   | 31   | 0   | 2-0       | 87.8   | 2     | 0   | CS  |
+| 2015-11-28 | La Liga     | H Real Sociedad        | 4-0   | W   | 61   | 1   | 4-0       | 77.1   | 2     | 0   | CS  |
+| 2015-12-05 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 3-2       | 88.2   | 2     | 0   |     |
+| 2015-12-12 | La Liga     | H La Coruna            | 2-2   | D   | 90   | 0   | 0-0       | 89.4   | 0     | 0   |     |
+| 2015-12-30 | La Liga     | H Real Betis           | 4-0   | W   | 90   | 0   | 3-3       | 81.5   | 2     | 0   | CS  |
+| 2016-01-02 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 0   | 3-0       | 87.0   | 0     | 0   | CS  |
+| 2016-01-30 | La Liga     | H Atlético Madrid      | 2-1   | W   | 81   | 0   | 3-1       | 90.5   | 2     | 0   |     |
+| 2016-02-07 | La Liga     | A Levante              | 2-0   | W   | 72   | 1   | 0-3       | 76.5   | 2     | 0   | CS  |
+| 2016-02-14 | La Liga     | H Celta Vigo           | 6-1   | W   | 60   | 4   | 1-1       | 77.6   | 4     | 0   |     |
+| 2016-02-20 | La Liga     | A Las Palmas           | 2-1   | W   | 90   | 1   | 1-0       | 90.0   | 5     | 0   |     |
+| 2016-03-06 | La Liga     | A Eibar                | 4-0   | W   | 90   | 2   | 1-1       | 84.4   | 0     | 0   | CS  |
+| 2016-03-20 | La Liga     | A Villarreal           | 2-2   | D   | 56   | 1   | 0-0       | 77.8   | 0     | 0   |     |
+| 2016-04-02 | La Liga     | H Real Madrid          | 1-2   | L   | 90   | 0   | 1-1       | 92.1   | 2     | 0   |     |
+| 2016-04-09 | La Liga     | A Real Sociedad        | 0-1   | L   | 90   | 0   | 0-2       | 87.5   | 2     | 0   |     |
+| 2016-04-20 | La Liga     | A La Coruna            | 8-0   | W   | 90   | 2   | 1-1       | 94.4   | 1     | 0   | CS  |
+| 2016-04-30 | La Liga     | A Real Betis           | 2-0   | W   | 73   | 0   | 0-0       | 86.4   | 3     | 0   | CS  |
+| 2016-05-08 | La Liga     | H Espanyol             | 5-0   | W   | 90   | 1   | 1-1       | 80.2   | 2     | 0   | CS  |
+| 2016-05-14 | La Liga     | A Granada              | 3-0   | W   | 90   | 1   | 1-2       | 78.7   | 4     | 0   | CS  |
+| 2017-06-03 | Europe      | H Real Madrid          | 1-4   | L   | 67   | 3   | 1-1       | 77.8   | 7     | 0   |     |
+| 2022-12-02 | Other       | A Cameroon             | 0-1   | L   | 90   | 0   | 4-1       | 88.8   | 5     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2006   | La Liga     | 2    | 2   | 1.5     | 2.5           | 41.7       | 74.3       | 58.5       | 4.50      | 0   | 4   |
+| 2007   | La Liga     | 2    | 2   | 1.1     | 3.7           | 87.5       | 68.2       | 56.3       | 2.63      | 0   | 3   |
+| 2008   | La Liga     | 29   | 27  | 1.4     | 2.2           | 56.3       | 79.3       | 78.9       | 2.51      | 12  | 28  |
+| 2009   | La Liga     | 25   | 24  | 1.3     | 2.9           | 72.6       | 81.6       | 90.2       | 2.24      | 15  | 14  |
+| 2010   | La Liga     | 29   | 26  | 0.8     | 2.0           | 65.4       | 83.8       | 99.1       | 2.06      | 14  | 15  |
+| 2011   | La Liga     | 31   | 27  | 0.9     | 2.4           | 67.7       | 82.7       | 95.7       | 2.36      | 15  | 25  |
+| 2012   | La Liga     | 21   | 18  | 0.6     | 2.4           | 65.2       | 83.0       | 95.0       | 2.38      | 5   | 25  |
+| 2013   | La Liga     | 24   | 23  | 1.1     | 2.1           | 65.3       | 83.3       | 89.2       | 2.34      | 10  | 22  |
+| 2014   | La Liga     | 31   | 29  | 0.8     | 2.8           | 69.2       | 85.1       | 84.6       | 2.00      | 17  | 19  |
+| 2015   | La Liga     | 26   | 23  | 1.3     | 1.6           | 61.4       | 85.1       | 81.5       | 1.77      | 13  | 21  |
+| 2016   | Europe      | 1    | 1   | 4.0     | 1.3           | 50.0       | 77.8       | 72.5       | 9.40      | 0   | 4   |
+| 2022   | Other       | 1    | 1   | 0.0     | 4.0           | 80.0       | 88.8       | 80.0       | 5.00      | 0   | 1   |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Europe      | 3    | 3   | 1.5     | 1.1           | 50.0       | 81.5       | 0   | 6   |
+| La Liga     | 218  | 198 | 1.0     | 2.3           | 65.6       | 82.9       | 101 | 174 |
+| Other       | 1    | 1   | 0.0     | 4.0           | 80.0       | 88.8       | 0   | 1   |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 216  | 196 | 1.0     | 2.3           | 83.0       | 101 |
+
+| player            | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ----------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Andrea Barzagli   | 33   | 30  | 1.0     | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18  | 22  |
+| Ashley Cole       | 33   | 32  | 1.1     | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12  | 24  |
+| Carles Puyol      | 177  | 155 | 1.1     | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79  | 145 |
+| Daniel Alves      | 222  | 202 | 1.0     | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101 | 181 |
+| Fabio Cannavaro   | 3    | 3   | 1.7     | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1   | 8   |
+| Gary Neville      | 3    | 3   | 0.0     | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1   | 3   |
+| Gerard Piqué      | 333  | 310 | 1.1     | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140 | 284 |
+| Giorgio Chiellini | 31   | 26  | 1.5     | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15  | 25  |
+| Javier Mascherano | 181  | 159 | 1.4     | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77  | 153 |
+| Javier Zanetti    | 1    | 1   | 0.0     | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1   | 0   |
+| Jordi Alba        | 247  | 233 | 1.5     | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107 | 220 |
+| Kolo Touré        | 48   | 44  | 1.2     | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18  | 39  |
+| Leonardo Bonucci  | 46   | 41  | 1.4     | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23  | 35  |
+| Mats Hummels      | 11   | 10  | 1.9     | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2   | 14  |
+| Philipp Lahm      | 5    | 5   | 1.2     | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2   | 4   |
+
 ### Defensive output vs the defender average
 
 ```rust
@@ -731,7 +2327,7 @@ let players = LazyCsvReader::new("data/player.csv")
 let b_ids = col_str(&players, "id");
 let b_pos = col_str(&players, "position");
 let back_ids: Vec<String> = (0..players.height())
-    .filter(|i| b_pos[i].contains("BACK"))
+    .filter(|i| b_pos[*i].contains("BACK"))
     .map(|i| b_ids[i].clone())
     .collect();
 println!("defender-position players in master table: {}", back_ids.len());
@@ -822,6 +2418,348 @@ let bheaders = [
 mars_table(&bheaders, &brows);
 ```
 
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-10-15 | La Liga     | A Barcelona            | 1-3   | L   | 90   | 1   | 3-3       | 73.1   | 4     | 0   |     |
+| 2007-03-03 | La Liga     | H Barcelona            | 2-1   | W   | 90   | 2   | 2-4       | 76.0   | 5     | 1   |     |
+| 2007-09-22 | La Liga     | A Barcelona            | 1-2   | L   | 81   | 1   | 3-0       | 68.4   | 3     | 0   |     |
+| 2008-02-09 | La Liga     | H Barcelona            | 1-1   | D   | 90   | 1   | 4-1       | 68.1   | 2     | 0   |     |
+| 2008-08-31 | La Liga     | A CD Numancia de Soria | 0-1   | L   | 90   | 2   | 2-2       | 76.4   | 2     | 0   |     |
+| 2008-09-13 | La Liga     | H Racing Santander     | 1-1   | D   | 85   | 2   | 1-2       | 78.4   | 2     | 0   |     |
+| 2008-09-21 | La Liga     | A Sporting Gijón       | 6-1   | W   | 90   | 1   | 1-0       | 92.3   | 2     | 0   |     |
+| 2008-09-24 | La Liga     | H Real Betis           | 3-2   | W   | 90   | 2   | 1-1       | 80.0   | 0     | 0   |     |
+| 2008-09-27 | La Liga     | A Espanyol             | 2-1   | W   | 90   | 0   | 2-1       | 74.2   | 3     | 0   |     |
+| 2008-10-25 | La Liga     | H Almeria              | 5-0   | W   | 72   | 2   | 1-3       | 81.8   | 8     | 0   | CS  |
+| 2008-11-01 | La Liga     | A Malaga               | 4-1   | W   | 90   | 2   | 5-0       | 46.0   | 2     | 0   |     |
+| 2008-11-08 | La Liga     | H Real Valladolid      | 6-0   | W   | 90   | 1   | 4-5       | 85.0   | 2     | 0   | CS  |
+| 2008-11-16 | La Liga     | A Recreativo Huelva    | 2-0   | W   | 90   | 1   | 1-2       | 80.6   | 4     | 0   | CS  |
+| 2008-11-29 | La Liga     | A Sevilla              | 3-0   | W   | 90   | 1   | 4-2       | 75.5   | 2     | 0   | CS  |
+| 2008-12-06 | La Liga     | H Valencia             | 4-0   | W   | 90   | 0   | 4-1       | 84.3   | 0     | 0   | CS  |
+| 2008-12-13 | La Liga     | H Real Madrid          | 2-0   | W   | 90   | 3   | 4-1       | 78.7   | 2     | 0   | CS  |
+| 2008-12-21 | La Liga     | A Villarreal           | 2-1   | W   | 90   | 2   | 3-3       | 71.2   | 2     | 0   |     |
+| 2009-01-11 | La Liga     | A Osasuna              | 3-2   | W   | 90   | 2   | 2-2       | 82.2   | 2     | 0   |     |
+| 2009-01-17 | La Liga     | H La Coruna            | 5-0   | W   | 90   | 2   | 1-1       | 86.3   | 0     | 0   | CS  |
+| 2009-01-24 | La Liga     | H CD Numancia de Soria | 4-1   | W   | 90   | 1   | 2-1       | 77.9   | 2     | 0   |     |
+| 2009-02-01 | La Liga     | A Racing Santander     | 2-1   | W   | 90   | 1   | 1-1       | 79.3   | 2     | 0   |     |
+| 2009-02-08 | La Liga     | H Sporting Gijón       | 3-1   | W   | 87   | 1   | 0-2       | 84.3   | 1     | 0   |     |
+| 2009-02-14 | La Liga     | A Real Betis           | 2-2   | D   | 90   | 0   | 1-0       | 73.8   | 3     | 0   |     |
+| 2009-02-21 | La Liga     | H Espanyol             | 1-2   | L   | 90   | 1   | 2-3       | 71.4   | 3     | 0   |     |
+| 2009-03-01 | La Liga     | A Atlético Madrid      | 3-4   | L   | 24   | 2   | 2-3       | 62.7   | 4     | 0   |     |
+| 2009-03-15 | La Liga     | A Almeria              | 2-0   | W   | 64   | 0   | 4-1       | 76.6   | 2     | 0   | CS  |
+| 2009-03-22 | La Liga     | H Malaga               | 6-0   | W   | 90   | 1   | 3-1       | 96.1   | 5     | 0   | CS  |
+| 2009-04-04 | La Liga     | A Real Valladolid      | 1-0   | W   | 59   | 0   | 0-1       | 82.1   | 1     | 0   | CS  |
+| 2009-04-11 | La Liga     | H Recreativo Huelva    | 2-0   | W   | 90   | 1   | 0-0       | 82.5   | 5     | 0   | CS  |
+| 2009-04-18 | La Liga     | A Getafe               | 1-0   | W   | 33   | 0   | 2-1       | 87.2   | 2     | 1   | CS  |
+| 2009-04-25 | La Liga     | A Valencia             | 2-2   | D   | 90   | 1   | 0-0       | 77.7   | 0     | 0   |     |
+| 2009-05-02 | La Liga     | A Real Madrid          | 6-2   | W   | 90   | 2   | 4-0       | 77.4   | 0     | 0   |     |
+| 2009-05-10 | La Liga     | H Villarreal           | 3-3   | D   | 90   | 3   | 1-5       | 78.1   | 4     | 0   |     |
+| 2009-09-19 | La Liga     | H Atlético Madrid      | 5-2   | W   | 90   | 3   | 2-2       | 87.5   | 1     | 0   |     |
+| 2009-09-22 | La Liga     | A Racing Santander     | 4-1   | W   | 90   | 0   | 1-0       | 83.6   | 2     | 0   |     |
+| 2009-09-26 | La Liga     | A Malaga               | 2-0   | W   | 90   | 0   | 3-0       | 83.1   | 1     | 0   | CS  |
+| 2009-10-03 | La Liga     | H Almeria              | 1-0   | W   | 90   | 2   | 2-1       | 82.1   | 6     | 0   | CS  |
+| 2009-10-17 | La Liga     | A Valencia             | 0-0   | D   | 90   | 1   | 2-1       | 76.3   | 6     | 0   | CS  |
+| 2009-11-21 | La Liga     | A Athletic Club        | 1-1   | D   | 61   | 3   | 2-1       | 76.9   | 1     | 0   |     |
+| 2009-11-29 | La Liga     | H Real Madrid          | 1-0   | W   | 90   | 4   | 3-3       | 72.9   | 1     | 0   | CS  |
+| 2009-12-02 | La Liga     | A Xerez                | 2-0   | W   | 90   | 2   | 2-2       | 81.0   | 2     | 0   | CS  |
+| 2009-12-05 | La Liga     | A La Coruna            | 3-1   | W   | 90   | 0   | 3-0       | 78.3   | 2     | 0   |     |
+| 2010-01-10 | La Liga     | A Tenerife             | 5-0   | W   | 90   | 1   | 3-0       | 77.6   | 1     | 0   | CS  |
+| 2010-01-16 | La Liga     | H Sevilla              | 4-0   | W   | 90   | 0   | 4-0       | 75.8   | 2     | 0   | CS  |
+| 2010-01-23 | La Liga     | A Real Valladolid      | 3-0   | W   | 90   | 1   | 3-1       | 80.0   | 1     | 0   | CS  |
+| 2010-02-27 | La Liga     | H Malaga               | 2-1   | W   | 90   | 3   | 3-1       | 80.0   | 1     | 0   |     |
+| 2010-03-06 | La Liga     | A Almeria              | 2-2   | D   | 90   | 2   | 4-0       | 86.6   | 0     | 0   |     |
+| 2010-03-14 | La Liga     | H Valencia             | 3-0   | W   | 90   | 1   | 4-2       | 89.0   | 4     | 0   | CS  |
+| 2010-03-21 | La Liga     | A Real Zaragoza        | 4-2   | W   | 18   | 0   | 3-3       | 75.3   | 2     | 0   |     |
+| 2010-03-24 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 2   | 3-1       | 76.2   | 1     | 1   | CS  |
+| 2010-03-27 | La Liga     | A Mallorca             | 1-0   | W   | 90   | 1   | 0-1       | 84.0   | 4     | 1   | CS  |
+| 2010-04-10 | La Liga     | A Real Madrid          | 2-0   | W   | 84   | 0   | 6-2       | 73.0   | 3     | 0   | CS  |
+| 2010-04-14 | La Liga     | H La Coruna            | 3-0   | W   | 90   | 0   | 4-2       | 85.7   | 2     | 0   | CS  |
+| 2010-04-17 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 1   | 1-0       | 79.4   | 3     | 0   | CS  |
+| 2010-05-01 | La Liga     | A Villarreal           | 4-1   | W   | 90   | 2   | 3-0       | 84.5   | 2     | 0   |     |
+| 2010-05-04 | La Liga     | H Tenerife             | 4-1   | W   | 90   | 0   | 4-1       | 85.7   | 0     | 0   |     |
+| 2010-05-08 | La Liga     | A Sevilla              | 3-2   | W   | 90   | 1   | 1-1       | 84.4   | 3     | 0   |     |
+| 2010-05-16 | La Liga     | H Real Valladolid      | 4-0   | W   | 79   | 0   | 3-1       | 88.9   | 2     | 0   | CS  |
+| 2010-08-29 | La Liga     | A Racing Santander     | 3-0   | W   | 90   | 2   | 1-2       | 82.6   | 1     | 0   | CS  |
+| 2010-09-19 | La Liga     | A Atlético Madrid      | 2-1   | W   | 90   | 0   | 1-0       | 72.2   | 2     | 0   |     |
+| 2010-10-03 | La Liga     | H Mallorca             | 1-1   | D   | 89   | 1   | 2-0       | 79.6   | 0     | 0   |     |
+| 2010-10-16 | La Liga     | H Valencia             | 2-1   | W   | 90   | 0   | 3-1       | 76.3   | 1     | 0   |     |
+| 2010-10-23 | La Liga     | A Real Zaragoza        | 2-0   | W   | 64   | 0   | 1-0       | 84.7   | 0     | 0   | CS  |
+| 2010-10-30 | La Liga     | H Sevilla              | 5-0   | W   | 90   | 1   | 2-1       | 84.5   | 2     | 0   | CS  |
+| 2010-11-07 | La Liga     | A Getafe               | 3-1   | W   | 90   | 1   | 1-2       | 84.6   | 1     | 0   |     |
+| 2010-11-13 | La Liga     | H Villarreal           | 3-1   | W   | 90   | 1   | 1-1       | 83.2   | 3     | 0   |     |
+| 2010-11-20 | La Liga     | A Almeria              | 8-0   | W   | 90   | 1   | 5-1       | 95.1   | 2     | 0   | CS  |
+| 2010-11-29 | La Liga     | H Real Madrid          | 5-0   | W   | 90   | 1   | 3-1       | 79.5   | 3     | 0   | CS  |
+| 2010-12-04 | La Liga     | A Osasuna              | 3-0   | W   | 90   | 1   | 2-1       | 87.1   | 2     | 0   | CS  |
+| 2010-12-12 | La Liga     | H Real Sociedad        | 5-0   | W   | 90   | 1   | 1-1       | 90.4   | 4     | 0   | CS  |
+| 2010-12-18 | La Liga     | A Espanyol             | 5-1   | W   | 90   | 0   | 3-1       | 75.7   | 2     | 0   |     |
+| 2011-01-16 | La Liga     | H Malaga               | 4-1   | W   | 26   | 1   | 1-0       | 100.0  | 0     | 0   |     |
+| 2011-01-29 | La Liga     | A Hercules             | 3-0   | W   | 90   | 0   | 5-1       | 86.2   | 3     | 0   | CS  |
+| 2011-02-05 | La Liga     | H Atlético Madrid      | 3-0   | W   | 90   | 0   | 2-3       | 84.8   | 2     | 0   | CS  |
+| 2011-02-12 | La Liga     | A Sporting Gijón       | 1-1   | D   | 90   | 0   | 2-1       | 91.5   | 2     | 0   |     |
+| 2011-02-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 1   | 2-0       | 85.4   | 2     | 0   |     |
+| 2011-03-02 | La Liga     | A Valencia             | 1-0   | W   | 62   | 2   | 3-0       | 70.7   | 1     | 0   | CS  |
+| 2011-03-05 | La Liga     | H Real Zaragoza        | 1-0   | W   | 90   | 0   | 1-2       | 83.1   | 4     | 0   | CS  |
+| 2011-03-13 | La Liga     | A Sevilla              | 1-1   | D   | 26   | 0   | 1-1       | 89.7   | 1     | 0   |     |
+| 2011-03-19 | La Liga     | H Getafe               | 2-1   | W   | 90   | 1   | 0-0       | 81.7   | 2     | 0   |     |
+| 2011-04-02 | La Liga     | A Villarreal           | 1-0   | W   | 27   | 2   | 0-2       | 81.6   | 2     | 0   | CS  |
+| 2011-04-09 | La Liga     | H Almeria              | 3-1   | W   | 90   | 2   | 3-1       | 84.2   | 2     | 0   |     |
+| 2011-04-16 | La Liga     | A Real Madrid          | 1-1   | D   | 90   | 0   | 4-1       | 81.8   | 4     | 0   |     |
+| 2011-04-23 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 1   | 0-3       | 77.3   | 3     | 0   | CS  |
+| 2011-05-08 | La Liga     | H Espanyol             | 2-0   | W   | 90   | 1   | 2-1       | 86.7   | 1     | 0   | CS  |
+| 2011-05-11 | La Liga     | A Levante              | 1-1   | D   | 90   | 0   | 1-0       | 90.3   | 0     | 0   |     |
+| 2011-05-28 | Europe      | H Manchester United    | 3-1   | W   | 87   | 1   | 0-0       | 80.5   | 2     | 0   |     |
+| 2011-09-10 | La Liga     | A Real Sociedad        | 2-2   | D   | 90   | 0   | 1-0       | 84.7   | 3     | 0   |     |
+| 2011-09-17 | La Liga     | H Osasuna              | 8-0   | W   | 90   | 0   | 1-0       | 83.7   | 0     | 0   | CS  |
+| 2011-09-21 | La Liga     | A Valencia             | 2-2   | D   | 62   | 1   | 2-2       | 80.5   | 2     | 0   |     |
+| 2011-09-24 | La Liga     | H Atlético Madrid      | 5-0   | W   | 90   | 0   | 5-2       | 88.5   | 3     | 0   | CS  |
+| 2011-10-02 | La Liga     | A Sporting Gijón       | 1-0   | W   | 56   | 1   | 3-2       | 93.1   | 3     | 0   | CS  |
+| 2011-10-15 | La Liga     | H Racing Santander     | 3-0   | W   | 90   | 1   | 2-1       | 86.4   | 2     | 0   | CS  |
+| 2011-10-22 | La Liga     | H Sevilla              | 0-0   | D   | 90   | 0   | 3-2       | 76.1   | 1     | 0   | CS  |
+| 2011-10-25 | La Liga     | A Granada              | 1-0   | W   | 90   | 0   | 1-1       | 84.7   | 2     | 0   | CS  |
+| 2011-10-29 | La Liga     | H Mallorca             | 5-0   | W   | 90   | 0   | 2-0       | 89.8   | 2     | 0   | CS  |
+| 2011-11-06 | La Liga     | A Athletic Club        | 2-2   | D   | 81   | 1   | 1-0       | 86.6   | 2     | 0   |     |
+| 2011-11-19 | La Liga     | H Real Zaragoza        | 4-0   | W   | 90   | 2   | 2-0       | 88.5   | 2     | 0   | CS  |
+| 2011-11-26 | La Liga     | A Getafe               | 0-1   | L   | 90   | 0   | 2-0       | 83.1   | 1     | 0   |     |
+| 2011-11-29 | La Liga     | H Rayo Vallecano       | 4-0   | W   | 90   | 1   | 1-0       | 75.0   | 1     | 0   | CS  |
+| 2011-12-03 | La Liga     | H Levante              | 5-0   | W   | 36   | 0   | 3-1       | 92.7   | 2     | 0   | CS  |
+| 2011-12-10 | La Liga     | A Real Madrid          | 3-1   | W   | 90   | 1   | 0-3       | 81.3   | 3     | 0   |     |
+| 2012-01-08 | La Liga     | A Espanyol             | 1-1   | D   | 90   | 0   | 2-1       | 79.0   | 3     | 0   |     |
+| 2012-01-22 | La Liga     | A Malaga               | 4-1   | W   | 90   | 0   | 2-1       | 84.5   | 1     | 0   |     |
+| 2012-01-28 | La Liga     | A Villarreal           | 0-0   | D   | 59   | 0   | 3-1       | 75.9   | 4     | 1   | CS  |
+| 2012-02-04 | La Liga     | H Real Sociedad        | 2-1   | W   | 90   | 3   | 0-0       | 82.8   | 1     | 0   |     |
+| 2012-02-11 | La Liga     | A Osasuna              | 2-3   | L   | 70   | 0   | 2-3       | 67.1   | 1     | 0   |     |
+| 2012-02-26 | La Liga     | A Atlético Madrid      | 2-1   | W   | 70   | 2   | 3-1       | 84.4   | 2     | 0   |     |
+| 2012-03-11 | La Liga     | A Racing Santander     | 2-0   | W   | 90   | 4   | 5-2       | 83.8   | 5     | 0   | CS  |
+| 2012-03-17 | La Liga     | A Sevilla              | 2-0   | W   | 50   | 0   | 1-0       | 72.8   | 4     | 0   | CS  |
+| 2012-03-20 | La Liga     | H Granada              | 5-3   | W   | 90   | 1   | 0-1       | 83.0   | 3     | 0   |     |
+| 2012-03-31 | La Liga     | H Athletic Club        | 2-0   | W   | 90   | 0   | 8-1       | 80.0   | 0     | 0   | CS  |
+| 2012-04-07 | La Liga     | A Real Zaragoza        | 4-1   | W   | 67   | 0   | 3-1       | 86.2   | 0     | 0   |     |
+| 2012-04-14 | La Liga     | A Levante              | 2-1   | W   | 75   | 0   | 1-1       | 81.0   | 0     | 0   |     |
+| 2012-04-21 | La Liga     | H Real Madrid          | 1-2   | L   | 74   | 2   | 2-2       | 74.5   | 1     | 0   |     |
+| 2012-04-29 | La Liga     | A Rayo Vallecano       | 7-0   | W   | 62   | 2   | 0-0       | 69.2   | 1     | 0   | CS  |
+| 2012-05-02 | La Liga     | H Malaga               | 4-1   | W   | 90   | 2   | 4-2       | 82.4   | 5     | 0   |     |
+| 2012-05-12 | La Liga     | A Real Betis           | 2-2   | D   | 59   | 0   | 0-0       | 76.0   | 4     | 0   |     |
+| 2012-08-19 | La Liga     | H Real Sociedad        | 5-1   | W   | 90   | 2   | 2-1       | 90.1   | 1     | 0   |     |
+| 2012-08-26 | La Liga     | A Osasuna              | 2-1   | W   | 90   | 0   | 4-3       | 77.0   | 2     | 0   |     |
+| 2012-09-02 | La Liga     | H Valencia             | 1-0   | W   | 45   | 0   | 1-1       | 95.0   | 1     | 0   | CS  |
+| 2012-09-22 | La Liga     | H Granada              | 2-0   | W   | 72   | 2   | 3-1       | 85.7   | 1     | 0   | CS  |
+| 2012-09-29 | La Liga     | A Sevilla              | 3-2   | W   | 78   | 0   | 3-0       | 89.4   | 0     | 0   |     |
+| 2012-10-07 | La Liga     | H Real Madrid          | 2-2   | D   | 27   | 0   | 1-0       | 93.3   | 1     | 0   |     |
+| 2012-11-11 | La Liga     | A Mallorca             | 4-2   | W   | 90   | 0   | 1-1       | 79.8   | 0     | 0   |     |
+| 2012-11-25 | La Liga     | A Levante              | 4-0   | W   | 13   | 0   | 0-0       | 94.1   | 0     | 0   | CS  |
+| 2012-12-22 | La Liga     | A Real Valladolid      | 3-1   | W   | 90   | 0   | 1-2       | 75.5   | 1     | 0   |     |
+| 2013-01-06 | La Liga     | H Espanyol             | 4-0   | W   | 90   | 2   | 2-0       | 86.9   | 1     | 0   | CS  |
+| 2013-01-13 | La Liga     | A Malaga               | 3-1   | W   | 90   | 0   | 2-0       | 76.3   | 2     | 0   |     |
+| 2013-01-19 | La Liga     | A Real Sociedad        | 2-3   | L   | 90   | 0   | 1-0       | 79.2   | 7     | 0   |     |
+| 2013-01-27 | La Liga     | H Osasuna              | 5-1   | W   | 90   | 1   | 3-2       | 84.8   | 2     | 0   |     |
+| 2013-02-03 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 1-1       | 83.7   | 3     | 0   |     |
+| 2013-02-23 | La Liga     | H Sevilla              | 2-1   | W   | 90   | 0   | 4-1       | 85.5   | 2     | 0   |     |
+| 2013-03-02 | La Liga     | A Real Madrid          | 1-2   | L   | 90   | 0   | 2-0       | 76.8   | 5     | 0   |     |
+| 2013-03-09 | La Liga     | H La Coruna            | 2-0   | W   | 90   | 0   | 6-1       | 86.8   | 5     | 0   | CS  |
+| 2013-03-30 | La Liga     | A Celta Vigo           | 2-2   | D   | 90   | 0   | 3-1       | 76.8   | 3     | 0   |     |
+| 2013-04-27 | La Liga     | A Athletic Club        | 2-2   | D   | 90   | 1   | 2-5       | 76.6   | 1     | 0   |     |
+| 2013-05-05 | La Liga     | H Real Betis           | 4-2   | W   | 90   | 1   | 1-1       | 79.8   | 4     | 0   |     |
+| 2013-05-12 | La Liga     | A Atlético Madrid      | 2-1   | W   | 41   | 1   | 0-2       | 87.2   | 1     | 0   |     |
+| 2013-08-18 | La Liga     | H Levante              | 7-0   | W   | 90   | 0   | 1-1       | 91.2   | 1     | 0   | CS  |
+| 2013-09-01 | La Liga     | A Valencia             | 3-2   | W   | 90   | 1   | 5-0       | 83.8   | 3     | 0   |     |
+| 2013-09-14 | La Liga     | H Sevilla              | 3-2   | W   | 90   | 0   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-09-24 | La Liga     | H Real Sociedad        | 4-1   | W   | 90   | 3   | 4-2       | 88.8   | 2     | 0   |     |
+| 2013-09-28 | La Liga     | A Almeria              | 2-0   | W   | 90   | 0   | 4-1       | 81.7   | 3     | 0   | CS  |
+| 2013-10-26 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-10-29 | La Liga     | A Celta Vigo           | 3-0   | W   | 90   | 3   | 2-2       | 85.4   | 4     | 0   | CS  |
+| 2013-11-01 | La Liga     | H Espanyol             | 1-0   | W   | 90   | 0   | 2-2       | 83.0   | 2     | 0   | CS  |
+| 2013-11-10 | La Liga     | A Real Betis           | 4-1   | W   | 55   | 1   | 2-3       | 70.8   | 1     | 0   |     |
+| 2014-01-11 | La Liga     | A Atlético Madrid      | 0-0   | D   | 90   | 0   | 4-0       | 89.8   | 1     | 0   | CS  |
+| 2014-01-26 | La Liga     | H Malaga               | 3-0   | W   | 90   | 3   | 1-1       | 80.8   | 2     | 0   | CS  |
+| 2014-02-01 | La Liga     | H Valencia             | 2-3   | L   | 79   | 1   | 2-0       | 89.8   | 4     | 0   |     |
+| 2014-02-15 | La Liga     | H Rayo Vallecano       | 6-0   | W   | 90   | 0   | 2-3       | 87.8   | 1     | 0   | CS  |
+| 2014-03-02 | La Liga     | H Almeria              | 4-1   | W   | 90   | 0   | 3-2       | 81.8   | 3     | 0   |     |
+| 2014-03-08 | La Liga     | A Real Valladolid      | 0-1   | L   | 90   | 2   | 1-1       | 81.8   | 1     | 0   |     |
+| 2014-03-16 | La Liga     | H Osasuna              | 7-0   | W   | 90   | 0   | 1-1       | 86.9   | 1     | 0   | CS  |
+| 2014-03-23 | La Liga     | A Real Madrid          | 4-3   | W   | 90   | 0   | 0-0       | 79.5   | 2     | 0   |     |
+| 2014-03-29 | La Liga     | A Espanyol             | 1-0   | W   | 90   | 2   | 1-0       | 84.4   | 2     | 0   | CS  |
+| 2014-04-05 | La Liga     | H Real Betis           | 3-1   | W   | 90   | 1   | 4-2       | 74.6   | 4     | 0   |     |
+| 2014-04-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 0   | 1-0       | 79.4   | 2     | 0   |     |
+| 2014-04-27 | La Liga     | A Villarreal           | 3-2   | W   | 90   | 2   | 1-0       | 85.7   | 0     | 1   |     |
+| 2014-05-03 | La Liga     | H Getafe               | 2-2   | D   | 90   | 4   | 2-1       | 82.1   | 2     | 0   |     |
+| 2014-05-11 | La Liga     | A Elche                | 0-0   | D   | 90   | 0   | 3-0       | 84.1   | 3     | 0   | CS  |
+| 2014-05-17 | La Liga     | H Atlético Madrid      | 1-1   | D   | 90   | 2   | 1-2       | 71.4   | 1     | 0   |     |
+| 2014-08-24 | La Liga     | H Elche                | 3-0   | W   | 90   | 2   | 2-2       | 89.5   | 2     | 0   | CS  |
+| 2014-08-31 | La Liga     | A Villarreal           | 1-0   | W   | 90   | 0   | 1-0       | 79.7   | 1     | 1   | CS  |
+| 2014-09-21 | La Liga     | A Levante              | 5-0   | W   | 90   | 1   | 1-0       | 82.2   | 2     | 0   | CS  |
+| 2014-09-27 | La Liga     | H Granada              | 6-0   | W   | 90   | 0   | 1-1       | 79.2   | 3     | 0   | CS  |
+| 2014-10-04 | La Liga     | A Rayo Vallecano       | 2-0   | W   | 90   | 1   | 2-3       | 73.8   | 0     | 0   | CS  |
+| 2014-10-18 | La Liga     | H Eibar                | 3-0   | W   | 90   | 1   | 0-1       | 83.9   | 1     | 0   | CS  |
+| 2014-10-25 | La Liga     | A Real Madrid          | 1-3   | L   | 90   | 0   | 4-3       | 84.7   | 0     | 0   |     |
+| 2014-11-01 | La Liga     | H Celta Vigo           | 0-1   | L   | 90   | 1   | 5-3       | 84.7   | 2     | 0   |     |
+| 2014-11-22 | La Liga     | H Sevilla              | 5-1   | W   | 90   | 2   | 3-0       | 87.9   | 2     | 0   |     |
+| 2014-11-30 | La Liga     | A Valencia             | 1-0   | W   | 90   | 1   | 3-0       | 86.1   | 3     | 0   | CS  |
+| 2014-12-07 | La Liga     | H Espanyol             | 5-1   | W   | 90   | 1   | 2-1       | 84.1   | 1     | 0   |     |
+| 2014-12-13 | La Liga     | A Getafe               | 0-0   | D   | 79   | 1   | 2-2       | 89.7   | 3     | 0   | CS  |
+| 2015-01-04 | La Liga     | A Real Sociedad        | 0-1   | L   | 69   | 0   | 0-0       | 68.2   | 2     | 0   |     |
+| 2015-01-11 | La Liga     | H Atlético Madrid      | 3-1   | W   | 90   | 0   | 4-1       | 86.9   | 3     | 0   |     |
+| 2015-01-18 | La Liga     | A La Coruna            | 4-0   | W   | 90   | 0   | 6-1       | 90.3   | 3     | 0   | CS  |
+| 2015-02-01 | La Liga     | H Villarreal           | 3-2   | W   | 90   | 1   | 2-0       | 83.2   | 3     | 0   |     |
+| 2015-02-08 | La Liga     | A Athletic Club        | 5-2   | W   | 68   | 0   | 0-0       | 87.1   | 1     | 0   |     |
+| 2015-02-21 | La Liga     | H Malaga               | 0-1   | L   | 72   | 0   | 3-1       | 86.3   | 1     | 0   |     |
+| 2015-02-28 | La Liga     | A Granada              | 3-1   | W   | 2    | 2   | 2-1       | 76.3   | 2     | 0   |     |
+| 2015-03-08 | La Liga     | H Rayo Vallecano       | 6-1   | W   | 81   | 2   | 3-2       | 77.8   | 2     | 0   |     |
+| 2015-03-22 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 4-1       | 87.8   | 2     | 0   |     |
+| 2015-04-05 | La Liga     | A Celta Vigo           | 1-0   | W   | 90   | 1   | 4-2       | 80.0   | 4     | 0   | CS  |
+| 2015-04-08 | La Liga     | H Almeria              | 4-0   | W   | 63   | 0   | 3-1       | 80.3   | 0     | 0   | CS  |
+| 2015-04-11 | La Liga     | A Sevilla              | 2-2   | D   | 90   | 2   | 3-2       | 88.0   | 0     | 0   |     |
+| 2015-04-18 | La Liga     | H Valencia             | 2-0   | W   | 90   | 1   | 7-1       | 89.7   | 7     | 0   | CS  |
+| 2015-04-25 | La Liga     | A Espanyol             | 2-0   | W   | 90   | 0   | 5-1       | 90.6   | 0     | 1   | CS  |
+| 2015-04-28 | La Liga     | H Getafe               | 6-0   | W   | 67   | 0   | 1-2       | 96.3   | 3     | 0   | CS  |
+| 2015-05-02 | La Liga     | A Cordoba              | 8-0   | W   | 90   | 1   | 2-2       | 90.2   | 1     | 0   | CS  |
+| 2015-05-09 | La Liga     | H Real Sociedad        | 2-0   | W   | 90   | 1   | 4-0       | 81.1   | 1     | 0   | CS  |
+| 2015-05-17 | La Liga     | A Atlético Madrid      | 1-0   | W   | 90   | 0   | 0-0       | 85.3   | 0     | 0   | CS  |
+| 2015-06-06 | Europe      | A Juventus             | 3-1   | W   | 90   | 0   | 2-2       | 84.6   | 2     | 0   |     |
+| 2015-08-23 | La Liga     | A Athletic Club        | 1-0   | W   | 18   | 0   | 1-0       | 100.0  | 0     | 0   | CS  |
+| 2015-09-20 | La Liga     | H Levante              | 4-1   | W   | 90   | 1   | 4-0       | 86.8   | 1     | 0   |     |
+| 2015-09-23 | La Liga     | A Celta Vigo           | 1-4   | L   | 90   | 1   | 2-1       | 81.3   | 0     | 0   |     |
+| 2015-10-03 | La Liga     | A Sevilla              | 1-2   | L   | 62   | 0   | 0-0       | 69.0   | 0     | 0   |     |
+| 2015-10-17 | La Liga     | H Rayo Vallecano       | 5-2   | W   | 77   | 4   | 1-1       | 81.8   | 0     | 0   |     |
+| 2015-10-25 | La Liga     | H Eibar                | 3-1   | W   | 90   | 3   | 0-2       | 83.3   | 1     | 0   |     |
+| 2015-10-31 | La Liga     | A Getafe               | 2-0   | W   | 90   | 3   | 2-0       | 79.2   | 0     | 0   | CS  |
+| 2015-11-08 | La Liga     | H Villarreal           | 3-0   | W   | 90   | 3   | 0-0       | 85.5   | 3     | 0   | CS  |
+| 2015-11-21 | La Liga     | A Real Madrid          | 4-0   | W   | 31   | 0   | 2-0       | 87.8   | 2     | 0   | CS  |
+| 2015-11-28 | La Liga     | H Real Sociedad        | 4-0   | W   | 61   | 1   | 4-0       | 77.1   | 2     | 0   | CS  |
+| 2015-12-05 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 3-2       | 88.2   | 2     | 0   |     |
+| 2015-12-12 | La Liga     | H La Coruna            | 2-2   | D   | 90   | 0   | 0-0       | 89.4   | 0     | 0   |     |
+| 2015-12-30 | La Liga     | H Real Betis           | 4-0   | W   | 90   | 0   | 3-3       | 81.5   | 2     | 0   | CS  |
+| 2016-01-02 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 0   | 3-0       | 87.0   | 0     | 0   | CS  |
+| 2016-01-30 | La Liga     | H Atlético Madrid      | 2-1   | W   | 81   | 0   | 3-1       | 90.5   | 2     | 0   |     |
+| 2016-02-07 | La Liga     | A Levante              | 2-0   | W   | 72   | 1   | 0-3       | 76.5   | 2     | 0   | CS  |
+| 2016-02-14 | La Liga     | H Celta Vigo           | 6-1   | W   | 60   | 4   | 1-1       | 77.6   | 4     | 0   |     |
+| 2016-02-20 | La Liga     | A Las Palmas           | 2-1   | W   | 90   | 1   | 1-0       | 90.0   | 5     | 0   |     |
+| 2016-03-06 | La Liga     | A Eibar                | 4-0   | W   | 90   | 2   | 1-1       | 84.4   | 0     | 0   | CS  |
+| 2016-03-20 | La Liga     | A Villarreal           | 2-2   | D   | 56   | 1   | 0-0       | 77.8   | 0     | 0   |     |
+| 2016-04-02 | La Liga     | H Real Madrid          | 1-2   | L   | 90   | 0   | 1-1       | 92.1   | 2     | 0   |     |
+| 2016-04-09 | La Liga     | A Real Sociedad        | 0-1   | L   | 90   | 0   | 0-2       | 87.5   | 2     | 0   |     |
+| 2016-04-20 | La Liga     | A La Coruna            | 8-0   | W   | 90   | 2   | 1-1       | 94.4   | 1     | 0   | CS  |
+| 2016-04-30 | La Liga     | A Real Betis           | 2-0   | W   | 73   | 0   | 0-0       | 86.4   | 3     | 0   | CS  |
+| 2016-05-08 | La Liga     | H Espanyol             | 5-0   | W   | 90   | 1   | 1-1       | 80.2   | 2     | 0   | CS  |
+| 2016-05-14 | La Liga     | A Granada              | 3-0   | W   | 90   | 1   | 1-2       | 78.7   | 4     | 0   | CS  |
+| 2017-06-03 | Europe      | H Real Madrid          | 1-4   | L   | 67   | 3   | 1-1       | 77.8   | 7     | 0   |     |
+| 2022-12-02 | Other       | A Cameroon             | 0-1   | L   | 90   | 0   | 4-1       | 88.8   | 5     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2006   | La Liga     | 2    | 2   | 1.5     | 2.5           | 41.7       | 74.3       | 58.5       | 4.50      | 0   | 4   |
+| 2007   | La Liga     | 2    | 2   | 1.1     | 3.7           | 87.5       | 68.2       | 56.3       | 2.63      | 0   | 3   |
+| 2008   | La Liga     | 29   | 27  | 1.4     | 2.2           | 56.3       | 79.3       | 78.9       | 2.51      | 12  | 28  |
+| 2009   | La Liga     | 25   | 24  | 1.3     | 2.9           | 72.6       | 81.6       | 90.2       | 2.24      | 15  | 14  |
+| 2010   | La Liga     | 29   | 26  | 0.8     | 2.0           | 65.4       | 83.8       | 99.1       | 2.06      | 14  | 15  |
+| 2011   | La Liga     | 31   | 27  | 0.9     | 2.4           | 67.7       | 82.7       | 95.7       | 2.36      | 15  | 25  |
+| 2012   | La Liga     | 21   | 18  | 0.6     | 2.4           | 65.2       | 83.0       | 95.0       | 2.38      | 5   | 25  |
+| 2013   | La Liga     | 24   | 23  | 1.1     | 2.1           | 65.3       | 83.3       | 89.2       | 2.34      | 10  | 22  |
+| 2014   | La Liga     | 31   | 29  | 0.8     | 2.8           | 69.2       | 85.1       | 84.6       | 2.00      | 17  | 19  |
+| 2015   | La Liga     | 26   | 23  | 1.3     | 1.6           | 61.4       | 85.1       | 81.5       | 1.77      | 13  | 21  |
+| 2016   | Europe      | 1    | 1   | 4.0     | 1.3           | 50.0       | 77.8       | 72.5       | 9.40      | 0   | 4   |
+| 2022   | Other       | 1    | 1   | 0.0     | 4.0           | 80.0       | 88.8       | 80.0       | 5.00      | 0   | 1   |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Europe      | 3    | 3   | 1.5     | 1.1           | 50.0       | 81.5       | 0   | 6   |
+| La Liga     | 218  | 198 | 1.0     | 2.3           | 65.6       | 82.9       | 101 | 174 |
+| Other       | 1    | 1   | 0.0     | 4.0           | 80.0       | 88.8       | 0   | 1   |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 216  | 196 | 1.0     | 2.3           | 83.0       | 101 |
+
+| player            | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ----------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Andrea Barzagli   | 33   | 30  | 1.0     | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18  | 22  |
+| Ashley Cole       | 33   | 32  | 1.1     | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12  | 24  |
+| Carles Puyol      | 177  | 155 | 1.1     | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79  | 145 |
+| Daniel Alves      | 222  | 202 | 1.0     | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101 | 181 |
+| Fabio Cannavaro   | 3    | 3   | 1.7     | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1   | 8   |
+| Gary Neville      | 3    | 3   | 0.0     | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1   | 3   |
+| Gerard Piqué      | 333  | 310 | 1.1     | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140 | 284 |
+| Giorgio Chiellini | 31   | 26  | 1.5     | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15  | 25  |
+| Javier Mascherano | 181  | 159 | 1.4     | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77  | 153 |
+| Javier Zanetti    | 1    | 1   | 0.0     | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1   | 0   |
+| Jordi Alba        | 247  | 233 | 1.5     | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107 | 220 |
+| Kolo Touré        | 48   | 44  | 1.2     | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18  | 39  |
+| Leonardo Bonucci  | 46   | 41  | 1.4     | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23  | 35  |
+| Mats Hummels      | 11   | 10  | 1.9     | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2   | 14  |
+| Philipp Lahm      | 5    | 5   | 1.2     | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2   | 4   |
+
+| player            | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ----------------- | ---- | ------------------- | ---------------- | ----- |
+| Andrea Barzagli   | 33   | 1.76                | 2.27             | -0.51 |
+| Ashley Cole       | 33   | 2.24                | 2.20             | +0.04 |
+| Carles Puyol      | 177  | 2.60                | 2.78             | -0.18 |
+| Daniel Alves      | 222  | 3.36                | 2.78             | +0.58 |
+| Fabio Cannavaro   | 3    | 4.33                | 2.77             | +1.57 |
+| Gary Neville      | 3    | 0.37                | 2.20             | -1.83 |
+| Gerard Piqué      | 333  | 2.05                | 2.72             | -0.68 |
+| Giorgio Chiellini | 31   | 2.38                | 2.35             | +0.03 |
+| Javier Mascherano | 181  | 3.36                | 2.82             | +0.54 |
+| Javier Zanetti    | 1    | 0.00                | 1.88             | -1.88 |
+| Jordi Alba        | 247  | 2.48                | 2.71             | -0.23 |
+| Kolo Touré        | 48   | 2.38                | 2.27             | +0.10 |
+| Leonardo Bonucci  | 46   | 2.08                | 2.32             | -0.24 |
+| Mats Hummels      | 11   | 3.97                | 2.35             | +1.63 |
+| Philipp Lahm      | 5    | 3.20                | 2.33             | +0.87 |
+
 ### Benchmark comparison
 
 ```rust
@@ -867,6 +2805,350 @@ let figure = plotters::evcxr::evcxr_figure((720, 380), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-10-15 | La Liga     | A Barcelona            | 1-3   | L   | 90   | 1   | 3-3       | 73.1   | 4     | 0   |     |
+| 2007-03-03 | La Liga     | H Barcelona            | 2-1   | W   | 90   | 2   | 2-4       | 76.0   | 5     | 1   |     |
+| 2007-09-22 | La Liga     | A Barcelona            | 1-2   | L   | 81   | 1   | 3-0       | 68.4   | 3     | 0   |     |
+| 2008-02-09 | La Liga     | H Barcelona            | 1-1   | D   | 90   | 1   | 4-1       | 68.1   | 2     | 0   |     |
+| 2008-08-31 | La Liga     | A CD Numancia de Soria | 0-1   | L   | 90   | 2   | 2-2       | 76.4   | 2     | 0   |     |
+| 2008-09-13 | La Liga     | H Racing Santander     | 1-1   | D   | 85   | 2   | 1-2       | 78.4   | 2     | 0   |     |
+| 2008-09-21 | La Liga     | A Sporting Gijón       | 6-1   | W   | 90   | 1   | 1-0       | 92.3   | 2     | 0   |     |
+| 2008-09-24 | La Liga     | H Real Betis           | 3-2   | W   | 90   | 2   | 1-1       | 80.0   | 0     | 0   |     |
+| 2008-09-27 | La Liga     | A Espanyol             | 2-1   | W   | 90   | 0   | 2-1       | 74.2   | 3     | 0   |     |
+| 2008-10-25 | La Liga     | H Almeria              | 5-0   | W   | 72   | 2   | 1-3       | 81.8   | 8     | 0   | CS  |
+| 2008-11-01 | La Liga     | A Malaga               | 4-1   | W   | 90   | 2   | 5-0       | 46.0   | 2     | 0   |     |
+| 2008-11-08 | La Liga     | H Real Valladolid      | 6-0   | W   | 90   | 1   | 4-5       | 85.0   | 2     | 0   | CS  |
+| 2008-11-16 | La Liga     | A Recreativo Huelva    | 2-0   | W   | 90   | 1   | 1-2       | 80.6   | 4     | 0   | CS  |
+| 2008-11-29 | La Liga     | A Sevilla              | 3-0   | W   | 90   | 1   | 4-2       | 75.5   | 2     | 0   | CS  |
+| 2008-12-06 | La Liga     | H Valencia             | 4-0   | W   | 90   | 0   | 4-1       | 84.3   | 0     | 0   | CS  |
+| 2008-12-13 | La Liga     | H Real Madrid          | 2-0   | W   | 90   | 3   | 4-1       | 78.7   | 2     | 0   | CS  |
+| 2008-12-21 | La Liga     | A Villarreal           | 2-1   | W   | 90   | 2   | 3-3       | 71.2   | 2     | 0   |     |
+| 2009-01-11 | La Liga     | A Osasuna              | 3-2   | W   | 90   | 2   | 2-2       | 82.2   | 2     | 0   |     |
+| 2009-01-17 | La Liga     | H La Coruna            | 5-0   | W   | 90   | 2   | 1-1       | 86.3   | 0     | 0   | CS  |
+| 2009-01-24 | La Liga     | H CD Numancia de Soria | 4-1   | W   | 90   | 1   | 2-1       | 77.9   | 2     | 0   |     |
+| 2009-02-01 | La Liga     | A Racing Santander     | 2-1   | W   | 90   | 1   | 1-1       | 79.3   | 2     | 0   |     |
+| 2009-02-08 | La Liga     | H Sporting Gijón       | 3-1   | W   | 87   | 1   | 0-2       | 84.3   | 1     | 0   |     |
+| 2009-02-14 | La Liga     | A Real Betis           | 2-2   | D   | 90   | 0   | 1-0       | 73.8   | 3     | 0   |     |
+| 2009-02-21 | La Liga     | H Espanyol             | 1-2   | L   | 90   | 1   | 2-3       | 71.4   | 3     | 0   |     |
+| 2009-03-01 | La Liga     | A Atlético Madrid      | 3-4   | L   | 24   | 2   | 2-3       | 62.7   | 4     | 0   |     |
+| 2009-03-15 | La Liga     | A Almeria              | 2-0   | W   | 64   | 0   | 4-1       | 76.6   | 2     | 0   | CS  |
+| 2009-03-22 | La Liga     | H Malaga               | 6-0   | W   | 90   | 1   | 3-1       | 96.1   | 5     | 0   | CS  |
+| 2009-04-04 | La Liga     | A Real Valladolid      | 1-0   | W   | 59   | 0   | 0-1       | 82.1   | 1     | 0   | CS  |
+| 2009-04-11 | La Liga     | H Recreativo Huelva    | 2-0   | W   | 90   | 1   | 0-0       | 82.5   | 5     | 0   | CS  |
+| 2009-04-18 | La Liga     | A Getafe               | 1-0   | W   | 33   | 0   | 2-1       | 87.2   | 2     | 1   | CS  |
+| 2009-04-25 | La Liga     | A Valencia             | 2-2   | D   | 90   | 1   | 0-0       | 77.7   | 0     | 0   |     |
+| 2009-05-02 | La Liga     | A Real Madrid          | 6-2   | W   | 90   | 2   | 4-0       | 77.4   | 0     | 0   |     |
+| 2009-05-10 | La Liga     | H Villarreal           | 3-3   | D   | 90   | 3   | 1-5       | 78.1   | 4     | 0   |     |
+| 2009-09-19 | La Liga     | H Atlético Madrid      | 5-2   | W   | 90   | 3   | 2-2       | 87.5   | 1     | 0   |     |
+| 2009-09-22 | La Liga     | A Racing Santander     | 4-1   | W   | 90   | 0   | 1-0       | 83.6   | 2     | 0   |     |
+| 2009-09-26 | La Liga     | A Malaga               | 2-0   | W   | 90   | 0   | 3-0       | 83.1   | 1     | 0   | CS  |
+| 2009-10-03 | La Liga     | H Almeria              | 1-0   | W   | 90   | 2   | 2-1       | 82.1   | 6     | 0   | CS  |
+| 2009-10-17 | La Liga     | A Valencia             | 0-0   | D   | 90   | 1   | 2-1       | 76.3   | 6     | 0   | CS  |
+| 2009-11-21 | La Liga     | A Athletic Club        | 1-1   | D   | 61   | 3   | 2-1       | 76.9   | 1     | 0   |     |
+| 2009-11-29 | La Liga     | H Real Madrid          | 1-0   | W   | 90   | 4   | 3-3       | 72.9   | 1     | 0   | CS  |
+| 2009-12-02 | La Liga     | A Xerez                | 2-0   | W   | 90   | 2   | 2-2       | 81.0   | 2     | 0   | CS  |
+| 2009-12-05 | La Liga     | A La Coruna            | 3-1   | W   | 90   | 0   | 3-0       | 78.3   | 2     | 0   |     |
+| 2010-01-10 | La Liga     | A Tenerife             | 5-0   | W   | 90   | 1   | 3-0       | 77.6   | 1     | 0   | CS  |
+| 2010-01-16 | La Liga     | H Sevilla              | 4-0   | W   | 90   | 0   | 4-0       | 75.8   | 2     | 0   | CS  |
+| 2010-01-23 | La Liga     | A Real Valladolid      | 3-0   | W   | 90   | 1   | 3-1       | 80.0   | 1     | 0   | CS  |
+| 2010-02-27 | La Liga     | H Malaga               | 2-1   | W   | 90   | 3   | 3-1       | 80.0   | 1     | 0   |     |
+| 2010-03-06 | La Liga     | A Almeria              | 2-2   | D   | 90   | 2   | 4-0       | 86.6   | 0     | 0   |     |
+| 2010-03-14 | La Liga     | H Valencia             | 3-0   | W   | 90   | 1   | 4-2       | 89.0   | 4     | 0   | CS  |
+| 2010-03-21 | La Liga     | A Real Zaragoza        | 4-2   | W   | 18   | 0   | 3-3       | 75.3   | 2     | 0   |     |
+| 2010-03-24 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 2   | 3-1       | 76.2   | 1     | 1   | CS  |
+| 2010-03-27 | La Liga     | A Mallorca             | 1-0   | W   | 90   | 1   | 0-1       | 84.0   | 4     | 1   | CS  |
+| 2010-04-10 | La Liga     | A Real Madrid          | 2-0   | W   | 84   | 0   | 6-2       | 73.0   | 3     | 0   | CS  |
+| 2010-04-14 | La Liga     | H La Coruna            | 3-0   | W   | 90   | 0   | 4-2       | 85.7   | 2     | 0   | CS  |
+| 2010-04-17 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 1   | 1-0       | 79.4   | 3     | 0   | CS  |
+| 2010-05-01 | La Liga     | A Villarreal           | 4-1   | W   | 90   | 2   | 3-0       | 84.5   | 2     | 0   |     |
+| 2010-05-04 | La Liga     | H Tenerife             | 4-1   | W   | 90   | 0   | 4-1       | 85.7   | 0     | 0   |     |
+| 2010-05-08 | La Liga     | A Sevilla              | 3-2   | W   | 90   | 1   | 1-1       | 84.4   | 3     | 0   |     |
+| 2010-05-16 | La Liga     | H Real Valladolid      | 4-0   | W   | 79   | 0   | 3-1       | 88.9   | 2     | 0   | CS  |
+| 2010-08-29 | La Liga     | A Racing Santander     | 3-0   | W   | 90   | 2   | 1-2       | 82.6   | 1     | 0   | CS  |
+| 2010-09-19 | La Liga     | A Atlético Madrid      | 2-1   | W   | 90   | 0   | 1-0       | 72.2   | 2     | 0   |     |
+| 2010-10-03 | La Liga     | H Mallorca             | 1-1   | D   | 89   | 1   | 2-0       | 79.6   | 0     | 0   |     |
+| 2010-10-16 | La Liga     | H Valencia             | 2-1   | W   | 90   | 0   | 3-1       | 76.3   | 1     | 0   |     |
+| 2010-10-23 | La Liga     | A Real Zaragoza        | 2-0   | W   | 64   | 0   | 1-0       | 84.7   | 0     | 0   | CS  |
+| 2010-10-30 | La Liga     | H Sevilla              | 5-0   | W   | 90   | 1   | 2-1       | 84.5   | 2     | 0   | CS  |
+| 2010-11-07 | La Liga     | A Getafe               | 3-1   | W   | 90   | 1   | 1-2       | 84.6   | 1     | 0   |     |
+| 2010-11-13 | La Liga     | H Villarreal           | 3-1   | W   | 90   | 1   | 1-1       | 83.2   | 3     | 0   |     |
+| 2010-11-20 | La Liga     | A Almeria              | 8-0   | W   | 90   | 1   | 5-1       | 95.1   | 2     | 0   | CS  |
+| 2010-11-29 | La Liga     | H Real Madrid          | 5-0   | W   | 90   | 1   | 3-1       | 79.5   | 3     | 0   | CS  |
+| 2010-12-04 | La Liga     | A Osasuna              | 3-0   | W   | 90   | 1   | 2-1       | 87.1   | 2     | 0   | CS  |
+| 2010-12-12 | La Liga     | H Real Sociedad        | 5-0   | W   | 90   | 1   | 1-1       | 90.4   | 4     | 0   | CS  |
+| 2010-12-18 | La Liga     | A Espanyol             | 5-1   | W   | 90   | 0   | 3-1       | 75.7   | 2     | 0   |     |
+| 2011-01-16 | La Liga     | H Malaga               | 4-1   | W   | 26   | 1   | 1-0       | 100.0  | 0     | 0   |     |
+| 2011-01-29 | La Liga     | A Hercules             | 3-0   | W   | 90   | 0   | 5-1       | 86.2   | 3     | 0   | CS  |
+| 2011-02-05 | La Liga     | H Atlético Madrid      | 3-0   | W   | 90   | 0   | 2-3       | 84.8   | 2     | 0   | CS  |
+| 2011-02-12 | La Liga     | A Sporting Gijón       | 1-1   | D   | 90   | 0   | 2-1       | 91.5   | 2     | 0   |     |
+| 2011-02-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 1   | 2-0       | 85.4   | 2     | 0   |     |
+| 2011-03-02 | La Liga     | A Valencia             | 1-0   | W   | 62   | 2   | 3-0       | 70.7   | 1     | 0   | CS  |
+| 2011-03-05 | La Liga     | H Real Zaragoza        | 1-0   | W   | 90   | 0   | 1-2       | 83.1   | 4     | 0   | CS  |
+| 2011-03-13 | La Liga     | A Sevilla              | 1-1   | D   | 26   | 0   | 1-1       | 89.7   | 1     | 0   |     |
+| 2011-03-19 | La Liga     | H Getafe               | 2-1   | W   | 90   | 1   | 0-0       | 81.7   | 2     | 0   |     |
+| 2011-04-02 | La Liga     | A Villarreal           | 1-0   | W   | 27   | 2   | 0-2       | 81.6   | 2     | 0   | CS  |
+| 2011-04-09 | La Liga     | H Almeria              | 3-1   | W   | 90   | 2   | 3-1       | 84.2   | 2     | 0   |     |
+| 2011-04-16 | La Liga     | A Real Madrid          | 1-1   | D   | 90   | 0   | 4-1       | 81.8   | 4     | 0   |     |
+| 2011-04-23 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 1   | 0-3       | 77.3   | 3     | 0   | CS  |
+| 2011-05-08 | La Liga     | H Espanyol             | 2-0   | W   | 90   | 1   | 2-1       | 86.7   | 1     | 0   | CS  |
+| 2011-05-11 | La Liga     | A Levante              | 1-1   | D   | 90   | 0   | 1-0       | 90.3   | 0     | 0   |     |
+| 2011-05-28 | Europe      | H Manchester United    | 3-1   | W   | 87   | 1   | 0-0       | 80.5   | 2     | 0   |     |
+| 2011-09-10 | La Liga     | A Real Sociedad        | 2-2   | D   | 90   | 0   | 1-0       | 84.7   | 3     | 0   |     |
+| 2011-09-17 | La Liga     | H Osasuna              | 8-0   | W   | 90   | 0   | 1-0       | 83.7   | 0     | 0   | CS  |
+| 2011-09-21 | La Liga     | A Valencia             | 2-2   | D   | 62   | 1   | 2-2       | 80.5   | 2     | 0   |     |
+| 2011-09-24 | La Liga     | H Atlético Madrid      | 5-0   | W   | 90   | 0   | 5-2       | 88.5   | 3     | 0   | CS  |
+| 2011-10-02 | La Liga     | A Sporting Gijón       | 1-0   | W   | 56   | 1   | 3-2       | 93.1   | 3     | 0   | CS  |
+| 2011-10-15 | La Liga     | H Racing Santander     | 3-0   | W   | 90   | 1   | 2-1       | 86.4   | 2     | 0   | CS  |
+| 2011-10-22 | La Liga     | H Sevilla              | 0-0   | D   | 90   | 0   | 3-2       | 76.1   | 1     | 0   | CS  |
+| 2011-10-25 | La Liga     | A Granada              | 1-0   | W   | 90   | 0   | 1-1       | 84.7   | 2     | 0   | CS  |
+| 2011-10-29 | La Liga     | H Mallorca             | 5-0   | W   | 90   | 0   | 2-0       | 89.8   | 2     | 0   | CS  |
+| 2011-11-06 | La Liga     | A Athletic Club        | 2-2   | D   | 81   | 1   | 1-0       | 86.6   | 2     | 0   |     |
+| 2011-11-19 | La Liga     | H Real Zaragoza        | 4-0   | W   | 90   | 2   | 2-0       | 88.5   | 2     | 0   | CS  |
+| 2011-11-26 | La Liga     | A Getafe               | 0-1   | L   | 90   | 0   | 2-0       | 83.1   | 1     | 0   |     |
+| 2011-11-29 | La Liga     | H Rayo Vallecano       | 4-0   | W   | 90   | 1   | 1-0       | 75.0   | 1     | 0   | CS  |
+| 2011-12-03 | La Liga     | H Levante              | 5-0   | W   | 36   | 0   | 3-1       | 92.7   | 2     | 0   | CS  |
+| 2011-12-10 | La Liga     | A Real Madrid          | 3-1   | W   | 90   | 1   | 0-3       | 81.3   | 3     | 0   |     |
+| 2012-01-08 | La Liga     | A Espanyol             | 1-1   | D   | 90   | 0   | 2-1       | 79.0   | 3     | 0   |     |
+| 2012-01-22 | La Liga     | A Malaga               | 4-1   | W   | 90   | 0   | 2-1       | 84.5   | 1     | 0   |     |
+| 2012-01-28 | La Liga     | A Villarreal           | 0-0   | D   | 59   | 0   | 3-1       | 75.9   | 4     | 1   | CS  |
+| 2012-02-04 | La Liga     | H Real Sociedad        | 2-1   | W   | 90   | 3   | 0-0       | 82.8   | 1     | 0   |     |
+| 2012-02-11 | La Liga     | A Osasuna              | 2-3   | L   | 70   | 0   | 2-3       | 67.1   | 1     | 0   |     |
+| 2012-02-26 | La Liga     | A Atlético Madrid      | 2-1   | W   | 70   | 2   | 3-1       | 84.4   | 2     | 0   |     |
+| 2012-03-11 | La Liga     | A Racing Santander     | 2-0   | W   | 90   | 4   | 5-2       | 83.8   | 5     | 0   | CS  |
+| 2012-03-17 | La Liga     | A Sevilla              | 2-0   | W   | 50   | 0   | 1-0       | 72.8   | 4     | 0   | CS  |
+| 2012-03-20 | La Liga     | H Granada              | 5-3   | W   | 90   | 1   | 0-1       | 83.0   | 3     | 0   |     |
+| 2012-03-31 | La Liga     | H Athletic Club        | 2-0   | W   | 90   | 0   | 8-1       | 80.0   | 0     | 0   | CS  |
+| 2012-04-07 | La Liga     | A Real Zaragoza        | 4-1   | W   | 67   | 0   | 3-1       | 86.2   | 0     | 0   |     |
+| 2012-04-14 | La Liga     | A Levante              | 2-1   | W   | 75   | 0   | 1-1       | 81.0   | 0     | 0   |     |
+| 2012-04-21 | La Liga     | H Real Madrid          | 1-2   | L   | 74   | 2   | 2-2       | 74.5   | 1     | 0   |     |
+| 2012-04-29 | La Liga     | A Rayo Vallecano       | 7-0   | W   | 62   | 2   | 0-0       | 69.2   | 1     | 0   | CS  |
+| 2012-05-02 | La Liga     | H Malaga               | 4-1   | W   | 90   | 2   | 4-2       | 82.4   | 5     | 0   |     |
+| 2012-05-12 | La Liga     | A Real Betis           | 2-2   | D   | 59   | 0   | 0-0       | 76.0   | 4     | 0   |     |
+| 2012-08-19 | La Liga     | H Real Sociedad        | 5-1   | W   | 90   | 2   | 2-1       | 90.1   | 1     | 0   |     |
+| 2012-08-26 | La Liga     | A Osasuna              | 2-1   | W   | 90   | 0   | 4-3       | 77.0   | 2     | 0   |     |
+| 2012-09-02 | La Liga     | H Valencia             | 1-0   | W   | 45   | 0   | 1-1       | 95.0   | 1     | 0   | CS  |
+| 2012-09-22 | La Liga     | H Granada              | 2-0   | W   | 72   | 2   | 3-1       | 85.7   | 1     | 0   | CS  |
+| 2012-09-29 | La Liga     | A Sevilla              | 3-2   | W   | 78   | 0   | 3-0       | 89.4   | 0     | 0   |     |
+| 2012-10-07 | La Liga     | H Real Madrid          | 2-2   | D   | 27   | 0   | 1-0       | 93.3   | 1     | 0   |     |
+| 2012-11-11 | La Liga     | A Mallorca             | 4-2   | W   | 90   | 0   | 1-1       | 79.8   | 0     | 0   |     |
+| 2012-11-25 | La Liga     | A Levante              | 4-0   | W   | 13   | 0   | 0-0       | 94.1   | 0     | 0   | CS  |
+| 2012-12-22 | La Liga     | A Real Valladolid      | 3-1   | W   | 90   | 0   | 1-2       | 75.5   | 1     | 0   |     |
+| 2013-01-06 | La Liga     | H Espanyol             | 4-0   | W   | 90   | 2   | 2-0       | 86.9   | 1     | 0   | CS  |
+| 2013-01-13 | La Liga     | A Malaga               | 3-1   | W   | 90   | 0   | 2-0       | 76.3   | 2     | 0   |     |
+| 2013-01-19 | La Liga     | A Real Sociedad        | 2-3   | L   | 90   | 0   | 1-0       | 79.2   | 7     | 0   |     |
+| 2013-01-27 | La Liga     | H Osasuna              | 5-1   | W   | 90   | 1   | 3-2       | 84.8   | 2     | 0   |     |
+| 2013-02-03 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 1-1       | 83.7   | 3     | 0   |     |
+| 2013-02-23 | La Liga     | H Sevilla              | 2-1   | W   | 90   | 0   | 4-1       | 85.5   | 2     | 0   |     |
+| 2013-03-02 | La Liga     | A Real Madrid          | 1-2   | L   | 90   | 0   | 2-0       | 76.8   | 5     | 0   |     |
+| 2013-03-09 | La Liga     | H La Coruna            | 2-0   | W   | 90   | 0   | 6-1       | 86.8   | 5     | 0   | CS  |
+| 2013-03-30 | La Liga     | A Celta Vigo           | 2-2   | D   | 90   | 0   | 3-1       | 76.8   | 3     | 0   |     |
+| 2013-04-27 | La Liga     | A Athletic Club        | 2-2   | D   | 90   | 1   | 2-5       | 76.6   | 1     | 0   |     |
+| 2013-05-05 | La Liga     | H Real Betis           | 4-2   | W   | 90   | 1   | 1-1       | 79.8   | 4     | 0   |     |
+| 2013-05-12 | La Liga     | A Atlético Madrid      | 2-1   | W   | 41   | 1   | 0-2       | 87.2   | 1     | 0   |     |
+| 2013-08-18 | La Liga     | H Levante              | 7-0   | W   | 90   | 0   | 1-1       | 91.2   | 1     | 0   | CS  |
+| 2013-09-01 | La Liga     | A Valencia             | 3-2   | W   | 90   | 1   | 5-0       | 83.8   | 3     | 0   |     |
+| 2013-09-14 | La Liga     | H Sevilla              | 3-2   | W   | 90   | 0   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-09-24 | La Liga     | H Real Sociedad        | 4-1   | W   | 90   | 3   | 4-2       | 88.8   | 2     | 0   |     |
+| 2013-09-28 | La Liga     | A Almeria              | 2-0   | W   | 90   | 0   | 4-1       | 81.7   | 3     | 0   | CS  |
+| 2013-10-26 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-10-29 | La Liga     | A Celta Vigo           | 3-0   | W   | 90   | 3   | 2-2       | 85.4   | 4     | 0   | CS  |
+| 2013-11-01 | La Liga     | H Espanyol             | 1-0   | W   | 90   | 0   | 2-2       | 83.0   | 2     | 0   | CS  |
+| 2013-11-10 | La Liga     | A Real Betis           | 4-1   | W   | 55   | 1   | 2-3       | 70.8   | 1     | 0   |     |
+| 2014-01-11 | La Liga     | A Atlético Madrid      | 0-0   | D   | 90   | 0   | 4-0       | 89.8   | 1     | 0   | CS  |
+| 2014-01-26 | La Liga     | H Malaga               | 3-0   | W   | 90   | 3   | 1-1       | 80.8   | 2     | 0   | CS  |
+| 2014-02-01 | La Liga     | H Valencia             | 2-3   | L   | 79   | 1   | 2-0       | 89.8   | 4     | 0   |     |
+| 2014-02-15 | La Liga     | H Rayo Vallecano       | 6-0   | W   | 90   | 0   | 2-3       | 87.8   | 1     | 0   | CS  |
+| 2014-03-02 | La Liga     | H Almeria              | 4-1   | W   | 90   | 0   | 3-2       | 81.8   | 3     | 0   |     |
+| 2014-03-08 | La Liga     | A Real Valladolid      | 0-1   | L   | 90   | 2   | 1-1       | 81.8   | 1     | 0   |     |
+| 2014-03-16 | La Liga     | H Osasuna              | 7-0   | W   | 90   | 0   | 1-1       | 86.9   | 1     | 0   | CS  |
+| 2014-03-23 | La Liga     | A Real Madrid          | 4-3   | W   | 90   | 0   | 0-0       | 79.5   | 2     | 0   |     |
+| 2014-03-29 | La Liga     | A Espanyol             | 1-0   | W   | 90   | 2   | 1-0       | 84.4   | 2     | 0   | CS  |
+| 2014-04-05 | La Liga     | H Real Betis           | 3-1   | W   | 90   | 1   | 4-2       | 74.6   | 4     | 0   |     |
+| 2014-04-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 0   | 1-0       | 79.4   | 2     | 0   |     |
+| 2014-04-27 | La Liga     | A Villarreal           | 3-2   | W   | 90   | 2   | 1-0       | 85.7   | 0     | 1   |     |
+| 2014-05-03 | La Liga     | H Getafe               | 2-2   | D   | 90   | 4   | 2-1       | 82.1   | 2     | 0   |     |
+| 2014-05-11 | La Liga     | A Elche                | 0-0   | D   | 90   | 0   | 3-0       | 84.1   | 3     | 0   | CS  |
+| 2014-05-17 | La Liga     | H Atlético Madrid      | 1-1   | D   | 90   | 2   | 1-2       | 71.4   | 1     | 0   |     |
+| 2014-08-24 | La Liga     | H Elche                | 3-0   | W   | 90   | 2   | 2-2       | 89.5   | 2     | 0   | CS  |
+| 2014-08-31 | La Liga     | A Villarreal           | 1-0   | W   | 90   | 0   | 1-0       | 79.7   | 1     | 1   | CS  |
+| 2014-09-21 | La Liga     | A Levante              | 5-0   | W   | 90   | 1   | 1-0       | 82.2   | 2     | 0   | CS  |
+| 2014-09-27 | La Liga     | H Granada              | 6-0   | W   | 90   | 0   | 1-1       | 79.2   | 3     | 0   | CS  |
+| 2014-10-04 | La Liga     | A Rayo Vallecano       | 2-0   | W   | 90   | 1   | 2-3       | 73.8   | 0     | 0   | CS  |
+| 2014-10-18 | La Liga     | H Eibar                | 3-0   | W   | 90   | 1   | 0-1       | 83.9   | 1     | 0   | CS  |
+| 2014-10-25 | La Liga     | A Real Madrid          | 1-3   | L   | 90   | 0   | 4-3       | 84.7   | 0     | 0   |     |
+| 2014-11-01 | La Liga     | H Celta Vigo           | 0-1   | L   | 90   | 1   | 5-3       | 84.7   | 2     | 0   |     |
+| 2014-11-22 | La Liga     | H Sevilla              | 5-1   | W   | 90   | 2   | 3-0       | 87.9   | 2     | 0   |     |
+| 2014-11-30 | La Liga     | A Valencia             | 1-0   | W   | 90   | 1   | 3-0       | 86.1   | 3     | 0   | CS  |
+| 2014-12-07 | La Liga     | H Espanyol             | 5-1   | W   | 90   | 1   | 2-1       | 84.1   | 1     | 0   |     |
+| 2014-12-13 | La Liga     | A Getafe               | 0-0   | D   | 79   | 1   | 2-2       | 89.7   | 3     | 0   | CS  |
+| 2015-01-04 | La Liga     | A Real Sociedad        | 0-1   | L   | 69   | 0   | 0-0       | 68.2   | 2     | 0   |     |
+| 2015-01-11 | La Liga     | H Atlético Madrid      | 3-1   | W   | 90   | 0   | 4-1       | 86.9   | 3     | 0   |     |
+| 2015-01-18 | La Liga     | A La Coruna            | 4-0   | W   | 90   | 0   | 6-1       | 90.3   | 3     | 0   | CS  |
+| 2015-02-01 | La Liga     | H Villarreal           | 3-2   | W   | 90   | 1   | 2-0       | 83.2   | 3     | 0   |     |
+| 2015-02-08 | La Liga     | A Athletic Club        | 5-2   | W   | 68   | 0   | 0-0       | 87.1   | 1     | 0   |     |
+| 2015-02-21 | La Liga     | H Malaga               | 0-1   | L   | 72   | 0   | 3-1       | 86.3   | 1     | 0   |     |
+| 2015-02-28 | La Liga     | A Granada              | 3-1   | W   | 2    | 2   | 2-1       | 76.3   | 2     | 0   |     |
+| 2015-03-08 | La Liga     | H Rayo Vallecano       | 6-1   | W   | 81   | 2   | 3-2       | 77.8   | 2     | 0   |     |
+| 2015-03-22 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 4-1       | 87.8   | 2     | 0   |     |
+| 2015-04-05 | La Liga     | A Celta Vigo           | 1-0   | W   | 90   | 1   | 4-2       | 80.0   | 4     | 0   | CS  |
+| 2015-04-08 | La Liga     | H Almeria              | 4-0   | W   | 63   | 0   | 3-1       | 80.3   | 0     | 0   | CS  |
+| 2015-04-11 | La Liga     | A Sevilla              | 2-2   | D   | 90   | 2   | 3-2       | 88.0   | 0     | 0   |     |
+| 2015-04-18 | La Liga     | H Valencia             | 2-0   | W   | 90   | 1   | 7-1       | 89.7   | 7     | 0   | CS  |
+| 2015-04-25 | La Liga     | A Espanyol             | 2-0   | W   | 90   | 0   | 5-1       | 90.6   | 0     | 1   | CS  |
+| 2015-04-28 | La Liga     | H Getafe               | 6-0   | W   | 67   | 0   | 1-2       | 96.3   | 3     | 0   | CS  |
+| 2015-05-02 | La Liga     | A Cordoba              | 8-0   | W   | 90   | 1   | 2-2       | 90.2   | 1     | 0   | CS  |
+| 2015-05-09 | La Liga     | H Real Sociedad        | 2-0   | W   | 90   | 1   | 4-0       | 81.1   | 1     | 0   | CS  |
+| 2015-05-17 | La Liga     | A Atlético Madrid      | 1-0   | W   | 90   | 0   | 0-0       | 85.3   | 0     | 0   | CS  |
+| 2015-06-06 | Europe      | A Juventus             | 3-1   | W   | 90   | 0   | 2-2       | 84.6   | 2     | 0   |     |
+| 2015-08-23 | La Liga     | A Athletic Club        | 1-0   | W   | 18   | 0   | 1-0       | 100.0  | 0     | 0   | CS  |
+| 2015-09-20 | La Liga     | H Levante              | 4-1   | W   | 90   | 1   | 4-0       | 86.8   | 1     | 0   |     |
+| 2015-09-23 | La Liga     | A Celta Vigo           | 1-4   | L   | 90   | 1   | 2-1       | 81.3   | 0     | 0   |     |
+| 2015-10-03 | La Liga     | A Sevilla              | 1-2   | L   | 62   | 0   | 0-0       | 69.0   | 0     | 0   |     |
+| 2015-10-17 | La Liga     | H Rayo Vallecano       | 5-2   | W   | 77   | 4   | 1-1       | 81.8   | 0     | 0   |     |
+| 2015-10-25 | La Liga     | H Eibar                | 3-1   | W   | 90   | 3   | 0-2       | 83.3   | 1     | 0   |     |
+| 2015-10-31 | La Liga     | A Getafe               | 2-0   | W   | 90   | 3   | 2-0       | 79.2   | 0     | 0   | CS  |
+| 2015-11-08 | La Liga     | H Villarreal           | 3-0   | W   | 90   | 3   | 0-0       | 85.5   | 3     | 0   | CS  |
+| 2015-11-21 | La Liga     | A Real Madrid          | 4-0   | W   | 31   | 0   | 2-0       | 87.8   | 2     | 0   | CS  |
+| 2015-11-28 | La Liga     | H Real Sociedad        | 4-0   | W   | 61   | 1   | 4-0       | 77.1   | 2     | 0   | CS  |
+| 2015-12-05 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 3-2       | 88.2   | 2     | 0   |     |
+| 2015-12-12 | La Liga     | H La Coruna            | 2-2   | D   | 90   | 0   | 0-0       | 89.4   | 0     | 0   |     |
+| 2015-12-30 | La Liga     | H Real Betis           | 4-0   | W   | 90   | 0   | 3-3       | 81.5   | 2     | 0   | CS  |
+| 2016-01-02 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 0   | 3-0       | 87.0   | 0     | 0   | CS  |
+| 2016-01-30 | La Liga     | H Atlético Madrid      | 2-1   | W   | 81   | 0   | 3-1       | 90.5   | 2     | 0   |     |
+| 2016-02-07 | La Liga     | A Levante              | 2-0   | W   | 72   | 1   | 0-3       | 76.5   | 2     | 0   | CS  |
+| 2016-02-14 | La Liga     | H Celta Vigo           | 6-1   | W   | 60   | 4   | 1-1       | 77.6   | 4     | 0   |     |
+| 2016-02-20 | La Liga     | A Las Palmas           | 2-1   | W   | 90   | 1   | 1-0       | 90.0   | 5     | 0   |     |
+| 2016-03-06 | La Liga     | A Eibar                | 4-0   | W   | 90   | 2   | 1-1       | 84.4   | 0     | 0   | CS  |
+| 2016-03-20 | La Liga     | A Villarreal           | 2-2   | D   | 56   | 1   | 0-0       | 77.8   | 0     | 0   |     |
+| 2016-04-02 | La Liga     | H Real Madrid          | 1-2   | L   | 90   | 0   | 1-1       | 92.1   | 2     | 0   |     |
+| 2016-04-09 | La Liga     | A Real Sociedad        | 0-1   | L   | 90   | 0   | 0-2       | 87.5   | 2     | 0   |     |
+| 2016-04-20 | La Liga     | A La Coruna            | 8-0   | W   | 90   | 2   | 1-1       | 94.4   | 1     | 0   | CS  |
+| 2016-04-30 | La Liga     | A Real Betis           | 2-0   | W   | 73   | 0   | 0-0       | 86.4   | 3     | 0   | CS  |
+| 2016-05-08 | La Liga     | H Espanyol             | 5-0   | W   | 90   | 1   | 1-1       | 80.2   | 2     | 0   | CS  |
+| 2016-05-14 | La Liga     | A Granada              | 3-0   | W   | 90   | 1   | 1-2       | 78.7   | 4     | 0   | CS  |
+| 2017-06-03 | Europe      | H Real Madrid          | 1-4   | L   | 67   | 3   | 1-1       | 77.8   | 7     | 0   |     |
+| 2022-12-02 | Other       | A Cameroon             | 0-1   | L   | 90   | 0   | 4-1       | 88.8   | 5     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2006   | La Liga     | 2    | 2   | 1.5     | 2.5           | 41.7       | 74.3       | 58.5       | 4.50      | 0   | 4   |
+| 2007   | La Liga     | 2    | 2   | 1.1     | 3.7           | 87.5       | 68.2       | 56.3       | 2.63      | 0   | 3   |
+| 2008   | La Liga     | 29   | 27  | 1.4     | 2.2           | 56.3       | 79.3       | 78.9       | 2.51      | 12  | 28  |
+| 2009   | La Liga     | 25   | 24  | 1.3     | 2.9           | 72.6       | 81.6       | 90.2       | 2.24      | 15  | 14  |
+| 2010   | La Liga     | 29   | 26  | 0.8     | 2.0           | 65.4       | 83.8       | 99.1       | 2.06      | 14  | 15  |
+| 2011   | La Liga     | 31   | 27  | 0.9     | 2.4           | 67.7       | 82.7       | 95.7       | 2.36      | 15  | 25  |
+| 2012   | La Liga     | 21   | 18  | 0.6     | 2.4           | 65.2       | 83.0       | 95.0       | 2.38      | 5   | 25  |
+| 2013   | La Liga     | 24   | 23  | 1.1     | 2.1           | 65.3       | 83.3       | 89.2       | 2.34      | 10  | 22  |
+| 2014   | La Liga     | 31   | 29  | 0.8     | 2.8           | 69.2       | 85.1       | 84.6       | 2.00      | 17  | 19  |
+| 2015   | La Liga     | 26   | 23  | 1.3     | 1.6           | 61.4       | 85.1       | 81.5       | 1.77      | 13  | 21  |
+| 2016   | Europe      | 1    | 1   | 4.0     | 1.3           | 50.0       | 77.8       | 72.5       | 9.40      | 0   | 4   |
+| 2022   | Other       | 1    | 1   | 0.0     | 4.0           | 80.0       | 88.8       | 80.0       | 5.00      | 0   | 1   |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Europe      | 3    | 3   | 1.5     | 1.1           | 50.0       | 81.5       | 0   | 6   |
+| La Liga     | 218  | 198 | 1.0     | 2.3           | 65.6       | 82.9       | 101 | 174 |
+| Other       | 1    | 1   | 0.0     | 4.0           | 80.0       | 88.8       | 0   | 1   |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 216  | 196 | 1.0     | 2.3           | 83.0       | 101 |
+
+| player            | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ----------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Andrea Barzagli   | 33   | 30  | 1.0     | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18  | 22  |
+| Ashley Cole       | 33   | 32  | 1.1     | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12  | 24  |
+| Carles Puyol      | 177  | 155 | 1.1     | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79  | 145 |
+| Daniel Alves      | 222  | 202 | 1.0     | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101 | 181 |
+| Fabio Cannavaro   | 3    | 3   | 1.7     | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1   | 8   |
+| Gary Neville      | 3    | 3   | 0.0     | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1   | 3   |
+| Gerard Piqué      | 333  | 310 | 1.1     | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140 | 284 |
+| Giorgio Chiellini | 31   | 26  | 1.5     | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15  | 25  |
+| Javier Mascherano | 181  | 159 | 1.4     | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77  | 153 |
+| Javier Zanetti    | 1    | 1   | 0.0     | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1   | 0   |
+| Jordi Alba        | 247  | 233 | 1.5     | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107 | 220 |
+| Kolo Touré        | 48   | 44  | 1.2     | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18  | 39  |
+| Leonardo Bonucci  | 46   | 41  | 1.4     | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23  | 35  |
+| Mats Hummels      | 11   | 10  | 1.9     | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2   | 14  |
+| Philipp Lahm      | 5    | 5   | 1.2     | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2   | 4   |
+
+| player            | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ----------------- | ---- | ------------------- | ---------------- | ----- |
+| Andrea Barzagli   | 33   | 1.76                | 2.27             | -0.51 |
+| Ashley Cole       | 33   | 2.24                | 2.20             | +0.04 |
+| Carles Puyol      | 177  | 2.60                | 2.78             | -0.18 |
+| Daniel Alves      | 222  | 3.36                | 2.78             | +0.58 |
+| Fabio Cannavaro   | 3    | 4.33                | 2.77             | +1.57 |
+| Gary Neville      | 3    | 0.37                | 2.20             | -1.83 |
+| Gerard Piqué      | 333  | 2.05                | 2.72             | -0.68 |
+| Giorgio Chiellini | 31   | 2.38                | 2.35             | +0.03 |
+| Javier Mascherano | 181  | 3.36                | 2.82             | +0.54 |
+| Javier Zanetti    | 1    | 0.00                | 1.88             | -1.88 |
+| Jordi Alba        | 247  | 2.48                | 2.71             | -0.23 |
+| Kolo Touré        | 48   | 2.38                | 2.27             | +0.10 |
+| Leonardo Bonucci  | 46   | 2.08                | 2.32             | -0.24 |
+| Mats Hummels      | 11   | 3.97                | 2.35             | +1.63 |
+| Philipp Lahm      | 5    | 3.20                | 2.33             | +0.87 |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuOTAzMjI1ODA2NDUxNjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGVmZW5zaXZlIGFjdGlvbnMgcGVyIDkwOiBwbGF5ZXIgdnMgc2FtZSBsZWFndWUtc2Vhc29uIGRlZmVuZGVyIGF2ZXJhZ2UKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzQiIHkxPSIzMTkiIHgyPSI3NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI4MiIgeTE9IjMxOSIgeDI9IjgyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjkwIiB5MT0iMzE5IiB4Mj0iOTAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iOTgiIHkxPSIzMTkiIHgyPSI5OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMDciIHkxPSIzMTkiIHgyPSIxMDciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTE1IiB5MT0iMzE5IiB4Mj0iMTE1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjEyMyIgeTE9IjMxOSIgeDI9IjEyMyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMzEiIHkxPSIzMTkiIHgyPSIxMzEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTQwIiB5MT0iMzE5IiB4Mj0iMTQwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE0OCIgeTE9IjMxOSIgeDI9IjE0OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxNTYiIHkxPSIzMTkiIHgyPSIxNTYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTY0IiB5MT0iMzE5IiB4Mj0iMTY0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3MyIgeTE9IjMxOSIgeDI9IjE3MyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxODEiIHkxPSIzMTkiIHgyPSIxODEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTg5IiB5MT0iMzE5IiB4Mj0iMTg5IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE5NyIgeTE9IjMxOSIgeDI9IjE5NyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMDYiIHkxPSIzMTkiIHgyPSIyMDYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjE0IiB5MT0iMzE5IiB4Mj0iMjE0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIyMiIgeTE9IjMxOSIgeDI9IjIyMiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMzAiIHkxPSIzMTkiIHgyPSIyMzAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjM5IiB5MT0iMzE5IiB4Mj0iMjM5IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI0NyIgeTE9IjMxOSIgeDI9IjI0NyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjYzIiB5MT0iMzE5IiB4Mj0iMjYzIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI3MiIgeTE9IjMxOSIgeDI9IjI3MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyODAiIHkxPSIzMTkiIHgyPSIyODAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjg4IiB5MT0iMzE5IiB4Mj0iMjg4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI5NiIgeTE9IjMxOSIgeDI9IjI5NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMDUiIHkxPSIzMTkiIHgyPSIzMDUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzEzIiB5MT0iMzE5IiB4Mj0iMzEzIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMyMSIgeTE9IjMxOSIgeDI9IjMyMSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMjkiIHkxPSIzMTkiIHgyPSIzMjkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzM4IiB5MT0iMzE5IiB4Mj0iMzM4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM0NiIgeTE9IjMxOSIgeDI9IjM0NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNTQiIHkxPSIzMTkiIHgyPSIzNTQiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzYyIiB5MT0iMzE5IiB4Mj0iMzYyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM3MSIgeTE9IjMxOSIgeDI9IjM3MSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzg3IiB5MT0iMzE5IiB4Mj0iMzg3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM5NiIgeTE9IjMxOSIgeDI9IjM5NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MDQiIHkxPSIzMTkiIHgyPSI0MDQiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDEyIiB5MT0iMzE5IiB4Mj0iNDEyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQyMCIgeTE9IjMxOSIgeDI9IjQyMCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MjkiIHkxPSIzMTkiIHgyPSI0MjkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDM3IiB5MT0iMzE5IiB4Mj0iNDM3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ0NSIgeTE9IjMxOSIgeDI9IjQ0NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NTMiIHkxPSIzMTkiIHgyPSI0NTMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDYyIiB5MT0iMzE5IiB4Mj0iNDYyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ3MCIgeTE9IjMxOSIgeDI9IjQ3MCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NzgiIHkxPSIzMTkiIHgyPSI0NzgiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDg2IiB5MT0iMzE5IiB4Mj0iNDg2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ5NSIgeTE9IjMxOSIgeDI9IjQ5NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDMiIHkxPSIzMTkiIHgyPSI1MDMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTExIiB5MT0iMzE5IiB4Mj0iNTExIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUxOSIgeTE9IjMxOSIgeDI9IjUxOSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MjgiIHkxPSIzMTkiIHgyPSI1MjgiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTM2IiB5MT0iMzE5IiB4Mj0iNTM2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU0NCIgeTE9IjMxOSIgeDI9IjU0NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NTIiIHkxPSIzMTkiIHgyPSI1NTIiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTYxIiB5MT0iMzE5IiB4Mj0iNTYxIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU2OSIgeTE9IjMxOSIgeDI9IjU2OSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NzciIHkxPSIzMTkiIHgyPSI1NzciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTg1IiB5MT0iMzE5IiB4Mj0iNTg1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU5NCIgeTE9IjMxOSIgeDI9IjU5NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MDIiIHkxPSIzMTkiIHgyPSI2MDIiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjEwIiB5MT0iMzE5IiB4Mj0iNjEwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjYxOCIgeTE9IjMxOSIgeDI9IjYxOCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjM1IiB5MT0iMzE5IiB4Mj0iNjM1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY0MyIgeTE9IjMxOSIgeDI9IjY0MyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NTEiIHkxPSIzMTkiIHgyPSI2NTEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjYwIiB5MT0iMzE5IiB4Mj0iNjYwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY2OCIgeTE9IjMxOSIgeDI9IjY2OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NzYiIHkxPSIzMTkiIHgyPSI2NzYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjg0IiB5MT0iMzE5IiB4Mj0iNjg0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxNyIgeDI9IjY4OSIgeTI9IjMxNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTQiIHgyPSI2ODkiIHkyPSIzMTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzExIiB4Mj0iNjg5IiB5Mj0iMzExIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwOSIgeDI9IjY4OSIgeTI9IjMwOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDYiIHgyPSI2ODkiIHkyPSIzMDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzAzIiB4Mj0iNjg5IiB5Mj0iMzAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwMSIgeDI9IjY4OSIgeTI9IjMwMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTgiIHgyPSI2ODkiIHkyPSIyOTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjk1IiB4Mj0iNjg5IiB5Mj0iMjk1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5MyIgeDI9IjY4OSIgeTI9IjI5MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTAiIHgyPSI2ODkiIHkyPSIyOTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjg3IiB4Mj0iNjg5IiB5Mj0iMjg3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4NSIgeDI9IjY4OSIgeTI9IjI4NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODIiIHgyPSI2ODkiIHkyPSIyODIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjc5IiB4Mj0iNjg5IiB5Mj0iMjc5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3NyIgeDI9IjY4OSIgeTI9IjI3NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzQiIHgyPSI2ODkiIHkyPSIyNzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjcxIiB4Mj0iNjg5IiB5Mj0iMjcxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2OSIgeDI9IjY4OSIgeTI9IjI2OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjYiIHgyPSI2ODkiIHkyPSIyNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjYzIiB4Mj0iNjg5IiB5Mj0iMjYzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2MSIgeDI9IjY4OSIgeTI9IjI2MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTgiIHgyPSI2ODkiIHkyPSIyNTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjU1IiB4Mj0iNjg5IiB5Mj0iMjU1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1MyIgeDI9IjY4OSIgeTI9IjI1MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTAiIHgyPSI2ODkiIHkyPSIyNTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQ3IiB4Mj0iNjg5IiB5Mj0iMjQ3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0NCIgeDI9IjY4OSIgeTI9IjI0NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDIiIHgyPSI2ODkiIHkyPSIyNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM5IiB4Mj0iNjg5IiB5Mj0iMjM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzNiIgeDI9IjY4OSIgeTI9IjIzNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzQiIHgyPSI2ODkiIHkyPSIyMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjMxIiB4Mj0iNjg5IiB5Mj0iMjMxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyOCIgeDI9IjY4OSIgeTI9IjIyOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjYiIHgyPSI2ODkiIHkyPSIyMjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjIzIiB4Mj0iNjg5IiB5Mj0iMjIzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyMCIgeDI9IjY4OSIgeTI9IjIyMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTgiIHgyPSI2ODkiIHkyPSIyMTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjE1IiB4Mj0iNjg5IiB5Mj0iMjE1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxMiIgeDI9IjY4OSIgeTI9IjIxMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTAiIHgyPSI2ODkiIHkyPSIyMTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjA3IiB4Mj0iNjg5IiB5Mj0iMjA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwNCIgeDI9IjY4OSIgeTI9IjIwNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDIiIHgyPSI2ODkiIHkyPSIyMDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk5IiB4Mj0iNjg5IiB5Mj0iMTk5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5NiIgeDI9IjY4OSIgeTI9IjE5NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTQiIHgyPSI2ODkiIHkyPSIxOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTkxIiB4Mj0iNjg5IiB5Mj0iMTkxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4OCIgeDI9IjY4OSIgeTI9IjE4OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODYiIHgyPSI2ODkiIHkyPSIxODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTgzIiB4Mj0iNjg5IiB5Mj0iMTgzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MCIgeDI9IjY4OSIgeTI9IjE4MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzgiIHgyPSI2ODkiIHkyPSIxNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTc1IiB4Mj0iNjg5IiB5Mj0iMTc1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE3MiIgeDI9IjY4OSIgeTI9IjE3MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjkiIHgyPSI2ODkiIHkyPSIxNjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTY3IiB4Mj0iNjg5IiB5Mj0iMTY3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2NCIgeDI9IjY4OSIgeTI9IjE2NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjEiIHgyPSI2ODkiIHkyPSIxNjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTU5IiB4Mj0iNjg5IiB5Mj0iMTU5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1NiIgeDI9IjY4OSIgeTI9IjE1NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTMiIHgyPSI2ODkiIHkyPSIxNTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTUxIiB4Mj0iNjg5IiB5Mj0iMTUxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0OCIgeDI9IjY4OSIgeTI9IjE0OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDUiIHgyPSI2ODkiIHkyPSIxNDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTQzIiB4Mj0iNjg5IiB5Mj0iMTQzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0MCIgeDI9IjY4OSIgeTI9IjE0MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzciIHgyPSI2ODkiIHkyPSIxMzciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM1IiB4Mj0iNjg5IiB5Mj0iMTM1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzMiIgeDI9IjY4OSIgeTI9IjEzMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjkiIHgyPSI2ODkiIHkyPSIxMjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTI3IiB4Mj0iNjg5IiB5Mj0iMTI3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyNCIgeDI9IjY4OSIgeTI9IjEyNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjEiIHgyPSI2ODkiIHkyPSIxMjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE5IiB4Mj0iNjg5IiB5Mj0iMTE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExNiIgeDI9IjY4OSIgeTI9IjExNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTMiIHgyPSI2ODkiIHkyPSIxMTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTExIiB4Mj0iNjg5IiB5Mj0iMTExIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEwOCIgeDI9IjY4OSIgeTI9IjEwOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDUiIHgyPSI2ODkiIHkyPSIxMDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAzIiB4Mj0iNjg5IiB5Mj0iMTAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEwMCIgeDI9IjY4OSIgeTI9IjEwMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5NyIgeDI9IjY4OSIgeTI9Ijk3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk0IiB4Mj0iNjg5IiB5Mj0iOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTIiIHgyPSI2ODkiIHkyPSI5MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4OSIgeDI9IjY4OSIgeTI9Ijg5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg2IiB4Mj0iNjg5IiB5Mj0iODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODQiIHgyPSI2ODkiIHkyPSI4NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4MSIgeDI9IjY4OSIgeTI9IjgxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc4IiB4Mj0iNjg5IiB5Mj0iNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzYiIHgyPSI2ODkiIHkyPSI3NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI3MyIgeDI9IjY4OSIgeTI9IjczIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjcwIiB4Mj0iNjg5IiB5Mj0iNzAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjgiIHgyPSI2ODkiIHkyPSI2OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2NSIgeDI9IjY4OSIgeTI9IjY1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjYyIiB4Mj0iNjg5IiB5Mj0iNjIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjAiIHgyPSI2ODkiIHkyPSI2MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1NyIgeDI9IjY4OSIgeTI9IjU3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjU0IiB4Mj0iNjg5IiB5Mj0iNTQiLz4KPHRleHQgeD0iMzAiIHk9IjE4NiIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwLCAzMCwgMTg2KSI+CklOVCArIGR1ZWxzIHdvbiBwZXIgOTAKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iOTAiIHkxPSIzMTkiIHgyPSI5MCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMzEiIHkxPSIzMTkiIHgyPSIxMzEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTczIiB5MT0iMzE5IiB4Mj0iMTczIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIxNCIgeTE9IjMxOSIgeDI9IjIxNCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjk2IiB5MT0iMzE5IiB4Mj0iMjk2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMzOCIgeTE9IjMxOSIgeDI9IjMzOCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDIwIiB5MT0iMzE5IiB4Mj0iNDIwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ2MiIgeTE9IjMxOSIgeDI9IjQ2MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDMiIHkxPSIzMTkiIHgyPSI1MDMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTQ0IiB5MT0iMzE5IiB4Mj0iNTQ0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU4NSIgeTE9IjMxOSIgeDI9IjU4NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjY4IiB5MT0iMzE5IiB4Mj0iNjY4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5MyIgeDI9IjY4OSIgeTI9IjI5MyIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjYiIHgyPSI2ODkiIHkyPSIyNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM5IiB4Mj0iNjg5IiB5Mj0iMjM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxMiIgeDI9IjY4OSIgeTI9IjIxMiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODYiIHgyPSI2ODkiIHkyPSIxODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTU5IiB4Mj0iNjg5IiB5Mj0iMTU5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzMiIgeDI9IjY4OSIgeTI9IjEzMiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDUiIHgyPSI2ODkiIHkyPSIxMDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzgiIHgyPSI2ODkiIHkyPSI3OCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTIgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzE5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMzE5IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjI5MyIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI5MyA2OSwyOTMgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyNjYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyNjYgNjksMjY2ICIvPgo8dGV4dCB4PSI2MCIgeT0iMjM5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjM5IDY5LDIzOSAiLz4KPHRleHQgeD0iNjAiIHk9IjIxMiIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDIxMiA2OSwyMTIgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxODYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxODYgNjksMTg2ICIvPgo8dGV4dCB4PSI2MCIgeT0iMTU5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgozLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTU5IDY5LDE1OSAiLz4KPHRleHQgeD0iNjAiIHk9IjEzMiIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMy41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDEzMiA2OSwxMzIgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMDUiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjQuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxMDUgNjksMTA1ICIvPgo8dGV4dCB4PSI2MCIgeT0iNzgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjQuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCw3OCA2OSw3OCAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjcwLDMyMCA2ODksMzIwICIvPgo8dGV4dCB4PSI5MCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KQW5kcmVhIEJhcnphZ2xpCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjkwLDMyMCA5MCwzMjUgIi8+Cjx0ZXh0IHg9IjEzMSIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KQXNobGV5IENvbGUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMTMxLDMyMCAxMzEsMzI1ICIvPgo8dGV4dCB4PSIxNzMiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkNhcmxlcyBQdXlvbAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIxNzMsMzIwIDE3MywzMjUgIi8+Cjx0ZXh0IHg9IjIxNCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGFuaWVsIEFsdmVzCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjIxNCwzMjAgMjE0LDMyNSAiLz4KPHRleHQgeD0iMjU1IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpGYWJpbyBDYW5uYXZhcm8KPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMjU1LDMyMCAyNTUsMzI1ICIvPgo8dGV4dCB4PSIyOTYiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkdhcnkgTmV2aWxsZQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIyOTYsMzIwIDI5NiwzMjUgIi8+Cjx0ZXh0IHg9IjMzOCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KR2VyYXJkIFBpcXXDqQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIzMzgsMzIwIDMzOCwzMjUgIi8+Cjx0ZXh0IHg9IjM3OSIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KR2lvcmdpbyBDaGllbGxpbmkKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMzc5LDMyMCAzNzksMzI1ICIvPgo8dGV4dCB4PSI0MjAiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkphdmllciBNYXNjaGVyYW5vCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjQyMCwzMjAgNDIwLDMyNSAiLz4KPHRleHQgeD0iNDYyIiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpKYXZpZXIgWmFuZXR0aQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI0NjIsMzIwIDQ2MiwzMjUgIi8+Cjx0ZXh0IHg9IjUwMyIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KSm9yZGkgQWxiYQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1MDMsMzIwIDUwMywzMjUgIi8+Cjx0ZXh0IHg9IjU0NCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KS29sbyBUb3Vyw6kKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTQ0LDMyMCA1NDQsMzI1ICIvPgo8dGV4dCB4PSI1ODUiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Ckxlb25hcmRvIEJvbnVjY2kKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTg1LDMyMCA1ODUsMzI1ICIvPgo8dGV4dCB4PSI2MjciIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Ck1hdHMgSHVtbWVscwo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2MjcsMzIwIDYyNywzMjUgIi8+Cjx0ZXh0IHg9IjY2OCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KUGhpbGlwcCBMYWhtCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY2OCwzMjAgNjY4LDMyNSAiLz4KPHJlY3QgeD0iNzgiIHk9IjIyNSIgd2lkdGg9IjExIiBoZWlnaHQ9Ijk0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iOTEiIHk9IjE5OCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyMSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjExOSIgeT0iMTk5IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIwIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTMyIiB5PSIyMDEiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMTgiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIxNjAiIHk9IjE4MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEzOSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjE3MyIgeT0iMTcwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTQ5IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMjAyIiB5PSIxMzkiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxODAiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyMTUiIHk9IjE3MSIgd2lkdGg9IjExIiBoZWlnaHQ9IjE0OCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjI0MyIgeT0iODciIHdpZHRoPSIxMSIgaGVpZ2h0PSIyMzIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyNTYiIHk9IjE3MSIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE0OCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjI4NCIgeT0iMzAwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTkiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyOTciIHk9IjIwMiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjExNyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjMyNSIgeT0iMjEwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTA5IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMzM5IiB5PSIxNzQiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxNDUiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIzNjciIHk9IjE5MiIgd2lkdGg9IjExIiBoZWlnaHQ9IjEyNyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjM4MCIgeT0iMTk0IiB3aWR0aD0iMTEiIGhlaWdodD0iMTI1IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDA4IiB5PSIxMzkiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxODAiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI0MjEiIHk9IjE2OCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE1MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQ0OSIgeT0iMzE5IiB3aWR0aD0iMTIiIGhlaWdodD0iMCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQ2MiIgeT0iMjE5IiB3aWR0aD0iMTIiIGhlaWdodD0iMTAwIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDkwIiB5PSIxODciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMzIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI1MDQiIHk9IjE3NCIgd2lkdGg9IjExIiBoZWlnaHQ9IjE0NSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjUzMiIgeT0iMTkyIiB3aWR0aD0iMTEiIGhlaWdodD0iMTI3IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTQ1IiB5PSIxOTgiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxMjEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI1NzMiIHk9IjIwOCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjExMSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjU4NiIgeT0iMTk1IiB3aWR0aD0iMTIiIGhlaWdodD0iMTI0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNjE0IiB5PSIxMDciIHdpZHRoPSIxMiIgaGVpZ2h0PSIyMTIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MjciIHk9IjE5NCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyNSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjY1NSIgeT0iMTQ4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNjY5IiB5PSIxOTQiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxMjUiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8L3N2Zz4=)
 
 ### Daniel Alves: defensive output by season
 
@@ -917,6 +3199,352 @@ let figure = plotters::evcxr::evcxr_figure((720, 380), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-10-15 | La Liga     | A Barcelona            | 1-3   | L   | 90   | 1   | 3-3       | 73.1   | 4     | 0   |     |
+| 2007-03-03 | La Liga     | H Barcelona            | 2-1   | W   | 90   | 2   | 2-4       | 76.0   | 5     | 1   |     |
+| 2007-09-22 | La Liga     | A Barcelona            | 1-2   | L   | 81   | 1   | 3-0       | 68.4   | 3     | 0   |     |
+| 2008-02-09 | La Liga     | H Barcelona            | 1-1   | D   | 90   | 1   | 4-1       | 68.1   | 2     | 0   |     |
+| 2008-08-31 | La Liga     | A CD Numancia de Soria | 0-1   | L   | 90   | 2   | 2-2       | 76.4   | 2     | 0   |     |
+| 2008-09-13 | La Liga     | H Racing Santander     | 1-1   | D   | 85   | 2   | 1-2       | 78.4   | 2     | 0   |     |
+| 2008-09-21 | La Liga     | A Sporting Gijón       | 6-1   | W   | 90   | 1   | 1-0       | 92.3   | 2     | 0   |     |
+| 2008-09-24 | La Liga     | H Real Betis           | 3-2   | W   | 90   | 2   | 1-1       | 80.0   | 0     | 0   |     |
+| 2008-09-27 | La Liga     | A Espanyol             | 2-1   | W   | 90   | 0   | 2-1       | 74.2   | 3     | 0   |     |
+| 2008-10-25 | La Liga     | H Almeria              | 5-0   | W   | 72   | 2   | 1-3       | 81.8   | 8     | 0   | CS  |
+| 2008-11-01 | La Liga     | A Malaga               | 4-1   | W   | 90   | 2   | 5-0       | 46.0   | 2     | 0   |     |
+| 2008-11-08 | La Liga     | H Real Valladolid      | 6-0   | W   | 90   | 1   | 4-5       | 85.0   | 2     | 0   | CS  |
+| 2008-11-16 | La Liga     | A Recreativo Huelva    | 2-0   | W   | 90   | 1   | 1-2       | 80.6   | 4     | 0   | CS  |
+| 2008-11-29 | La Liga     | A Sevilla              | 3-0   | W   | 90   | 1   | 4-2       | 75.5   | 2     | 0   | CS  |
+| 2008-12-06 | La Liga     | H Valencia             | 4-0   | W   | 90   | 0   | 4-1       | 84.3   | 0     | 0   | CS  |
+| 2008-12-13 | La Liga     | H Real Madrid          | 2-0   | W   | 90   | 3   | 4-1       | 78.7   | 2     | 0   | CS  |
+| 2008-12-21 | La Liga     | A Villarreal           | 2-1   | W   | 90   | 2   | 3-3       | 71.2   | 2     | 0   |     |
+| 2009-01-11 | La Liga     | A Osasuna              | 3-2   | W   | 90   | 2   | 2-2       | 82.2   | 2     | 0   |     |
+| 2009-01-17 | La Liga     | H La Coruna            | 5-0   | W   | 90   | 2   | 1-1       | 86.3   | 0     | 0   | CS  |
+| 2009-01-24 | La Liga     | H CD Numancia de Soria | 4-1   | W   | 90   | 1   | 2-1       | 77.9   | 2     | 0   |     |
+| 2009-02-01 | La Liga     | A Racing Santander     | 2-1   | W   | 90   | 1   | 1-1       | 79.3   | 2     | 0   |     |
+| 2009-02-08 | La Liga     | H Sporting Gijón       | 3-1   | W   | 87   | 1   | 0-2       | 84.3   | 1     | 0   |     |
+| 2009-02-14 | La Liga     | A Real Betis           | 2-2   | D   | 90   | 0   | 1-0       | 73.8   | 3     | 0   |     |
+| 2009-02-21 | La Liga     | H Espanyol             | 1-2   | L   | 90   | 1   | 2-3       | 71.4   | 3     | 0   |     |
+| 2009-03-01 | La Liga     | A Atlético Madrid      | 3-4   | L   | 24   | 2   | 2-3       | 62.7   | 4     | 0   |     |
+| 2009-03-15 | La Liga     | A Almeria              | 2-0   | W   | 64   | 0   | 4-1       | 76.6   | 2     | 0   | CS  |
+| 2009-03-22 | La Liga     | H Malaga               | 6-0   | W   | 90   | 1   | 3-1       | 96.1   | 5     | 0   | CS  |
+| 2009-04-04 | La Liga     | A Real Valladolid      | 1-0   | W   | 59   | 0   | 0-1       | 82.1   | 1     | 0   | CS  |
+| 2009-04-11 | La Liga     | H Recreativo Huelva    | 2-0   | W   | 90   | 1   | 0-0       | 82.5   | 5     | 0   | CS  |
+| 2009-04-18 | La Liga     | A Getafe               | 1-0   | W   | 33   | 0   | 2-1       | 87.2   | 2     | 1   | CS  |
+| 2009-04-25 | La Liga     | A Valencia             | 2-2   | D   | 90   | 1   | 0-0       | 77.7   | 0     | 0   |     |
+| 2009-05-02 | La Liga     | A Real Madrid          | 6-2   | W   | 90   | 2   | 4-0       | 77.4   | 0     | 0   |     |
+| 2009-05-10 | La Liga     | H Villarreal           | 3-3   | D   | 90   | 3   | 1-5       | 78.1   | 4     | 0   |     |
+| 2009-09-19 | La Liga     | H Atlético Madrid      | 5-2   | W   | 90   | 3   | 2-2       | 87.5   | 1     | 0   |     |
+| 2009-09-22 | La Liga     | A Racing Santander     | 4-1   | W   | 90   | 0   | 1-0       | 83.6   | 2     | 0   |     |
+| 2009-09-26 | La Liga     | A Malaga               | 2-0   | W   | 90   | 0   | 3-0       | 83.1   | 1     | 0   | CS  |
+| 2009-10-03 | La Liga     | H Almeria              | 1-0   | W   | 90   | 2   | 2-1       | 82.1   | 6     | 0   | CS  |
+| 2009-10-17 | La Liga     | A Valencia             | 0-0   | D   | 90   | 1   | 2-1       | 76.3   | 6     | 0   | CS  |
+| 2009-11-21 | La Liga     | A Athletic Club        | 1-1   | D   | 61   | 3   | 2-1       | 76.9   | 1     | 0   |     |
+| 2009-11-29 | La Liga     | H Real Madrid          | 1-0   | W   | 90   | 4   | 3-3       | 72.9   | 1     | 0   | CS  |
+| 2009-12-02 | La Liga     | A Xerez                | 2-0   | W   | 90   | 2   | 2-2       | 81.0   | 2     | 0   | CS  |
+| 2009-12-05 | La Liga     | A La Coruna            | 3-1   | W   | 90   | 0   | 3-0       | 78.3   | 2     | 0   |     |
+| 2010-01-10 | La Liga     | A Tenerife             | 5-0   | W   | 90   | 1   | 3-0       | 77.6   | 1     | 0   | CS  |
+| 2010-01-16 | La Liga     | H Sevilla              | 4-0   | W   | 90   | 0   | 4-0       | 75.8   | 2     | 0   | CS  |
+| 2010-01-23 | La Liga     | A Real Valladolid      | 3-0   | W   | 90   | 1   | 3-1       | 80.0   | 1     | 0   | CS  |
+| 2010-02-27 | La Liga     | H Malaga               | 2-1   | W   | 90   | 3   | 3-1       | 80.0   | 1     | 0   |     |
+| 2010-03-06 | La Liga     | A Almeria              | 2-2   | D   | 90   | 2   | 4-0       | 86.6   | 0     | 0   |     |
+| 2010-03-14 | La Liga     | H Valencia             | 3-0   | W   | 90   | 1   | 4-2       | 89.0   | 4     | 0   | CS  |
+| 2010-03-21 | La Liga     | A Real Zaragoza        | 4-2   | W   | 18   | 0   | 3-3       | 75.3   | 2     | 0   |     |
+| 2010-03-24 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 2   | 3-1       | 76.2   | 1     | 1   | CS  |
+| 2010-03-27 | La Liga     | A Mallorca             | 1-0   | W   | 90   | 1   | 0-1       | 84.0   | 4     | 1   | CS  |
+| 2010-04-10 | La Liga     | A Real Madrid          | 2-0   | W   | 84   | 0   | 6-2       | 73.0   | 3     | 0   | CS  |
+| 2010-04-14 | La Liga     | H La Coruna            | 3-0   | W   | 90   | 0   | 4-2       | 85.7   | 2     | 0   | CS  |
+| 2010-04-17 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 1   | 1-0       | 79.4   | 3     | 0   | CS  |
+| 2010-05-01 | La Liga     | A Villarreal           | 4-1   | W   | 90   | 2   | 3-0       | 84.5   | 2     | 0   |     |
+| 2010-05-04 | La Liga     | H Tenerife             | 4-1   | W   | 90   | 0   | 4-1       | 85.7   | 0     | 0   |     |
+| 2010-05-08 | La Liga     | A Sevilla              | 3-2   | W   | 90   | 1   | 1-1       | 84.4   | 3     | 0   |     |
+| 2010-05-16 | La Liga     | H Real Valladolid      | 4-0   | W   | 79   | 0   | 3-1       | 88.9   | 2     | 0   | CS  |
+| 2010-08-29 | La Liga     | A Racing Santander     | 3-0   | W   | 90   | 2   | 1-2       | 82.6   | 1     | 0   | CS  |
+| 2010-09-19 | La Liga     | A Atlético Madrid      | 2-1   | W   | 90   | 0   | 1-0       | 72.2   | 2     | 0   |     |
+| 2010-10-03 | La Liga     | H Mallorca             | 1-1   | D   | 89   | 1   | 2-0       | 79.6   | 0     | 0   |     |
+| 2010-10-16 | La Liga     | H Valencia             | 2-1   | W   | 90   | 0   | 3-1       | 76.3   | 1     | 0   |     |
+| 2010-10-23 | La Liga     | A Real Zaragoza        | 2-0   | W   | 64   | 0   | 1-0       | 84.7   | 0     | 0   | CS  |
+| 2010-10-30 | La Liga     | H Sevilla              | 5-0   | W   | 90   | 1   | 2-1       | 84.5   | 2     | 0   | CS  |
+| 2010-11-07 | La Liga     | A Getafe               | 3-1   | W   | 90   | 1   | 1-2       | 84.6   | 1     | 0   |     |
+| 2010-11-13 | La Liga     | H Villarreal           | 3-1   | W   | 90   | 1   | 1-1       | 83.2   | 3     | 0   |     |
+| 2010-11-20 | La Liga     | A Almeria              | 8-0   | W   | 90   | 1   | 5-1       | 95.1   | 2     | 0   | CS  |
+| 2010-11-29 | La Liga     | H Real Madrid          | 5-0   | W   | 90   | 1   | 3-1       | 79.5   | 3     | 0   | CS  |
+| 2010-12-04 | La Liga     | A Osasuna              | 3-0   | W   | 90   | 1   | 2-1       | 87.1   | 2     | 0   | CS  |
+| 2010-12-12 | La Liga     | H Real Sociedad        | 5-0   | W   | 90   | 1   | 1-1       | 90.4   | 4     | 0   | CS  |
+| 2010-12-18 | La Liga     | A Espanyol             | 5-1   | W   | 90   | 0   | 3-1       | 75.7   | 2     | 0   |     |
+| 2011-01-16 | La Liga     | H Malaga               | 4-1   | W   | 26   | 1   | 1-0       | 100.0  | 0     | 0   |     |
+| 2011-01-29 | La Liga     | A Hercules             | 3-0   | W   | 90   | 0   | 5-1       | 86.2   | 3     | 0   | CS  |
+| 2011-02-05 | La Liga     | H Atlético Madrid      | 3-0   | W   | 90   | 0   | 2-3       | 84.8   | 2     | 0   | CS  |
+| 2011-02-12 | La Liga     | A Sporting Gijón       | 1-1   | D   | 90   | 0   | 2-1       | 91.5   | 2     | 0   |     |
+| 2011-02-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 1   | 2-0       | 85.4   | 2     | 0   |     |
+| 2011-03-02 | La Liga     | A Valencia             | 1-0   | W   | 62   | 2   | 3-0       | 70.7   | 1     | 0   | CS  |
+| 2011-03-05 | La Liga     | H Real Zaragoza        | 1-0   | W   | 90   | 0   | 1-2       | 83.1   | 4     | 0   | CS  |
+| 2011-03-13 | La Liga     | A Sevilla              | 1-1   | D   | 26   | 0   | 1-1       | 89.7   | 1     | 0   |     |
+| 2011-03-19 | La Liga     | H Getafe               | 2-1   | W   | 90   | 1   | 0-0       | 81.7   | 2     | 0   |     |
+| 2011-04-02 | La Liga     | A Villarreal           | 1-0   | W   | 27   | 2   | 0-2       | 81.6   | 2     | 0   | CS  |
+| 2011-04-09 | La Liga     | H Almeria              | 3-1   | W   | 90   | 2   | 3-1       | 84.2   | 2     | 0   |     |
+| 2011-04-16 | La Liga     | A Real Madrid          | 1-1   | D   | 90   | 0   | 4-1       | 81.8   | 4     | 0   |     |
+| 2011-04-23 | La Liga     | H Osasuna              | 2-0   | W   | 90   | 1   | 0-3       | 77.3   | 3     | 0   | CS  |
+| 2011-05-08 | La Liga     | H Espanyol             | 2-0   | W   | 90   | 1   | 2-1       | 86.7   | 1     | 0   | CS  |
+| 2011-05-11 | La Liga     | A Levante              | 1-1   | D   | 90   | 0   | 1-0       | 90.3   | 0     | 0   |     |
+| 2011-05-28 | Europe      | H Manchester United    | 3-1   | W   | 87   | 1   | 0-0       | 80.5   | 2     | 0   |     |
+| 2011-09-10 | La Liga     | A Real Sociedad        | 2-2   | D   | 90   | 0   | 1-0       | 84.7   | 3     | 0   |     |
+| 2011-09-17 | La Liga     | H Osasuna              | 8-0   | W   | 90   | 0   | 1-0       | 83.7   | 0     | 0   | CS  |
+| 2011-09-21 | La Liga     | A Valencia             | 2-2   | D   | 62   | 1   | 2-2       | 80.5   | 2     | 0   |     |
+| 2011-09-24 | La Liga     | H Atlético Madrid      | 5-0   | W   | 90   | 0   | 5-2       | 88.5   | 3     | 0   | CS  |
+| 2011-10-02 | La Liga     | A Sporting Gijón       | 1-0   | W   | 56   | 1   | 3-2       | 93.1   | 3     | 0   | CS  |
+| 2011-10-15 | La Liga     | H Racing Santander     | 3-0   | W   | 90   | 1   | 2-1       | 86.4   | 2     | 0   | CS  |
+| 2011-10-22 | La Liga     | H Sevilla              | 0-0   | D   | 90   | 0   | 3-2       | 76.1   | 1     | 0   | CS  |
+| 2011-10-25 | La Liga     | A Granada              | 1-0   | W   | 90   | 0   | 1-1       | 84.7   | 2     | 0   | CS  |
+| 2011-10-29 | La Liga     | H Mallorca             | 5-0   | W   | 90   | 0   | 2-0       | 89.8   | 2     | 0   | CS  |
+| 2011-11-06 | La Liga     | A Athletic Club        | 2-2   | D   | 81   | 1   | 1-0       | 86.6   | 2     | 0   |     |
+| 2011-11-19 | La Liga     | H Real Zaragoza        | 4-0   | W   | 90   | 2   | 2-0       | 88.5   | 2     | 0   | CS  |
+| 2011-11-26 | La Liga     | A Getafe               | 0-1   | L   | 90   | 0   | 2-0       | 83.1   | 1     | 0   |     |
+| 2011-11-29 | La Liga     | H Rayo Vallecano       | 4-0   | W   | 90   | 1   | 1-0       | 75.0   | 1     | 0   | CS  |
+| 2011-12-03 | La Liga     | H Levante              | 5-0   | W   | 36   | 0   | 3-1       | 92.7   | 2     | 0   | CS  |
+| 2011-12-10 | La Liga     | A Real Madrid          | 3-1   | W   | 90   | 1   | 0-3       | 81.3   | 3     | 0   |     |
+| 2012-01-08 | La Liga     | A Espanyol             | 1-1   | D   | 90   | 0   | 2-1       | 79.0   | 3     | 0   |     |
+| 2012-01-22 | La Liga     | A Malaga               | 4-1   | W   | 90   | 0   | 2-1       | 84.5   | 1     | 0   |     |
+| 2012-01-28 | La Liga     | A Villarreal           | 0-0   | D   | 59   | 0   | 3-1       | 75.9   | 4     | 1   | CS  |
+| 2012-02-04 | La Liga     | H Real Sociedad        | 2-1   | W   | 90   | 3   | 0-0       | 82.8   | 1     | 0   |     |
+| 2012-02-11 | La Liga     | A Osasuna              | 2-3   | L   | 70   | 0   | 2-3       | 67.1   | 1     | 0   |     |
+| 2012-02-26 | La Liga     | A Atlético Madrid      | 2-1   | W   | 70   | 2   | 3-1       | 84.4   | 2     | 0   |     |
+| 2012-03-11 | La Liga     | A Racing Santander     | 2-0   | W   | 90   | 4   | 5-2       | 83.8   | 5     | 0   | CS  |
+| 2012-03-17 | La Liga     | A Sevilla              | 2-0   | W   | 50   | 0   | 1-0       | 72.8   | 4     | 0   | CS  |
+| 2012-03-20 | La Liga     | H Granada              | 5-3   | W   | 90   | 1   | 0-1       | 83.0   | 3     | 0   |     |
+| 2012-03-31 | La Liga     | H Athletic Club        | 2-0   | W   | 90   | 0   | 8-1       | 80.0   | 0     | 0   | CS  |
+| 2012-04-07 | La Liga     | A Real Zaragoza        | 4-1   | W   | 67   | 0   | 3-1       | 86.2   | 0     | 0   |     |
+| 2012-04-14 | La Liga     | A Levante              | 2-1   | W   | 75   | 0   | 1-1       | 81.0   | 0     | 0   |     |
+| 2012-04-21 | La Liga     | H Real Madrid          | 1-2   | L   | 74   | 2   | 2-2       | 74.5   | 1     | 0   |     |
+| 2012-04-29 | La Liga     | A Rayo Vallecano       | 7-0   | W   | 62   | 2   | 0-0       | 69.2   | 1     | 0   | CS  |
+| 2012-05-02 | La Liga     | H Malaga               | 4-1   | W   | 90   | 2   | 4-2       | 82.4   | 5     | 0   |     |
+| 2012-05-12 | La Liga     | A Real Betis           | 2-2   | D   | 59   | 0   | 0-0       | 76.0   | 4     | 0   |     |
+| 2012-08-19 | La Liga     | H Real Sociedad        | 5-1   | W   | 90   | 2   | 2-1       | 90.1   | 1     | 0   |     |
+| 2012-08-26 | La Liga     | A Osasuna              | 2-1   | W   | 90   | 0   | 4-3       | 77.0   | 2     | 0   |     |
+| 2012-09-02 | La Liga     | H Valencia             | 1-0   | W   | 45   | 0   | 1-1       | 95.0   | 1     | 0   | CS  |
+| 2012-09-22 | La Liga     | H Granada              | 2-0   | W   | 72   | 2   | 3-1       | 85.7   | 1     | 0   | CS  |
+| 2012-09-29 | La Liga     | A Sevilla              | 3-2   | W   | 78   | 0   | 3-0       | 89.4   | 0     | 0   |     |
+| 2012-10-07 | La Liga     | H Real Madrid          | 2-2   | D   | 27   | 0   | 1-0       | 93.3   | 1     | 0   |     |
+| 2012-11-11 | La Liga     | A Mallorca             | 4-2   | W   | 90   | 0   | 1-1       | 79.8   | 0     | 0   |     |
+| 2012-11-25 | La Liga     | A Levante              | 4-0   | W   | 13   | 0   | 0-0       | 94.1   | 0     | 0   | CS  |
+| 2012-12-22 | La Liga     | A Real Valladolid      | 3-1   | W   | 90   | 0   | 1-2       | 75.5   | 1     | 0   |     |
+| 2013-01-06 | La Liga     | H Espanyol             | 4-0   | W   | 90   | 2   | 2-0       | 86.9   | 1     | 0   | CS  |
+| 2013-01-13 | La Liga     | A Malaga               | 3-1   | W   | 90   | 0   | 2-0       | 76.3   | 2     | 0   |     |
+| 2013-01-19 | La Liga     | A Real Sociedad        | 2-3   | L   | 90   | 0   | 1-0       | 79.2   | 7     | 0   |     |
+| 2013-01-27 | La Liga     | H Osasuna              | 5-1   | W   | 90   | 1   | 3-2       | 84.8   | 2     | 0   |     |
+| 2013-02-03 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 1-1       | 83.7   | 3     | 0   |     |
+| 2013-02-23 | La Liga     | H Sevilla              | 2-1   | W   | 90   | 0   | 4-1       | 85.5   | 2     | 0   |     |
+| 2013-03-02 | La Liga     | A Real Madrid          | 1-2   | L   | 90   | 0   | 2-0       | 76.8   | 5     | 0   |     |
+| 2013-03-09 | La Liga     | H La Coruna            | 2-0   | W   | 90   | 0   | 6-1       | 86.8   | 5     | 0   | CS  |
+| 2013-03-30 | La Liga     | A Celta Vigo           | 2-2   | D   | 90   | 0   | 3-1       | 76.8   | 3     | 0   |     |
+| 2013-04-27 | La Liga     | A Athletic Club        | 2-2   | D   | 90   | 1   | 2-5       | 76.6   | 1     | 0   |     |
+| 2013-05-05 | La Liga     | H Real Betis           | 4-2   | W   | 90   | 1   | 1-1       | 79.8   | 4     | 0   |     |
+| 2013-05-12 | La Liga     | A Atlético Madrid      | 2-1   | W   | 41   | 1   | 0-2       | 87.2   | 1     | 0   |     |
+| 2013-08-18 | La Liga     | H Levante              | 7-0   | W   | 90   | 0   | 1-1       | 91.2   | 1     | 0   | CS  |
+| 2013-09-01 | La Liga     | A Valencia             | 3-2   | W   | 90   | 1   | 5-0       | 83.8   | 3     | 0   |     |
+| 2013-09-14 | La Liga     | H Sevilla              | 3-2   | W   | 90   | 0   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-09-24 | La Liga     | H Real Sociedad        | 4-1   | W   | 90   | 3   | 4-2       | 88.8   | 2     | 0   |     |
+| 2013-09-28 | La Liga     | A Almeria              | 2-0   | W   | 90   | 0   | 4-1       | 81.7   | 3     | 0   | CS  |
+| 2013-10-26 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 1-1       | 84.2   | 5     | 0   |     |
+| 2013-10-29 | La Liga     | A Celta Vigo           | 3-0   | W   | 90   | 3   | 2-2       | 85.4   | 4     | 0   | CS  |
+| 2013-11-01 | La Liga     | H Espanyol             | 1-0   | W   | 90   | 0   | 2-2       | 83.0   | 2     | 0   | CS  |
+| 2013-11-10 | La Liga     | A Real Betis           | 4-1   | W   | 55   | 1   | 2-3       | 70.8   | 1     | 0   |     |
+| 2014-01-11 | La Liga     | A Atlético Madrid      | 0-0   | D   | 90   | 0   | 4-0       | 89.8   | 1     | 0   | CS  |
+| 2014-01-26 | La Liga     | H Malaga               | 3-0   | W   | 90   | 3   | 1-1       | 80.8   | 2     | 0   | CS  |
+| 2014-02-01 | La Liga     | H Valencia             | 2-3   | L   | 79   | 1   | 2-0       | 89.8   | 4     | 0   |     |
+| 2014-02-15 | La Liga     | H Rayo Vallecano       | 6-0   | W   | 90   | 0   | 2-3       | 87.8   | 1     | 0   | CS  |
+| 2014-03-02 | La Liga     | H Almeria              | 4-1   | W   | 90   | 0   | 3-2       | 81.8   | 3     | 0   |     |
+| 2014-03-08 | La Liga     | A Real Valladolid      | 0-1   | L   | 90   | 2   | 1-1       | 81.8   | 1     | 0   |     |
+| 2014-03-16 | La Liga     | H Osasuna              | 7-0   | W   | 90   | 0   | 1-1       | 86.9   | 1     | 0   | CS  |
+| 2014-03-23 | La Liga     | A Real Madrid          | 4-3   | W   | 90   | 0   | 0-0       | 79.5   | 2     | 0   |     |
+| 2014-03-29 | La Liga     | A Espanyol             | 1-0   | W   | 90   | 2   | 1-0       | 84.4   | 2     | 0   | CS  |
+| 2014-04-05 | La Liga     | H Real Betis           | 3-1   | W   | 90   | 1   | 4-2       | 74.6   | 4     | 0   |     |
+| 2014-04-20 | La Liga     | H Athletic Club        | 2-1   | W   | 90   | 0   | 1-0       | 79.4   | 2     | 0   |     |
+| 2014-04-27 | La Liga     | A Villarreal           | 3-2   | W   | 90   | 2   | 1-0       | 85.7   | 0     | 1   |     |
+| 2014-05-03 | La Liga     | H Getafe               | 2-2   | D   | 90   | 4   | 2-1       | 82.1   | 2     | 0   |     |
+| 2014-05-11 | La Liga     | A Elche                | 0-0   | D   | 90   | 0   | 3-0       | 84.1   | 3     | 0   | CS  |
+| 2014-05-17 | La Liga     | H Atlético Madrid      | 1-1   | D   | 90   | 2   | 1-2       | 71.4   | 1     | 0   |     |
+| 2014-08-24 | La Liga     | H Elche                | 3-0   | W   | 90   | 2   | 2-2       | 89.5   | 2     | 0   | CS  |
+| 2014-08-31 | La Liga     | A Villarreal           | 1-0   | W   | 90   | 0   | 1-0       | 79.7   | 1     | 1   | CS  |
+| 2014-09-21 | La Liga     | A Levante              | 5-0   | W   | 90   | 1   | 1-0       | 82.2   | 2     | 0   | CS  |
+| 2014-09-27 | La Liga     | H Granada              | 6-0   | W   | 90   | 0   | 1-1       | 79.2   | 3     | 0   | CS  |
+| 2014-10-04 | La Liga     | A Rayo Vallecano       | 2-0   | W   | 90   | 1   | 2-3       | 73.8   | 0     | 0   | CS  |
+| 2014-10-18 | La Liga     | H Eibar                | 3-0   | W   | 90   | 1   | 0-1       | 83.9   | 1     | 0   | CS  |
+| 2014-10-25 | La Liga     | A Real Madrid          | 1-3   | L   | 90   | 0   | 4-3       | 84.7   | 0     | 0   |     |
+| 2014-11-01 | La Liga     | H Celta Vigo           | 0-1   | L   | 90   | 1   | 5-3       | 84.7   | 2     | 0   |     |
+| 2014-11-22 | La Liga     | H Sevilla              | 5-1   | W   | 90   | 2   | 3-0       | 87.9   | 2     | 0   |     |
+| 2014-11-30 | La Liga     | A Valencia             | 1-0   | W   | 90   | 1   | 3-0       | 86.1   | 3     | 0   | CS  |
+| 2014-12-07 | La Liga     | H Espanyol             | 5-1   | W   | 90   | 1   | 2-1       | 84.1   | 1     | 0   |     |
+| 2014-12-13 | La Liga     | A Getafe               | 0-0   | D   | 79   | 1   | 2-2       | 89.7   | 3     | 0   | CS  |
+| 2015-01-04 | La Liga     | A Real Sociedad        | 0-1   | L   | 69   | 0   | 0-0       | 68.2   | 2     | 0   |     |
+| 2015-01-11 | La Liga     | H Atlético Madrid      | 3-1   | W   | 90   | 0   | 4-1       | 86.9   | 3     | 0   |     |
+| 2015-01-18 | La Liga     | A La Coruna            | 4-0   | W   | 90   | 0   | 6-1       | 90.3   | 3     | 0   | CS  |
+| 2015-02-01 | La Liga     | H Villarreal           | 3-2   | W   | 90   | 1   | 2-0       | 83.2   | 3     | 0   |     |
+| 2015-02-08 | La Liga     | A Athletic Club        | 5-2   | W   | 68   | 0   | 0-0       | 87.1   | 1     | 0   |     |
+| 2015-02-21 | La Liga     | H Malaga               | 0-1   | L   | 72   | 0   | 3-1       | 86.3   | 1     | 0   |     |
+| 2015-02-28 | La Liga     | A Granada              | 3-1   | W   | 2    | 2   | 2-1       | 76.3   | 2     | 0   |     |
+| 2015-03-08 | La Liga     | H Rayo Vallecano       | 6-1   | W   | 81   | 2   | 3-2       | 77.8   | 2     | 0   |     |
+| 2015-03-22 | La Liga     | H Real Madrid          | 2-1   | W   | 90   | 1   | 4-1       | 87.8   | 2     | 0   |     |
+| 2015-04-05 | La Liga     | A Celta Vigo           | 1-0   | W   | 90   | 1   | 4-2       | 80.0   | 4     | 0   | CS  |
+| 2015-04-08 | La Liga     | H Almeria              | 4-0   | W   | 63   | 0   | 3-1       | 80.3   | 0     | 0   | CS  |
+| 2015-04-11 | La Liga     | A Sevilla              | 2-2   | D   | 90   | 2   | 3-2       | 88.0   | 0     | 0   |     |
+| 2015-04-18 | La Liga     | H Valencia             | 2-0   | W   | 90   | 1   | 7-1       | 89.7   | 7     | 0   | CS  |
+| 2015-04-25 | La Liga     | A Espanyol             | 2-0   | W   | 90   | 0   | 5-1       | 90.6   | 0     | 1   | CS  |
+| 2015-04-28 | La Liga     | H Getafe               | 6-0   | W   | 67   | 0   | 1-2       | 96.3   | 3     | 0   | CS  |
+| 2015-05-02 | La Liga     | A Cordoba              | 8-0   | W   | 90   | 1   | 2-2       | 90.2   | 1     | 0   | CS  |
+| 2015-05-09 | La Liga     | H Real Sociedad        | 2-0   | W   | 90   | 1   | 4-0       | 81.1   | 1     | 0   | CS  |
+| 2015-05-17 | La Liga     | A Atlético Madrid      | 1-0   | W   | 90   | 0   | 0-0       | 85.3   | 0     | 0   | CS  |
+| 2015-06-06 | Europe      | A Juventus             | 3-1   | W   | 90   | 0   | 2-2       | 84.6   | 2     | 0   |     |
+| 2015-08-23 | La Liga     | A Athletic Club        | 1-0   | W   | 18   | 0   | 1-0       | 100.0  | 0     | 0   | CS  |
+| 2015-09-20 | La Liga     | H Levante              | 4-1   | W   | 90   | 1   | 4-0       | 86.8   | 1     | 0   |     |
+| 2015-09-23 | La Liga     | A Celta Vigo           | 1-4   | L   | 90   | 1   | 2-1       | 81.3   | 0     | 0   |     |
+| 2015-10-03 | La Liga     | A Sevilla              | 1-2   | L   | 62   | 0   | 0-0       | 69.0   | 0     | 0   |     |
+| 2015-10-17 | La Liga     | H Rayo Vallecano       | 5-2   | W   | 77   | 4   | 1-1       | 81.8   | 0     | 0   |     |
+| 2015-10-25 | La Liga     | H Eibar                | 3-1   | W   | 90   | 3   | 0-2       | 83.3   | 1     | 0   |     |
+| 2015-10-31 | La Liga     | A Getafe               | 2-0   | W   | 90   | 3   | 2-0       | 79.2   | 0     | 0   | CS  |
+| 2015-11-08 | La Liga     | H Villarreal           | 3-0   | W   | 90   | 3   | 0-0       | 85.5   | 3     | 0   | CS  |
+| 2015-11-21 | La Liga     | A Real Madrid          | 4-0   | W   | 31   | 0   | 2-0       | 87.8   | 2     | 0   | CS  |
+| 2015-11-28 | La Liga     | H Real Sociedad        | 4-0   | W   | 61   | 1   | 4-0       | 77.1   | 2     | 0   | CS  |
+| 2015-12-05 | La Liga     | A Valencia             | 1-1   | D   | 90   | 0   | 3-2       | 88.2   | 2     | 0   |     |
+| 2015-12-12 | La Liga     | H La Coruna            | 2-2   | D   | 90   | 0   | 0-0       | 89.4   | 0     | 0   |     |
+| 2015-12-30 | La Liga     | H Real Betis           | 4-0   | W   | 90   | 0   | 3-3       | 81.5   | 2     | 0   | CS  |
+| 2016-01-02 | La Liga     | A Espanyol             | 0-0   | D   | 90   | 0   | 3-0       | 87.0   | 0     | 0   | CS  |
+| 2016-01-30 | La Liga     | H Atlético Madrid      | 2-1   | W   | 81   | 0   | 3-1       | 90.5   | 2     | 0   |     |
+| 2016-02-07 | La Liga     | A Levante              | 2-0   | W   | 72   | 1   | 0-3       | 76.5   | 2     | 0   | CS  |
+| 2016-02-14 | La Liga     | H Celta Vigo           | 6-1   | W   | 60   | 4   | 1-1       | 77.6   | 4     | 0   |     |
+| 2016-02-20 | La Liga     | A Las Palmas           | 2-1   | W   | 90   | 1   | 1-0       | 90.0   | 5     | 0   |     |
+| 2016-03-06 | La Liga     | A Eibar                | 4-0   | W   | 90   | 2   | 1-1       | 84.4   | 0     | 0   | CS  |
+| 2016-03-20 | La Liga     | A Villarreal           | 2-2   | D   | 56   | 1   | 0-0       | 77.8   | 0     | 0   |     |
+| 2016-04-02 | La Liga     | H Real Madrid          | 1-2   | L   | 90   | 0   | 1-1       | 92.1   | 2     | 0   |     |
+| 2016-04-09 | La Liga     | A Real Sociedad        | 0-1   | L   | 90   | 0   | 0-2       | 87.5   | 2     | 0   |     |
+| 2016-04-20 | La Liga     | A La Coruna            | 8-0   | W   | 90   | 2   | 1-1       | 94.4   | 1     | 0   | CS  |
+| 2016-04-30 | La Liga     | A Real Betis           | 2-0   | W   | 73   | 0   | 0-0       | 86.4   | 3     | 0   | CS  |
+| 2016-05-08 | La Liga     | H Espanyol             | 5-0   | W   | 90   | 1   | 1-1       | 80.2   | 2     | 0   | CS  |
+| 2016-05-14 | La Liga     | A Granada              | 3-0   | W   | 90   | 1   | 1-2       | 78.7   | 4     | 0   | CS  |
+| 2017-06-03 | Europe      | H Real Madrid          | 1-4   | L   | 67   | 3   | 1-1       | 77.8   | 7     | 0   |     |
+| 2022-12-02 | Other       | A Cameroon             | 0-1   | L   | 90   | 0   | 4-1       | 88.8   | 5     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2006   | La Liga     | 2    | 2   | 1.5     | 2.5           | 41.7       | 74.3       | 58.5       | 4.50      | 0   | 4   |
+| 2007   | La Liga     | 2    | 2   | 1.1     | 3.7           | 87.5       | 68.2       | 56.3       | 2.63      | 0   | 3   |
+| 2008   | La Liga     | 29   | 27  | 1.4     | 2.2           | 56.3       | 79.3       | 78.9       | 2.51      | 12  | 28  |
+| 2009   | La Liga     | 25   | 24  | 1.3     | 2.9           | 72.6       | 81.6       | 90.2       | 2.24      | 15  | 14  |
+| 2010   | La Liga     | 29   | 26  | 0.8     | 2.0           | 65.4       | 83.8       | 99.1       | 2.06      | 14  | 15  |
+| 2011   | La Liga     | 31   | 27  | 0.9     | 2.4           | 67.7       | 82.7       | 95.7       | 2.36      | 15  | 25  |
+| 2012   | La Liga     | 21   | 18  | 0.6     | 2.4           | 65.2       | 83.0       | 95.0       | 2.38      | 5   | 25  |
+| 2013   | La Liga     | 24   | 23  | 1.1     | 2.1           | 65.3       | 83.3       | 89.2       | 2.34      | 10  | 22  |
+| 2014   | La Liga     | 31   | 29  | 0.8     | 2.8           | 69.2       | 85.1       | 84.6       | 2.00      | 17  | 19  |
+| 2015   | La Liga     | 26   | 23  | 1.3     | 1.6           | 61.4       | 85.1       | 81.5       | 1.77      | 13  | 21  |
+| 2016   | Europe      | 1    | 1   | 4.0     | 1.3           | 50.0       | 77.8       | 72.5       | 9.40      | 0   | 4   |
+| 2022   | Other       | 1    | 1   | 0.0     | 4.0           | 80.0       | 88.8       | 80.0       | 5.00      | 0   | 1   |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Europe      | 3    | 3   | 1.5     | 1.1           | 50.0       | 81.5       | 0   | 6   |
+| La Liga     | 218  | 198 | 1.0     | 2.3           | 65.6       | 82.9       | 101 | 174 |
+| Other       | 1    | 1   | 0.0     | 4.0           | 80.0       | 88.8       | 0   | 1   |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 216  | 196 | 1.0     | 2.3           | 83.0       | 101 |
+
+| player            | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ----------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Andrea Barzagli   | 33   | 30  | 1.0     | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18  | 22  |
+| Ashley Cole       | 33   | 32  | 1.1     | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12  | 24  |
+| Carles Puyol      | 177  | 155 | 1.1     | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79  | 145 |
+| Daniel Alves      | 222  | 202 | 1.0     | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101 | 181 |
+| Fabio Cannavaro   | 3    | 3   | 1.7     | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1   | 8   |
+| Gary Neville      | 3    | 3   | 0.0     | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1   | 3   |
+| Gerard Piqué      | 333  | 310 | 1.1     | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140 | 284 |
+| Giorgio Chiellini | 31   | 26  | 1.5     | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15  | 25  |
+| Javier Mascherano | 181  | 159 | 1.4     | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77  | 153 |
+| Javier Zanetti    | 1    | 1   | 0.0     | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1   | 0   |
+| Jordi Alba        | 247  | 233 | 1.5     | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107 | 220 |
+| Kolo Touré        | 48   | 44  | 1.2     | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18  | 39  |
+| Leonardo Bonucci  | 46   | 41  | 1.4     | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23  | 35  |
+| Mats Hummels      | 11   | 10  | 1.9     | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2   | 14  |
+| Philipp Lahm      | 5    | 5   | 1.2     | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2   | 4   |
+
+| player            | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ----------------- | ---- | ------------------- | ---------------- | ----- |
+| Andrea Barzagli   | 33   | 1.76                | 2.27             | -0.51 |
+| Ashley Cole       | 33   | 2.24                | 2.20             | +0.04 |
+| Carles Puyol      | 177  | 2.60                | 2.78             | -0.18 |
+| Daniel Alves      | 222  | 3.36                | 2.78             | +0.58 |
+| Fabio Cannavaro   | 3    | 4.33                | 2.77             | +1.57 |
+| Gary Neville      | 3    | 0.37                | 2.20             | -1.83 |
+| Gerard Piqué      | 333  | 2.05                | 2.72             | -0.68 |
+| Giorgio Chiellini | 31   | 2.38                | 2.35             | +0.03 |
+| Javier Mascherano | 181  | 3.36                | 2.82             | +0.54 |
+| Javier Zanetti    | 1    | 0.00                | 1.88             | -1.88 |
+| Jordi Alba        | 247  | 2.48                | 2.71             | -0.23 |
+| Kolo Touré        | 48   | 2.38                | 2.27             | +0.10 |
+| Leonardo Bonucci  | 46   | 2.08                | 2.32             | -0.24 |
+| Mats Hummels      | 11   | 3.97                | 2.35             | +1.63 |
+| Philipp Lahm      | 5    | 3.20                | 2.33             | +0.87 |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuOTAzMjI1ODA2NDUxNjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGVmZW5zaXZlIGFjdGlvbnMgcGVyIDkwOiBwbGF5ZXIgdnMgc2FtZSBsZWFndWUtc2Vhc29uIGRlZmVuZGVyIGF2ZXJhZ2UKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzQiIHkxPSIzMTkiIHgyPSI3NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI4MiIgeTE9IjMxOSIgeDI9IjgyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjkwIiB5MT0iMzE5IiB4Mj0iOTAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iOTgiIHkxPSIzMTkiIHgyPSI5OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMDciIHkxPSIzMTkiIHgyPSIxMDciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTE1IiB5MT0iMzE5IiB4Mj0iMTE1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjEyMyIgeTE9IjMxOSIgeDI9IjEyMyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMzEiIHkxPSIzMTkiIHgyPSIxMzEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTQwIiB5MT0iMzE5IiB4Mj0iMTQwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE0OCIgeTE9IjMxOSIgeDI9IjE0OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxNTYiIHkxPSIzMTkiIHgyPSIxNTYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTY0IiB5MT0iMzE5IiB4Mj0iMTY0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3MyIgeTE9IjMxOSIgeDI9IjE3MyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxODEiIHkxPSIzMTkiIHgyPSIxODEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTg5IiB5MT0iMzE5IiB4Mj0iMTg5IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE5NyIgeTE9IjMxOSIgeDI9IjE5NyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMDYiIHkxPSIzMTkiIHgyPSIyMDYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjE0IiB5MT0iMzE5IiB4Mj0iMjE0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIyMiIgeTE9IjMxOSIgeDI9IjIyMiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMzAiIHkxPSIzMTkiIHgyPSIyMzAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjM5IiB5MT0iMzE5IiB4Mj0iMjM5IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI0NyIgeTE9IjMxOSIgeDI9IjI0NyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjYzIiB5MT0iMzE5IiB4Mj0iMjYzIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI3MiIgeTE9IjMxOSIgeDI9IjI3MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyODAiIHkxPSIzMTkiIHgyPSIyODAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjg4IiB5MT0iMzE5IiB4Mj0iMjg4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI5NiIgeTE9IjMxOSIgeDI9IjI5NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMDUiIHkxPSIzMTkiIHgyPSIzMDUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzEzIiB5MT0iMzE5IiB4Mj0iMzEzIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMyMSIgeTE9IjMxOSIgeDI9IjMyMSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMjkiIHkxPSIzMTkiIHgyPSIzMjkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzM4IiB5MT0iMzE5IiB4Mj0iMzM4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM0NiIgeTE9IjMxOSIgeDI9IjM0NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNTQiIHkxPSIzMTkiIHgyPSIzNTQiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzYyIiB5MT0iMzE5IiB4Mj0iMzYyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM3MSIgeTE9IjMxOSIgeDI9IjM3MSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzg3IiB5MT0iMzE5IiB4Mj0iMzg3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM5NiIgeTE9IjMxOSIgeDI9IjM5NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MDQiIHkxPSIzMTkiIHgyPSI0MDQiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDEyIiB5MT0iMzE5IiB4Mj0iNDEyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQyMCIgeTE9IjMxOSIgeDI9IjQyMCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MjkiIHkxPSIzMTkiIHgyPSI0MjkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDM3IiB5MT0iMzE5IiB4Mj0iNDM3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ0NSIgeTE9IjMxOSIgeDI9IjQ0NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NTMiIHkxPSIzMTkiIHgyPSI0NTMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDYyIiB5MT0iMzE5IiB4Mj0iNDYyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ3MCIgeTE9IjMxOSIgeDI9IjQ3MCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NzgiIHkxPSIzMTkiIHgyPSI0NzgiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDg2IiB5MT0iMzE5IiB4Mj0iNDg2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ5NSIgeTE9IjMxOSIgeDI9IjQ5NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDMiIHkxPSIzMTkiIHgyPSI1MDMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTExIiB5MT0iMzE5IiB4Mj0iNTExIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUxOSIgeTE9IjMxOSIgeDI9IjUxOSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MjgiIHkxPSIzMTkiIHgyPSI1MjgiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTM2IiB5MT0iMzE5IiB4Mj0iNTM2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU0NCIgeTE9IjMxOSIgeDI9IjU0NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NTIiIHkxPSIzMTkiIHgyPSI1NTIiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTYxIiB5MT0iMzE5IiB4Mj0iNTYxIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU2OSIgeTE9IjMxOSIgeDI9IjU2OSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NzciIHkxPSIzMTkiIHgyPSI1NzciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTg1IiB5MT0iMzE5IiB4Mj0iNTg1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU5NCIgeTE9IjMxOSIgeDI9IjU5NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MDIiIHkxPSIzMTkiIHgyPSI2MDIiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjEwIiB5MT0iMzE5IiB4Mj0iNjEwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjYxOCIgeTE9IjMxOSIgeDI9IjYxOCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjM1IiB5MT0iMzE5IiB4Mj0iNjM1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY0MyIgeTE9IjMxOSIgeDI9IjY0MyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NTEiIHkxPSIzMTkiIHgyPSI2NTEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjYwIiB5MT0iMzE5IiB4Mj0iNjYwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY2OCIgeTE9IjMxOSIgeDI9IjY2OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NzYiIHkxPSIzMTkiIHgyPSI2NzYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjg0IiB5MT0iMzE5IiB4Mj0iNjg0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxNyIgeDI9IjY4OSIgeTI9IjMxNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTQiIHgyPSI2ODkiIHkyPSIzMTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzExIiB4Mj0iNjg5IiB5Mj0iMzExIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwOSIgeDI9IjY4OSIgeTI9IjMwOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDYiIHgyPSI2ODkiIHkyPSIzMDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzAzIiB4Mj0iNjg5IiB5Mj0iMzAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwMSIgeDI9IjY4OSIgeTI9IjMwMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTgiIHgyPSI2ODkiIHkyPSIyOTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjk1IiB4Mj0iNjg5IiB5Mj0iMjk1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5MyIgeDI9IjY4OSIgeTI9IjI5MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTAiIHgyPSI2ODkiIHkyPSIyOTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjg3IiB4Mj0iNjg5IiB5Mj0iMjg3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4NSIgeDI9IjY4OSIgeTI9IjI4NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODIiIHgyPSI2ODkiIHkyPSIyODIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjc5IiB4Mj0iNjg5IiB5Mj0iMjc5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3NyIgeDI9IjY4OSIgeTI9IjI3NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzQiIHgyPSI2ODkiIHkyPSIyNzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjcxIiB4Mj0iNjg5IiB5Mj0iMjcxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2OSIgeDI9IjY4OSIgeTI9IjI2OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjYiIHgyPSI2ODkiIHkyPSIyNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjYzIiB4Mj0iNjg5IiB5Mj0iMjYzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2MSIgeDI9IjY4OSIgeTI9IjI2MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTgiIHgyPSI2ODkiIHkyPSIyNTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjU1IiB4Mj0iNjg5IiB5Mj0iMjU1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1MyIgeDI9IjY4OSIgeTI9IjI1MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTAiIHgyPSI2ODkiIHkyPSIyNTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQ3IiB4Mj0iNjg5IiB5Mj0iMjQ3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0NCIgeDI9IjY4OSIgeTI9IjI0NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDIiIHgyPSI2ODkiIHkyPSIyNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM5IiB4Mj0iNjg5IiB5Mj0iMjM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzNiIgeDI9IjY4OSIgeTI9IjIzNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzQiIHgyPSI2ODkiIHkyPSIyMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjMxIiB4Mj0iNjg5IiB5Mj0iMjMxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyOCIgeDI9IjY4OSIgeTI9IjIyOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjYiIHgyPSI2ODkiIHkyPSIyMjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjIzIiB4Mj0iNjg5IiB5Mj0iMjIzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyMCIgeDI9IjY4OSIgeTI9IjIyMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTgiIHgyPSI2ODkiIHkyPSIyMTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjE1IiB4Mj0iNjg5IiB5Mj0iMjE1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxMiIgeDI9IjY4OSIgeTI9IjIxMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTAiIHgyPSI2ODkiIHkyPSIyMTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjA3IiB4Mj0iNjg5IiB5Mj0iMjA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwNCIgeDI9IjY4OSIgeTI9IjIwNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDIiIHgyPSI2ODkiIHkyPSIyMDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk5IiB4Mj0iNjg5IiB5Mj0iMTk5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5NiIgeDI9IjY4OSIgeTI9IjE5NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTQiIHgyPSI2ODkiIHkyPSIxOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTkxIiB4Mj0iNjg5IiB5Mj0iMTkxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4OCIgeDI9IjY4OSIgeTI9IjE4OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODYiIHgyPSI2ODkiIHkyPSIxODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTgzIiB4Mj0iNjg5IiB5Mj0iMTgzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MCIgeDI9IjY4OSIgeTI9IjE4MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzgiIHgyPSI2ODkiIHkyPSIxNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTc1IiB4Mj0iNjg5IiB5Mj0iMTc1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE3MiIgeDI9IjY4OSIgeTI9IjE3MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjkiIHgyPSI2ODkiIHkyPSIxNjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTY3IiB4Mj0iNjg5IiB5Mj0iMTY3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2NCIgeDI9IjY4OSIgeTI9IjE2NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjEiIHgyPSI2ODkiIHkyPSIxNjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTU5IiB4Mj0iNjg5IiB5Mj0iMTU5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1NiIgeDI9IjY4OSIgeTI9IjE1NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTMiIHgyPSI2ODkiIHkyPSIxNTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTUxIiB4Mj0iNjg5IiB5Mj0iMTUxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0OCIgeDI9IjY4OSIgeTI9IjE0OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDUiIHgyPSI2ODkiIHkyPSIxNDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTQzIiB4Mj0iNjg5IiB5Mj0iMTQzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0MCIgeDI9IjY4OSIgeTI9IjE0MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzciIHgyPSI2ODkiIHkyPSIxMzciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM1IiB4Mj0iNjg5IiB5Mj0iMTM1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzMiIgeDI9IjY4OSIgeTI9IjEzMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjkiIHgyPSI2ODkiIHkyPSIxMjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTI3IiB4Mj0iNjg5IiB5Mj0iMTI3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyNCIgeDI9IjY4OSIgeTI9IjEyNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjEiIHgyPSI2ODkiIHkyPSIxMjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE5IiB4Mj0iNjg5IiB5Mj0iMTE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExNiIgeDI9IjY4OSIgeTI9IjExNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTMiIHgyPSI2ODkiIHkyPSIxMTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTExIiB4Mj0iNjg5IiB5Mj0iMTExIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEwOCIgeDI9IjY4OSIgeTI9IjEwOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDUiIHgyPSI2ODkiIHkyPSIxMDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAzIiB4Mj0iNjg5IiB5Mj0iMTAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEwMCIgeDI9IjY4OSIgeTI9IjEwMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5NyIgeDI9IjY4OSIgeTI9Ijk3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk0IiB4Mj0iNjg5IiB5Mj0iOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTIiIHgyPSI2ODkiIHkyPSI5MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4OSIgeDI9IjY4OSIgeTI9Ijg5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg2IiB4Mj0iNjg5IiB5Mj0iODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODQiIHgyPSI2ODkiIHkyPSI4NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4MSIgeDI9IjY4OSIgeTI9IjgxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc4IiB4Mj0iNjg5IiB5Mj0iNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzYiIHgyPSI2ODkiIHkyPSI3NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI3MyIgeDI9IjY4OSIgeTI9IjczIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjcwIiB4Mj0iNjg5IiB5Mj0iNzAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjgiIHgyPSI2ODkiIHkyPSI2OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2NSIgeDI9IjY4OSIgeTI9IjY1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjYyIiB4Mj0iNjg5IiB5Mj0iNjIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjAiIHgyPSI2ODkiIHkyPSI2MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1NyIgeDI9IjY4OSIgeTI9IjU3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjU0IiB4Mj0iNjg5IiB5Mj0iNTQiLz4KPHRleHQgeD0iMzAiIHk9IjE4NiIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwLCAzMCwgMTg2KSI+CklOVCArIGR1ZWxzIHdvbiBwZXIgOTAKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iOTAiIHkxPSIzMTkiIHgyPSI5MCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMzEiIHkxPSIzMTkiIHgyPSIxMzEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTczIiB5MT0iMzE5IiB4Mj0iMTczIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIxNCIgeTE9IjMxOSIgeDI9IjIxNCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjk2IiB5MT0iMzE5IiB4Mj0iMjk2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMzOCIgeTE9IjMxOSIgeDI9IjMzOCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDIwIiB5MT0iMzE5IiB4Mj0iNDIwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ2MiIgeTE9IjMxOSIgeDI9IjQ2MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDMiIHkxPSIzMTkiIHgyPSI1MDMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTQ0IiB5MT0iMzE5IiB4Mj0iNTQ0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU4NSIgeTE9IjMxOSIgeDI9IjU4NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjY4IiB5MT0iMzE5IiB4Mj0iNjY4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5MyIgeDI9IjY4OSIgeTI9IjI5MyIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjYiIHgyPSI2ODkiIHkyPSIyNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM5IiB4Mj0iNjg5IiB5Mj0iMjM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxMiIgeDI9IjY4OSIgeTI9IjIxMiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODYiIHgyPSI2ODkiIHkyPSIxODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTU5IiB4Mj0iNjg5IiB5Mj0iMTU5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzMiIgeDI9IjY4OSIgeTI9IjEzMiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDUiIHgyPSI2ODkiIHkyPSIxMDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzgiIHgyPSI2ODkiIHkyPSI3OCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTIgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzE5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMzE5IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjI5MyIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI5MyA2OSwyOTMgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyNjYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyNjYgNjksMjY2ICIvPgo8dGV4dCB4PSI2MCIgeT0iMjM5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjM5IDY5LDIzOSAiLz4KPHRleHQgeD0iNjAiIHk9IjIxMiIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDIxMiA2OSwyMTIgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxODYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxODYgNjksMTg2ICIvPgo8dGV4dCB4PSI2MCIgeT0iMTU5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgozLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTU5IDY5LDE1OSAiLz4KPHRleHQgeD0iNjAiIHk9IjEzMiIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMy41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDEzMiA2OSwxMzIgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMDUiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjQuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxMDUgNjksMTA1ICIvPgo8dGV4dCB4PSI2MCIgeT0iNzgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjQuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCw3OCA2OSw3OCAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjcwLDMyMCA2ODksMzIwICIvPgo8dGV4dCB4PSI5MCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KQW5kcmVhIEJhcnphZ2xpCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjkwLDMyMCA5MCwzMjUgIi8+Cjx0ZXh0IHg9IjEzMSIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KQXNobGV5IENvbGUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMTMxLDMyMCAxMzEsMzI1ICIvPgo8dGV4dCB4PSIxNzMiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkNhcmxlcyBQdXlvbAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIxNzMsMzIwIDE3MywzMjUgIi8+Cjx0ZXh0IHg9IjIxNCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGFuaWVsIEFsdmVzCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjIxNCwzMjAgMjE0LDMyNSAiLz4KPHRleHQgeD0iMjU1IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpGYWJpbyBDYW5uYXZhcm8KPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMjU1LDMyMCAyNTUsMzI1ICIvPgo8dGV4dCB4PSIyOTYiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkdhcnkgTmV2aWxsZQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIyOTYsMzIwIDI5NiwzMjUgIi8+Cjx0ZXh0IHg9IjMzOCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KR2VyYXJkIFBpcXXDqQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIzMzgsMzIwIDMzOCwzMjUgIi8+Cjx0ZXh0IHg9IjM3OSIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KR2lvcmdpbyBDaGllbGxpbmkKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMzc5LDMyMCAzNzksMzI1ICIvPgo8dGV4dCB4PSI0MjAiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkphdmllciBNYXNjaGVyYW5vCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjQyMCwzMjAgNDIwLDMyNSAiLz4KPHRleHQgeD0iNDYyIiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpKYXZpZXIgWmFuZXR0aQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI0NjIsMzIwIDQ2MiwzMjUgIi8+Cjx0ZXh0IHg9IjUwMyIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KSm9yZGkgQWxiYQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1MDMsMzIwIDUwMywzMjUgIi8+Cjx0ZXh0IHg9IjU0NCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KS29sbyBUb3Vyw6kKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTQ0LDMyMCA1NDQsMzI1ICIvPgo8dGV4dCB4PSI1ODUiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Ckxlb25hcmRvIEJvbnVjY2kKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTg1LDMyMCA1ODUsMzI1ICIvPgo8dGV4dCB4PSI2MjciIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Ck1hdHMgSHVtbWVscwo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2MjcsMzIwIDYyNywzMjUgIi8+Cjx0ZXh0IHg9IjY2OCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KUGhpbGlwcCBMYWhtCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY2OCwzMjAgNjY4LDMyNSAiLz4KPHJlY3QgeD0iNzgiIHk9IjIyNSIgd2lkdGg9IjExIiBoZWlnaHQ9Ijk0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iOTEiIHk9IjE5OCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyMSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjExOSIgeT0iMTk5IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIwIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTMyIiB5PSIyMDEiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMTgiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIxNjAiIHk9IjE4MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEzOSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjE3MyIgeT0iMTcwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTQ5IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMjAyIiB5PSIxMzkiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxODAiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyMTUiIHk9IjE3MSIgd2lkdGg9IjExIiBoZWlnaHQ9IjE0OCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjI0MyIgeT0iODciIHdpZHRoPSIxMSIgaGVpZ2h0PSIyMzIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyNTYiIHk9IjE3MSIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE0OCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjI4NCIgeT0iMzAwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTkiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyOTciIHk9IjIwMiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjExNyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjMyNSIgeT0iMjEwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTA5IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMzM5IiB5PSIxNzQiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxNDUiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIzNjciIHk9IjE5MiIgd2lkdGg9IjExIiBoZWlnaHQ9IjEyNyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjM4MCIgeT0iMTk0IiB3aWR0aD0iMTEiIGhlaWdodD0iMTI1IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDA4IiB5PSIxMzkiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxODAiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI0MjEiIHk9IjE2OCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE1MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQ0OSIgeT0iMzE5IiB3aWR0aD0iMTIiIGhlaWdodD0iMCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQ2MiIgeT0iMjE5IiB3aWR0aD0iMTIiIGhlaWdodD0iMTAwIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDkwIiB5PSIxODciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMzIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI1MDQiIHk9IjE3NCIgd2lkdGg9IjExIiBoZWlnaHQ9IjE0NSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjUzMiIgeT0iMTkyIiB3aWR0aD0iMTEiIGhlaWdodD0iMTI3IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTQ1IiB5PSIxOTgiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxMjEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI1NzMiIHk9IjIwOCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjExMSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjU4NiIgeT0iMTk1IiB3aWR0aD0iMTIiIGhlaWdodD0iMTI0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNjE0IiB5PSIxMDciIHdpZHRoPSIxMiIgaGVpZ2h0PSIyMTIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MjciIHk9IjE5NCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyNSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjY1NSIgeT0iMTQ4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNjY5IiB5PSIxOTQiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxMjUiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8L3N2Zz4=)
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGFuaWVsIEFsdmVzOiBpbnRlcmNlcHRpb25zICsgZHVlbHMgd29uIHBlciA5MCBieSBzZWFzb24KPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzUiIHkxPSIzMTkiIHgyPSI3NSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI4NSIgeTE9IjMxOSIgeDI9Ijg1IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9Ijk1IiB5MT0iMzE5IiB4Mj0iOTUiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTA2IiB5MT0iMzE5IiB4Mj0iMTA2IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjExNiIgeTE9IjMxOSIgeDI9IjExNiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMjYiIHkxPSIzMTkiIHgyPSIxMjYiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTM3IiB5MT0iMzE5IiB4Mj0iMTM3IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE0NyIgeTE9IjMxOSIgeDI9IjE0NyIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxNTciIHkxPSIzMTkiIHgyPSIxNTciIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTY4IiB5MT0iMzE5IiB4Mj0iMTY4IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3OCIgeTE9IjMxOSIgeDI9IjE3OCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxODgiIHkxPSIzMTkiIHgyPSIxODgiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTk4IiB5MT0iMzE5IiB4Mj0iMTk4IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIwOSIgeTE9IjMxOSIgeDI9IjIwOSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMTkiIHkxPSIzMTkiIHgyPSIyMTkiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjI5IiB5MT0iMzE5IiB4Mj0iMjI5IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI0MCIgeTE9IjMxOSIgeDI9IjI0MCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTAiIHkxPSIzMTkiIHgyPSIyNTAiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjYwIiB5MT0iMzE5IiB4Mj0iMjYwIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI3MSIgeTE9IjMxOSIgeDI9IjI3MSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyODEiIHkxPSIzMTkiIHgyPSIyODEiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjkxIiB5MT0iMzE5IiB4Mj0iMjkxIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMwMiIgeTE9IjMxOSIgeDI9IjMwMiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMTIiIHkxPSIzMTkiIHgyPSIzMTIiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzIyIiB5MT0iMzE5IiB4Mj0iMzIyIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMzMyIgeTE9IjMxOSIgeDI9IjMzMyIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNDMiIHkxPSIzMTkiIHgyPSIzNDMiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzUzIiB5MT0iMzE5IiB4Mj0iMzUzIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM2NCIgeTE9IjMxOSIgeDI9IjM2NCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzQiIHkxPSIzMTkiIHgyPSIzNzQiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzg0IiB5MT0iMzE5IiB4Mj0iMzg0IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM5NCIgeTE9IjMxOSIgeDI9IjM5NCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MDUiIHkxPSIzMTkiIHgyPSI0MDUiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDE1IiB5MT0iMzE5IiB4Mj0iNDE1IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQyNSIgeTE9IjMxOSIgeDI9IjQyNSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MzYiIHkxPSIzMTkiIHgyPSI0MzYiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDQ2IiB5MT0iMzE5IiB4Mj0iNDQ2IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ1NiIgeTE9IjMxOSIgeDI9IjQ1NiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NjciIHkxPSIzMTkiIHgyPSI0NjciIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDc3IiB5MT0iMzE5IiB4Mj0iNDc3IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ4NyIgeTE9IjMxOSIgeDI9IjQ4NyIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0OTgiIHkxPSIzMTkiIHgyPSI0OTgiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTA4IiB5MT0iMzE5IiB4Mj0iNTA4IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUxOCIgeTE9IjMxOSIgeDI9IjUxOCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MjkiIHkxPSIzMTkiIHgyPSI1MjkiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTM5IiB5MT0iMzE5IiB4Mj0iNTM5IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU0OSIgeTE9IjMxOSIgeDI9IjU0OSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NjAiIHkxPSIzMTkiIHgyPSI1NjAiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTcwIiB5MT0iMzE5IiB4Mj0iNTcwIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU4MCIgeTE9IjMxOSIgeDI9IjU4MCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1OTAiIHkxPSIzMTkiIHgyPSI1OTAiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjAxIiB5MT0iMzE5IiB4Mj0iNjAxIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjYxMSIgeTE9IjMxOSIgeDI9IjYxMSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjEiIHkxPSIzMTkiIHgyPSI2MjEiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjMyIiB5MT0iMzE5IiB4Mj0iNjMyIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY0MiIgeTE9IjMxOSIgeDI9IjY0MiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NTIiIHkxPSIzMTkiIHgyPSI2NTIiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjYzIiB5MT0iMzE5IiB4Mj0iNjYzIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY3MyIgeTE9IjMxOSIgeDI9IjY3MyIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2ODMiIHkxPSIzMTkiIHgyPSI2ODMiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTkiIHgyPSI2ODkiIHkyPSIzMTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE1IiB4Mj0iNjg5IiB5Mj0iMzE1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxMSIgeDI9IjY4OSIgeTI9IjMxMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDciIHgyPSI2ODkiIHkyPSIzMDciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzAyIiB4Mj0iNjg5IiB5Mj0iMzAyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5OCIgeDI9IjY4OSIgeTI9IjI5OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTQiIHgyPSI2ODkiIHkyPSIyOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjg5IiB4Mj0iNjg5IiB5Mj0iMjg5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4NSIgeDI9IjY4OSIgeTI9IjI4NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODEiIHgyPSI2ODkiIHkyPSIyODEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjc3IiB4Mj0iNjg5IiB5Mj0iMjc3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3MiIgeDI9IjY4OSIgeTI9IjI3MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjgiIHgyPSI2ODkiIHkyPSIyNjgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjY0IiB4Mj0iNjg5IiB5Mj0iMjY0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1OSIgeDI9IjY4OSIgeTI9IjI1OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTUiIHgyPSI2ODkiIHkyPSIyNTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjUxIiB4Mj0iNjg5IiB5Mj0iMjUxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0NyIgeDI9IjY4OSIgeTI9IjI0NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDIiIHgyPSI2ODkiIHkyPSIyNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM4IiB4Mj0iNjg5IiB5Mj0iMjM4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzNCIgeDI9IjY4OSIgeTI9IjIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjkiIHgyPSI2ODkiIHkyPSIyMjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjI1IiB4Mj0iNjg5IiB5Mj0iMjI1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyMSIgeDI9IjY4OSIgeTI9IjIyMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTciIHgyPSI2ODkiIHkyPSIyMTciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjEyIiB4Mj0iNjg5IiB5Mj0iMjEyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwOCIgeDI9IjY4OSIgeTI9IjIwOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDQiIHgyPSI2ODkiIHkyPSIyMDQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk5IiB4Mj0iNjg5IiB5Mj0iMTk5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5NSIgeDI9IjY4OSIgeTI9IjE5NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTEiIHgyPSI2ODkiIHkyPSIxOTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTg3IiB4Mj0iNjg5IiB5Mj0iMTg3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MiIgeDI9IjY4OSIgeTI9IjE4MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzgiIHgyPSI2ODkiIHkyPSIxNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTc0IiB4Mj0iNjg5IiB5Mj0iMTc0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2OSIgeDI9IjY4OSIgeTI9IjE2OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjUiIHgyPSI2ODkiIHkyPSIxNjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTYxIiB4Mj0iNjg5IiB5Mj0iMTYxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1NyIgeDI9IjY4OSIgeTI9IjE1NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTIiIHgyPSI2ODkiIHkyPSIxNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTQ4IiB4Mj0iNjg5IiB5Mj0iMTQ4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0NCIgeDI9IjY4OSIgeTI9IjE0NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzkiIHgyPSI2ODkiIHkyPSIxMzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM1IiB4Mj0iNjg5IiB5Mj0iMTM1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzMSIgeDI9IjY4OSIgeTI9IjEzMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjciIHgyPSI2ODkiIHkyPSIxMjciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTIyIiB4Mj0iNjg5IiB5Mj0iMTIyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExOCIgeDI9IjY4OSIgeTI9IjExOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTQiIHgyPSI2ODkiIHkyPSIxMTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTA5IiB4Mj0iNjg5IiB5Mj0iMTA5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEwNSIgeDI9IjY4OSIgeTI9IjEwNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDEiIHgyPSI2ODkiIHkyPSIxMDEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTYiIHgyPSI2ODkiIHkyPSI5NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5MiIgeDI9IjY4OSIgeTI9IjkyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg4IiB4Mj0iNjg5IiB5Mj0iODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODQiIHgyPSI2ODkiIHkyPSI4NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI3OSIgeDI9IjY4OSIgeTI9Ijc5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc1IiB4Mj0iNjg5IiB5Mj0iNzUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzEiIHgyPSI2ODkiIHkyPSI3MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2NiIgeDI9IjY4OSIgeTI9IjY2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjYyIiB4Mj0iNjg5IiB5Mj0iNjIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNTgiIHgyPSI2ODkiIHkyPSI1OCIvPgo8dGV4dCB4PSIzMCIgeT0iMTg3IiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSgyNzAsIDMwLCAxODcpIj4KcGVyIDkwCjwvdGV4dD4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9Ijk1IiB5MT0iMzE5IiB4Mj0iOTUiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTQ3IiB5MT0iMzE5IiB4Mj0iMTQ3IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE5OCIgeTE9IjMxOSIgeDI9IjE5OCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTAiIHkxPSIzMTkiIHgyPSIyNTAiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzAyIiB5MT0iMzE5IiB4Mj0iMzAyIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM1MyIgeTE9IjMxOSIgeDI9IjM1MyIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MDUiIHkxPSIzMTkiIHgyPSI0MDUiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDU2IiB5MT0iMzE5IiB4Mj0iNDU2IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUwOCIgeTE9IjMxOSIgeDI9IjUwOCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NjAiIHkxPSIzMTkiIHgyPSI1NjAiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjExIiB5MT0iMzE5IiB4Mj0iNjExIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY2MyIgeTE9IjMxOSIgeDI9IjY2MyIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxOSIgeDI9IjY4OSIgeTI9IjMxOSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzciIHgyPSI2ODkiIHkyPSIyNzciLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM0IiB4Mj0iNjg5IiB5Mj0iMjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5MSIgeDI9IjY4OSIgeTI9IjE5MSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDgiIHgyPSI2ODkiIHkyPSIxNDgiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTA1IiB4Mj0iNjg5IiB5Mj0iMTA1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjYyIiB4Mj0iNjg5IiB5Mj0iNjIiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY5LDU0IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjMxOSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDMxOSA2OSwzMTkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyNzciIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyNzcgNjksMjc3ICIvPgo8dGV4dCB4PSI2MCIgeT0iMjM0IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjM0IDY5LDIzNCAiLz4KPHRleHQgeD0iNjAiIHk9IjE5MSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMy4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDE5MSA2OSwxOTEgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxNDgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjQuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxNDggNjksMTQ4ICIvPgo8dGV4dCB4PSI2MCIgeT0iMTA1IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgo1LjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTA1IDY5LDEwNSAiLz4KPHRleHQgeD0iNjAiIHk9IjYyIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgo2LjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsNjIgNjksNjIgIi8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI3MCwzMjAgNjg5LDMyMCAiLz4KPHRleHQgeD0iOTUiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIwMDYKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iOTUsMzIwIDk1LDMyNSAiLz4KPHRleHQgeD0iMTQ3IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDA3CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjE0NywzMjAgMTQ3LDMyNSAiLz4KPHRleHQgeD0iMTk4IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDA4CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjE5OCwzMjAgMTk4LDMyNSAiLz4KPHRleHQgeD0iMjUwIiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDA5CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjI1MCwzMjAgMjUwLDMyNSAiLz4KPHRleHQgeD0iMzAyIiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDEwCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjMwMiwzMjAgMzAyLDMyNSAiLz4KPHRleHQgeD0iMzUzIiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDExCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM1MywzMjAgMzUzLDMyNSAiLz4KPHRleHQgeD0iNDA1IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDEyCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjQwNSwzMjAgNDA1LDMyNSAiLz4KPHRleHQgeD0iNDU2IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDEzCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjQ1NiwzMjAgNDU2LDMyNSAiLz4KPHRleHQgeD0iNTA4IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDE0CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjUwOCwzMjAgNTA4LDMyNSAiLz4KPHRleHQgeD0iNTYwIiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDE1CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU2MCwzMjAgNTYwLDMyNSAiLz4KPHRleHQgeD0iNjExIiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDE2CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjYxMSwzMjAgNjExLDMyNSAiLz4KPHRleHQgeD0iNjYzIiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDIyCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY2MywzMjAgNjYzLDMyNSAiLz4KPHJlY3QgeD0iNzciIHk9IjE0OCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjE3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjEyOSIgeT0iMTE2IiB3aWR0aD0iMzYiIGhlaWdodD0iMjAzIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTgwIiB5PSIxNjciIHdpZHRoPSIzNyIgaGVpZ2h0PSIxNTIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyMzIiIHk9IjE0MCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjE3OSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjI4NCIgeT0iMTk3IiB3aWR0aD0iMzYiIGhlaWdodD0iMTIyIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMzM1IiB5PSIxNzkiIHdpZHRoPSIzNiIgaGVpZ2h0PSIxNDAiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIzODciIHk9IjE5NCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjEyNSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQzOCIgeT0iMTgzIiB3aWR0aD0iMzYiIGhlaWdodD0iMTM2IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDkwIiB5PSIxNjMiIHdpZHRoPSIzNiIgaGVpZ2h0PSIxNTYiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI1NDEiIHk9IjE5OCIgd2lkdGg9IjM3IiBoZWlnaHQ9IjEyMSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjU5MyIgeT0iODkiIHdpZHRoPSIzNiIgaGVpZ2h0PSIyMzAiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2NDUiIHk9IjE0OCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjE3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+Cjwvc3ZnPg==)
 
 ## Discussion
 

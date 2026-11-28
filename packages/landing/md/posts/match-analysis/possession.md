@@ -73,6 +73,7 @@ code cell produces one output — a table, a chart, or a short text summary.
 
 ```rust
 
+
 use polars::prelude::*;
 use std::collections::HashMap;
 
@@ -230,12 +231,37 @@ figure.
 
 ```rust
 
+
 // EPL coverage by season
 let mut by_season: std::collections::BTreeMap<String, usize> = std::collections::BTreeMap::new();
 for r in &epl { *by_season.entry(r.season.clone()).or_insert(0) += 1; }
 let rows_s: Vec<Vec<String>> = by_season.iter().map(|(s, n)| vec![s.clone(), n.to_string()]).collect();
 mars_table(&["EPL season", "matches with possession"], &rows_s);
 ```
+
+```text
+stat rows indexed: 374660
+matches with valid possession (both teams): 111836
+EPL matches with possession: 8486 | all leagues: 111836
+```
+
+| league                   | matches | season span           |
+| ------------------------ | ------- | --------------------- |
+| English Championship     | 12005   | 2003/04 → 2026/27     |
+| English League One       | 10707   | 2006/07 → 2026/27     |
+| English League Two       | 9879    | 2006/07 → 2026/27     |
+| English Premier League   | 8486    | 2001/02 → 2026/27     |
+| Spanish La Liga          | 7247    | 2004/05 → 2026/27     |
+| Italian Serie A          | 7241    | 2006/07 → 2026/27     |
+| French Ligue 1           | 6465    | 2006/07 → 2026/27     |
+| MLS                      | 6260    | 2012 → 2026           |
+| German Bundesliga        | 4639    | 2005/06 → 2026/27     |
+| Liga MX                  | 4542    | 2012/2013 → 2026/2027 |
+| Scottish Premiership     | 4316    | 2006/07 → 2026/27     |
+| Serie A                  | 3946    | 2014 → 2026           |
+| German 2. Bundesliga     | 3246    | 2008/09 → 2026/27     |
+| Dutch Eredivisie         | 2993    | 2008/09 → 2026/27     |
+| Portuguese Liga Portugal | 2794    | 2008/09 → 2026/27     |
 
 | EPL season | matches with possession |
 | ---------- | ----------------------- |
@@ -273,6 +299,7 @@ possession and its result (win/draw/loss). Bands are the team's own possession
 share.
 
 ```rust
+
 // possession bands -> W/D/L, pooled team-perspective
 let bands = [0.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 100.0];
 let blabels = ["<35", "35-40", "40-45", "45-50", "50-55", "55-60", "60-65", "65-70", ">70"];
@@ -298,6 +325,59 @@ let epl_bands = band_table(&epl);
 mars_table(&["possession", "n", "win%", "draw%", "loss%"], &epl_bands);
 ```
 
+```text
+stat rows indexed: 374660
+matches with valid possession (both teams): 111836
+EPL matches with possession: 8486 | all leagues: 111836
+```
+
+| league                   | matches | season span           |
+| ------------------------ | ------- | --------------------- |
+| English Championship     | 12005   | 2003/04 → 2026/27     |
+| English League One       | 10707   | 2006/07 → 2026/27     |
+| English League Two       | 9879    | 2006/07 → 2026/27     |
+| English Premier League   | 8486    | 2001/02 → 2026/27     |
+| Spanish La Liga          | 7247    | 2004/05 → 2026/27     |
+| Italian Serie A          | 7241    | 2006/07 → 2026/27     |
+| French Ligue 1           | 6465    | 2006/07 → 2026/27     |
+| MLS                      | 6260    | 2012 → 2026           |
+| German Bundesliga        | 4639    | 2005/06 → 2026/27     |
+| Liga MX                  | 4542    | 2012/2013 → 2026/2027 |
+| Scottish Premiership     | 4316    | 2006/07 → 2026/27     |
+| Serie A                  | 3946    | 2014 → 2026           |
+| German 2. Bundesliga     | 3246    | 2008/09 → 2026/27     |
+| Dutch Eredivisie         | 2993    | 2008/09 → 2026/27     |
+| Portuguese Liga Portugal | 2794    | 2008/09 → 2026/27     |
+
+| EPL season | matches with possession |
+| ---------- | ----------------------- |
+| 2001/02    | 1                       |
+| 2002/03    | 378                     |
+| 2003/04    | 381                     |
+| 2004/05    | 380                     |
+| 2005/06    | 380                     |
+| 2006/07    | 380                     |
+| 2007/08    | 380                     |
+| 2008/09    | 380                     |
+| 2009/10    | 379                     |
+| 2010/11    | 379                     |
+| 2011/12    | 207                     |
+| 2012/13    | 338                     |
+| 2013/14    | 344                     |
+| 2014/15    | 380                     |
+| 2015/16    | 417                     |
+| 2016/17    | 4                       |
+| 2017/18    | 380                     |
+| 2018/19    | 378                     |
+| 2019/20    | 376                     |
+| 2020/21    | 372                     |
+| 2021/22    | 351                     |
+| 2022/23    | 293                     |
+| 2023/24    | 370                     |
+| 2024/25    | 368                     |
+| 2025/26    | 380                     |
+| 2026/27    | 110                     |
+
 | possession | n    | win%  | draw% | loss% |
 | ---------- | ---- | ----- | ----- | ----- |
 | <35        | 1429 | 26.6% | 24.5% | 48.9% |
@@ -311,10 +391,76 @@ mars_table(&["possession", "n", "win%", "draw%", "loss%"], &epl_bands);
 | >70        | 590  | 54.1% | 23.2% | 22.7% |
 
 ```rust
+
 let all_refs: Vec<&MRow> = rows.iter().collect();
 let all_bands = band_table(&all_refs);
 mars_table(&["possession (all leagues)", "n", "win%", "draw%", "loss%"], &all_bands);
 ```
+
+```text
+stat rows indexed: 374660
+matches with valid possession (both teams): 111836
+EPL matches with possession: 8486 | all leagues: 111836
+```
+
+| league                   | matches | season span           |
+| ------------------------ | ------- | --------------------- |
+| English Championship     | 12005   | 2003/04 → 2026/27     |
+| English League One       | 10707   | 2006/07 → 2026/27     |
+| English League Two       | 9879    | 2006/07 → 2026/27     |
+| English Premier League   | 8486    | 2001/02 → 2026/27     |
+| Spanish La Liga          | 7247    | 2004/05 → 2026/27     |
+| Italian Serie A          | 7241    | 2006/07 → 2026/27     |
+| French Ligue 1           | 6465    | 2006/07 → 2026/27     |
+| MLS                      | 6260    | 2012 → 2026           |
+| German Bundesliga        | 4639    | 2005/06 → 2026/27     |
+| Liga MX                  | 4542    | 2012/2013 → 2026/2027 |
+| Scottish Premiership     | 4316    | 2006/07 → 2026/27     |
+| Serie A                  | 3946    | 2014 → 2026           |
+| German 2. Bundesliga     | 3246    | 2008/09 → 2026/27     |
+| Dutch Eredivisie         | 2993    | 2008/09 → 2026/27     |
+| Portuguese Liga Portugal | 2794    | 2008/09 → 2026/27     |
+
+| EPL season | matches with possession |
+| ---------- | ----------------------- |
+| 2001/02    | 1                       |
+| 2002/03    | 378                     |
+| 2003/04    | 381                     |
+| 2004/05    | 380                     |
+| 2005/06    | 380                     |
+| 2006/07    | 380                     |
+| 2007/08    | 380                     |
+| 2008/09    | 380                     |
+| 2009/10    | 379                     |
+| 2010/11    | 379                     |
+| 2011/12    | 207                     |
+| 2012/13    | 338                     |
+| 2013/14    | 344                     |
+| 2014/15    | 380                     |
+| 2015/16    | 417                     |
+| 2016/17    | 4                       |
+| 2017/18    | 380                     |
+| 2018/19    | 378                     |
+| 2019/20    | 376                     |
+| 2020/21    | 372                     |
+| 2021/22    | 351                     |
+| 2022/23    | 293                     |
+| 2023/24    | 370                     |
+| 2024/25    | 368                     |
+| 2025/26    | 380                     |
+| 2026/27    | 110                     |
+
+| possession | n    | win%  | draw% | loss% |
+| ---------- | ---- | ----- | ----- | ----- |
+| <35        | 1429 | 26.6% | 24.5% | 48.9% |
+| 35-40      | 1436 | 29.4% | 24.1% | 46.5% |
+| 40-45      | 2296 | 31.7% | 26.1% | 42.2% |
+| 45-50      | 3149 | 34.8% | 25.6% | 39.5% |
+| 50-55      | 3245 | 38.5% | 26.0% | 35.5% |
+| 55-60      | 2441 | 42.2% | 26.1% | 31.7% |
+| 60-65      | 1505 | 47.0% | 24.1% | 28.9% |
+| 65-70      | 881  | 45.5% | 25.2% | 29.3% |
+| >70        | 590  | 54.1% | 23.2% | 22.7% |
 
 | possession (all leagues) | n     | win%  | draw% | loss% |
 | ------------------------ | ----- | ----- | ----- | ----- |
@@ -336,6 +482,7 @@ climbing; a flattening top end would mean the last few percentage points of
 possession are worth little.
 
 ```rust
+
 // home win% by possession differential (5-point bins)
 let mut bins: Vec<(i64, usize, usize)> = Vec::new(); // (bin centre low, home wins, total)
 for k in -7i64..=7 {
@@ -359,6 +506,83 @@ let d_rows: Vec<Vec<String>> = bins.iter().map(|(k, hw, n)| vec![
 mars_table(&["possession diff (home − away)", "matches", "home win%"], &d_rows);
 ```
 
+```text
+stat rows indexed: 374660
+matches with valid possession (both teams): 111836
+EPL matches with possession: 8486 | all leagues: 111836
+```
+
+| league                   | matches | season span           |
+| ------------------------ | ------- | --------------------- |
+| English Championship     | 12005   | 2003/04 → 2026/27     |
+| English League One       | 10707   | 2006/07 → 2026/27     |
+| English League Two       | 9879    | 2006/07 → 2026/27     |
+| English Premier League   | 8486    | 2001/02 → 2026/27     |
+| Spanish La Liga          | 7247    | 2004/05 → 2026/27     |
+| Italian Serie A          | 7241    | 2006/07 → 2026/27     |
+| French Ligue 1           | 6465    | 2006/07 → 2026/27     |
+| MLS                      | 6260    | 2012 → 2026           |
+| German Bundesliga        | 4639    | 2005/06 → 2026/27     |
+| Liga MX                  | 4542    | 2012/2013 → 2026/2027 |
+| Scottish Premiership     | 4316    | 2006/07 → 2026/27     |
+| Serie A                  | 3946    | 2014 → 2026           |
+| German 2. Bundesliga     | 3246    | 2008/09 → 2026/27     |
+| Dutch Eredivisie         | 2993    | 2008/09 → 2026/27     |
+| Portuguese Liga Portugal | 2794    | 2008/09 → 2026/27     |
+
+| EPL season | matches with possession |
+| ---------- | ----------------------- |
+| 2001/02    | 1                       |
+| 2002/03    | 378                     |
+| 2003/04    | 381                     |
+| 2004/05    | 380                     |
+| 2005/06    | 380                     |
+| 2006/07    | 380                     |
+| 2007/08    | 380                     |
+| 2008/09    | 380                     |
+| 2009/10    | 379                     |
+| 2010/11    | 379                     |
+| 2011/12    | 207                     |
+| 2012/13    | 338                     |
+| 2013/14    | 344                     |
+| 2014/15    | 380                     |
+| 2015/16    | 417                     |
+| 2016/17    | 4                       |
+| 2017/18    | 380                     |
+| 2018/19    | 378                     |
+| 2019/20    | 376                     |
+| 2020/21    | 372                     |
+| 2021/22    | 351                     |
+| 2022/23    | 293                     |
+| 2023/24    | 370                     |
+| 2024/25    | 368                     |
+| 2025/26    | 380                     |
+| 2026/27    | 110                     |
+
+| possession | n    | win%  | draw% | loss% |
+| ---------- | ---- | ----- | ----- | ----- |
+| <35        | 1429 | 26.6% | 24.5% | 48.9% |
+| 35-40      | 1436 | 29.4% | 24.1% | 46.5% |
+| 40-45      | 2296 | 31.7% | 26.1% | 42.2% |
+| 45-50      | 3149 | 34.8% | 25.6% | 39.5% |
+| 50-55      | 3245 | 38.5% | 26.0% | 35.5% |
+| 55-60      | 2441 | 42.2% | 26.1% | 31.7% |
+| 60-65      | 1505 | 47.0% | 24.1% | 28.9% |
+| 65-70      | 881  | 45.5% | 25.2% | 29.3% |
+| >70        | 590  | 54.1% | 23.2% | 22.7% |
+
+| possession (all leagues) | n     | win%  | draw% | loss% |
+| ------------------------ | ----- | ----- | ----- | ----- |
+| <35                      | 14158 | 31.7% | 25.8% | 42.5% |
+| 35-40                    | 18028 | 35.9% | 26.1% | 38.0% |
+| 40-45                    | 30971 | 35.8% | 25.8% | 38.4% |
+| 45-50                    | 45664 | 35.6% | 26.0% | 38.3% |
+| 50-55                    | 48544 | 37.6% | 26.6% | 35.8% |
+| 55-60                    | 32774 | 38.5% | 25.9% | 35.6% |
+| 60-65                    | 18873 | 38.4% | 26.0% | 35.6% |
+| 65-70                    | 9659  | 39.8% | 26.2% | 34.0% |
+| >70                      | 5001  | 48.0% | 24.8% | 27.2% |
+
 | possession diff (home − away) | matches | home win% |
 | ----------------------------- | ------- | --------- |
 | -35 to -30                    | 196     | 33.2%     |
@@ -378,6 +602,7 @@ mars_table(&["possession diff (home − away)", "matches", "home win%"], &d_rows
 | +35 to +40                    | 223     | 52.9%     |
 
 ```rust
+
 // same for all leagues
 let mut bins2: Vec<(i64, usize, usize)> = Vec::new();
 for k in -7i64..=7 {
@@ -400,6 +625,101 @@ let d_rows2: Vec<Vec<String>> = bins2.iter().map(|(k, hw, n)| vec![
 ]).collect();
 mars_table(&["possession diff — all leagues", "matches", "home win%"], &d_rows2);
 ```
+
+```text
+stat rows indexed: 374660
+matches with valid possession (both teams): 111836
+EPL matches with possession: 8486 | all leagues: 111836
+```
+
+| league                   | matches | season span           |
+| ------------------------ | ------- | --------------------- |
+| English Championship     | 12005   | 2003/04 → 2026/27     |
+| English League One       | 10707   | 2006/07 → 2026/27     |
+| English League Two       | 9879    | 2006/07 → 2026/27     |
+| English Premier League   | 8486    | 2001/02 → 2026/27     |
+| Spanish La Liga          | 7247    | 2004/05 → 2026/27     |
+| Italian Serie A          | 7241    | 2006/07 → 2026/27     |
+| French Ligue 1           | 6465    | 2006/07 → 2026/27     |
+| MLS                      | 6260    | 2012 → 2026           |
+| German Bundesliga        | 4639    | 2005/06 → 2026/27     |
+| Liga MX                  | 4542    | 2012/2013 → 2026/2027 |
+| Scottish Premiership     | 4316    | 2006/07 → 2026/27     |
+| Serie A                  | 3946    | 2014 → 2026           |
+| German 2. Bundesliga     | 3246    | 2008/09 → 2026/27     |
+| Dutch Eredivisie         | 2993    | 2008/09 → 2026/27     |
+| Portuguese Liga Portugal | 2794    | 2008/09 → 2026/27     |
+
+| EPL season | matches with possession |
+| ---------- | ----------------------- |
+| 2001/02    | 1                       |
+| 2002/03    | 378                     |
+| 2003/04    | 381                     |
+| 2004/05    | 380                     |
+| 2005/06    | 380                     |
+| 2006/07    | 380                     |
+| 2007/08    | 380                     |
+| 2008/09    | 380                     |
+| 2009/10    | 379                     |
+| 2010/11    | 379                     |
+| 2011/12    | 207                     |
+| 2012/13    | 338                     |
+| 2013/14    | 344                     |
+| 2014/15    | 380                     |
+| 2015/16    | 417                     |
+| 2016/17    | 4                       |
+| 2017/18    | 380                     |
+| 2018/19    | 378                     |
+| 2019/20    | 376                     |
+| 2020/21    | 372                     |
+| 2021/22    | 351                     |
+| 2022/23    | 293                     |
+| 2023/24    | 370                     |
+| 2024/25    | 368                     |
+| 2025/26    | 380                     |
+| 2026/27    | 110                     |
+
+| possession | n    | win%  | draw% | loss% |
+| ---------- | ---- | ----- | ----- | ----- |
+| <35        | 1429 | 26.6% | 24.5% | 48.9% |
+| 35-40      | 1436 | 29.4% | 24.1% | 46.5% |
+| 40-45      | 2296 | 31.7% | 26.1% | 42.2% |
+| 45-50      | 3149 | 34.8% | 25.6% | 39.5% |
+| 50-55      | 3245 | 38.5% | 26.0% | 35.5% |
+| 55-60      | 2441 | 42.2% | 26.1% | 31.7% |
+| 60-65      | 1505 | 47.0% | 24.1% | 28.9% |
+| 65-70      | 881  | 45.5% | 25.2% | 29.3% |
+| >70        | 590  | 54.1% | 23.2% | 22.7% |
+
+| possession (all leagues) | n     | win%  | draw% | loss% |
+| ------------------------ | ----- | ----- | ----- | ----- |
+| <35                      | 14158 | 31.7% | 25.8% | 42.5% |
+| 35-40                    | 18028 | 35.9% | 26.1% | 38.0% |
+| 40-45                    | 30971 | 35.8% | 25.8% | 38.4% |
+| 45-50                    | 45664 | 35.6% | 26.0% | 38.3% |
+| 50-55                    | 48544 | 37.6% | 26.6% | 35.8% |
+| 55-60                    | 32774 | 38.5% | 25.9% | 35.6% |
+| 60-65                    | 18873 | 38.4% | 26.0% | 35.6% |
+| 65-70                    | 9659  | 39.8% | 26.2% | 34.0% |
+| >70                      | 5001  | 48.0% | 24.8% | 27.2% |
+
+| possession diff (home − away) | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 196     | 33.2%     |
+| -30 to -25                    | 280     | 37.9%     |
+| -25 to -20                    | 335     | 35.5%     |
+| -20 to -15                    | 479     | 37.2%     |
+| -15 to -10                    | 535     | 45.8%     |
+| -10 to -5                     | 733     | 39.4%     |
+| -5 to +0                      | 762     | 43.8%     |
+| +0 to +5                      | 899     | 44.4%     |
+| +5 to +10                     | 778     | 45.8%     |
+| +10 to +15                    | 796     | 49.9%     |
+| +15 to +20                    | 565     | 48.8%     |
+| +20 to +25                    | 475     | 55.4%     |
+| +25 to +30                    | 389     | 52.2%     |
+| +30 to +35                    | 311     | 47.9%     |
+| +35 to +40                    | 223     | 52.9%     |
 
 | possession diff — all leagues | matches | home win% |
 | ----------------------------- | ------- | --------- |
@@ -426,6 +746,7 @@ Two failure modes worth counting: teams that **win despite low possession**
 were destiny, both would be rare.
 
 ```rust
+
 // team-perspective: wins with <40% possession, losses with >60%
 struct Tally { low_w: usize, tot_w: usize, high_l: usize, tot_l: usize }
 let mut tally: HashMap<(String, String, String), Tally> = HashMap::new(); // (league, season, team) -> tally
@@ -479,9 +800,119 @@ mars_table(&["team (EPL, all seasons)", "wins <40% poss", "total wins", "low-pos
 ```
 
 ```text
+stat rows indexed: 374660
+matches with valid possession (both teams): 111836
+EPL matches with possession: 8486 | all leagues: 111836
 EPL team-matches: wins 6334 | wins with <40%% poss: 802 (12.7%% of wins)
 EPL losses 6334 | losses with >60%% poss: 802 (12.7%% of losses)
 ```
+
+| league                   | matches | season span           |
+| ------------------------ | ------- | --------------------- |
+| English Championship     | 12005   | 2003/04 → 2026/27     |
+| English League One       | 10707   | 2006/07 → 2026/27     |
+| English League Two       | 9879    | 2006/07 → 2026/27     |
+| English Premier League   | 8486    | 2001/02 → 2026/27     |
+| Spanish La Liga          | 7247    | 2004/05 → 2026/27     |
+| Italian Serie A          | 7241    | 2006/07 → 2026/27     |
+| French Ligue 1           | 6465    | 2006/07 → 2026/27     |
+| MLS                      | 6260    | 2012 → 2026           |
+| German Bundesliga        | 4639    | 2005/06 → 2026/27     |
+| Liga MX                  | 4542    | 2012/2013 → 2026/2027 |
+| Scottish Premiership     | 4316    | 2006/07 → 2026/27     |
+| Serie A                  | 3946    | 2014 → 2026           |
+| German 2. Bundesliga     | 3246    | 2008/09 → 2026/27     |
+| Dutch Eredivisie         | 2993    | 2008/09 → 2026/27     |
+| Portuguese Liga Portugal | 2794    | 2008/09 → 2026/27     |
+
+| EPL season | matches with possession |
+| ---------- | ----------------------- |
+| 2001/02    | 1                       |
+| 2002/03    | 378                     |
+| 2003/04    | 381                     |
+| 2004/05    | 380                     |
+| 2005/06    | 380                     |
+| 2006/07    | 380                     |
+| 2007/08    | 380                     |
+| 2008/09    | 380                     |
+| 2009/10    | 379                     |
+| 2010/11    | 379                     |
+| 2011/12    | 207                     |
+| 2012/13    | 338                     |
+| 2013/14    | 344                     |
+| 2014/15    | 380                     |
+| 2015/16    | 417                     |
+| 2016/17    | 4                       |
+| 2017/18    | 380                     |
+| 2018/19    | 378                     |
+| 2019/20    | 376                     |
+| 2020/21    | 372                     |
+| 2021/22    | 351                     |
+| 2022/23    | 293                     |
+| 2023/24    | 370                     |
+| 2024/25    | 368                     |
+| 2025/26    | 380                     |
+| 2026/27    | 110                     |
+
+| possession | n    | win%  | draw% | loss% |
+| ---------- | ---- | ----- | ----- | ----- |
+| <35        | 1429 | 26.6% | 24.5% | 48.9% |
+| 35-40      | 1436 | 29.4% | 24.1% | 46.5% |
+| 40-45      | 2296 | 31.7% | 26.1% | 42.2% |
+| 45-50      | 3149 | 34.8% | 25.6% | 39.5% |
+| 50-55      | 3245 | 38.5% | 26.0% | 35.5% |
+| 55-60      | 2441 | 42.2% | 26.1% | 31.7% |
+| 60-65      | 1505 | 47.0% | 24.1% | 28.9% |
+| 65-70      | 881  | 45.5% | 25.2% | 29.3% |
+| >70        | 590  | 54.1% | 23.2% | 22.7% |
+
+| possession (all leagues) | n     | win%  | draw% | loss% |
+| ------------------------ | ----- | ----- | ----- | ----- |
+| <35                      | 14158 | 31.7% | 25.8% | 42.5% |
+| 35-40                    | 18028 | 35.9% | 26.1% | 38.0% |
+| 40-45                    | 30971 | 35.8% | 25.8% | 38.4% |
+| 45-50                    | 45664 | 35.6% | 26.0% | 38.3% |
+| 50-55                    | 48544 | 37.6% | 26.6% | 35.8% |
+| 55-60                    | 32774 | 38.5% | 25.9% | 35.6% |
+| 60-65                    | 18873 | 38.4% | 26.0% | 35.6% |
+| 65-70                    | 9659  | 39.8% | 26.2% | 34.0% |
+| >70                      | 5001  | 48.0% | 24.8% | 27.2% |
+
+| possession diff (home − away) | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 196     | 33.2%     |
+| -30 to -25                    | 280     | 37.9%     |
+| -25 to -20                    | 335     | 35.5%     |
+| -20 to -15                    | 479     | 37.2%     |
+| -15 to -10                    | 535     | 45.8%     |
+| -10 to -5                     | 733     | 39.4%     |
+| -5 to +0                      | 762     | 43.8%     |
+| +0 to +5                      | 899     | 44.4%     |
+| +5 to +10                     | 778     | 45.8%     |
+| +10 to +15                    | 796     | 49.9%     |
+| +15 to +20                    | 565     | 48.8%     |
+| +20 to +25                    | 475     | 55.4%     |
+| +25 to +30                    | 389     | 52.2%     |
+| +30 to +35                    | 311     | 47.9%     |
+| +35 to +40                    | 223     | 52.9%     |
+
+| possession diff — all leagues | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 2274    | 41.1%     |
+| -30 to -25                    | 3155    | 44.8%     |
+| -25 to -20                    | 4158    | 45.5%     |
+| -20 to -15                    | 6062    | 45.4%     |
+| -15 to -10                    | 7137    | 45.9%     |
+| -10 to -5                     | 10221   | 42.7%     |
+| -5 to +0                      | 11045   | 43.9%     |
+| +0 to +5                      | 14423   | 43.6%     |
+| +5 to +10                     | 11157   | 45.0%     |
+| +10 to +15                    | 10891   | 45.1%     |
+| +15 to +20                    | 7864    | 44.0%     |
+| +20 to +25                    | 6607    | 45.0%     |
+| +25 to +30                    | 4633    | 43.0%     |
+| +30 to +35                    | 3629    | 45.1%     |
+| +35 to +40                    | 2213    | 43.8%     |
 
 | team (EPL, all seasons) | wins <40% poss | total wins | low-poss win share |
 | ----------------------- | -------------- | ---------- | ------------------ |
@@ -499,6 +930,7 @@ EPL losses 6334 | losses with >60%% poss: 802 (12.7%% of losses)
 | Watford                 | 14             | 57         | 25%                |
 
 ```rust
+
 // and the opposite: teams that lose most despite >60% possession
 let mut cand_l: Vec<(&String, &(usize, usize, usize, usize))> = team_tot.iter()
     .filter(|(_, t)| t.2 >= 8)
@@ -514,6 +946,136 @@ let top_l: Vec<Vec<String>> = cand_l.iter().take(12).map(|(tm, t)| vec![
 ]).collect();
 mars_table(&["team (EPL, all seasons)", "losses >60% poss", "total losses", "high-poss loss share"], &top_l);
 ```
+
+```text
+stat rows indexed: 374660
+matches with valid possession (both teams): 111836
+EPL matches with possession: 8486 | all leagues: 111836
+EPL team-matches: wins 6334 | wins with <40%% poss: 802 (12.7%% of wins)
+EPL losses 6334 | losses with >60%% poss: 802 (12.7%% of losses)
+```
+
+| league                   | matches | season span           |
+| ------------------------ | ------- | --------------------- |
+| English Championship     | 12005   | 2003/04 → 2026/27     |
+| English League One       | 10707   | 2006/07 → 2026/27     |
+| English League Two       | 9879    | 2006/07 → 2026/27     |
+| English Premier League   | 8486    | 2001/02 → 2026/27     |
+| Spanish La Liga          | 7247    | 2004/05 → 2026/27     |
+| Italian Serie A          | 7241    | 2006/07 → 2026/27     |
+| French Ligue 1           | 6465    | 2006/07 → 2026/27     |
+| MLS                      | 6260    | 2012 → 2026           |
+| German Bundesliga        | 4639    | 2005/06 → 2026/27     |
+| Liga MX                  | 4542    | 2012/2013 → 2026/2027 |
+| Scottish Premiership     | 4316    | 2006/07 → 2026/27     |
+| Serie A                  | 3946    | 2014 → 2026           |
+| German 2. Bundesliga     | 3246    | 2008/09 → 2026/27     |
+| Dutch Eredivisie         | 2993    | 2008/09 → 2026/27     |
+| Portuguese Liga Portugal | 2794    | 2008/09 → 2026/27     |
+
+| EPL season | matches with possession |
+| ---------- | ----------------------- |
+| 2001/02    | 1                       |
+| 2002/03    | 378                     |
+| 2003/04    | 381                     |
+| 2004/05    | 380                     |
+| 2005/06    | 380                     |
+| 2006/07    | 380                     |
+| 2007/08    | 380                     |
+| 2008/09    | 380                     |
+| 2009/10    | 379                     |
+| 2010/11    | 379                     |
+| 2011/12    | 207                     |
+| 2012/13    | 338                     |
+| 2013/14    | 344                     |
+| 2014/15    | 380                     |
+| 2015/16    | 417                     |
+| 2016/17    | 4                       |
+| 2017/18    | 380                     |
+| 2018/19    | 378                     |
+| 2019/20    | 376                     |
+| 2020/21    | 372                     |
+| 2021/22    | 351                     |
+| 2022/23    | 293                     |
+| 2023/24    | 370                     |
+| 2024/25    | 368                     |
+| 2025/26    | 380                     |
+| 2026/27    | 110                     |
+
+| possession | n    | win%  | draw% | loss% |
+| ---------- | ---- | ----- | ----- | ----- |
+| <35        | 1429 | 26.6% | 24.5% | 48.9% |
+| 35-40      | 1436 | 29.4% | 24.1% | 46.5% |
+| 40-45      | 2296 | 31.7% | 26.1% | 42.2% |
+| 45-50      | 3149 | 34.8% | 25.6% | 39.5% |
+| 50-55      | 3245 | 38.5% | 26.0% | 35.5% |
+| 55-60      | 2441 | 42.2% | 26.1% | 31.7% |
+| 60-65      | 1505 | 47.0% | 24.1% | 28.9% |
+| 65-70      | 881  | 45.5% | 25.2% | 29.3% |
+| >70        | 590  | 54.1% | 23.2% | 22.7% |
+
+| possession (all leagues) | n     | win%  | draw% | loss% |
+| ------------------------ | ----- | ----- | ----- | ----- |
+| <35                      | 14158 | 31.7% | 25.8% | 42.5% |
+| 35-40                    | 18028 | 35.9% | 26.1% | 38.0% |
+| 40-45                    | 30971 | 35.8% | 25.8% | 38.4% |
+| 45-50                    | 45664 | 35.6% | 26.0% | 38.3% |
+| 50-55                    | 48544 | 37.6% | 26.6% | 35.8% |
+| 55-60                    | 32774 | 38.5% | 25.9% | 35.6% |
+| 60-65                    | 18873 | 38.4% | 26.0% | 35.6% |
+| 65-70                    | 9659  | 39.8% | 26.2% | 34.0% |
+| >70                      | 5001  | 48.0% | 24.8% | 27.2% |
+
+| possession diff (home − away) | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 196     | 33.2%     |
+| -30 to -25                    | 280     | 37.9%     |
+| -25 to -20                    | 335     | 35.5%     |
+| -20 to -15                    | 479     | 37.2%     |
+| -15 to -10                    | 535     | 45.8%     |
+| -10 to -5                     | 733     | 39.4%     |
+| -5 to +0                      | 762     | 43.8%     |
+| +0 to +5                      | 899     | 44.4%     |
+| +5 to +10                     | 778     | 45.8%     |
+| +10 to +15                    | 796     | 49.9%     |
+| +15 to +20                    | 565     | 48.8%     |
+| +20 to +25                    | 475     | 55.4%     |
+| +25 to +30                    | 389     | 52.2%     |
+| +30 to +35                    | 311     | 47.9%     |
+| +35 to +40                    | 223     | 52.9%     |
+
+| possession diff — all leagues | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 2274    | 41.1%     |
+| -30 to -25                    | 3155    | 44.8%     |
+| -25 to -20                    | 4158    | 45.5%     |
+| -20 to -15                    | 6062    | 45.4%     |
+| -15 to -10                    | 7137    | 45.9%     |
+| -10 to -5                     | 10221   | 42.7%     |
+| -5 to +0                      | 11045   | 43.9%     |
+| +0 to +5                      | 14423   | 43.6%     |
+| +5 to +10                     | 11157   | 45.0%     |
+| +10 to +15                    | 10891   | 45.1%     |
+| +15 to +20                    | 7864    | 44.0%     |
+| +20 to +25                    | 6607    | 45.0%     |
+| +25 to +30                    | 4633    | 43.0%     |
+| +30 to +35                    | 3629    | 45.1%     |
+| +35 to +40                    | 2213    | 43.8%     |
+
+| team (EPL, all seasons) | wins <40% poss | total wins | low-poss win share |
+| ----------------------- | -------------- | ---------- | ------------------ |
+| Nott'm Forest           | 29             | 46         | 63%                |
+| Cardiff                 | 9              | 17         | 53%                |
+| Burnley                 | 34             | 81         | 42%                |
+| Hull                    | 14             | 36         | 39%                |
+| Crystal Palace          | 53             | 150        | 35%                |
+| Sheffield United        | 12             | 34         | 35%                |
+| Stoke                   | 31             | 98         | 32%                |
+| West Brom               | 30             | 96         | 31%                |
+| Brentford               | 17             | 63         | 27%                |
+| Bournemouth             | 26             | 100        | 26%                |
+| Wolves                  | 29             | 118        | 25%                |
+| Watford                 | 14             | 57         | 25%                |
 
 | team (EPL, all seasons) | losses >60% poss | total losses | high-poss loss share |
 | ----------------------- | ---------------- | ------------ | -------------------- |
@@ -538,6 +1100,7 @@ possession add anything?** A cheaper version of that test — compare how well
 each metric's _share_ predicts the win.
 
 ```rust
+
 
 // Pearson correlation between a metric share and home win (1/0)
 fn pearson(xs: &[f64], ys: &[f64]) -> f64 {
@@ -615,11 +1178,153 @@ println!("EPL xG subset ({} matches): corr(poss)={:.3} corr(shots)={:.3} corr(xG
 ```
 
 ```text
+stat rows indexed: 374660
+matches with valid possession (both teams): 111836
+EPL matches with possession: 8486 | all leagues: 111836
+EPL team-matches: wins 6334 | wins with <40%% poss: 802 (12.7%% of wins)
+EPL losses 6334 | losses with >60%% poss: 802 (12.7%% of losses)
 team-observations with shots: 223620
 EPL: corr(home possession, home win) = 0.119
 EPL: corr(home shot share,   home win) = 0.258
 EPL xG subset (148 matches): corr(poss)=0.148 corr(shots)=0.185 corr(xG)=0.438
 ```
+
+| league                   | matches | season span           |
+| ------------------------ | ------- | --------------------- |
+| English Championship     | 12005   | 2003/04 → 2026/27     |
+| English League One       | 10707   | 2006/07 → 2026/27     |
+| English League Two       | 9879    | 2006/07 → 2026/27     |
+| English Premier League   | 8486    | 2001/02 → 2026/27     |
+| Spanish La Liga          | 7247    | 2004/05 → 2026/27     |
+| Italian Serie A          | 7241    | 2006/07 → 2026/27     |
+| French Ligue 1           | 6465    | 2006/07 → 2026/27     |
+| MLS                      | 6260    | 2012 → 2026           |
+| German Bundesliga        | 4639    | 2005/06 → 2026/27     |
+| Liga MX                  | 4542    | 2012/2013 → 2026/2027 |
+| Scottish Premiership     | 4316    | 2006/07 → 2026/27     |
+| Serie A                  | 3946    | 2014 → 2026           |
+| German 2. Bundesliga     | 3246    | 2008/09 → 2026/27     |
+| Dutch Eredivisie         | 2993    | 2008/09 → 2026/27     |
+| Portuguese Liga Portugal | 2794    | 2008/09 → 2026/27     |
+
+| EPL season | matches with possession |
+| ---------- | ----------------------- |
+| 2001/02    | 1                       |
+| 2002/03    | 378                     |
+| 2003/04    | 381                     |
+| 2004/05    | 380                     |
+| 2005/06    | 380                     |
+| 2006/07    | 380                     |
+| 2007/08    | 380                     |
+| 2008/09    | 380                     |
+| 2009/10    | 379                     |
+| 2010/11    | 379                     |
+| 2011/12    | 207                     |
+| 2012/13    | 338                     |
+| 2013/14    | 344                     |
+| 2014/15    | 380                     |
+| 2015/16    | 417                     |
+| 2016/17    | 4                       |
+| 2017/18    | 380                     |
+| 2018/19    | 378                     |
+| 2019/20    | 376                     |
+| 2020/21    | 372                     |
+| 2021/22    | 351                     |
+| 2022/23    | 293                     |
+| 2023/24    | 370                     |
+| 2024/25    | 368                     |
+| 2025/26    | 380                     |
+| 2026/27    | 110                     |
+
+| possession | n    | win%  | draw% | loss% |
+| ---------- | ---- | ----- | ----- | ----- |
+| <35        | 1429 | 26.6% | 24.5% | 48.9% |
+| 35-40      | 1436 | 29.4% | 24.1% | 46.5% |
+| 40-45      | 2296 | 31.7% | 26.1% | 42.2% |
+| 45-50      | 3149 | 34.8% | 25.6% | 39.5% |
+| 50-55      | 3245 | 38.5% | 26.0% | 35.5% |
+| 55-60      | 2441 | 42.2% | 26.1% | 31.7% |
+| 60-65      | 1505 | 47.0% | 24.1% | 28.9% |
+| 65-70      | 881  | 45.5% | 25.2% | 29.3% |
+| >70        | 590  | 54.1% | 23.2% | 22.7% |
+
+| possession (all leagues) | n     | win%  | draw% | loss% |
+| ------------------------ | ----- | ----- | ----- | ----- |
+| <35                      | 14158 | 31.7% | 25.8% | 42.5% |
+| 35-40                    | 18028 | 35.9% | 26.1% | 38.0% |
+| 40-45                    | 30971 | 35.8% | 25.8% | 38.4% |
+| 45-50                    | 45664 | 35.6% | 26.0% | 38.3% |
+| 50-55                    | 48544 | 37.6% | 26.6% | 35.8% |
+| 55-60                    | 32774 | 38.5% | 25.9% | 35.6% |
+| 60-65                    | 18873 | 38.4% | 26.0% | 35.6% |
+| 65-70                    | 9659  | 39.8% | 26.2% | 34.0% |
+| >70                      | 5001  | 48.0% | 24.8% | 27.2% |
+
+| possession diff (home − away) | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 196     | 33.2%     |
+| -30 to -25                    | 280     | 37.9%     |
+| -25 to -20                    | 335     | 35.5%     |
+| -20 to -15                    | 479     | 37.2%     |
+| -15 to -10                    | 535     | 45.8%     |
+| -10 to -5                     | 733     | 39.4%     |
+| -5 to +0                      | 762     | 43.8%     |
+| +0 to +5                      | 899     | 44.4%     |
+| +5 to +10                     | 778     | 45.8%     |
+| +10 to +15                    | 796     | 49.9%     |
+| +15 to +20                    | 565     | 48.8%     |
+| +20 to +25                    | 475     | 55.4%     |
+| +25 to +30                    | 389     | 52.2%     |
+| +30 to +35                    | 311     | 47.9%     |
+| +35 to +40                    | 223     | 52.9%     |
+
+| possession diff — all leagues | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 2274    | 41.1%     |
+| -30 to -25                    | 3155    | 44.8%     |
+| -25 to -20                    | 4158    | 45.5%     |
+| -20 to -15                    | 6062    | 45.4%     |
+| -15 to -10                    | 7137    | 45.9%     |
+| -10 to -5                     | 10221   | 42.7%     |
+| -5 to +0                      | 11045   | 43.9%     |
+| +0 to +5                      | 14423   | 43.6%     |
+| +5 to +10                     | 11157   | 45.0%     |
+| +10 to +15                    | 10891   | 45.1%     |
+| +15 to +20                    | 7864    | 44.0%     |
+| +20 to +25                    | 6607    | 45.0%     |
+| +25 to +30                    | 4633    | 43.0%     |
+| +30 to +35                    | 3629    | 45.1%     |
+| +35 to +40                    | 2213    | 43.8%     |
+
+| team (EPL, all seasons) | wins <40% poss | total wins | low-poss win share |
+| ----------------------- | -------------- | ---------- | ------------------ |
+| Nott'm Forest           | 29             | 46         | 63%                |
+| Cardiff                 | 9              | 17         | 53%                |
+| Burnley                 | 34             | 81         | 42%                |
+| Hull                    | 14             | 36         | 39%                |
+| Crystal Palace          | 53             | 150        | 35%                |
+| Sheffield United        | 12             | 34         | 35%                |
+| Stoke                   | 31             | 98         | 32%                |
+| West Brom               | 30             | 96         | 31%                |
+| Brentford               | 17             | 63         | 27%                |
+| Bournemouth             | 26             | 100        | 26%                |
+| Wolves                  | 29             | 118        | 25%                |
+| Watford                 | 14             | 57         | 25%                |
+
+| team (EPL, all seasons) | losses >60% poss | total losses | high-poss loss share |
+| ----------------------- | ---------------- | ------------ | -------------------- |
+| Chelsea                 | 74               | 174          | 43%                  |
+| Liverpool               | 61               | 167          | 37%                  |
+| Arsenal                 | 53               | 150          | 35%                  |
+| Brighton                | 37               | 126          | 29%                  |
+| Man City                | 60               | 208          | 29%                  |
+| Man United              | 45               | 175          | 26%                  |
+| Tottenham               | 65               | 269          | 24%                  |
+| Swansea                 | 20               | 94           | 21%                  |
+| Leicester               | 28               | 148          | 19%                  |
+| Southampton             | 34               | 228          | 15%                  |
+| Leeds                   | 14               | 104          | 13%                  |
+| Everton                 | 35               | 291          | 12%                  |
 
 | shot share % | n     | win%  | draw% | loss% |
 | ------------ | ----- | ----- | ----- | ----- |
@@ -638,6 +1343,7 @@ inflated numbers. Split by venue and by opponent strength (the opponent's final
 season points, top vs bottom half within its league-season).
 
 ```rust
+
 
 // team-season points for opponent strength (all matches_full matches)
 let mut tp: HashMap<(String, String, i64), (i64, i64)> = HashMap::new(); // (lg,season,tid) -> (pts, gf-ga rank later)
@@ -689,8 +1395,162 @@ println!("opponent strength = top-half finishers in same league-season (points)"
 ```
 
 ```text
+stat rows indexed: 374660
+matches with valid possession (both teams): 111836
+EPL matches with possession: 8486 | all leagues: 111836
+EPL team-matches: wins 6334 | wins with <40%% poss: 802 (12.7%% of wins)
+EPL losses 6334 | losses with >60%% poss: 802 (12.7%% of losses)
+team-observations with shots: 223620
+EPL: corr(home possession, home win) = 0.119
+EPL: corr(home shot share,   home win) = 0.258
+EPL xG subset (148 matches): corr(poss)=0.148 corr(shots)=0.185 corr(xG)=0.438
 opponent strength = top-half finishers in same league-season (points)
 ```
+
+| league                   | matches | season span           |
+| ------------------------ | ------- | --------------------- |
+| English Championship     | 12005   | 2003/04 → 2026/27     |
+| English League One       | 10707   | 2006/07 → 2026/27     |
+| English League Two       | 9879    | 2006/07 → 2026/27     |
+| English Premier League   | 8486    | 2001/02 → 2026/27     |
+| Spanish La Liga          | 7247    | 2004/05 → 2026/27     |
+| Italian Serie A          | 7241    | 2006/07 → 2026/27     |
+| French Ligue 1           | 6465    | 2006/07 → 2026/27     |
+| MLS                      | 6260    | 2012 → 2026           |
+| German Bundesliga        | 4639    | 2005/06 → 2026/27     |
+| Liga MX                  | 4542    | 2012/2013 → 2026/2027 |
+| Scottish Premiership     | 4316    | 2006/07 → 2026/27     |
+| Serie A                  | 3946    | 2014 → 2026           |
+| German 2. Bundesliga     | 3246    | 2008/09 → 2026/27     |
+| Dutch Eredivisie         | 2993    | 2008/09 → 2026/27     |
+| Portuguese Liga Portugal | 2794    | 2008/09 → 2026/27     |
+
+| EPL season | matches with possession |
+| ---------- | ----------------------- |
+| 2001/02    | 1                       |
+| 2002/03    | 378                     |
+| 2003/04    | 381                     |
+| 2004/05    | 380                     |
+| 2005/06    | 380                     |
+| 2006/07    | 380                     |
+| 2007/08    | 380                     |
+| 2008/09    | 380                     |
+| 2009/10    | 379                     |
+| 2010/11    | 379                     |
+| 2011/12    | 207                     |
+| 2012/13    | 338                     |
+| 2013/14    | 344                     |
+| 2014/15    | 380                     |
+| 2015/16    | 417                     |
+| 2016/17    | 4                       |
+| 2017/18    | 380                     |
+| 2018/19    | 378                     |
+| 2019/20    | 376                     |
+| 2020/21    | 372                     |
+| 2021/22    | 351                     |
+| 2022/23    | 293                     |
+| 2023/24    | 370                     |
+| 2024/25    | 368                     |
+| 2025/26    | 380                     |
+| 2026/27    | 110                     |
+
+| possession | n    | win%  | draw% | loss% |
+| ---------- | ---- | ----- | ----- | ----- |
+| <35        | 1429 | 26.6% | 24.5% | 48.9% |
+| 35-40      | 1436 | 29.4% | 24.1% | 46.5% |
+| 40-45      | 2296 | 31.7% | 26.1% | 42.2% |
+| 45-50      | 3149 | 34.8% | 25.6% | 39.5% |
+| 50-55      | 3245 | 38.5% | 26.0% | 35.5% |
+| 55-60      | 2441 | 42.2% | 26.1% | 31.7% |
+| 60-65      | 1505 | 47.0% | 24.1% | 28.9% |
+| 65-70      | 881  | 45.5% | 25.2% | 29.3% |
+| >70        | 590  | 54.1% | 23.2% | 22.7% |
+
+| possession (all leagues) | n     | win%  | draw% | loss% |
+| ------------------------ | ----- | ----- | ----- | ----- |
+| <35                      | 14158 | 31.7% | 25.8% | 42.5% |
+| 35-40                    | 18028 | 35.9% | 26.1% | 38.0% |
+| 40-45                    | 30971 | 35.8% | 25.8% | 38.4% |
+| 45-50                    | 45664 | 35.6% | 26.0% | 38.3% |
+| 50-55                    | 48544 | 37.6% | 26.6% | 35.8% |
+| 55-60                    | 32774 | 38.5% | 25.9% | 35.6% |
+| 60-65                    | 18873 | 38.4% | 26.0% | 35.6% |
+| 65-70                    | 9659  | 39.8% | 26.2% | 34.0% |
+| >70                      | 5001  | 48.0% | 24.8% | 27.2% |
+
+| possession diff (home − away) | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 196     | 33.2%     |
+| -30 to -25                    | 280     | 37.9%     |
+| -25 to -20                    | 335     | 35.5%     |
+| -20 to -15                    | 479     | 37.2%     |
+| -15 to -10                    | 535     | 45.8%     |
+| -10 to -5                     | 733     | 39.4%     |
+| -5 to +0                      | 762     | 43.8%     |
+| +0 to +5                      | 899     | 44.4%     |
+| +5 to +10                     | 778     | 45.8%     |
+| +10 to +15                    | 796     | 49.9%     |
+| +15 to +20                    | 565     | 48.8%     |
+| +20 to +25                    | 475     | 55.4%     |
+| +25 to +30                    | 389     | 52.2%     |
+| +30 to +35                    | 311     | 47.9%     |
+| +35 to +40                    | 223     | 52.9%     |
+
+| possession diff — all leagues | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 2274    | 41.1%     |
+| -30 to -25                    | 3155    | 44.8%     |
+| -25 to -20                    | 4158    | 45.5%     |
+| -20 to -15                    | 6062    | 45.4%     |
+| -15 to -10                    | 7137    | 45.9%     |
+| -10 to -5                     | 10221   | 42.7%     |
+| -5 to +0                      | 11045   | 43.9%     |
+| +0 to +5                      | 14423   | 43.6%     |
+| +5 to +10                     | 11157   | 45.0%     |
+| +10 to +15                    | 10891   | 45.1%     |
+| +15 to +20                    | 7864    | 44.0%     |
+| +20 to +25                    | 6607    | 45.0%     |
+| +25 to +30                    | 4633    | 43.0%     |
+| +30 to +35                    | 3629    | 45.1%     |
+| +35 to +40                    | 2213    | 43.8%     |
+
+| team (EPL, all seasons) | wins <40% poss | total wins | low-poss win share |
+| ----------------------- | -------------- | ---------- | ------------------ |
+| Nott'm Forest           | 29             | 46         | 63%                |
+| Cardiff                 | 9              | 17         | 53%                |
+| Burnley                 | 34             | 81         | 42%                |
+| Hull                    | 14             | 36         | 39%                |
+| Crystal Palace          | 53             | 150        | 35%                |
+| Sheffield United        | 12             | 34         | 35%                |
+| Stoke                   | 31             | 98         | 32%                |
+| West Brom               | 30             | 96         | 31%                |
+| Brentford               | 17             | 63         | 27%                |
+| Bournemouth             | 26             | 100        | 26%                |
+| Wolves                  | 29             | 118        | 25%                |
+| Watford                 | 14             | 57         | 25%                |
+
+| team (EPL, all seasons) | losses >60% poss | total losses | high-poss loss share |
+| ----------------------- | ---------------- | ------------ | -------------------- |
+| Chelsea                 | 74               | 174          | 43%                  |
+| Liverpool               | 61               | 167          | 37%                  |
+| Arsenal                 | 53               | 150          | 35%                  |
+| Brighton                | 37               | 126          | 29%                  |
+| Man City                | 60               | 208          | 29%                  |
+| Man United              | 45               | 175          | 26%                  |
+| Tottenham               | 65               | 269          | 24%                  |
+| Swansea                 | 20               | 94           | 21%                  |
+| Leicester               | 28               | 148          | 19%                  |
+| Southampton             | 34               | 228          | 15%                  |
+| Leeds                   | 14               | 104          | 13%                  |
+| Everton                 | 35               | 291          | 12%                  |
+
+| shot share % | n     | win%  | draw% | loss% |
+| ------------ | ----- | ----- | ----- | ----- |
+| <35          | 39909 | 20.6% | 25.0% | 54.4% |
+| 35-45        | 44623 | 30.4% | 26.2% | 43.4% |
+| 45-55        | 53054 | 36.2% | 27.4% | 36.4% |
+| 55-65        | 45113 | 43.2% | 26.2% | 30.6% |
+| >65          | 40921 | 54.2% | 25.1% | 20.8% |
 
 | possession | n vs weak / strong | win% vs weak / strong |
 | ---------- | ------------------ | --------------------- |
@@ -711,6 +1571,7 @@ from home is a genuinely dominant performance. Compare the win-rate curve for
 home and away teams separately.
 
 ```rust
+
 
 // band table for HOME team's possession only, and AWAY team's only
 let band_table_side = |matches: &[&MRow], home_side: bool| -> Vec<Vec<String>> {
@@ -740,17 +1601,187 @@ let ha_rows: Vec<Vec<String>> = (0..9).map(|b| vec![
 mars_table(&["possession", "home win% / loss%", "away win% / loss%"], &ha_rows);
 ```
 
+```text
+stat rows indexed: 374660
+matches with valid possession (both teams): 111836
+EPL matches with possession: 8486 | all leagues: 111836
+EPL team-matches: wins 6334 | wins with <40%% poss: 802 (12.7%% of wins)
+EPL losses 6334 | losses with >60%% poss: 802 (12.7%% of losses)
+team-observations with shots: 223620
+EPL: corr(home possession, home win) = 0.119
+EPL: corr(home shot share,   home win) = 0.258
+EPL xG subset (148 matches): corr(poss)=0.148 corr(shots)=0.185 corr(xG)=0.438
+opponent strength = top-half finishers in same league-season (points)
+```
+
+| league                   | matches | season span           |
+| ------------------------ | ------- | --------------------- |
+| English Championship     | 12005   | 2003/04 → 2026/27     |
+| English League One       | 10707   | 2006/07 → 2026/27     |
+| English League Two       | 9879    | 2006/07 → 2026/27     |
+| English Premier League   | 8486    | 2001/02 → 2026/27     |
+| Spanish La Liga          | 7247    | 2004/05 → 2026/27     |
+| Italian Serie A          | 7241    | 2006/07 → 2026/27     |
+| French Ligue 1           | 6465    | 2006/07 → 2026/27     |
+| MLS                      | 6260    | 2012 → 2026           |
+| German Bundesliga        | 4639    | 2005/06 → 2026/27     |
+| Liga MX                  | 4542    | 2012/2013 → 2026/2027 |
+| Scottish Premiership     | 4316    | 2006/07 → 2026/27     |
+| Serie A                  | 3946    | 2014 → 2026           |
+| German 2. Bundesliga     | 3246    | 2008/09 → 2026/27     |
+| Dutch Eredivisie         | 2993    | 2008/09 → 2026/27     |
+| Portuguese Liga Portugal | 2794    | 2008/09 → 2026/27     |
+
+| EPL season | matches with possession |
+| ---------- | ----------------------- |
+| 2001/02    | 1                       |
+| 2002/03    | 378                     |
+| 2003/04    | 381                     |
+| 2004/05    | 380                     |
+| 2005/06    | 380                     |
+| 2006/07    | 380                     |
+| 2007/08    | 380                     |
+| 2008/09    | 380                     |
+| 2009/10    | 379                     |
+| 2010/11    | 379                     |
+| 2011/12    | 207                     |
+| 2012/13    | 338                     |
+| 2013/14    | 344                     |
+| 2014/15    | 380                     |
+| 2015/16    | 417                     |
+| 2016/17    | 4                       |
+| 2017/18    | 380                     |
+| 2018/19    | 378                     |
+| 2019/20    | 376                     |
+| 2020/21    | 372                     |
+| 2021/22    | 351                     |
+| 2022/23    | 293                     |
+| 2023/24    | 370                     |
+| 2024/25    | 368                     |
+| 2025/26    | 380                     |
+| 2026/27    | 110                     |
+
+| possession | n    | win%  | draw% | loss% |
+| ---------- | ---- | ----- | ----- | ----- |
+| <35        | 1429 | 26.6% | 24.5% | 48.9% |
+| 35-40      | 1436 | 29.4% | 24.1% | 46.5% |
+| 40-45      | 2296 | 31.7% | 26.1% | 42.2% |
+| 45-50      | 3149 | 34.8% | 25.6% | 39.5% |
+| 50-55      | 3245 | 38.5% | 26.0% | 35.5% |
+| 55-60      | 2441 | 42.2% | 26.1% | 31.7% |
+| 60-65      | 1505 | 47.0% | 24.1% | 28.9% |
+| 65-70      | 881  | 45.5% | 25.2% | 29.3% |
+| >70        | 590  | 54.1% | 23.2% | 22.7% |
+
+| possession (all leagues) | n     | win%  | draw% | loss% |
+| ------------------------ | ----- | ----- | ----- | ----- |
+| <35                      | 14158 | 31.7% | 25.8% | 42.5% |
+| 35-40                    | 18028 | 35.9% | 26.1% | 38.0% |
+| 40-45                    | 30971 | 35.8% | 25.8% | 38.4% |
+| 45-50                    | 45664 | 35.6% | 26.0% | 38.3% |
+| 50-55                    | 48544 | 37.6% | 26.6% | 35.8% |
+| 55-60                    | 32774 | 38.5% | 25.9% | 35.6% |
+| 60-65                    | 18873 | 38.4% | 26.0% | 35.6% |
+| 65-70                    | 9659  | 39.8% | 26.2% | 34.0% |
+| >70                      | 5001  | 48.0% | 24.8% | 27.2% |
+
+| possession diff (home − away) | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 196     | 33.2%     |
+| -30 to -25                    | 280     | 37.9%     |
+| -25 to -20                    | 335     | 35.5%     |
+| -20 to -15                    | 479     | 37.2%     |
+| -15 to -10                    | 535     | 45.8%     |
+| -10 to -5                     | 733     | 39.4%     |
+| -5 to +0                      | 762     | 43.8%     |
+| +0 to +5                      | 899     | 44.4%     |
+| +5 to +10                     | 778     | 45.8%     |
+| +10 to +15                    | 796     | 49.9%     |
+| +15 to +20                    | 565     | 48.8%     |
+| +20 to +25                    | 475     | 55.4%     |
+| +25 to +30                    | 389     | 52.2%     |
+| +30 to +35                    | 311     | 47.9%     |
+| +35 to +40                    | 223     | 52.9%     |
+
+| possession diff — all leagues | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 2274    | 41.1%     |
+| -30 to -25                    | 3155    | 44.8%     |
+| -25 to -20                    | 4158    | 45.5%     |
+| -20 to -15                    | 6062    | 45.4%     |
+| -15 to -10                    | 7137    | 45.9%     |
+| -10 to -5                     | 10221   | 42.7%     |
+| -5 to +0                      | 11045   | 43.9%     |
+| +0 to +5                      | 14423   | 43.6%     |
+| +5 to +10                     | 11157   | 45.0%     |
+| +10 to +15                    | 10891   | 45.1%     |
+| +15 to +20                    | 7864    | 44.0%     |
+| +20 to +25                    | 6607    | 45.0%     |
+| +25 to +30                    | 4633    | 43.0%     |
+| +30 to +35                    | 3629    | 45.1%     |
+| +35 to +40                    | 2213    | 43.8%     |
+
+| team (EPL, all seasons) | wins <40% poss | total wins | low-poss win share |
+| ----------------------- | -------------- | ---------- | ------------------ |
+| Nott'm Forest           | 29             | 46         | 63%                |
+| Cardiff                 | 9              | 17         | 53%                |
+| Burnley                 | 34             | 81         | 42%                |
+| Hull                    | 14             | 36         | 39%                |
+| Crystal Palace          | 53             | 150        | 35%                |
+| Sheffield United        | 12             | 34         | 35%                |
+| Stoke                   | 31             | 98         | 32%                |
+| West Brom               | 30             | 96         | 31%                |
+| Brentford               | 17             | 63         | 27%                |
+| Bournemouth             | 26             | 100        | 26%                |
+| Wolves                  | 29             | 118        | 25%                |
+| Watford                 | 14             | 57         | 25%                |
+
+| team (EPL, all seasons) | losses >60% poss | total losses | high-poss loss share |
+| ----------------------- | ---------------- | ------------ | -------------------- |
+| Chelsea                 | 74               | 174          | 43%                  |
+| Liverpool               | 61               | 167          | 37%                  |
+| Arsenal                 | 53               | 150          | 35%                  |
+| Brighton                | 37               | 126          | 29%                  |
+| Man City                | 60               | 208          | 29%                  |
+| Man United              | 45               | 175          | 26%                  |
+| Tottenham               | 65               | 269          | 24%                  |
+| Swansea                 | 20               | 94           | 21%                  |
+| Leicester               | 28               | 148          | 19%                  |
+| Southampton             | 34               | 228          | 15%                  |
+| Leeds                   | 14               | 104          | 13%                  |
+| Everton                 | 35               | 291          | 12%                  |
+
+| shot share % | n     | win%  | draw% | loss% |
+| ------------ | ----- | ----- | ----- | ----- |
+| <35          | 39909 | 20.6% | 25.0% | 54.4% |
+| 35-45        | 44623 | 30.4% | 26.2% | 43.4% |
+| 45-55        | 53054 | 36.2% | 27.4% | 36.4% |
+| 55-65        | 45113 | 43.2% | 26.2% | 30.6% |
+| >65          | 40921 | 54.2% | 25.1% | 20.8% |
+
+| possession | n vs weak / strong | win% vs weak / strong |
+| ---------- | ------------------ | --------------------- |
+| <35        | 255 / 1174         | 46% / 22%             |
+| 35-40      | 396 / 1040         | 49% / 22%             |
+| 40-45      | 848 / 1448         | 48% / 22%             |
+| 45-50      | 1406 / 1743        | 45% / 26%             |
+| 50-55      | 1781 / 1464        | 45% / 30%             |
+| 55-60      | 1544 / 897         | 48% / 33%             |
+| 60-65      | 996 / 509          | 53% / 35%             |
+| 65-70      | 629 / 252          | 50% / 34%             |
+| >70        | 456 / 134          | 58% / 40%             |
+
 | possession | home win% / loss% | away win% / loss% |
 | ---------- | ----------------- | ----------------- |
-| <35        | 34.5%             | 42.1%             |
-| 35-40      | 36.6%             | 37.2%             |
-| 40-45      | 41.7%             | 32.7%             |
-| 45-50      | 41.7%             | 32.5%             |
-| 50-55      | 45.0%             | 29.3%             |
-| 55-60      | 49.4%             | 23.9%             |
-| 60-65      | 53.9%             | 23.5%             |
-| 65-70      | 50.0%             | 23.8%             |
-| >70        | 58.7%             | 17.8%             |
+| <35        | 34.5%             | 42.1%             | 21.2% | 53.5% |
+| 35-40      | 36.6%             | 37.2%             | 24.0% | 53.5% |
+| 40-45      | 41.7%             | 32.7%             | 23.8% | 49.6% |
+| 45-50      | 41.7%             | 32.5%             | 28.7% | 45.9% |
+| 50-55      | 45.0%             | 29.3%             | 31.5% | 42.2% |
+| 55-60      | 49.4%             | 23.9%             | 33.1% | 41.6% |
+| 60-65      | 53.9%             | 23.5%             | 37.6% | 36.2% |
+| 65-70      | 50.0%             | 23.8%             | 38.6% | 37.8% |
+| >70        | 58.7%             | 17.8%             | 47.3% | 29.9% |
 
 ### The season-level view and the historical trend
 
@@ -761,6 +1792,7 @@ differential and home wins to see whether possession has become more or less
 decisive over time.
 
 ```rust
+
 
 // (1) EPL team-season: avg possession vs points
 let mut ts: HashMap<(String, i64), (f64, f64, usize)> = HashMap::new(); // (season,tid) -> (sum poss, sum opp poss? just poss,n)
@@ -802,8 +1834,187 @@ mars_table(&["EPL season", "corr(poss diff, home win)", "matches"], &trend_rows)
 ```
 
 ```text
+stat rows indexed: 374660
+matches with valid possession (both teams): 111836
+EPL matches with possession: 8486 | all leagues: 111836
+EPL team-matches: wins 6334 | wins with <40%% poss: 802 (12.7%% of wins)
+EPL losses 6334 | losses with >60%% poss: 802 (12.7%% of losses)
+team-observations with shots: 223620
+EPL: corr(home possession, home win) = 0.119
+EPL: corr(home shot share,   home win) = 0.258
+EPL xG subset (148 matches): corr(poss)=0.148 corr(shots)=0.185 corr(xG)=0.438
+opponent strength = top-half finishers in same league-season (points)
 EPL team-seasons: 431 | corr(avg possession, season points) = 0.704
 ```
+
+| league                   | matches | season span           |
+| ------------------------ | ------- | --------------------- |
+| English Championship     | 12005   | 2003/04 → 2026/27     |
+| English League One       | 10707   | 2006/07 → 2026/27     |
+| English League Two       | 9879    | 2006/07 → 2026/27     |
+| English Premier League   | 8486    | 2001/02 → 2026/27     |
+| Spanish La Liga          | 7247    | 2004/05 → 2026/27     |
+| Italian Serie A          | 7241    | 2006/07 → 2026/27     |
+| French Ligue 1           | 6465    | 2006/07 → 2026/27     |
+| MLS                      | 6260    | 2012 → 2026           |
+| German Bundesliga        | 4639    | 2005/06 → 2026/27     |
+| Liga MX                  | 4542    | 2012/2013 → 2026/2027 |
+| Scottish Premiership     | 4316    | 2006/07 → 2026/27     |
+| Serie A                  | 3946    | 2014 → 2026           |
+| German 2. Bundesliga     | 3246    | 2008/09 → 2026/27     |
+| Dutch Eredivisie         | 2993    | 2008/09 → 2026/27     |
+| Portuguese Liga Portugal | 2794    | 2008/09 → 2026/27     |
+
+| EPL season | matches with possession |
+| ---------- | ----------------------- |
+| 2001/02    | 1                       |
+| 2002/03    | 378                     |
+| 2003/04    | 381                     |
+| 2004/05    | 380                     |
+| 2005/06    | 380                     |
+| 2006/07    | 380                     |
+| 2007/08    | 380                     |
+| 2008/09    | 380                     |
+| 2009/10    | 379                     |
+| 2010/11    | 379                     |
+| 2011/12    | 207                     |
+| 2012/13    | 338                     |
+| 2013/14    | 344                     |
+| 2014/15    | 380                     |
+| 2015/16    | 417                     |
+| 2016/17    | 4                       |
+| 2017/18    | 380                     |
+| 2018/19    | 378                     |
+| 2019/20    | 376                     |
+| 2020/21    | 372                     |
+| 2021/22    | 351                     |
+| 2022/23    | 293                     |
+| 2023/24    | 370                     |
+| 2024/25    | 368                     |
+| 2025/26    | 380                     |
+| 2026/27    | 110                     |
+
+| possession | n    | win%  | draw% | loss% |
+| ---------- | ---- | ----- | ----- | ----- |
+| <35        | 1429 | 26.6% | 24.5% | 48.9% |
+| 35-40      | 1436 | 29.4% | 24.1% | 46.5% |
+| 40-45      | 2296 | 31.7% | 26.1% | 42.2% |
+| 45-50      | 3149 | 34.8% | 25.6% | 39.5% |
+| 50-55      | 3245 | 38.5% | 26.0% | 35.5% |
+| 55-60      | 2441 | 42.2% | 26.1% | 31.7% |
+| 60-65      | 1505 | 47.0% | 24.1% | 28.9% |
+| 65-70      | 881  | 45.5% | 25.2% | 29.3% |
+| >70        | 590  | 54.1% | 23.2% | 22.7% |
+
+| possession (all leagues) | n     | win%  | draw% | loss% |
+| ------------------------ | ----- | ----- | ----- | ----- |
+| <35                      | 14158 | 31.7% | 25.8% | 42.5% |
+| 35-40                    | 18028 | 35.9% | 26.1% | 38.0% |
+| 40-45                    | 30971 | 35.8% | 25.8% | 38.4% |
+| 45-50                    | 45664 | 35.6% | 26.0% | 38.3% |
+| 50-55                    | 48544 | 37.6% | 26.6% | 35.8% |
+| 55-60                    | 32774 | 38.5% | 25.9% | 35.6% |
+| 60-65                    | 18873 | 38.4% | 26.0% | 35.6% |
+| 65-70                    | 9659  | 39.8% | 26.2% | 34.0% |
+| >70                      | 5001  | 48.0% | 24.8% | 27.2% |
+
+| possession diff (home − away) | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 196     | 33.2%     |
+| -30 to -25                    | 280     | 37.9%     |
+| -25 to -20                    | 335     | 35.5%     |
+| -20 to -15                    | 479     | 37.2%     |
+| -15 to -10                    | 535     | 45.8%     |
+| -10 to -5                     | 733     | 39.4%     |
+| -5 to +0                      | 762     | 43.8%     |
+| +0 to +5                      | 899     | 44.4%     |
+| +5 to +10                     | 778     | 45.8%     |
+| +10 to +15                    | 796     | 49.9%     |
+| +15 to +20                    | 565     | 48.8%     |
+| +20 to +25                    | 475     | 55.4%     |
+| +25 to +30                    | 389     | 52.2%     |
+| +30 to +35                    | 311     | 47.9%     |
+| +35 to +40                    | 223     | 52.9%     |
+
+| possession diff — all leagues | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 2274    | 41.1%     |
+| -30 to -25                    | 3155    | 44.8%     |
+| -25 to -20                    | 4158    | 45.5%     |
+| -20 to -15                    | 6062    | 45.4%     |
+| -15 to -10                    | 7137    | 45.9%     |
+| -10 to -5                     | 10221   | 42.7%     |
+| -5 to +0                      | 11045   | 43.9%     |
+| +0 to +5                      | 14423   | 43.6%     |
+| +5 to +10                     | 11157   | 45.0%     |
+| +10 to +15                    | 10891   | 45.1%     |
+| +15 to +20                    | 7864    | 44.0%     |
+| +20 to +25                    | 6607    | 45.0%     |
+| +25 to +30                    | 4633    | 43.0%     |
+| +30 to +35                    | 3629    | 45.1%     |
+| +35 to +40                    | 2213    | 43.8%     |
+
+| team (EPL, all seasons) | wins <40% poss | total wins | low-poss win share |
+| ----------------------- | -------------- | ---------- | ------------------ |
+| Nott'm Forest           | 29             | 46         | 63%                |
+| Cardiff                 | 9              | 17         | 53%                |
+| Burnley                 | 34             | 81         | 42%                |
+| Hull                    | 14             | 36         | 39%                |
+| Crystal Palace          | 53             | 150        | 35%                |
+| Sheffield United        | 12             | 34         | 35%                |
+| Stoke                   | 31             | 98         | 32%                |
+| West Brom               | 30             | 96         | 31%                |
+| Brentford               | 17             | 63         | 27%                |
+| Bournemouth             | 26             | 100        | 26%                |
+| Wolves                  | 29             | 118        | 25%                |
+| Watford                 | 14             | 57         | 25%                |
+
+| team (EPL, all seasons) | losses >60% poss | total losses | high-poss loss share |
+| ----------------------- | ---------------- | ------------ | -------------------- |
+| Chelsea                 | 74               | 174          | 43%                  |
+| Liverpool               | 61               | 167          | 37%                  |
+| Arsenal                 | 53               | 150          | 35%                  |
+| Brighton                | 37               | 126          | 29%                  |
+| Man City                | 60               | 208          | 29%                  |
+| Man United              | 45               | 175          | 26%                  |
+| Tottenham               | 65               | 269          | 24%                  |
+| Swansea                 | 20               | 94           | 21%                  |
+| Leicester               | 28               | 148          | 19%                  |
+| Southampton             | 34               | 228          | 15%                  |
+| Leeds                   | 14               | 104          | 13%                  |
+| Everton                 | 35               | 291          | 12%                  |
+
+| shot share % | n     | win%  | draw% | loss% |
+| ------------ | ----- | ----- | ----- | ----- |
+| <35          | 39909 | 20.6% | 25.0% | 54.4% |
+| 35-45        | 44623 | 30.4% | 26.2% | 43.4% |
+| 45-55        | 53054 | 36.2% | 27.4% | 36.4% |
+| 55-65        | 45113 | 43.2% | 26.2% | 30.6% |
+| >65          | 40921 | 54.2% | 25.1% | 20.8% |
+
+| possession | n vs weak / strong | win% vs weak / strong |
+| ---------- | ------------------ | --------------------- |
+| <35        | 259 / 1170         | 46% / 22%             |
+| 35-40      | 404 / 1032         | 48% / 22%             |
+| 40-45      | 849 / 1447         | 48% / 22%             |
+| 45-50      | 1404 / 1745        | 46% / 26%             |
+| 50-55      | 1775 / 1470        | 45% / 30%             |
+| 55-60      | 1539 / 902         | 48% / 33%             |
+| 60-65      | 999 / 506          | 53% / 35%             |
+| 65-70      | 625 / 256          | 50% / 36%             |
+| >70        | 458 / 132          | 59% / 39%             |
+
+| possession | home win% / loss% | away win% / loss% |
+| ---------- | ----------------- | ----------------- |
+| <35        | 34.5%             | 42.1%             | 21.2% | 53.5% |
+| 35-40      | 36.6%             | 37.2%             | 24.0% | 53.5% |
+| 40-45      | 41.7%             | 32.7%             | 23.8% | 49.6% |
+| 45-50      | 41.7%             | 32.5%             | 28.7% | 45.9% |
+| 50-55      | 45.0%             | 29.3%             | 31.5% | 42.2% |
+| 55-60      | 49.4%             | 23.9%             | 33.1% | 41.6% |
+| 60-65      | 53.9%             | 23.5%             | 37.6% | 36.2% |
+| 65-70      | 50.0%             | 23.8%             | 38.6% | 37.8% |
+| >70        | 58.7%             | 17.8%             | 47.3% | 29.9% |
 
 | EPL season | corr(poss diff, home win) | matches |
 | ---------- | ------------------------- | ------- |
@@ -835,6 +2046,7 @@ EPL team-seasons: 431 | corr(avg possession, season points) = 0.704
 | 2026/27    | 0.037                     | 110     |
 
 ```rust
+
 use plotters::prelude::*;
 
 fn chart_num(s: &str) -> f64 {
@@ -884,6 +2096,218 @@ let figure = plotters::evcxr::evcxr_figure((780, 400), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+stat rows indexed: 374660
+matches with valid possession (both teams): 111836
+EPL matches with possession: 8486 | all leagues: 111836
+EPL team-matches: wins 6334 | wins with <40%% poss: 802 (12.7%% of wins)
+EPL losses 6334 | losses with >60%% poss: 802 (12.7%% of losses)
+team-observations with shots: 223620
+EPL: corr(home possession, home win) = 0.119
+EPL: corr(home shot share,   home win) = 0.258
+EPL xG subset (148 matches): corr(poss)=0.148 corr(shots)=0.185 corr(xG)=0.438
+opponent strength = top-half finishers in same league-season (points)
+EPL team-seasons: 431 | corr(avg possession, season points) = 0.704
+```
+
+| league                   | matches | season span           |
+| ------------------------ | ------- | --------------------- |
+| English Championship     | 12005   | 2003/04 → 2026/27     |
+| English League One       | 10707   | 2006/07 → 2026/27     |
+| English League Two       | 9879    | 2006/07 → 2026/27     |
+| English Premier League   | 8486    | 2001/02 → 2026/27     |
+| Spanish La Liga          | 7247    | 2004/05 → 2026/27     |
+| Italian Serie A          | 7241    | 2006/07 → 2026/27     |
+| French Ligue 1           | 6465    | 2006/07 → 2026/27     |
+| MLS                      | 6260    | 2012 → 2026           |
+| German Bundesliga        | 4639    | 2005/06 → 2026/27     |
+| Liga MX                  | 4542    | 2012/2013 → 2026/2027 |
+| Scottish Premiership     | 4316    | 2006/07 → 2026/27     |
+| Serie A                  | 3946    | 2014 → 2026           |
+| German 2. Bundesliga     | 3246    | 2008/09 → 2026/27     |
+| Dutch Eredivisie         | 2993    | 2008/09 → 2026/27     |
+| Portuguese Liga Portugal | 2794    | 2008/09 → 2026/27     |
+
+| EPL season | matches with possession |
+| ---------- | ----------------------- |
+| 2001/02    | 1                       |
+| 2002/03    | 378                     |
+| 2003/04    | 381                     |
+| 2004/05    | 380                     |
+| 2005/06    | 380                     |
+| 2006/07    | 380                     |
+| 2007/08    | 380                     |
+| 2008/09    | 380                     |
+| 2009/10    | 379                     |
+| 2010/11    | 379                     |
+| 2011/12    | 207                     |
+| 2012/13    | 338                     |
+| 2013/14    | 344                     |
+| 2014/15    | 380                     |
+| 2015/16    | 417                     |
+| 2016/17    | 4                       |
+| 2017/18    | 380                     |
+| 2018/19    | 378                     |
+| 2019/20    | 376                     |
+| 2020/21    | 372                     |
+| 2021/22    | 351                     |
+| 2022/23    | 293                     |
+| 2023/24    | 370                     |
+| 2024/25    | 368                     |
+| 2025/26    | 380                     |
+| 2026/27    | 110                     |
+
+| possession | n    | win%  | draw% | loss% |
+| ---------- | ---- | ----- | ----- | ----- |
+| <35        | 1429 | 26.6% | 24.5% | 48.9% |
+| 35-40      | 1436 | 29.4% | 24.1% | 46.5% |
+| 40-45      | 2296 | 31.7% | 26.1% | 42.2% |
+| 45-50      | 3149 | 34.8% | 25.6% | 39.5% |
+| 50-55      | 3245 | 38.5% | 26.0% | 35.5% |
+| 55-60      | 2441 | 42.2% | 26.1% | 31.7% |
+| 60-65      | 1505 | 47.0% | 24.1% | 28.9% |
+| 65-70      | 881  | 45.5% | 25.2% | 29.3% |
+| >70        | 590  | 54.1% | 23.2% | 22.7% |
+
+| possession (all leagues) | n     | win%  | draw% | loss% |
+| ------------------------ | ----- | ----- | ----- | ----- |
+| <35                      | 14158 | 31.7% | 25.8% | 42.5% |
+| 35-40                    | 18028 | 35.9% | 26.1% | 38.0% |
+| 40-45                    | 30971 | 35.8% | 25.8% | 38.4% |
+| 45-50                    | 45664 | 35.6% | 26.0% | 38.3% |
+| 50-55                    | 48544 | 37.6% | 26.6% | 35.8% |
+| 55-60                    | 32774 | 38.5% | 25.9% | 35.6% |
+| 60-65                    | 18873 | 38.4% | 26.0% | 35.6% |
+| 65-70                    | 9659  | 39.8% | 26.2% | 34.0% |
+| >70                      | 5001  | 48.0% | 24.8% | 27.2% |
+
+| possession diff (home − away) | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 196     | 33.2%     |
+| -30 to -25                    | 280     | 37.9%     |
+| -25 to -20                    | 335     | 35.5%     |
+| -20 to -15                    | 479     | 37.2%     |
+| -15 to -10                    | 535     | 45.8%     |
+| -10 to -5                     | 733     | 39.4%     |
+| -5 to +0                      | 762     | 43.8%     |
+| +0 to +5                      | 899     | 44.4%     |
+| +5 to +10                     | 778     | 45.8%     |
+| +10 to +15                    | 796     | 49.9%     |
+| +15 to +20                    | 565     | 48.8%     |
+| +20 to +25                    | 475     | 55.4%     |
+| +25 to +30                    | 389     | 52.2%     |
+| +30 to +35                    | 311     | 47.9%     |
+| +35 to +40                    | 223     | 52.9%     |
+
+| possession diff — all leagues | matches | home win% |
+| ----------------------------- | ------- | --------- |
+| -35 to -30                    | 2274    | 41.1%     |
+| -30 to -25                    | 3155    | 44.8%     |
+| -25 to -20                    | 4158    | 45.5%     |
+| -20 to -15                    | 6062    | 45.4%     |
+| -15 to -10                    | 7137    | 45.9%     |
+| -10 to -5                     | 10221   | 42.7%     |
+| -5 to +0                      | 11045   | 43.9%     |
+| +0 to +5                      | 14423   | 43.6%     |
+| +5 to +10                     | 11157   | 45.0%     |
+| +10 to +15                    | 10891   | 45.1%     |
+| +15 to +20                    | 7864    | 44.0%     |
+| +20 to +25                    | 6607    | 45.0%     |
+| +25 to +30                    | 4633    | 43.0%     |
+| +30 to +35                    | 3629    | 45.1%     |
+| +35 to +40                    | 2213    | 43.8%     |
+
+| team (EPL, all seasons) | wins <40% poss | total wins | low-poss win share |
+| ----------------------- | -------------- | ---------- | ------------------ |
+| Nott'm Forest           | 29             | 46         | 63%                |
+| Cardiff                 | 9              | 17         | 53%                |
+| Burnley                 | 34             | 81         | 42%                |
+| Hull                    | 14             | 36         | 39%                |
+| Crystal Palace          | 53             | 150        | 35%                |
+| Sheffield United        | 12             | 34         | 35%                |
+| Stoke                   | 31             | 98         | 32%                |
+| West Brom               | 30             | 96         | 31%                |
+| Brentford               | 17             | 63         | 27%                |
+| Bournemouth             | 26             | 100        | 26%                |
+| Wolves                  | 29             | 118        | 25%                |
+| Watford                 | 14             | 57         | 25%                |
+
+| team (EPL, all seasons) | losses >60% poss | total losses | high-poss loss share |
+| ----------------------- | ---------------- | ------------ | -------------------- |
+| Chelsea                 | 74               | 174          | 43%                  |
+| Liverpool               | 61               | 167          | 37%                  |
+| Arsenal                 | 53               | 150          | 35%                  |
+| Brighton                | 37               | 126          | 29%                  |
+| Man City                | 60               | 208          | 29%                  |
+| Man United              | 45               | 175          | 26%                  |
+| Tottenham               | 65               | 269          | 24%                  |
+| Swansea                 | 20               | 94           | 21%                  |
+| Leicester               | 28               | 148          | 19%                  |
+| Southampton             | 34               | 228          | 15%                  |
+| Leeds                   | 14               | 104          | 13%                  |
+| Everton                 | 35               | 291          | 12%                  |
+
+| shot share % | n     | win%  | draw% | loss% |
+| ------------ | ----- | ----- | ----- | ----- |
+| <35          | 39909 | 20.6% | 25.0% | 54.4% |
+| 35-45        | 44623 | 30.4% | 26.2% | 43.4% |
+| 45-55        | 53054 | 36.2% | 27.4% | 36.4% |
+| 55-65        | 45113 | 43.2% | 26.2% | 30.6% |
+| >65          | 40921 | 54.2% | 25.1% | 20.8% |
+
+| possession | n vs weak / strong | win% vs weak / strong |
+| ---------- | ------------------ | --------------------- |
+| <35        | 254 / 1175         | 46% / 22%             |
+| 35-40      | 402 / 1034         | 48% / 22%             |
+| 40-45      | 845 / 1451         | 48% / 22%             |
+| 45-50      | 1404 / 1745        | 46% / 26%             |
+| 50-55      | 1768 / 1477        | 45% / 30%             |
+| 55-60      | 1544 / 897         | 48% / 33%             |
+| 60-65      | 1007 / 498         | 53% / 35%             |
+| 65-70      | 628 / 253          | 50% / 34%             |
+| >70        | 460 / 130          | 58% / 39%             |
+
+| possession | home win% / loss% | away win% / loss% |
+| ---------- | ----------------- | ----------------- |
+| <35        | 34.5%             | 42.1%             | 21.2% | 53.5% |
+| 35-40      | 36.6%             | 37.2%             | 24.0% | 53.5% |
+| 40-45      | 41.7%             | 32.7%             | 23.8% | 49.6% |
+| 45-50      | 41.7%             | 32.5%             | 28.7% | 45.9% |
+| 50-55      | 45.0%             | 29.3%             | 31.5% | 42.2% |
+| 55-60      | 49.4%             | 23.9%             | 33.1% | 41.6% |
+| 60-65      | 53.9%             | 23.5%             | 37.6% | 36.2% |
+| 65-70      | 50.0%             | 23.8%             | 38.6% | 37.8% |
+| >70        | 58.7%             | 17.8%             | 47.3% | 29.9% |
+
+| EPL season | corr(poss diff, home win) | matches |
+| ---------- | ------------------------- | ------- |
+| 2001/02    | NaN                       | 1       |
+| 2002/03    | 0.031                     | 378     |
+| 2003/04    | 0.259                     | 381     |
+| 2004/05    | 0.245                     | 380     |
+| 2005/06    | 0.183                     | 380     |
+| 2006/07    | 0.198                     | 380     |
+| 2007/08    | 0.279                     | 380     |
+| 2008/09    | 0.172                     | 380     |
+| 2009/10    | 0.109                     | 379     |
+| 2010/11    | 0.021                     | 379     |
+| 2011/12    | 0.138                     | 207     |
+| 2012/13    | 0.112                     | 338     |
+| 2013/14    | 0.132                     | 344     |
+| 2014/15    | 0.064                     | 380     |
+| 2015/16    | -0.005                    | 417     |
+| 2016/17    | -0.706                    | 4       |
+| 2017/18    | 0.164                     | 380     |
+| 2018/19    | 0.187                     | 378     |
+| 2019/20    | 0.095                     | 376     |
+| 2020/21    | 0.096                     | 372     |
+| 2021/22    | 0.181                     | 351     |
+| 2022/23    | 0.115                     | 293     |
+| 2023/24    | 0.213                     | 370     |
+| 2024/25    | 0.018                     | 368     |
+| 2025/26    | -0.005                    | 380     |
+| 2026/27    | 0.037                     | 110     |
 
 ![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzgwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDc4MCA0MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3ODAiIGhlaWdodD0iNDAwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzkwIiB5PSIxNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KV2luIHJhdGUgYnkgcG9zc2Vzc2lvbiBiYW5kIOKAlCBhbGwgbGVhZ3Vlcwo8L3RleHQ+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MiIgeTE9IjM0NCIgeDI9IjcyIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9Ijg4IiB5MT0iMzQ0IiB4Mj0iODgiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTA0IiB5MT0iMzQ0IiB4Mj0iMTA0IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjExOSIgeTE9IjM0NCIgeDI9IjExOSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMzUiIHkxPSIzNDQiIHgyPSIxMzUiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTUxIiB5MT0iMzQ0IiB4Mj0iMTUxIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE2NiIgeTE9IjM0NCIgeDI9IjE2NiIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxODIiIHkxPSIzNDQiIHgyPSIxODIiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTk3IiB5MT0iMzQ0IiB4Mj0iMTk3IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIxMyIgeTE9IjM0NCIgeDI9IjIxMyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMjkiIHkxPSIzNDQiIHgyPSIyMjkiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjQ0IiB5MT0iMzQ0IiB4Mj0iMjQ0IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI2MCIgeTE9IjM0NCIgeDI9IjI2MCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNzYiIHkxPSIzNDQiIHgyPSIyNzYiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjkxIiB5MT0iMzQ0IiB4Mj0iMjkxIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMwNyIgeTE9IjM0NCIgeDI9IjMwNyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMjMiIHkxPSIzNDQiIHgyPSIzMjMiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzM4IiB5MT0iMzQ0IiB4Mj0iMzM4IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM1NCIgeTE9IjM0NCIgeDI9IjM1NCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzAiIHkxPSIzNDQiIHgyPSIzNzAiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzg1IiB5MT0iMzQ0IiB4Mj0iMzg1IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQwMSIgeTE9IjM0NCIgeDI9IjQwMSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MTciIHkxPSIzNDQiIHgyPSI0MTciIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDMyIiB5MT0iMzQ0IiB4Mj0iNDMyIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ0OCIgeTE9IjM0NCIgeDI9IjQ0OCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NjMiIHkxPSIzNDQiIHgyPSI0NjMiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDc5IiB5MT0iMzQ0IiB4Mj0iNDc5IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ5NSIgeTE9IjM0NCIgeDI9IjQ5NSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MTAiIHkxPSIzNDQiIHgyPSI1MTAiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTI2IiB5MT0iMzQ0IiB4Mj0iNTI2IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU0MiIgeTE9IjM0NCIgeDI9IjU0MiIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NTciIHkxPSIzNDQiIHgyPSI1NTciIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTczIiB5MT0iMzQ0IiB4Mj0iNTczIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU4OSIgeTE9IjM0NCIgeDI9IjU4OSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MDQiIHkxPSIzNDQiIHgyPSI2MDQiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjIwIiB5MT0iMzQ0IiB4Mj0iNjIwIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjYzNiIgeTE9IjM0NCIgeDI9IjYzNiIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NTEiIHkxPSIzNDQiIHgyPSI2NTEiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjY3IiB5MT0iMzQ0IiB4Mj0iNjY3IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY4MiIgeTE9IjM0NCIgeDI9IjY4MiIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2OTgiIHkxPSIzNDQiIHgyPSI2OTgiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzE0IiB5MT0iMzQ0IiB4Mj0iNzE0IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcyOSIgeTE9IjM0NCIgeDI9IjcyOSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3NDUiIHkxPSIzNDQiIHgyPSI3NDUiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzNDQiIHgyPSI3NjkiIHkyPSIzNDQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzM5IiB4Mj0iNzY5IiB5Mj0iMzM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMzMyIgeDI9Ijc2OSIgeTI9IjMzMyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMjgiIHgyPSI3NjkiIHkyPSIzMjgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzIyIiB4Mj0iNzY5IiB5Mj0iMzIyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMxNiIgeDI9Ijc2OSIgeTI9IjMxNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMTEiIHgyPSI3NjkiIHkyPSIzMTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzA1IiB4Mj0iNzY5IiB5Mj0iMzA1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMwMCIgeDI9Ijc2OSIgeTI9IjMwMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyOTQiIHgyPSI3NjkiIHkyPSIyOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjg4IiB4Mj0iNzY5IiB5Mj0iMjg4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI4MyIgeDI9Ijc2OSIgeTI9IjI4MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNzciIHgyPSI3NjkiIHkyPSIyNzciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjcxIiB4Mj0iNzY5IiB5Mj0iMjcxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI2NiIgeDI9Ijc2OSIgeTI9IjI2NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNjAiIHgyPSI3NjkiIHkyPSIyNjAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjU1IiB4Mj0iNzY5IiB5Mj0iMjU1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI0OSIgeDI9Ijc2OSIgeTI9IjI0OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNDMiIHgyPSI3NjkiIHkyPSIyNDMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjM4IiB4Mj0iNzY5IiB5Mj0iMjM4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIzMiIgeDI9Ijc2OSIgeTI9IjIzMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMjciIHgyPSI3NjkiIHkyPSIyMjciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjIxIiB4Mj0iNzY5IiB5Mj0iMjIxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIxNSIgeDI9Ijc2OSIgeTI9IjIxNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMTAiIHgyPSI3NjkiIHkyPSIyMTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjA0IiB4Mj0iNzY5IiB5Mj0iMjA0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE5OCIgeDI9Ijc2OSIgeTI9IjE5OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxOTMiIHgyPSI3NjkiIHkyPSIxOTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTg3IiB4Mj0iNzY5IiB5Mj0iMTg3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE4MiIgeDI9Ijc2OSIgeTI9IjE4MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNzYiIHgyPSI3NjkiIHkyPSIxNzYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTcwIiB4Mj0iNzY5IiB5Mj0iMTcwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE2NSIgeDI9Ijc2OSIgeTI9IjE2NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNTkiIHgyPSI3NjkiIHkyPSIxNTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTU0IiB4Mj0iNzY5IiB5Mj0iMTU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE0OCIgeDI9Ijc2OSIgeTI9IjE0OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNDIiIHgyPSI3NjkiIHkyPSIxNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTM3IiB4Mj0iNzY5IiB5Mj0iMTM3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjEzMSIgeDI9Ijc2OSIgeTI9IjEzMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMjUiIHgyPSI3NjkiIHkyPSIxMjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTIwIiB4Mj0iNzY5IiB5Mj0iMTIwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjExNCIgeDI9Ijc2OSIgeTI9IjExNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMDkiIHgyPSI3NjkiIHkyPSIxMDkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTAzIiB4Mj0iNzY5IiB5Mj0iMTAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9Ijk3IiB4Mj0iNzY5IiB5Mj0iOTciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iOTIiIHgyPSI3NjkiIHkyPSI5MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI4NiIgeDI9Ijc2OSIgeTI9Ijg2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjgxIiB4Mj0iNzY5IiB5Mj0iODEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNzUiIHgyPSI3NjkiIHkyPSI3NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI2OSIgeDI9Ijc2OSIgeTI9IjY5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjY0IiB4Mj0iNzY5IiB5Mj0iNjQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNTgiIHgyPSI3NjkiIHkyPSI1OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI1MiIgeDI9Ijc2OSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjQ3IiB4Mj0iNzY5IiB5Mj0iNDciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNDEiIHgyPSI3NjkiIHkyPSI0MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzNiIgeDI9Ijc2OSIgeTI9IjM2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMDQiIHkxPSIzNDQiIHgyPSIxMDQiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTgyIiB5MT0iMzQ0IiB4Mj0iMTgyIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI2MCIgeTE9IjM0NCIgeDI9IjI2MCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMzgiIHkxPSIzNDQiIHgyPSIzMzgiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDE3IiB5MT0iMzQ0IiB4Mj0iNDE3IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ5NSIgeTE9IjM0NCIgeDI9IjQ5NSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NzMiIHkxPSIzNDQiIHgyPSI1NzMiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUxIiB5MT0iMzQ0IiB4Mj0iNjUxIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcyOSIgeTE9IjM0NCIgeDI9IjcyOSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjM0NCIgeDI9Ijc2OSIgeTI9IjM0NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyODgiIHgyPSI3NjkiIHkyPSIyODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjMyIiB4Mj0iNzY5IiB5Mj0iMjMyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE3NiIgeDI9Ijc2OSIgeTI9IjE3NiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMjAiIHgyPSI3NjkiIHkyPSIxMjAiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNjQiIHgyPSI3NjkiIHkyPSI2NCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMzQgNjQsMzQ0ICIvPgo8dGV4dCB4PSI1NSIgeT0iMzQ0IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTksMzQ0IDY0LDM0NCAiLz4KPHRleHQgeD0iNTUiIHk9IjI4OCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMTAuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1OSwyODggNjQsMjg4ICIvPgo8dGV4dCB4PSI1NSIgeT0iMjMyIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMC4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU5LDIzMiA2NCwyMzIgIi8+Cjx0ZXh0IHg9IjU1IiB5PSIxNzYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMwLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTksMTc2IDY0LDE3NiAiLz4KPHRleHQgeD0iNTUiIHk9IjEyMCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KNDAuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1OSwxMjAgNjQsMTIwICIvPgo8dGV4dCB4PSI1NSIgeT0iNjQiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjUwLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTksNjQgNjQsNjQgIi8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NSwzNDUgNzY5LDM0NSAiLz4KPHRleHQgeD0iMTA0IiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgomZ3Q7NzAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMTA0LDM0NSAxMDQsMzUwICIvPgo8dGV4dCB4PSIxODIiIHk9IjM1NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjY1LTcwCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjE4MiwzNDUgMTgyLDM1MCAiLz4KPHRleHQgeD0iMjYwIiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgo1NS02MAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIyNjAsMzQ1IDI2MCwzNTAgIi8+Cjx0ZXh0IHg9IjMzOCIgeT0iMzU1IiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KNjAtNjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMzM4LDM0NSAzMzgsMzUwICIvPgo8dGV4dCB4PSI0MTciIHk9IjM1NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjUwLTU1CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjQxNywzNDUgNDE3LDM1MCAiLz4KPHRleHQgeD0iNDk1IiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgozNS00MAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI0OTUsMzQ1IDQ5NSwzNTAgIi8+Cjx0ZXh0IHg9IjU3MyIgeT0iMzU1IiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KNDAtNDUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTczLDM0NSA1NzMsMzUwICIvPgo8dGV4dCB4PSI2NTEiIHk9IjM1NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjQ1LTUwCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY1MSwzNDUgNjUxLDM1MCAiLz4KPHRleHQgeD0iNzI5IiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgombHQ7MzUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNzI5LDM0NSA3MjksMzUwICIvPgo8cmVjdCB4PSI3NiIgeT0iNzUiIHdpZHRoPSI1NSIgaGVpZ2h0PSIyNjkiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIxNTQiIHk9IjEyMSIgd2lkdGg9IjU1IiBoZWlnaHQ9IjIyMyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjIzMyIgeT0iMTI4IiB3aWR0aD0iNTQiIGhlaWdodD0iMjE2IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMzExIiB5PSIxMjkiIHdpZHRoPSI1NSIgaGVpZ2h0PSIyMTUiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIzODkiIHk9IjEzMyIgd2lkdGg9IjU1IiBoZWlnaHQ9IjIxMSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQ2NyIgeT0iMTQzIiB3aWR0aD0iNTUiIGhlaWdodD0iMjAxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTQ2IiB5PSIxNDMiIHdpZHRoPSI1NCIgaGVpZ2h0PSIyMDEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MjQiIHk9IjE0NSIgd2lkdGg9IjU1IiBoZWlnaHQ9IjE5OSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjcwMiIgeT0iMTY2IiB3aWR0aD0iNTUiIGhlaWdodD0iMTc4IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPC9zdmc+)
 

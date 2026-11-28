@@ -1,8 +1,11 @@
 ---
 title: 'A Look Back: Daryl Janmaat'
+description:
+  "How good were the era's most celebrated retired defenders, and what separated
+  a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
-tags: [football, analysis, player, defender, mars, sqlite]
 date: '2026-11-28T16:06'
+tags: ['football', 'analysis', 'player', 'defender', 'mars', 'sqlite']
 ---
 
 # A Look Back: Daryl Janmaat
@@ -500,6 +503,20 @@ fn duel_pct(t: &Tot) -> f64 {
 }
 ```
 
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+```
+
 ### Defensive overview
 
 ```rust
@@ -540,6 +557,27 @@ let headers = [
 mars_table(&headers, &overview);
 ```
 
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
 ### Daryl Janmaat: match-by-match
 
 ```rust
@@ -574,6 +612,62 @@ let headers = [
 ];
 mars_table(&headers, &mrows);
 ```
+
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition    | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2015-08-09 | Premier League | H Southampton          | 2-2   | D   | 90   | 0   | 2-0       | 71.6   | 1     | 0   |     |
+| 2015-08-15 | Premier League | A Swansea City         | 0-2   | L   | 45   | 1   | 0-0       | 66.7   | 4     | 0   |     |
+| 2015-08-29 | Premier League | H Arsenal              | 0-1   | L   | 90   | 0   | 2-2       | 71.4   | 0     | 0   |     |
+| 2015-09-14 | Premier League | A West Ham United      | 0-2   | L   | 90   | 1   | 1-0       | 76.3   | 2     | 0   |     |
+| 2015-09-19 | Premier League | H Watford              | 1-2   | L   | 90   | 0   | 0-1       | 83.5   | 0     | 0   |     |
+| 2015-09-26 | Premier League | H Chelsea              | 2-2   | D   | 90   | 2   | 3-1       | 63.8   | 0     | 0   |     |
+| 2015-10-03 | Premier League | A Manchester City      | 1-6   | L   | 28   | 4   | 2-0       | 76.7   | 1     | 0   |     |
+| 2015-10-18 | Premier League | H Norwich City         | 6-2   | W   | 90   | 0   | 0-0       | 75.4   | 2     | 0   |     |
+| 2015-10-25 | Premier League | A Sunderland           | 0-3   | L   | 90   | 0   | 1-3       | 80.6   | 1     | 0   |     |
+| 2015-10-31 | Premier League | H Stoke City           | 0-0   | D   | 82   | 1   | 0-1       | 67.4   | 0     | 0   | CS  |
+| 2015-11-07 | Premier League | A Bournemouth          | 1-0   | W   | 90   | 0   | 2-5       | 73.0   | 2     | 0   | CS  |
+| 2015-11-21 | Premier League | H Leicester City       | 0-3   | L   | 90   | 0   | 1-0       | 70.3   | 1     | 0   |     |
+| 2015-11-28 | Premier League | A Crystal Palace       | 1-5   | L   | 45   | 0   | 1-2       | 66.7   | 0     | 0   |     |
+| 2015-12-06 | Premier League | H Liverpool            | 2-0   | W   | 90   | 0   | 2-2       | 66.7   | 0     | 0   | CS  |
+| 2015-12-13 | Premier League | A Tottenham Hotspur    | 2-1   | W   | 90   | 0   | 4-0       | 69.0   | 1     | 0   |     |
+| 2015-12-19 | Premier League | H Aston Villa          | 1-1   | D   | 90   | 0   | 3-4       | 72.0   | 1     | 0   |     |
+| 2015-12-26 | Premier League | H Everton              | 0-1   | L   | 90   | 1   | 0-2       | 70.0   | 3     | 0   |     |
+| 2015-12-28 | Premier League | A West Bromwich Albion | 0-1   | L   | 90   | 2   | 0-0       | 71.4   | 0     | 0   |     |
+| 2016-01-02 | Premier League | A Arsenal              | 0-1   | L   | 90   | 0   | 2-3       | 67.8   | 1     | 1   |     |
+| 2016-01-12 | Premier League | H Manchester United    | 3-3   | D   | 90   | 2   | 2-2       | 79.4   | 1     | 0   |     |
+| 2016-01-16 | Premier League | H West Ham United      | 2-1   | W   | 95   | 1   | 1-0       | 63.0   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Watford              | 1-2   | L   | 87   | 1   | 3-2       | 72.3   | 0     | 0   |     |
+| 2016-02-03 | Premier League | A Everton              | 0-3   | L   | 90   | 1   | 0-2       | 71.4   | 0     | 0   |     |
+| 2016-02-06 | Premier League | H West Bromwich Albion | 1-0   | W   | 90   | 4   | 2-1       | 79.1   | 2     | 0   | CS  |
+| 2016-02-13 | Premier League | A Chelsea              | 1-5   | L   | 90   | 2   | 2-1       | 78.2   | 1     | 0   |     |
+| 2016-03-02 | Premier League | A Stoke City           | 0-1   | L   | 90   | 1   | 0-0       | 76.6   | 1     | 0   |     |
+| 2016-03-05 | Premier League | H Bournemouth          | 1-3   | L   | 90   | 1   | 0-2       | 74.6   | 2     | 0   |     |
+| 2016-03-14 | Premier League | A Leicester City       | 0-1   | L   | 90   | 2   | 0-3       | 64.6   | 1     | 0   |     |
+| 2016-03-20 | Premier League | H Sunderland           | 1-1   | D   | 70   | 4   | 0-0       | 78.8   | 2     | 0   |     |
+| 2016-04-02 | Premier League | A Norwich City         | 2-3   | L   | 90   | 0   | 1-0       | 77.4   | 2     | 0   |     |
+| 2016-04-09 | Premier League | A Southampton          | 1-3   | L   | 39   | 0   | 3-1       | 76.5   | 2     | 0   |     |
+| 2016-05-15 | Premier League | H Tottenham Hotspur    | 5-1   | W   | 90   | 0   | 2-3       | 76.3   | 0     | 0   |     |
 
 ### Daryl Janmaat: season-by-season
 
@@ -618,6 +712,66 @@ let sheaders = [
 mars_table(&sheaders, &srows);
 ```
 
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition    | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2015-08-09 | Premier League | H Southampton          | 2-2   | D   | 90   | 0   | 2-0       | 71.6   | 1     | 0   |     |
+| 2015-08-15 | Premier League | A Swansea City         | 0-2   | L   | 45   | 1   | 0-0       | 66.7   | 4     | 0   |     |
+| 2015-08-29 | Premier League | H Arsenal              | 0-1   | L   | 90   | 0   | 2-2       | 71.4   | 0     | 0   |     |
+| 2015-09-14 | Premier League | A West Ham United      | 0-2   | L   | 90   | 1   | 1-0       | 76.3   | 2     | 0   |     |
+| 2015-09-19 | Premier League | H Watford              | 1-2   | L   | 90   | 0   | 0-1       | 83.5   | 0     | 0   |     |
+| 2015-09-26 | Premier League | H Chelsea              | 2-2   | D   | 90   | 2   | 3-1       | 63.8   | 0     | 0   |     |
+| 2015-10-03 | Premier League | A Manchester City      | 1-6   | L   | 28   | 4   | 2-0       | 76.7   | 1     | 0   |     |
+| 2015-10-18 | Premier League | H Norwich City         | 6-2   | W   | 90   | 0   | 0-0       | 75.4   | 2     | 0   |     |
+| 2015-10-25 | Premier League | A Sunderland           | 0-3   | L   | 90   | 0   | 1-3       | 80.6   | 1     | 0   |     |
+| 2015-10-31 | Premier League | H Stoke City           | 0-0   | D   | 82   | 1   | 0-1       | 67.4   | 0     | 0   | CS  |
+| 2015-11-07 | Premier League | A Bournemouth          | 1-0   | W   | 90   | 0   | 2-5       | 73.0   | 2     | 0   | CS  |
+| 2015-11-21 | Premier League | H Leicester City       | 0-3   | L   | 90   | 0   | 1-0       | 70.3   | 1     | 0   |     |
+| 2015-11-28 | Premier League | A Crystal Palace       | 1-5   | L   | 45   | 0   | 1-2       | 66.7   | 0     | 0   |     |
+| 2015-12-06 | Premier League | H Liverpool            | 2-0   | W   | 90   | 0   | 2-2       | 66.7   | 0     | 0   | CS  |
+| 2015-12-13 | Premier League | A Tottenham Hotspur    | 2-1   | W   | 90   | 0   | 4-0       | 69.0   | 1     | 0   |     |
+| 2015-12-19 | Premier League | H Aston Villa          | 1-1   | D   | 90   | 0   | 3-4       | 72.0   | 1     | 0   |     |
+| 2015-12-26 | Premier League | H Everton              | 0-1   | L   | 90   | 1   | 0-2       | 70.0   | 3     | 0   |     |
+| 2015-12-28 | Premier League | A West Bromwich Albion | 0-1   | L   | 90   | 2   | 0-0       | 71.4   | 0     | 0   |     |
+| 2016-01-02 | Premier League | A Arsenal              | 0-1   | L   | 90   | 0   | 2-3       | 67.8   | 1     | 1   |     |
+| 2016-01-12 | Premier League | H Manchester United    | 3-3   | D   | 90   | 2   | 2-2       | 79.4   | 1     | 0   |     |
+| 2016-01-16 | Premier League | H West Ham United      | 2-1   | W   | 95   | 1   | 1-0       | 63.0   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Watford              | 1-2   | L   | 87   | 1   | 3-2       | 72.3   | 0     | 0   |     |
+| 2016-02-03 | Premier League | A Everton              | 0-3   | L   | 90   | 1   | 0-2       | 71.4   | 0     | 0   |     |
+| 2016-02-06 | Premier League | H West Bromwich Albion | 1-0   | W   | 90   | 4   | 2-1       | 79.1   | 2     | 0   | CS  |
+| 2016-02-13 | Premier League | A Chelsea              | 1-5   | L   | 90   | 2   | 2-1       | 78.2   | 1     | 0   |     |
+| 2016-03-02 | Premier League | A Stoke City           | 0-1   | L   | 90   | 1   | 0-0       | 76.6   | 1     | 0   |     |
+| 2016-03-05 | Premier League | H Bournemouth          | 1-3   | L   | 90   | 1   | 0-2       | 74.6   | 2     | 0   |     |
+| 2016-03-14 | Premier League | A Leicester City       | 0-1   | L   | 90   | 2   | 0-3       | 64.6   | 1     | 0   |     |
+| 2016-03-20 | Premier League | H Sunderland           | 1-1   | D   | 70   | 4   | 0-0       | 78.8   | 2     | 0   |     |
+| 2016-04-02 | Premier League | A Norwich City         | 2-3   | L   | 90   | 0   | 1-0       | 77.4   | 2     | 0   |     |
+| 2016-04-09 | Premier League | A Southampton          | 1-3   | L   | 39   | 0   | 3-1       | 76.5   | 2     | 0   |     |
+| 2016-05-15 | Premier League | H Tottenham Hotspur    | 5-1   | W   | 90   | 0   | 2-3       | 76.3   | 0     | 0   |     |
+
+| season | competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2015   | Premier League | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 4   | 62  |
+
 ### Daryl Janmaat: competitions
 
 ```rust
@@ -649,6 +803,70 @@ let lheaders = [
 ];
 mars_table(&lheaders, &lrows);
 ```
+
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition    | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2015-08-09 | Premier League | H Southampton          | 2-2   | D   | 90   | 0   | 2-0       | 71.6   | 1     | 0   |     |
+| 2015-08-15 | Premier League | A Swansea City         | 0-2   | L   | 45   | 1   | 0-0       | 66.7   | 4     | 0   |     |
+| 2015-08-29 | Premier League | H Arsenal              | 0-1   | L   | 90   | 0   | 2-2       | 71.4   | 0     | 0   |     |
+| 2015-09-14 | Premier League | A West Ham United      | 0-2   | L   | 90   | 1   | 1-0       | 76.3   | 2     | 0   |     |
+| 2015-09-19 | Premier League | H Watford              | 1-2   | L   | 90   | 0   | 0-1       | 83.5   | 0     | 0   |     |
+| 2015-09-26 | Premier League | H Chelsea              | 2-2   | D   | 90   | 2   | 3-1       | 63.8   | 0     | 0   |     |
+| 2015-10-03 | Premier League | A Manchester City      | 1-6   | L   | 28   | 4   | 2-0       | 76.7   | 1     | 0   |     |
+| 2015-10-18 | Premier League | H Norwich City         | 6-2   | W   | 90   | 0   | 0-0       | 75.4   | 2     | 0   |     |
+| 2015-10-25 | Premier League | A Sunderland           | 0-3   | L   | 90   | 0   | 1-3       | 80.6   | 1     | 0   |     |
+| 2015-10-31 | Premier League | H Stoke City           | 0-0   | D   | 82   | 1   | 0-1       | 67.4   | 0     | 0   | CS  |
+| 2015-11-07 | Premier League | A Bournemouth          | 1-0   | W   | 90   | 0   | 2-5       | 73.0   | 2     | 0   | CS  |
+| 2015-11-21 | Premier League | H Leicester City       | 0-3   | L   | 90   | 0   | 1-0       | 70.3   | 1     | 0   |     |
+| 2015-11-28 | Premier League | A Crystal Palace       | 1-5   | L   | 45   | 0   | 1-2       | 66.7   | 0     | 0   |     |
+| 2015-12-06 | Premier League | H Liverpool            | 2-0   | W   | 90   | 0   | 2-2       | 66.7   | 0     | 0   | CS  |
+| 2015-12-13 | Premier League | A Tottenham Hotspur    | 2-1   | W   | 90   | 0   | 4-0       | 69.0   | 1     | 0   |     |
+| 2015-12-19 | Premier League | H Aston Villa          | 1-1   | D   | 90   | 0   | 3-4       | 72.0   | 1     | 0   |     |
+| 2015-12-26 | Premier League | H Everton              | 0-1   | L   | 90   | 1   | 0-2       | 70.0   | 3     | 0   |     |
+| 2015-12-28 | Premier League | A West Bromwich Albion | 0-1   | L   | 90   | 2   | 0-0       | 71.4   | 0     | 0   |     |
+| 2016-01-02 | Premier League | A Arsenal              | 0-1   | L   | 90   | 0   | 2-3       | 67.8   | 1     | 1   |     |
+| 2016-01-12 | Premier League | H Manchester United    | 3-3   | D   | 90   | 2   | 2-2       | 79.4   | 1     | 0   |     |
+| 2016-01-16 | Premier League | H West Ham United      | 2-1   | W   | 95   | 1   | 1-0       | 63.0   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Watford              | 1-2   | L   | 87   | 1   | 3-2       | 72.3   | 0     | 0   |     |
+| 2016-02-03 | Premier League | A Everton              | 0-3   | L   | 90   | 1   | 0-2       | 71.4   | 0     | 0   |     |
+| 2016-02-06 | Premier League | H West Bromwich Albion | 1-0   | W   | 90   | 4   | 2-1       | 79.1   | 2     | 0   | CS  |
+| 2016-02-13 | Premier League | A Chelsea              | 1-5   | L   | 90   | 2   | 2-1       | 78.2   | 1     | 0   |     |
+| 2016-03-02 | Premier League | A Stoke City           | 0-1   | L   | 90   | 1   | 0-0       | 76.6   | 1     | 0   |     |
+| 2016-03-05 | Premier League | H Bournemouth          | 1-3   | L   | 90   | 1   | 0-2       | 74.6   | 2     | 0   |     |
+| 2016-03-14 | Premier League | A Leicester City       | 0-1   | L   | 90   | 2   | 0-3       | 64.6   | 1     | 0   |     |
+| 2016-03-20 | Premier League | H Sunderland           | 1-1   | D   | 70   | 4   | 0-0       | 78.8   | 2     | 0   |     |
+| 2016-04-02 | Premier League | A Norwich City         | 2-3   | L   | 90   | 0   | 1-0       | 77.4   | 2     | 0   |     |
+| 2016-04-09 | Premier League | A Southampton          | 1-3   | L   | 39   | 0   | 3-1       | 76.5   | 2     | 0   |     |
+| 2016-05-15 | Premier League | H Tottenham Hotspur    | 5-1   | W   | 90   | 0   | 2-3       | 76.3   | 0     | 0   |     |
+
+| season | competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2015   | Premier League | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 4   | 62  |
+
+| competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Premier League | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 4   | 62  |
 
 ### Daryl Janmaat: clubs
 
@@ -685,6 +903,74 @@ let cheaders = [
 mars_table(&cheaders, &crows);
 ```
 
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition    | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2015-08-09 | Premier League | H Southampton          | 2-2   | D   | 90   | 0   | 2-0       | 71.6   | 1     | 0   |     |
+| 2015-08-15 | Premier League | A Swansea City         | 0-2   | L   | 45   | 1   | 0-0       | 66.7   | 4     | 0   |     |
+| 2015-08-29 | Premier League | H Arsenal              | 0-1   | L   | 90   | 0   | 2-2       | 71.4   | 0     | 0   |     |
+| 2015-09-14 | Premier League | A West Ham United      | 0-2   | L   | 90   | 1   | 1-0       | 76.3   | 2     | 0   |     |
+| 2015-09-19 | Premier League | H Watford              | 1-2   | L   | 90   | 0   | 0-1       | 83.5   | 0     | 0   |     |
+| 2015-09-26 | Premier League | H Chelsea              | 2-2   | D   | 90   | 2   | 3-1       | 63.8   | 0     | 0   |     |
+| 2015-10-03 | Premier League | A Manchester City      | 1-6   | L   | 28   | 4   | 2-0       | 76.7   | 1     | 0   |     |
+| 2015-10-18 | Premier League | H Norwich City         | 6-2   | W   | 90   | 0   | 0-0       | 75.4   | 2     | 0   |     |
+| 2015-10-25 | Premier League | A Sunderland           | 0-3   | L   | 90   | 0   | 1-3       | 80.6   | 1     | 0   |     |
+| 2015-10-31 | Premier League | H Stoke City           | 0-0   | D   | 82   | 1   | 0-1       | 67.4   | 0     | 0   | CS  |
+| 2015-11-07 | Premier League | A Bournemouth          | 1-0   | W   | 90   | 0   | 2-5       | 73.0   | 2     | 0   | CS  |
+| 2015-11-21 | Premier League | H Leicester City       | 0-3   | L   | 90   | 0   | 1-0       | 70.3   | 1     | 0   |     |
+| 2015-11-28 | Premier League | A Crystal Palace       | 1-5   | L   | 45   | 0   | 1-2       | 66.7   | 0     | 0   |     |
+| 2015-12-06 | Premier League | H Liverpool            | 2-0   | W   | 90   | 0   | 2-2       | 66.7   | 0     | 0   | CS  |
+| 2015-12-13 | Premier League | A Tottenham Hotspur    | 2-1   | W   | 90   | 0   | 4-0       | 69.0   | 1     | 0   |     |
+| 2015-12-19 | Premier League | H Aston Villa          | 1-1   | D   | 90   | 0   | 3-4       | 72.0   | 1     | 0   |     |
+| 2015-12-26 | Premier League | H Everton              | 0-1   | L   | 90   | 1   | 0-2       | 70.0   | 3     | 0   |     |
+| 2015-12-28 | Premier League | A West Bromwich Albion | 0-1   | L   | 90   | 2   | 0-0       | 71.4   | 0     | 0   |     |
+| 2016-01-02 | Premier League | A Arsenal              | 0-1   | L   | 90   | 0   | 2-3       | 67.8   | 1     | 1   |     |
+| 2016-01-12 | Premier League | H Manchester United    | 3-3   | D   | 90   | 2   | 2-2       | 79.4   | 1     | 0   |     |
+| 2016-01-16 | Premier League | H West Ham United      | 2-1   | W   | 95   | 1   | 1-0       | 63.0   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Watford              | 1-2   | L   | 87   | 1   | 3-2       | 72.3   | 0     | 0   |     |
+| 2016-02-03 | Premier League | A Everton              | 0-3   | L   | 90   | 1   | 0-2       | 71.4   | 0     | 0   |     |
+| 2016-02-06 | Premier League | H West Bromwich Albion | 1-0   | W   | 90   | 4   | 2-1       | 79.1   | 2     | 0   | CS  |
+| 2016-02-13 | Premier League | A Chelsea              | 1-5   | L   | 90   | 2   | 2-1       | 78.2   | 1     | 0   |     |
+| 2016-03-02 | Premier League | A Stoke City           | 0-1   | L   | 90   | 1   | 0-0       | 76.6   | 1     | 0   |     |
+| 2016-03-05 | Premier League | H Bournemouth          | 1-3   | L   | 90   | 1   | 0-2       | 74.6   | 2     | 0   |     |
+| 2016-03-14 | Premier League | A Leicester City       | 0-1   | L   | 90   | 2   | 0-3       | 64.6   | 1     | 0   |     |
+| 2016-03-20 | Premier League | H Sunderland           | 1-1   | D   | 70   | 4   | 0-0       | 78.8   | 2     | 0   |     |
+| 2016-04-02 | Premier League | A Norwich City         | 2-3   | L   | 90   | 0   | 1-0       | 77.4   | 2     | 0   |     |
+| 2016-04-09 | Premier League | A Southampton          | 1-3   | L   | 39   | 0   | 3-1       | 76.5   | 2     | 0   |     |
+| 2016-05-15 | Premier League | H Tottenham Hotspur    | 5-1   | W   | 90   | 0   | 2-3       | 76.3   | 0     | 0   |     |
+
+| season | competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2015   | Premier League | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 4   | 62  |
+
+| competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Premier League | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 4   | 62  |
+
+| club             | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| ---------------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Newcastle United | 32   | 29  | 1.1     | 1.4           | 73.0       | 4   |
+
 ### Head-to-head: the retired defenders
 
 ```rust
@@ -715,6 +1001,81 @@ let comp_headers = [
 mars_table(&comp_headers, &comp);
 ```
 
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition    | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2015-08-09 | Premier League | H Southampton          | 2-2   | D   | 90   | 0   | 2-0       | 71.6   | 1     | 0   |     |
+| 2015-08-15 | Premier League | A Swansea City         | 0-2   | L   | 45   | 1   | 0-0       | 66.7   | 4     | 0   |     |
+| 2015-08-29 | Premier League | H Arsenal              | 0-1   | L   | 90   | 0   | 2-2       | 71.4   | 0     | 0   |     |
+| 2015-09-14 | Premier League | A West Ham United      | 0-2   | L   | 90   | 1   | 1-0       | 76.3   | 2     | 0   |     |
+| 2015-09-19 | Premier League | H Watford              | 1-2   | L   | 90   | 0   | 0-1       | 83.5   | 0     | 0   |     |
+| 2015-09-26 | Premier League | H Chelsea              | 2-2   | D   | 90   | 2   | 3-1       | 63.8   | 0     | 0   |     |
+| 2015-10-03 | Premier League | A Manchester City      | 1-6   | L   | 28   | 4   | 2-0       | 76.7   | 1     | 0   |     |
+| 2015-10-18 | Premier League | H Norwich City         | 6-2   | W   | 90   | 0   | 0-0       | 75.4   | 2     | 0   |     |
+| 2015-10-25 | Premier League | A Sunderland           | 0-3   | L   | 90   | 0   | 1-3       | 80.6   | 1     | 0   |     |
+| 2015-10-31 | Premier League | H Stoke City           | 0-0   | D   | 82   | 1   | 0-1       | 67.4   | 0     | 0   | CS  |
+| 2015-11-07 | Premier League | A Bournemouth          | 1-0   | W   | 90   | 0   | 2-5       | 73.0   | 2     | 0   | CS  |
+| 2015-11-21 | Premier League | H Leicester City       | 0-3   | L   | 90   | 0   | 1-0       | 70.3   | 1     | 0   |     |
+| 2015-11-28 | Premier League | A Crystal Palace       | 1-5   | L   | 45   | 0   | 1-2       | 66.7   | 0     | 0   |     |
+| 2015-12-06 | Premier League | H Liverpool            | 2-0   | W   | 90   | 0   | 2-2       | 66.7   | 0     | 0   | CS  |
+| 2015-12-13 | Premier League | A Tottenham Hotspur    | 2-1   | W   | 90   | 0   | 4-0       | 69.0   | 1     | 0   |     |
+| 2015-12-19 | Premier League | H Aston Villa          | 1-1   | D   | 90   | 0   | 3-4       | 72.0   | 1     | 0   |     |
+| 2015-12-26 | Premier League | H Everton              | 0-1   | L   | 90   | 1   | 0-2       | 70.0   | 3     | 0   |     |
+| 2015-12-28 | Premier League | A West Bromwich Albion | 0-1   | L   | 90   | 2   | 0-0       | 71.4   | 0     | 0   |     |
+| 2016-01-02 | Premier League | A Arsenal              | 0-1   | L   | 90   | 0   | 2-3       | 67.8   | 1     | 1   |     |
+| 2016-01-12 | Premier League | H Manchester United    | 3-3   | D   | 90   | 2   | 2-2       | 79.4   | 1     | 0   |     |
+| 2016-01-16 | Premier League | H West Ham United      | 2-1   | W   | 95   | 1   | 1-0       | 63.0   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Watford              | 1-2   | L   | 87   | 1   | 3-2       | 72.3   | 0     | 0   |     |
+| 2016-02-03 | Premier League | A Everton              | 0-3   | L   | 90   | 1   | 0-2       | 71.4   | 0     | 0   |     |
+| 2016-02-06 | Premier League | H West Bromwich Albion | 1-0   | W   | 90   | 4   | 2-1       | 79.1   | 2     | 0   | CS  |
+| 2016-02-13 | Premier League | A Chelsea              | 1-5   | L   | 90   | 2   | 2-1       | 78.2   | 1     | 0   |     |
+| 2016-03-02 | Premier League | A Stoke City           | 0-1   | L   | 90   | 1   | 0-0       | 76.6   | 1     | 0   |     |
+| 2016-03-05 | Premier League | H Bournemouth          | 1-3   | L   | 90   | 1   | 0-2       | 74.6   | 2     | 0   |     |
+| 2016-03-14 | Premier League | A Leicester City       | 0-1   | L   | 90   | 2   | 0-3       | 64.6   | 1     | 0   |     |
+| 2016-03-20 | Premier League | H Sunderland           | 1-1   | D   | 70   | 4   | 0-0       | 78.8   | 2     | 0   |     |
+| 2016-04-02 | Premier League | A Norwich City         | 2-3   | L   | 90   | 0   | 1-0       | 77.4   | 2     | 0   |     |
+| 2016-04-09 | Premier League | A Southampton          | 1-3   | L   | 39   | 0   | 3-1       | 76.5   | 2     | 0   |     |
+| 2016-05-15 | Premier League | H Tottenham Hotspur    | 5-1   | W   | 90   | 0   | 2-3       | 76.3   | 0     | 0   |     |
+
+| season | competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2015   | Premier League | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 4   | 62  |
+
+| competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Premier League | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 4   | 62  |
+
+| club             | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| ---------------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Newcastle United | 32   | 29  | 1.1     | 1.4           | 73.0       | 4   |
+
+| player                   | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------------------ | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Daryl Janmaat            | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4   | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 1.0     | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13  | 20  |
+| Gregory van der Wiel     | 17   | 16  | 1.9     | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10  | 8   |
+| Wesley Hoedt             | 25   | 23  | 1.3     | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8   | 31  |
+
 ### Defensive output vs the defender average
 
 ```rust
@@ -730,7 +1091,7 @@ let players = LazyCsvReader::new("data/player.csv")
 let b_ids = col_str(&players, "id");
 let b_pos = col_str(&players, "position");
 let back_ids: Vec<String> = (0..players.height())
-    .filter(|i| b_pos[i].contains("BACK"))
+    .filter(|i| b_pos[*i].contains("BACK"))
     .map(|i| b_ids[i].clone())
     .collect();
 println!("defender-position players in master table: {}", back_ids.len());
@@ -821,6 +1182,90 @@ let bheaders = [
 mars_table(&bheaders, &brows);
 ```
 
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition    | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2015-08-09 | Premier League | H Southampton          | 2-2   | D   | 90   | 0   | 2-0       | 71.6   | 1     | 0   |     |
+| 2015-08-15 | Premier League | A Swansea City         | 0-2   | L   | 45   | 1   | 0-0       | 66.7   | 4     | 0   |     |
+| 2015-08-29 | Premier League | H Arsenal              | 0-1   | L   | 90   | 0   | 2-2       | 71.4   | 0     | 0   |     |
+| 2015-09-14 | Premier League | A West Ham United      | 0-2   | L   | 90   | 1   | 1-0       | 76.3   | 2     | 0   |     |
+| 2015-09-19 | Premier League | H Watford              | 1-2   | L   | 90   | 0   | 0-1       | 83.5   | 0     | 0   |     |
+| 2015-09-26 | Premier League | H Chelsea              | 2-2   | D   | 90   | 2   | 3-1       | 63.8   | 0     | 0   |     |
+| 2015-10-03 | Premier League | A Manchester City      | 1-6   | L   | 28   | 4   | 2-0       | 76.7   | 1     | 0   |     |
+| 2015-10-18 | Premier League | H Norwich City         | 6-2   | W   | 90   | 0   | 0-0       | 75.4   | 2     | 0   |     |
+| 2015-10-25 | Premier League | A Sunderland           | 0-3   | L   | 90   | 0   | 1-3       | 80.6   | 1     | 0   |     |
+| 2015-10-31 | Premier League | H Stoke City           | 0-0   | D   | 82   | 1   | 0-1       | 67.4   | 0     | 0   | CS  |
+| 2015-11-07 | Premier League | A Bournemouth          | 1-0   | W   | 90   | 0   | 2-5       | 73.0   | 2     | 0   | CS  |
+| 2015-11-21 | Premier League | H Leicester City       | 0-3   | L   | 90   | 0   | 1-0       | 70.3   | 1     | 0   |     |
+| 2015-11-28 | Premier League | A Crystal Palace       | 1-5   | L   | 45   | 0   | 1-2       | 66.7   | 0     | 0   |     |
+| 2015-12-06 | Premier League | H Liverpool            | 2-0   | W   | 90   | 0   | 2-2       | 66.7   | 0     | 0   | CS  |
+| 2015-12-13 | Premier League | A Tottenham Hotspur    | 2-1   | W   | 90   | 0   | 4-0       | 69.0   | 1     | 0   |     |
+| 2015-12-19 | Premier League | H Aston Villa          | 1-1   | D   | 90   | 0   | 3-4       | 72.0   | 1     | 0   |     |
+| 2015-12-26 | Premier League | H Everton              | 0-1   | L   | 90   | 1   | 0-2       | 70.0   | 3     | 0   |     |
+| 2015-12-28 | Premier League | A West Bromwich Albion | 0-1   | L   | 90   | 2   | 0-0       | 71.4   | 0     | 0   |     |
+| 2016-01-02 | Premier League | A Arsenal              | 0-1   | L   | 90   | 0   | 2-3       | 67.8   | 1     | 1   |     |
+| 2016-01-12 | Premier League | H Manchester United    | 3-3   | D   | 90   | 2   | 2-2       | 79.4   | 1     | 0   |     |
+| 2016-01-16 | Premier League | H West Ham United      | 2-1   | W   | 95   | 1   | 1-0       | 63.0   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Watford              | 1-2   | L   | 87   | 1   | 3-2       | 72.3   | 0     | 0   |     |
+| 2016-02-03 | Premier League | A Everton              | 0-3   | L   | 90   | 1   | 0-2       | 71.4   | 0     | 0   |     |
+| 2016-02-06 | Premier League | H West Bromwich Albion | 1-0   | W   | 90   | 4   | 2-1       | 79.1   | 2     | 0   | CS  |
+| 2016-02-13 | Premier League | A Chelsea              | 1-5   | L   | 90   | 2   | 2-1       | 78.2   | 1     | 0   |     |
+| 2016-03-02 | Premier League | A Stoke City           | 0-1   | L   | 90   | 1   | 0-0       | 76.6   | 1     | 0   |     |
+| 2016-03-05 | Premier League | H Bournemouth          | 1-3   | L   | 90   | 1   | 0-2       | 74.6   | 2     | 0   |     |
+| 2016-03-14 | Premier League | A Leicester City       | 0-1   | L   | 90   | 2   | 0-3       | 64.6   | 1     | 0   |     |
+| 2016-03-20 | Premier League | H Sunderland           | 1-1   | D   | 70   | 4   | 0-0       | 78.8   | 2     | 0   |     |
+| 2016-04-02 | Premier League | A Norwich City         | 2-3   | L   | 90   | 0   | 1-0       | 77.4   | 2     | 0   |     |
+| 2016-04-09 | Premier League | A Southampton          | 1-3   | L   | 39   | 0   | 3-1       | 76.5   | 2     | 0   |     |
+| 2016-05-15 | Premier League | H Tottenham Hotspur    | 5-1   | W   | 90   | 0   | 2-3       | 76.3   | 0     | 0   |     |
+
+| season | competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2015   | Premier League | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 4   | 62  |
+
+| competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Premier League | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 4   | 62  |
+
+| club             | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| ---------------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Newcastle United | 32   | 29  | 1.1     | 1.4           | 73.0       | 4   |
+
+| player                   | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------------------ | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Daryl Janmaat            | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4   | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 1.0     | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13  | 20  |
+| Gregory van der Wiel     | 17   | 16  | 1.9     | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10  | 8   |
+| Wesley Hoedt             | 25   | 23  | 1.3     | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8   | 31  |
+
+| player                   | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ------------------------ | ---- | ------------------- | ---------------- | ----- |
+| Daryl Janmaat            | 32   | 2.48                | 2.54             | -0.06 |
+| Giovanni van Bronckhorst | 29   | 2.50                | 2.78             | -0.27 |
+| Gregory van der Wiel     | 17   | 3.00                | 2.74             | +0.26 |
+| Wesley Hoedt             | 25   | 2.07                | 2.32             | -0.25 |
+
 ### Benchmark comparison
 
 ```rust
@@ -866,6 +1311,92 @@ let figure = plotters::evcxr::evcxr_figure((720, 380), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition    | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2015-08-09 | Premier League | H Southampton          | 2-2   | D   | 90   | 0   | 2-0       | 71.6   | 1     | 0   |     |
+| 2015-08-15 | Premier League | A Swansea City         | 0-2   | L   | 45   | 1   | 0-0       | 66.7   | 4     | 0   |     |
+| 2015-08-29 | Premier League | H Arsenal              | 0-1   | L   | 90   | 0   | 2-2       | 71.4   | 0     | 0   |     |
+| 2015-09-14 | Premier League | A West Ham United      | 0-2   | L   | 90   | 1   | 1-0       | 76.3   | 2     | 0   |     |
+| 2015-09-19 | Premier League | H Watford              | 1-2   | L   | 90   | 0   | 0-1       | 83.5   | 0     | 0   |     |
+| 2015-09-26 | Premier League | H Chelsea              | 2-2   | D   | 90   | 2   | 3-1       | 63.8   | 0     | 0   |     |
+| 2015-10-03 | Premier League | A Manchester City      | 1-6   | L   | 28   | 4   | 2-0       | 76.7   | 1     | 0   |     |
+| 2015-10-18 | Premier League | H Norwich City         | 6-2   | W   | 90   | 0   | 0-0       | 75.4   | 2     | 0   |     |
+| 2015-10-25 | Premier League | A Sunderland           | 0-3   | L   | 90   | 0   | 1-3       | 80.6   | 1     | 0   |     |
+| 2015-10-31 | Premier League | H Stoke City           | 0-0   | D   | 82   | 1   | 0-1       | 67.4   | 0     | 0   | CS  |
+| 2015-11-07 | Premier League | A Bournemouth          | 1-0   | W   | 90   | 0   | 2-5       | 73.0   | 2     | 0   | CS  |
+| 2015-11-21 | Premier League | H Leicester City       | 0-3   | L   | 90   | 0   | 1-0       | 70.3   | 1     | 0   |     |
+| 2015-11-28 | Premier League | A Crystal Palace       | 1-5   | L   | 45   | 0   | 1-2       | 66.7   | 0     | 0   |     |
+| 2015-12-06 | Premier League | H Liverpool            | 2-0   | W   | 90   | 0   | 2-2       | 66.7   | 0     | 0   | CS  |
+| 2015-12-13 | Premier League | A Tottenham Hotspur    | 2-1   | W   | 90   | 0   | 4-0       | 69.0   | 1     | 0   |     |
+| 2015-12-19 | Premier League | H Aston Villa          | 1-1   | D   | 90   | 0   | 3-4       | 72.0   | 1     | 0   |     |
+| 2015-12-26 | Premier League | H Everton              | 0-1   | L   | 90   | 1   | 0-2       | 70.0   | 3     | 0   |     |
+| 2015-12-28 | Premier League | A West Bromwich Albion | 0-1   | L   | 90   | 2   | 0-0       | 71.4   | 0     | 0   |     |
+| 2016-01-02 | Premier League | A Arsenal              | 0-1   | L   | 90   | 0   | 2-3       | 67.8   | 1     | 1   |     |
+| 2016-01-12 | Premier League | H Manchester United    | 3-3   | D   | 90   | 2   | 2-2       | 79.4   | 1     | 0   |     |
+| 2016-01-16 | Premier League | H West Ham United      | 2-1   | W   | 95   | 1   | 1-0       | 63.0   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Watford              | 1-2   | L   | 87   | 1   | 3-2       | 72.3   | 0     | 0   |     |
+| 2016-02-03 | Premier League | A Everton              | 0-3   | L   | 90   | 1   | 0-2       | 71.4   | 0     | 0   |     |
+| 2016-02-06 | Premier League | H West Bromwich Albion | 1-0   | W   | 90   | 4   | 2-1       | 79.1   | 2     | 0   | CS  |
+| 2016-02-13 | Premier League | A Chelsea              | 1-5   | L   | 90   | 2   | 2-1       | 78.2   | 1     | 0   |     |
+| 2016-03-02 | Premier League | A Stoke City           | 0-1   | L   | 90   | 1   | 0-0       | 76.6   | 1     | 0   |     |
+| 2016-03-05 | Premier League | H Bournemouth          | 1-3   | L   | 90   | 1   | 0-2       | 74.6   | 2     | 0   |     |
+| 2016-03-14 | Premier League | A Leicester City       | 0-1   | L   | 90   | 2   | 0-3       | 64.6   | 1     | 0   |     |
+| 2016-03-20 | Premier League | H Sunderland           | 1-1   | D   | 70   | 4   | 0-0       | 78.8   | 2     | 0   |     |
+| 2016-04-02 | Premier League | A Norwich City         | 2-3   | L   | 90   | 0   | 1-0       | 77.4   | 2     | 0   |     |
+| 2016-04-09 | Premier League | A Southampton          | 1-3   | L   | 39   | 0   | 3-1       | 76.5   | 2     | 0   |     |
+| 2016-05-15 | Premier League | H Tottenham Hotspur    | 5-1   | W   | 90   | 0   | 2-3       | 76.3   | 0     | 0   |     |
+
+| season | competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2015   | Premier League | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 4   | 62  |
+
+| competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Premier League | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 4   | 62  |
+
+| club             | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| ---------------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Newcastle United | 32   | 29  | 1.1     | 1.4           | 73.0       | 4   |
+
+| player                   | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------------------ | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Daryl Janmaat            | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4   | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 1.0     | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13  | 20  |
+| Gregory van der Wiel     | 17   | 16  | 1.9     | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10  | 8   |
+| Wesley Hoedt             | 25   | 23  | 1.3     | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8   | 31  |
+
+| player                   | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ------------------------ | ---- | ------------------- | ---------------- | ----- |
+| Daryl Janmaat            | 32   | 2.48                | 2.54             | -0.06 |
+| Giovanni van Bronckhorst | 29   | 2.50                | 2.78             | -0.27 |
+| Gregory van der Wiel     | 17   | 3.00                | 2.74             | +0.26 |
+| Wesley Hoedt             | 25   | 2.07                | 2.32             | -0.25 |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuOTAzMjI1ODA2NDUxNjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGVmZW5zaXZlIGFjdGlvbnMgcGVyIDkwOiBwbGF5ZXIgdnMgc2FtZSBsZWFndWUtc2Vhc29uIGRlZmVuZGVyIGF2ZXJhZ2UKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iODUiIHkxPSIzMTkiIHgyPSI4NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMTYiIHkxPSIzMTkiIHgyPSIxMTYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTQ3IiB5MT0iMzE5IiB4Mj0iMTQ3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3OCIgeTE9IjMxOSIgeDI9IjE3OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMDkiIHkxPSIzMTkiIHgyPSIyMDkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjQwIiB5MT0iMzE5IiB4Mj0iMjQwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI3MSIgeTE9IjMxOSIgeDI9IjI3MSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMDIiIHkxPSIzMTkiIHgyPSIzMDIiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzMzIiB5MT0iMzE5IiB4Mj0iMzMzIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM2NCIgeTE9IjMxOSIgeDI9IjM2NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzOTQiIHkxPSIzMTkiIHgyPSIzOTQiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDI1IiB5MT0iMzE5IiB4Mj0iNDI1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ1NiIgeTE9IjMxOSIgeDI9IjQ1NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0ODciIHkxPSIzMTkiIHgyPSI0ODciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTE4IiB5MT0iMzE5IiB4Mj0iNTE4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU0OSIgeTE9IjMxOSIgeDI9IjU0OSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1ODAiIHkxPSIzMTkiIHgyPSI1ODAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjExIiB5MT0iMzE5IiB4Mj0iNjExIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY0MiIgeTE9IjMxOSIgeDI9IjY0MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxOSIgeDI9IjY4OSIgeTI9IjMxOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTYiIHgyPSI2ODkiIHkyPSIzMTYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzEyIiB4Mj0iNjg5IiB5Mj0iMzEyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwOCIgeDI9IjY4OSIgeTI9IjMwOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDQiIHgyPSI2ODkiIHkyPSIzMDQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzAwIiB4Mj0iNjg5IiB5Mj0iMzAwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5NiIgeDI9IjY4OSIgeTI9IjI5NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTIiIHgyPSI2ODkiIHkyPSIyOTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjg5IiB4Mj0iNjg5IiB5Mj0iMjg5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4NSIgeDI9IjY4OSIgeTI9IjI4NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODEiIHgyPSI2ODkiIHkyPSIyODEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjc3IiB4Mj0iNjg5IiB5Mj0iMjc3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3MyIgeDI9IjY4OSIgeTI9IjI3MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjkiIHgyPSI2ODkiIHkyPSIyNjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjY1IiB4Mj0iNjg5IiB5Mj0iMjY1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2MiIgeDI9IjY4OSIgeTI9IjI2MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTgiIHgyPSI2ODkiIHkyPSIyNTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjU0IiB4Mj0iNjg5IiB5Mj0iMjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1MCIgeDI9IjY4OSIgeTI9IjI1MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDYiIHgyPSI2ODkiIHkyPSIyNDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQyIiB4Mj0iNjg5IiB5Mj0iMjQyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzOCIgeDI9IjY4OSIgeTI9IjIzOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzQiIHgyPSI2ODkiIHkyPSIyMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjMxIiB4Mj0iNjg5IiB5Mj0iMjMxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyNyIgeDI9IjY4OSIgeTI9IjIyNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjMiIHgyPSI2ODkiIHkyPSIyMjMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjE5IiB4Mj0iNjg5IiB5Mj0iMjE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxNSIgeDI9IjY4OSIgeTI9IjIxNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTEiIHgyPSI2ODkiIHkyPSIyMTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjA3IiB4Mj0iNjg5IiB5Mj0iMjA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwNCIgeDI9IjY4OSIgeTI9IjIwNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDAiIHgyPSI2ODkiIHkyPSIyMDAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk2IiB4Mj0iNjg5IiB5Mj0iMTk2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5MiIgeDI9IjY4OSIgeTI9IjE5MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODgiIHgyPSI2ODkiIHkyPSIxODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTg0IiB4Mj0iNjg5IiB5Mj0iMTg0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MCIgeDI9IjY4OSIgeTI9IjE4MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzciIHgyPSI2ODkiIHkyPSIxNzciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTczIiB4Mj0iNjg5IiB5Mj0iMTczIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2OSIgeDI9IjY4OSIgeTI9IjE2OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjUiIHgyPSI2ODkiIHkyPSIxNjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTYxIiB4Mj0iNjg5IiB5Mj0iMTYxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1NyIgeDI9IjY4OSIgeTI9IjE1NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTMiIHgyPSI2ODkiIHkyPSIxNTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTQ5IiB4Mj0iNjg5IiB5Mj0iMTQ5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0NiIgeDI9IjY4OSIgeTI9IjE0NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDIiIHgyPSI2ODkiIHkyPSIxNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM4IiB4Mj0iNjg5IiB5Mj0iMTM4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzNCIgeDI9IjY4OSIgeTI9IjEzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzAiIHgyPSI2ODkiIHkyPSIxMzAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTI2IiB4Mj0iNjg5IiB5Mj0iMTI2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyMiIgeDI9IjY4OSIgeTI9IjEyMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTkiIHgyPSI2ODkiIHkyPSIxMTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE1IiB4Mj0iNjg5IiB5Mj0iMTE1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExMSIgeDI9IjY4OSIgeTI9IjExMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDciIHgyPSI2ODkiIHkyPSIxMDciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAzIiB4Mj0iNjg5IiB5Mj0iMTAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk5IiB4Mj0iNjg5IiB5Mj0iOTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTUiIHgyPSI2ODkiIHkyPSI5NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5MiIgeDI9IjY4OSIgeTI9IjkyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg4IiB4Mj0iNjg5IiB5Mj0iODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODQiIHgyPSI2ODkiIHkyPSI4NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4MCIgeDI9IjY4OSIgeTI9IjgwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc2IiB4Mj0iNjg5IiB5Mj0iNzYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzIiIHgyPSI2ODkiIHkyPSI3MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2OCIgeDI9IjY4OSIgeTI9IjY4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjY0IiB4Mj0iNjg5IiB5Mj0iNjQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjEiIHgyPSI2ODkiIHkyPSI2MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1NyIgeDI9IjY4OSIgeTI9IjU3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjUzIiB4Mj0iNjg5IiB5Mj0iNTMiLz4KPHRleHQgeD0iMzAiIHk9IjE4NiIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwLCAzMCwgMTg2KSI+CklOVCArIGR1ZWxzIHdvbiBwZXIgOTAKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTQ3IiB5MT0iMzE5IiB4Mj0iMTQ3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMwMiIgeTE9IjMxOSIgeDI9IjMwMiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NTYiIHkxPSIzMTkiIHgyPSI0NTYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjExIiB5MT0iMzE5IiB4Mj0iNjExIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4MSIgeDI9IjY4OSIgeTI9IjI4MSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDIiIHgyPSI2ODkiIHkyPSIyNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjA0IiB4Mj0iNjg5IiB5Mj0iMjA0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2NSIgeDI9IjY4OSIgeTI9IjE2NSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjYiIHgyPSI2ODkiIHkyPSIxMjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODgiIHgyPSI2ODkiIHkyPSI4OCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTIgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzE5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMzE5IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjI4MSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI4MSA2OSwyODEgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyNDIiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyNDIgNjksMjQyICIvPgo8dGV4dCB4PSI2MCIgeT0iMjA0IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjA0IDY5LDIwNCAiLz4KPHRleHQgeD0iNjAiIHk9IjE2NSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDE2NSA2OSwxNjUgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMjYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxMjYgNjksMTI2ICIvPgo8dGV4dCB4PSI2MCIgeT0iODgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCw4OCA2OSw4OCAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjcwLDMyMCA2ODksMzIwICIvPgo8dGV4dCB4PSIxNDciIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkRhcnlsIEphbm1hYXQKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMTQ3LDMyMCAxNDcsMzI1ICIvPgo8dGV4dCB4PSIzMDIiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Ckdpb3Zhbm5pIHZhbiBCcm9uY2tob3JzdAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIzMDIsMzIwIDMwMiwzMjUgIi8+Cjx0ZXh0IHg9IjQ1NiIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KR3JlZ29yeSB2YW4gZGVyIFdpZWwKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNDU2LDMyMCA0NTYsMzI1ICIvPgo8dGV4dCB4PSI2MTEiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Cldlc2xleSBIb2VkdAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2MTEsMzIwIDYxMSwzMjUgIi8+CjxyZWN0IHg9IjEwMCIgeT0iMTI4IiB3aWR0aD0iNDQiIGhlaWdodD0iMTkxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTUwIiB5PSIxMjMiIHdpZHRoPSI0MyIgaGVpZ2h0PSIxOTYiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyNTUiIHk9IjEyNiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjE5MyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjMwNSIgeT0iMTA1IiB3aWR0aD0iNDMiIGhlaWdodD0iMjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDEwIiB5PSI4NyIgd2lkdGg9IjQzIiBoZWlnaHQ9IjIzMiIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQ1OSIgeT0iMTA4IiB3aWR0aD0iNDQiIGhlaWdodD0iMjExIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTY1IiB5PSIxNjAiIHdpZHRoPSI0MyIgaGVpZ2h0PSIxNTkiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MTQiIHk9IjE0MSIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjE3OCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+Cjwvc3ZnPg==)
 
 ### Daryl Janmaat: defensive output by season
 
@@ -916,6 +1447,94 @@ let figure = plotters::evcxr::evcxr_figure((720, 380), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition    | opponent               | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ---------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2015-08-09 | Premier League | H Southampton          | 2-2   | D   | 90   | 0   | 2-0       | 71.6   | 1     | 0   |     |
+| 2015-08-15 | Premier League | A Swansea City         | 0-2   | L   | 45   | 1   | 0-0       | 66.7   | 4     | 0   |     |
+| 2015-08-29 | Premier League | H Arsenal              | 0-1   | L   | 90   | 0   | 2-2       | 71.4   | 0     | 0   |     |
+| 2015-09-14 | Premier League | A West Ham United      | 0-2   | L   | 90   | 1   | 1-0       | 76.3   | 2     | 0   |     |
+| 2015-09-19 | Premier League | H Watford              | 1-2   | L   | 90   | 0   | 0-1       | 83.5   | 0     | 0   |     |
+| 2015-09-26 | Premier League | H Chelsea              | 2-2   | D   | 90   | 2   | 3-1       | 63.8   | 0     | 0   |     |
+| 2015-10-03 | Premier League | A Manchester City      | 1-6   | L   | 28   | 4   | 2-0       | 76.7   | 1     | 0   |     |
+| 2015-10-18 | Premier League | H Norwich City         | 6-2   | W   | 90   | 0   | 0-0       | 75.4   | 2     | 0   |     |
+| 2015-10-25 | Premier League | A Sunderland           | 0-3   | L   | 90   | 0   | 1-3       | 80.6   | 1     | 0   |     |
+| 2015-10-31 | Premier League | H Stoke City           | 0-0   | D   | 82   | 1   | 0-1       | 67.4   | 0     | 0   | CS  |
+| 2015-11-07 | Premier League | A Bournemouth          | 1-0   | W   | 90   | 0   | 2-5       | 73.0   | 2     | 0   | CS  |
+| 2015-11-21 | Premier League | H Leicester City       | 0-3   | L   | 90   | 0   | 1-0       | 70.3   | 1     | 0   |     |
+| 2015-11-28 | Premier League | A Crystal Palace       | 1-5   | L   | 45   | 0   | 1-2       | 66.7   | 0     | 0   |     |
+| 2015-12-06 | Premier League | H Liverpool            | 2-0   | W   | 90   | 0   | 2-2       | 66.7   | 0     | 0   | CS  |
+| 2015-12-13 | Premier League | A Tottenham Hotspur    | 2-1   | W   | 90   | 0   | 4-0       | 69.0   | 1     | 0   |     |
+| 2015-12-19 | Premier League | H Aston Villa          | 1-1   | D   | 90   | 0   | 3-4       | 72.0   | 1     | 0   |     |
+| 2015-12-26 | Premier League | H Everton              | 0-1   | L   | 90   | 1   | 0-2       | 70.0   | 3     | 0   |     |
+| 2015-12-28 | Premier League | A West Bromwich Albion | 0-1   | L   | 90   | 2   | 0-0       | 71.4   | 0     | 0   |     |
+| 2016-01-02 | Premier League | A Arsenal              | 0-1   | L   | 90   | 0   | 2-3       | 67.8   | 1     | 1   |     |
+| 2016-01-12 | Premier League | H Manchester United    | 3-3   | D   | 90   | 2   | 2-2       | 79.4   | 1     | 0   |     |
+| 2016-01-16 | Premier League | H West Ham United      | 2-1   | W   | 95   | 1   | 1-0       | 63.0   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Watford              | 1-2   | L   | 87   | 1   | 3-2       | 72.3   | 0     | 0   |     |
+| 2016-02-03 | Premier League | A Everton              | 0-3   | L   | 90   | 1   | 0-2       | 71.4   | 0     | 0   |     |
+| 2016-02-06 | Premier League | H West Bromwich Albion | 1-0   | W   | 90   | 4   | 2-1       | 79.1   | 2     | 0   | CS  |
+| 2016-02-13 | Premier League | A Chelsea              | 1-5   | L   | 90   | 2   | 2-1       | 78.2   | 1     | 0   |     |
+| 2016-03-02 | Premier League | A Stoke City           | 0-1   | L   | 90   | 1   | 0-0       | 76.6   | 1     | 0   |     |
+| 2016-03-05 | Premier League | H Bournemouth          | 1-3   | L   | 90   | 1   | 0-2       | 74.6   | 2     | 0   |     |
+| 2016-03-14 | Premier League | A Leicester City       | 0-1   | L   | 90   | 2   | 0-3       | 64.6   | 1     | 0   |     |
+| 2016-03-20 | Premier League | H Sunderland           | 1-1   | D   | 70   | 4   | 0-0       | 78.8   | 2     | 0   |     |
+| 2016-04-02 | Premier League | A Norwich City         | 2-3   | L   | 90   | 0   | 1-0       | 77.4   | 2     | 0   |     |
+| 2016-04-09 | Premier League | A Southampton          | 1-3   | L   | 39   | 0   | 3-1       | 76.5   | 2     | 0   |     |
+| 2016-05-15 | Premier League | H Tottenham Hotspur    | 5-1   | W   | 90   | 0   | 2-3       | 76.3   | 0     | 0   |     |
+
+| season | competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2015   | Premier League | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 4   | 62  |
+
+| competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Premier League | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 4   | 62  |
+
+| club             | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| ---------------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Newcastle United | 32   | 29  | 1.1     | 1.4           | 73.0       | 4   |
+
+| player                   | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------------------ | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Daryl Janmaat            | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4   | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 1.0     | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13  | 20  |
+| Gregory van der Wiel     | 17   | 16  | 1.9     | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10  | 8   |
+| Wesley Hoedt             | 25   | 23  | 1.3     | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8   | 31  |
+
+| player                   | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ------------------------ | ---- | ------------------- | ---------------- | ----- |
+| Daryl Janmaat            | 32   | 2.48                | 2.54             | -0.06 |
+| Giovanni van Bronckhorst | 29   | 2.50                | 2.78             | -0.27 |
+| Gregory van der Wiel     | 17   | 3.00                | 2.74             | +0.26 |
+| Wesley Hoedt             | 25   | 2.07                | 2.32             | -0.25 |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuOTAzMjI1ODA2NDUxNjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGVmZW5zaXZlIGFjdGlvbnMgcGVyIDkwOiBwbGF5ZXIgdnMgc2FtZSBsZWFndWUtc2Vhc29uIGRlZmVuZGVyIGF2ZXJhZ2UKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iODUiIHkxPSIzMTkiIHgyPSI4NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMTYiIHkxPSIzMTkiIHgyPSIxMTYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTQ3IiB5MT0iMzE5IiB4Mj0iMTQ3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3OCIgeTE9IjMxOSIgeDI9IjE3OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMDkiIHkxPSIzMTkiIHgyPSIyMDkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjQwIiB5MT0iMzE5IiB4Mj0iMjQwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI3MSIgeTE9IjMxOSIgeDI9IjI3MSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMDIiIHkxPSIzMTkiIHgyPSIzMDIiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzMzIiB5MT0iMzE5IiB4Mj0iMzMzIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM2NCIgeTE9IjMxOSIgeDI9IjM2NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzOTQiIHkxPSIzMTkiIHgyPSIzOTQiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDI1IiB5MT0iMzE5IiB4Mj0iNDI1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ1NiIgeTE9IjMxOSIgeDI9IjQ1NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0ODciIHkxPSIzMTkiIHgyPSI0ODciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTE4IiB5MT0iMzE5IiB4Mj0iNTE4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU0OSIgeTE9IjMxOSIgeDI9IjU0OSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1ODAiIHkxPSIzMTkiIHgyPSI1ODAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjExIiB5MT0iMzE5IiB4Mj0iNjExIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY0MiIgeTE9IjMxOSIgeDI9IjY0MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxOSIgeDI9IjY4OSIgeTI9IjMxOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTYiIHgyPSI2ODkiIHkyPSIzMTYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzEyIiB4Mj0iNjg5IiB5Mj0iMzEyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwOCIgeDI9IjY4OSIgeTI9IjMwOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDQiIHgyPSI2ODkiIHkyPSIzMDQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzAwIiB4Mj0iNjg5IiB5Mj0iMzAwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5NiIgeDI9IjY4OSIgeTI9IjI5NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTIiIHgyPSI2ODkiIHkyPSIyOTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjg5IiB4Mj0iNjg5IiB5Mj0iMjg5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4NSIgeDI9IjY4OSIgeTI9IjI4NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODEiIHgyPSI2ODkiIHkyPSIyODEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjc3IiB4Mj0iNjg5IiB5Mj0iMjc3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3MyIgeDI9IjY4OSIgeTI9IjI3MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjkiIHgyPSI2ODkiIHkyPSIyNjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjY1IiB4Mj0iNjg5IiB5Mj0iMjY1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2MiIgeDI9IjY4OSIgeTI9IjI2MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTgiIHgyPSI2ODkiIHkyPSIyNTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjU0IiB4Mj0iNjg5IiB5Mj0iMjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1MCIgeDI9IjY4OSIgeTI9IjI1MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDYiIHgyPSI2ODkiIHkyPSIyNDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQyIiB4Mj0iNjg5IiB5Mj0iMjQyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzOCIgeDI9IjY4OSIgeTI9IjIzOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzQiIHgyPSI2ODkiIHkyPSIyMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjMxIiB4Mj0iNjg5IiB5Mj0iMjMxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyNyIgeDI9IjY4OSIgeTI9IjIyNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjMiIHgyPSI2ODkiIHkyPSIyMjMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjE5IiB4Mj0iNjg5IiB5Mj0iMjE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxNSIgeDI9IjY4OSIgeTI9IjIxNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTEiIHgyPSI2ODkiIHkyPSIyMTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjA3IiB4Mj0iNjg5IiB5Mj0iMjA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwNCIgeDI9IjY4OSIgeTI9IjIwNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDAiIHgyPSI2ODkiIHkyPSIyMDAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk2IiB4Mj0iNjg5IiB5Mj0iMTk2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5MiIgeDI9IjY4OSIgeTI9IjE5MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODgiIHgyPSI2ODkiIHkyPSIxODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTg0IiB4Mj0iNjg5IiB5Mj0iMTg0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MCIgeDI9IjY4OSIgeTI9IjE4MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzciIHgyPSI2ODkiIHkyPSIxNzciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTczIiB4Mj0iNjg5IiB5Mj0iMTczIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2OSIgeDI9IjY4OSIgeTI9IjE2OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjUiIHgyPSI2ODkiIHkyPSIxNjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTYxIiB4Mj0iNjg5IiB5Mj0iMTYxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1NyIgeDI9IjY4OSIgeTI9IjE1NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTMiIHgyPSI2ODkiIHkyPSIxNTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTQ5IiB4Mj0iNjg5IiB5Mj0iMTQ5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0NiIgeDI9IjY4OSIgeTI9IjE0NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDIiIHgyPSI2ODkiIHkyPSIxNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM4IiB4Mj0iNjg5IiB5Mj0iMTM4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzNCIgeDI9IjY4OSIgeTI9IjEzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzAiIHgyPSI2ODkiIHkyPSIxMzAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTI2IiB4Mj0iNjg5IiB5Mj0iMTI2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyMiIgeDI9IjY4OSIgeTI9IjEyMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTkiIHgyPSI2ODkiIHkyPSIxMTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE1IiB4Mj0iNjg5IiB5Mj0iMTE1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExMSIgeDI9IjY4OSIgeTI9IjExMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDciIHgyPSI2ODkiIHkyPSIxMDciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAzIiB4Mj0iNjg5IiB5Mj0iMTAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk5IiB4Mj0iNjg5IiB5Mj0iOTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTUiIHgyPSI2ODkiIHkyPSI5NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5MiIgeDI9IjY4OSIgeTI9IjkyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg4IiB4Mj0iNjg5IiB5Mj0iODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODQiIHgyPSI2ODkiIHkyPSI4NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4MCIgeDI9IjY4OSIgeTI9IjgwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc2IiB4Mj0iNjg5IiB5Mj0iNzYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzIiIHgyPSI2ODkiIHkyPSI3MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2OCIgeDI9IjY4OSIgeTI9IjY4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjY0IiB4Mj0iNjg5IiB5Mj0iNjQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjEiIHgyPSI2ODkiIHkyPSI2MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1NyIgeDI9IjY4OSIgeTI9IjU3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjUzIiB4Mj0iNjg5IiB5Mj0iNTMiLz4KPHRleHQgeD0iMzAiIHk9IjE4NiIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwLCAzMCwgMTg2KSI+CklOVCArIGR1ZWxzIHdvbiBwZXIgOTAKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTQ3IiB5MT0iMzE5IiB4Mj0iMTQ3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMwMiIgeTE9IjMxOSIgeDI9IjMwMiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NTYiIHkxPSIzMTkiIHgyPSI0NTYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjExIiB5MT0iMzE5IiB4Mj0iNjExIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4MSIgeDI9IjY4OSIgeTI9IjI4MSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDIiIHgyPSI2ODkiIHkyPSIyNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjA0IiB4Mj0iNjg5IiB5Mj0iMjA0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2NSIgeDI9IjY4OSIgeTI9IjE2NSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjYiIHgyPSI2ODkiIHkyPSIxMjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODgiIHgyPSI2ODkiIHkyPSI4OCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTIgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzE5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMzE5IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjI4MSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI4MSA2OSwyODEgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyNDIiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyNDIgNjksMjQyICIvPgo8dGV4dCB4PSI2MCIgeT0iMjA0IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjA0IDY5LDIwNCAiLz4KPHRleHQgeD0iNjAiIHk9IjE2NSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDE2NSA2OSwxNjUgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMjYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxMjYgNjksMTI2ICIvPgo8dGV4dCB4PSI2MCIgeT0iODgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCw4OCA2OSw4OCAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjcwLDMyMCA2ODksMzIwICIvPgo8dGV4dCB4PSIxNDciIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkRhcnlsIEphbm1hYXQKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMTQ3LDMyMCAxNDcsMzI1ICIvPgo8dGV4dCB4PSIzMDIiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Ckdpb3Zhbm5pIHZhbiBCcm9uY2tob3JzdAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIzMDIsMzIwIDMwMiwzMjUgIi8+Cjx0ZXh0IHg9IjQ1NiIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KR3JlZ29yeSB2YW4gZGVyIFdpZWwKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNDU2LDMyMCA0NTYsMzI1ICIvPgo8dGV4dCB4PSI2MTEiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Cldlc2xleSBIb2VkdAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2MTEsMzIwIDYxMSwzMjUgIi8+CjxyZWN0IHg9IjEwMCIgeT0iMTI4IiB3aWR0aD0iNDQiIGhlaWdodD0iMTkxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTUwIiB5PSIxMjMiIHdpZHRoPSI0MyIgaGVpZ2h0PSIxOTYiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyNTUiIHk9IjEyNiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjE5MyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjMwNSIgeT0iMTA1IiB3aWR0aD0iNDMiIGhlaWdodD0iMjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDEwIiB5PSI4NyIgd2lkdGg9IjQzIiBoZWlnaHQ9IjIzMiIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQ1OSIgeT0iMTA4IiB3aWR0aD0iNDQiIGhlaWdodD0iMjExIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTY1IiB5PSIxNjAiIHdpZHRoPSI0MyIgaGVpZ2h0PSIxNTkiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MTQiIHk9IjE0MSIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjE3OCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+Cjwvc3ZnPg==)
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGFyeWwgSmFubWFhdDogaW50ZXJjZXB0aW9ucyArIGR1ZWxzIHdvbiBwZXIgOTAgYnkgc2Vhc29uCjwvdGV4dD4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjEzMSIgeTE9IjMxOSIgeDI9IjEzMSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzc5IiB5MT0iMzE5IiB4Mj0iMzc5IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUwMyIgeTE9IjMxOSIgeDI9IjUwMyIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTkiIHgyPSI2ODkiIHkyPSIzMTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE1IiB4Mj0iNjg5IiB5Mj0iMzE1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxMCIgeDI9IjY4OSIgeTI9IjMxMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDYiIHgyPSI2ODkiIHkyPSIzMDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzAxIiB4Mj0iNjg5IiB5Mj0iMzAxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5NiIgeDI9IjY4OSIgeTI9IjI5NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTIiIHgyPSI2ODkiIHkyPSIyOTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjg3IiB4Mj0iNjg5IiB5Mj0iMjg3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4MiIgeDI9IjY4OSIgeTI9IjI4MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzgiIHgyPSI2ODkiIHkyPSIyNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjczIiB4Mj0iNjg5IiB5Mj0iMjczIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2OCIgeDI9IjY4OSIgeTI9IjI2OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjQiIHgyPSI2ODkiIHkyPSIyNjQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjU5IiB4Mj0iNjg5IiB5Mj0iMjU5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1NCIgeDI9IjY4OSIgeTI9IjI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTAiIHgyPSI2ODkiIHkyPSIyNTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQ1IiB4Mj0iNjg5IiB5Mj0iMjQ1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0MCIgeDI9IjY4OSIgeTI9IjI0MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzYiIHgyPSI2ODkiIHkyPSIyMzYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjMxIiB4Mj0iNjg5IiB5Mj0iMjMxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyNyIgeDI9IjY4OSIgeTI9IjIyNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjIiIHgyPSI2ODkiIHkyPSIyMjIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjE3IiB4Mj0iNjg5IiB5Mj0iMjE3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxMyIgeDI9IjY4OSIgeTI9IjIxMyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDgiIHgyPSI2ODkiIHkyPSIyMDgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjAzIiB4Mj0iNjg5IiB5Mj0iMjAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5OSIgeDI9IjY4OSIgeTI9IjE5OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTQiIHgyPSI2ODkiIHkyPSIxOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTg5IiB4Mj0iNjg5IiB5Mj0iMTg5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4NSIgeDI9IjY4OSIgeTI9IjE4NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODAiIHgyPSI2ODkiIHkyPSIxODAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTc1IiB4Mj0iNjg5IiB5Mj0iMTc1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE3MSIgeDI9IjY4OSIgeTI9IjE3MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjYiIHgyPSI2ODkiIHkyPSIxNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTYxIiB4Mj0iNjg5IiB5Mj0iMTYxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1NyIgeDI9IjY4OSIgeTI9IjE1NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTIiIHgyPSI2ODkiIHkyPSIxNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTQ3IiB4Mj0iNjg5IiB5Mj0iMTQ3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0MyIgeDI9IjY4OSIgeTI9IjE0MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzgiIHgyPSI2ODkiIHkyPSIxMzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM0IiB4Mj0iNjg5IiB5Mj0iMTM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyOSIgeDI9IjY4OSIgeTI9IjEyOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjQiIHgyPSI2ODkiIHkyPSIxMjQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTIwIiB4Mj0iNjg5IiB5Mj0iMTIwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExNSIgeDI9IjY4OSIgeTI9IjExNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTAiIHgyPSI2ODkiIHkyPSIxMTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTA2IiB4Mj0iNjg5IiB5Mj0iMTA2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEwMSIgeDI9IjY4OSIgeTI9IjEwMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5NiIgeDI9IjY4OSIgeTI9Ijk2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjkyIiB4Mj0iNjg5IiB5Mj0iOTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODciIHgyPSI2ODkiIHkyPSI4NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4MiIgeDI9IjY4OSIgeTI9IjgyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc4IiB4Mj0iNjg5IiB5Mj0iNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzMiIHgyPSI2ODkiIHkyPSI3MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2OCIgeDI9IjY4OSIgeTI9IjY4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjY0IiB4Mj0iNjg5IiB5Mj0iNjQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNTkiIHgyPSI2ODkiIHkyPSI1OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1NSIgeDI9IjY4OSIgeTI9IjU1Ii8+Cjx0ZXh0IHg9IjMwIiB5PSIxODciIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHRyYW5zZm9ybT0icm90YXRlKDI3MCwgMzAsIDE4NykiPgpwZXIgOTAKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzc5IiB5MT0iMzE5IiB4Mj0iMzc5IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3MyIgeDI9IjY4OSIgeTI9IjI3MyIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjciIHgyPSI2ODkiIHkyPSIyMjciLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTgwIiB4Mj0iNjg5IiB5Mj0iMTgwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzNCIgeDI9IjY4OSIgeTI9IjEzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4NyIgeDI9IjY4OSIgeTI9Ijg3Ii8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2OSw1NCA2OSwzMTkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIzMTkiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjAuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwzMTkgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMjczIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjczIDY5LDI3MyAiLz4KPHRleHQgeD0iNjAiIHk9IjIyNyIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMS4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDIyNyA2OSwyMjcgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxODAiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxODAgNjksMTgwICIvPgo8dGV4dCB4PSI2MCIgeT0iMTM0IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTM0IDY5LDEzNCAiLz4KPHRleHQgeD0iNjAiIHk9Ijg3IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsODcgNjksODcgIi8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI3MCwzMjAgNjg5LDMyMCAiLz4KPHRleHQgeD0iMzc5IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDE1CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM3OSwzMjAgMzc5LDMyNSAiLz4KPHJlY3QgeD0iMTYyIiB5PSI4OSIgd2lkdGg9IjQzNCIgaGVpZ2h0PSIyMzAiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8L3N2Zz4=)
 
 ## Discussion
 

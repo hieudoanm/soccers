@@ -1,8 +1,11 @@
 ---
 title: 'A Look Back: Patrice Evra'
+description:
+  "How good were the era's most celebrated retired defenders, and what separated
+  a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
-tags: [football, analysis, player, defender, mars, sqlite]
 date: '2026-11-28T16:06'
+tags: ['football', 'analysis', 'player', 'defender', 'mars', 'sqlite']
 ---
 
 # A Look Back: Patrice Evra
@@ -498,6 +501,18 @@ fn duel_pct(t: &Tot) -> f64 {
 }
 ```
 
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+```
+
 ### Defensive overview
 
 ```rust
@@ -538,6 +553,24 @@ let headers = [
 mars_table(&headers, &overview);
 ```
 
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
 ### Patrice Evra: match-by-match
 
 ```rust
@@ -572,6 +605,57 @@ let headers = [
 ];
 mars_table(&headers, &mrows);
 ```
+
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent      | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-05-26 | Europe      | H Porto       | 0-3   | L   | 90   | 1   | 1-4       | 75.0   | 1     | 0   |     |
+| 2009-05-27 | Europe      | A Barcelona   | 0-2   | L   | 90   | 0   | 3-0       | 85.4   | 2     | 0   |     |
+| 2011-05-28 | Europe      | A Barcelona   | 1-3   | L   | 90   | 4   | 3-2       | 81.3   | 0     | 0   |     |
+| 2015-06-06 | Europe      | H Barcelona   | 1-3   | L   | 88   | 0   | 1-3       | 78.6   | 4     | 0   |     |
+| 2015-08-23 | Serie A     | H Udinese     | 0-1   | L   | 90   | 0   | 1-1       | 76.5   | 1     | 0   |     |
+| 2015-08-30 | Serie A     | A Roma        | 1-2   | L   | 79   | 0   | 0-2       | 59.0   | 3     | 0   |     |
+| 2015-09-20 | Serie A     | A Genoa       | 2-0   | W   | 90   | 2   | 1-3       | 86.2   | 2     | 0   | CS  |
+| 2015-09-26 | Serie A     | A Napoli      | 1-2   | L   | 90   | 2   | 1-0       | 85.2   | 3     | 0   |     |
+| 2015-10-04 | Serie A     | H Bologna     | 3-1   | W   | 17   | 2   | 1-1       | 90.2   | 0     | 0   |     |
+| 2015-10-18 | Serie A     | A Inter Milan | 0-0   | D   | 90   | 2   | 1-1       | 76.9   | 1     | 0   | CS  |
+| 2015-10-25 | Serie A     | H Atalanta    | 2-0   | W   | 90   | 0   | 2-3       | 79.7   | 0     | 0   | CS  |
+| 2015-10-31 | Serie A     | H Torino      | 2-1   | W   | 90   | 0   | 0-1       | 91.2   | 2     | 0   |     |
+| 2015-11-08 | Serie A     | A Empoli      | 3-1   | W   | 68   | 0   | 1-0       | 90.3   | 2     | 0   |     |
+| 2015-11-21 | Serie A     | H Milan       | 1-0   | W   | 27   | 1   | 0-0       | 82.4   | 1     | 0   | CS  |
+| 2015-11-29 | Serie A     | A Palermo     | 3-0   | W   | 90   | 1   | 3-0       | 75.7   | 0     | 0   | CS  |
+| 2015-12-04 | Serie A     | A Lazio       | 2-0   | W   | 70   | 0   | 0-2       | 75.0   | 1     | 0   | CS  |
+| 2015-12-13 | Serie A     | H Fiorentina  | 3-1   | W   | 76   | 0   | 1-1       | 73.3   | 1     | 0   |     |
+| 2015-12-20 | Serie A     | A Carpi       | 3-2   | W   | 90   | 0   | 0-1       | 82.7   | 0     | 0   |     |
+| 2016-01-10 | Serie A     | A Sampdoria   | 2-1   | W   | 90   | 1   | 3-0       | 84.3   | 1     | 0   |     |
+| 2016-01-24 | Serie A     | H Roma        | 1-0   | W   | 90   | 0   | 3-1       | 90.6   | 2     | 0   | CS  |
+| 2016-02-03 | Serie A     | H Genoa       | 1-0   | W   | 40   | 0   | 0-1       | 80.0   | 0     | 0   | CS  |
+| 2016-02-13 | Serie A     | H Napoli      | 1-0   | W   | 90   | 1   | 1-2       | 87.0   | 2     | 0   | CS  |
+| 2016-02-19 | Serie A     | A Bologna     | 0-0   | D   | 90   | 1   | 2-1       | 80.7   | 1     | 0   | CS  |
+| 2016-03-06 | Serie A     | A Atalanta    | 2-0   | W   | 90   | 3   | 1-1       | 74.2   | 1     | 0   | CS  |
+| 2016-04-02 | Serie A     | H Empoli      | 1-0   | W   | 53   | 1   | 2-0       | 71.1   | 1     | 0   | CS  |
+| 2016-04-09 | Serie A     | A Milan       | 2-1   | W   | 84   | 0   | 1-0       | 62.5   | 0     | 0   |     |
+| 2016-04-17 | Serie A     | H Palermo     | 4-0   | W   | 76   | 2   | 5-0       | 85.7   | 3     | 0   | CS  |
+| 2016-04-24 | Serie A     | A Fiorentina  | 2-1   | W   | 90   | 0   | 1-2       | 73.9   | 0     | 0   |     |
+| 2016-05-01 | Serie A     | H Carpi       | 2-0   | W   | 90   | 1   | 3-0       | 95.6   | 0     | 0   | CS  |
+| 2016-05-14 | Serie A     | H Sampdoria   | 5-0   | W   | 90   | 3   | 0-0       | 87.7   | 0     | 0   | CS  |
 
 ### Patrice Evra: season-by-season
 
@@ -616,6 +700,65 @@ let sheaders = [
 mars_table(&sheaders, &srows);
 ```
 
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent      | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-05-26 | Europe      | H Porto       | 0-3   | L   | 90   | 1   | 1-4       | 75.0   | 1     | 0   |     |
+| 2009-05-27 | Europe      | A Barcelona   | 0-2   | L   | 90   | 0   | 3-0       | 85.4   | 2     | 0   |     |
+| 2011-05-28 | Europe      | A Barcelona   | 1-3   | L   | 90   | 4   | 3-2       | 81.3   | 0     | 0   |     |
+| 2015-06-06 | Europe      | H Barcelona   | 1-3   | L   | 88   | 0   | 1-3       | 78.6   | 4     | 0   |     |
+| 2015-08-23 | Serie A     | H Udinese     | 0-1   | L   | 90   | 0   | 1-1       | 76.5   | 1     | 0   |     |
+| 2015-08-30 | Serie A     | A Roma        | 1-2   | L   | 79   | 0   | 0-2       | 59.0   | 3     | 0   |     |
+| 2015-09-20 | Serie A     | A Genoa       | 2-0   | W   | 90   | 2   | 1-3       | 86.2   | 2     | 0   | CS  |
+| 2015-09-26 | Serie A     | A Napoli      | 1-2   | L   | 90   | 2   | 1-0       | 85.2   | 3     | 0   |     |
+| 2015-10-04 | Serie A     | H Bologna     | 3-1   | W   | 17   | 2   | 1-1       | 90.2   | 0     | 0   |     |
+| 2015-10-18 | Serie A     | A Inter Milan | 0-0   | D   | 90   | 2   | 1-1       | 76.9   | 1     | 0   | CS  |
+| 2015-10-25 | Serie A     | H Atalanta    | 2-0   | W   | 90   | 0   | 2-3       | 79.7   | 0     | 0   | CS  |
+| 2015-10-31 | Serie A     | H Torino      | 2-1   | W   | 90   | 0   | 0-1       | 91.2   | 2     | 0   |     |
+| 2015-11-08 | Serie A     | A Empoli      | 3-1   | W   | 68   | 0   | 1-0       | 90.3   | 2     | 0   |     |
+| 2015-11-21 | Serie A     | H Milan       | 1-0   | W   | 27   | 1   | 0-0       | 82.4   | 1     | 0   | CS  |
+| 2015-11-29 | Serie A     | A Palermo     | 3-0   | W   | 90   | 1   | 3-0       | 75.7   | 0     | 0   | CS  |
+| 2015-12-04 | Serie A     | A Lazio       | 2-0   | W   | 70   | 0   | 0-2       | 75.0   | 1     | 0   | CS  |
+| 2015-12-13 | Serie A     | H Fiorentina  | 3-1   | W   | 76   | 0   | 1-1       | 73.3   | 1     | 0   |     |
+| 2015-12-20 | Serie A     | A Carpi       | 3-2   | W   | 90   | 0   | 0-1       | 82.7   | 0     | 0   |     |
+| 2016-01-10 | Serie A     | A Sampdoria   | 2-1   | W   | 90   | 1   | 3-0       | 84.3   | 1     | 0   |     |
+| 2016-01-24 | Serie A     | H Roma        | 1-0   | W   | 90   | 0   | 3-1       | 90.6   | 2     | 0   | CS  |
+| 2016-02-03 | Serie A     | H Genoa       | 1-0   | W   | 40   | 0   | 0-1       | 80.0   | 0     | 0   | CS  |
+| 2016-02-13 | Serie A     | H Napoli      | 1-0   | W   | 90   | 1   | 1-2       | 87.0   | 2     | 0   | CS  |
+| 2016-02-19 | Serie A     | A Bologna     | 0-0   | D   | 90   | 1   | 2-1       | 80.7   | 1     | 0   | CS  |
+| 2016-03-06 | Serie A     | A Atalanta    | 2-0   | W   | 90   | 3   | 1-1       | 74.2   | 1     | 0   | CS  |
+| 2016-04-02 | Serie A     | H Empoli      | 1-0   | W   | 53   | 1   | 2-0       | 71.1   | 1     | 0   | CS  |
+| 2016-04-09 | Serie A     | A Milan       | 2-1   | W   | 84   | 0   | 1-0       | 62.5   | 0     | 0   |     |
+| 2016-04-17 | Serie A     | H Palermo     | 4-0   | W   | 76   | 2   | 5-0       | 85.7   | 3     | 0   | CS  |
+| 2016-04-24 | Serie A     | A Fiorentina  | 2-1   | W   | 90   | 0   | 1-2       | 73.9   | 0     | 0   |     |
+| 2016-05-01 | Serie A     | H Carpi       | 2-0   | W   | 90   | 1   | 3-0       | 95.6   | 0     | 0   | CS  |
+| 2016-05-14 | Serie A     | H Sampdoria   | 5-0   | W   | 90   | 3   | 0-0       | 87.7   | 0     | 0   | CS  |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2003   | Europe      | 1    | 1   | 1.0     | 1.0           | 20.0       | 75.0       | 64.0       | 1.00      | 0   | 3   |
+| 2008   | Europe      | 1    | 1   | 0.0     | 3.0           | 100.0      | 85.4       | 41.0       | 2.00      | 0   | 2   |
+| 2010   | Europe      | 1    | 1   | 4.0     | 3.0           | 60.0       | 81.3       | 32.0       | 0.00      | 0   | 3   |
+| 2014   | Europe      | 1    | 1   | 0.0     | 1.0           | 25.0       | 78.6       | 28.6       | 4.09      | 0   | 3   |
+| 2015   | Serie A     | 26   | 23  | 1.0     | 1.5           | 58.6       | 82.6       | 58.7       | 1.24      | 15  | 14  |
+
 ### Patrice Evra: competitions
 
 ```rust
@@ -647,6 +790,70 @@ let lheaders = [
 ];
 mars_table(&lheaders, &lrows);
 ```
+
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent      | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-05-26 | Europe      | H Porto       | 0-3   | L   | 90   | 1   | 1-4       | 75.0   | 1     | 0   |     |
+| 2009-05-27 | Europe      | A Barcelona   | 0-2   | L   | 90   | 0   | 3-0       | 85.4   | 2     | 0   |     |
+| 2011-05-28 | Europe      | A Barcelona   | 1-3   | L   | 90   | 4   | 3-2       | 81.3   | 0     | 0   |     |
+| 2015-06-06 | Europe      | H Barcelona   | 1-3   | L   | 88   | 0   | 1-3       | 78.6   | 4     | 0   |     |
+| 2015-08-23 | Serie A     | H Udinese     | 0-1   | L   | 90   | 0   | 1-1       | 76.5   | 1     | 0   |     |
+| 2015-08-30 | Serie A     | A Roma        | 1-2   | L   | 79   | 0   | 0-2       | 59.0   | 3     | 0   |     |
+| 2015-09-20 | Serie A     | A Genoa       | 2-0   | W   | 90   | 2   | 1-3       | 86.2   | 2     | 0   | CS  |
+| 2015-09-26 | Serie A     | A Napoli      | 1-2   | L   | 90   | 2   | 1-0       | 85.2   | 3     | 0   |     |
+| 2015-10-04 | Serie A     | H Bologna     | 3-1   | W   | 17   | 2   | 1-1       | 90.2   | 0     | 0   |     |
+| 2015-10-18 | Serie A     | A Inter Milan | 0-0   | D   | 90   | 2   | 1-1       | 76.9   | 1     | 0   | CS  |
+| 2015-10-25 | Serie A     | H Atalanta    | 2-0   | W   | 90   | 0   | 2-3       | 79.7   | 0     | 0   | CS  |
+| 2015-10-31 | Serie A     | H Torino      | 2-1   | W   | 90   | 0   | 0-1       | 91.2   | 2     | 0   |     |
+| 2015-11-08 | Serie A     | A Empoli      | 3-1   | W   | 68   | 0   | 1-0       | 90.3   | 2     | 0   |     |
+| 2015-11-21 | Serie A     | H Milan       | 1-0   | W   | 27   | 1   | 0-0       | 82.4   | 1     | 0   | CS  |
+| 2015-11-29 | Serie A     | A Palermo     | 3-0   | W   | 90   | 1   | 3-0       | 75.7   | 0     | 0   | CS  |
+| 2015-12-04 | Serie A     | A Lazio       | 2-0   | W   | 70   | 0   | 0-2       | 75.0   | 1     | 0   | CS  |
+| 2015-12-13 | Serie A     | H Fiorentina  | 3-1   | W   | 76   | 0   | 1-1       | 73.3   | 1     | 0   |     |
+| 2015-12-20 | Serie A     | A Carpi       | 3-2   | W   | 90   | 0   | 0-1       | 82.7   | 0     | 0   |     |
+| 2016-01-10 | Serie A     | A Sampdoria   | 2-1   | W   | 90   | 1   | 3-0       | 84.3   | 1     | 0   |     |
+| 2016-01-24 | Serie A     | H Roma        | 1-0   | W   | 90   | 0   | 3-1       | 90.6   | 2     | 0   | CS  |
+| 2016-02-03 | Serie A     | H Genoa       | 1-0   | W   | 40   | 0   | 0-1       | 80.0   | 0     | 0   | CS  |
+| 2016-02-13 | Serie A     | H Napoli      | 1-0   | W   | 90   | 1   | 1-2       | 87.0   | 2     | 0   | CS  |
+| 2016-02-19 | Serie A     | A Bologna     | 0-0   | D   | 90   | 1   | 2-1       | 80.7   | 1     | 0   | CS  |
+| 2016-03-06 | Serie A     | A Atalanta    | 2-0   | W   | 90   | 3   | 1-1       | 74.2   | 1     | 0   | CS  |
+| 2016-04-02 | Serie A     | H Empoli      | 1-0   | W   | 53   | 1   | 2-0       | 71.1   | 1     | 0   | CS  |
+| 2016-04-09 | Serie A     | A Milan       | 2-1   | W   | 84   | 0   | 1-0       | 62.5   | 0     | 0   |     |
+| 2016-04-17 | Serie A     | H Palermo     | 4-0   | W   | 76   | 2   | 5-0       | 85.7   | 3     | 0   | CS  |
+| 2016-04-24 | Serie A     | A Fiorentina  | 2-1   | W   | 90   | 0   | 1-2       | 73.9   | 0     | 0   |     |
+| 2016-05-01 | Serie A     | H Carpi       | 2-0   | W   | 90   | 1   | 3-0       | 95.6   | 0     | 0   | CS  |
+| 2016-05-14 | Serie A     | H Sampdoria   | 5-0   | W   | 90   | 3   | 0-0       | 87.7   | 0     | 0   | CS  |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2003   | Europe      | 1    | 1   | 1.0     | 1.0           | 20.0       | 75.0       | 64.0       | 1.00      | 0   | 3   |
+| 2008   | Europe      | 1    | 1   | 0.0     | 3.0           | 100.0      | 85.4       | 41.0       | 2.00      | 0   | 2   |
+| 2010   | Europe      | 1    | 1   | 4.0     | 3.0           | 60.0       | 81.3       | 32.0       | 0.00      | 0   | 3   |
+| 2014   | Europe      | 1    | 1   | 0.0     | 1.0           | 25.0       | 78.6       | 28.6       | 4.09      | 0   | 3   |
+| 2015   | Serie A     | 26   | 23  | 1.0     | 1.5           | 58.6       | 82.6       | 58.7       | 1.24      | 15  | 14  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Europe      | 4    | 4   | 1.3     | 2.0           | 47.1       | 79.4       | 0   | 11  |
+| Serie A     | 26   | 23  | 1.0     | 1.5           | 58.6       | 82.6       | 15  | 14  |
 
 ### Patrice Evra: clubs
 
@@ -683,6 +890,74 @@ let cheaders = [
 mars_table(&cheaders, &crows);
 ```
 
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent      | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-05-26 | Europe      | H Porto       | 0-3   | L   | 90   | 1   | 1-4       | 75.0   | 1     | 0   |     |
+| 2009-05-27 | Europe      | A Barcelona   | 0-2   | L   | 90   | 0   | 3-0       | 85.4   | 2     | 0   |     |
+| 2011-05-28 | Europe      | A Barcelona   | 1-3   | L   | 90   | 4   | 3-2       | 81.3   | 0     | 0   |     |
+| 2015-06-06 | Europe      | H Barcelona   | 1-3   | L   | 88   | 0   | 1-3       | 78.6   | 4     | 0   |     |
+| 2015-08-23 | Serie A     | H Udinese     | 0-1   | L   | 90   | 0   | 1-1       | 76.5   | 1     | 0   |     |
+| 2015-08-30 | Serie A     | A Roma        | 1-2   | L   | 79   | 0   | 0-2       | 59.0   | 3     | 0   |     |
+| 2015-09-20 | Serie A     | A Genoa       | 2-0   | W   | 90   | 2   | 1-3       | 86.2   | 2     | 0   | CS  |
+| 2015-09-26 | Serie A     | A Napoli      | 1-2   | L   | 90   | 2   | 1-0       | 85.2   | 3     | 0   |     |
+| 2015-10-04 | Serie A     | H Bologna     | 3-1   | W   | 17   | 2   | 1-1       | 90.2   | 0     | 0   |     |
+| 2015-10-18 | Serie A     | A Inter Milan | 0-0   | D   | 90   | 2   | 1-1       | 76.9   | 1     | 0   | CS  |
+| 2015-10-25 | Serie A     | H Atalanta    | 2-0   | W   | 90   | 0   | 2-3       | 79.7   | 0     | 0   | CS  |
+| 2015-10-31 | Serie A     | H Torino      | 2-1   | W   | 90   | 0   | 0-1       | 91.2   | 2     | 0   |     |
+| 2015-11-08 | Serie A     | A Empoli      | 3-1   | W   | 68   | 0   | 1-0       | 90.3   | 2     | 0   |     |
+| 2015-11-21 | Serie A     | H Milan       | 1-0   | W   | 27   | 1   | 0-0       | 82.4   | 1     | 0   | CS  |
+| 2015-11-29 | Serie A     | A Palermo     | 3-0   | W   | 90   | 1   | 3-0       | 75.7   | 0     | 0   | CS  |
+| 2015-12-04 | Serie A     | A Lazio       | 2-0   | W   | 70   | 0   | 0-2       | 75.0   | 1     | 0   | CS  |
+| 2015-12-13 | Serie A     | H Fiorentina  | 3-1   | W   | 76   | 0   | 1-1       | 73.3   | 1     | 0   |     |
+| 2015-12-20 | Serie A     | A Carpi       | 3-2   | W   | 90   | 0   | 0-1       | 82.7   | 0     | 0   |     |
+| 2016-01-10 | Serie A     | A Sampdoria   | 2-1   | W   | 90   | 1   | 3-0       | 84.3   | 1     | 0   |     |
+| 2016-01-24 | Serie A     | H Roma        | 1-0   | W   | 90   | 0   | 3-1       | 90.6   | 2     | 0   | CS  |
+| 2016-02-03 | Serie A     | H Genoa       | 1-0   | W   | 40   | 0   | 0-1       | 80.0   | 0     | 0   | CS  |
+| 2016-02-13 | Serie A     | H Napoli      | 1-0   | W   | 90   | 1   | 1-2       | 87.0   | 2     | 0   | CS  |
+| 2016-02-19 | Serie A     | A Bologna     | 0-0   | D   | 90   | 1   | 2-1       | 80.7   | 1     | 0   | CS  |
+| 2016-03-06 | Serie A     | A Atalanta    | 2-0   | W   | 90   | 3   | 1-1       | 74.2   | 1     | 0   | CS  |
+| 2016-04-02 | Serie A     | H Empoli      | 1-0   | W   | 53   | 1   | 2-0       | 71.1   | 1     | 0   | CS  |
+| 2016-04-09 | Serie A     | A Milan       | 2-1   | W   | 84   | 0   | 1-0       | 62.5   | 0     | 0   |     |
+| 2016-04-17 | Serie A     | H Palermo     | 4-0   | W   | 76   | 2   | 5-0       | 85.7   | 3     | 0   | CS  |
+| 2016-04-24 | Serie A     | A Fiorentina  | 2-1   | W   | 90   | 0   | 1-2       | 73.9   | 0     | 0   |     |
+| 2016-05-01 | Serie A     | H Carpi       | 2-0   | W   | 90   | 1   | 3-0       | 95.6   | 0     | 0   | CS  |
+| 2016-05-14 | Serie A     | H Sampdoria   | 5-0   | W   | 90   | 3   | 0-0       | 87.7   | 0     | 0   | CS  |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2003   | Europe      | 1    | 1   | 1.0     | 1.0           | 20.0       | 75.0       | 64.0       | 1.00      | 0   | 3   |
+| 2008   | Europe      | 1    | 1   | 0.0     | 3.0           | 100.0      | 85.4       | 41.0       | 2.00      | 0   | 2   |
+| 2010   | Europe      | 1    | 1   | 4.0     | 3.0           | 60.0       | 81.3       | 32.0       | 0.00      | 0   | 3   |
+| 2014   | Europe      | 1    | 1   | 0.0     | 1.0           | 25.0       | 78.6       | 28.6       | 4.09      | 0   | 3   |
+| 2015   | Serie A     | 26   | 23  | 1.0     | 1.5           | 58.6       | 82.6       | 58.7       | 1.24      | 15  | 14  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Europe      | 4    | 4   | 1.3     | 2.0           | 47.1       | 79.4       | 0   | 11  |
+| Serie A     | 26   | 23  | 1.0     | 1.5           | 58.6       | 82.6       | 15  | 14  |
+
+| club     | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| -------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Juventus | 27   | 24  | 1.0     | 1.5           | 82.5       | 15  |
+
 ### Head-to-head: the retired defenders
 
 ```rust
@@ -713,6 +988,80 @@ let comp_headers = [
 mars_table(&comp_headers, &comp);
 ```
 
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent      | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-05-26 | Europe      | H Porto       | 0-3   | L   | 90   | 1   | 1-4       | 75.0   | 1     | 0   |     |
+| 2009-05-27 | Europe      | A Barcelona   | 0-2   | L   | 90   | 0   | 3-0       | 85.4   | 2     | 0   |     |
+| 2011-05-28 | Europe      | A Barcelona   | 1-3   | L   | 90   | 4   | 3-2       | 81.3   | 0     | 0   |     |
+| 2015-06-06 | Europe      | H Barcelona   | 1-3   | L   | 88   | 0   | 1-3       | 78.6   | 4     | 0   |     |
+| 2015-08-23 | Serie A     | H Udinese     | 0-1   | L   | 90   | 0   | 1-1       | 76.5   | 1     | 0   |     |
+| 2015-08-30 | Serie A     | A Roma        | 1-2   | L   | 79   | 0   | 0-2       | 59.0   | 3     | 0   |     |
+| 2015-09-20 | Serie A     | A Genoa       | 2-0   | W   | 90   | 2   | 1-3       | 86.2   | 2     | 0   | CS  |
+| 2015-09-26 | Serie A     | A Napoli      | 1-2   | L   | 90   | 2   | 1-0       | 85.2   | 3     | 0   |     |
+| 2015-10-04 | Serie A     | H Bologna     | 3-1   | W   | 17   | 2   | 1-1       | 90.2   | 0     | 0   |     |
+| 2015-10-18 | Serie A     | A Inter Milan | 0-0   | D   | 90   | 2   | 1-1       | 76.9   | 1     | 0   | CS  |
+| 2015-10-25 | Serie A     | H Atalanta    | 2-0   | W   | 90   | 0   | 2-3       | 79.7   | 0     | 0   | CS  |
+| 2015-10-31 | Serie A     | H Torino      | 2-1   | W   | 90   | 0   | 0-1       | 91.2   | 2     | 0   |     |
+| 2015-11-08 | Serie A     | A Empoli      | 3-1   | W   | 68   | 0   | 1-0       | 90.3   | 2     | 0   |     |
+| 2015-11-21 | Serie A     | H Milan       | 1-0   | W   | 27   | 1   | 0-0       | 82.4   | 1     | 0   | CS  |
+| 2015-11-29 | Serie A     | A Palermo     | 3-0   | W   | 90   | 1   | 3-0       | 75.7   | 0     | 0   | CS  |
+| 2015-12-04 | Serie A     | A Lazio       | 2-0   | W   | 70   | 0   | 0-2       | 75.0   | 1     | 0   | CS  |
+| 2015-12-13 | Serie A     | H Fiorentina  | 3-1   | W   | 76   | 0   | 1-1       | 73.3   | 1     | 0   |     |
+| 2015-12-20 | Serie A     | A Carpi       | 3-2   | W   | 90   | 0   | 0-1       | 82.7   | 0     | 0   |     |
+| 2016-01-10 | Serie A     | A Sampdoria   | 2-1   | W   | 90   | 1   | 3-0       | 84.3   | 1     | 0   |     |
+| 2016-01-24 | Serie A     | H Roma        | 1-0   | W   | 90   | 0   | 3-1       | 90.6   | 2     | 0   | CS  |
+| 2016-02-03 | Serie A     | H Genoa       | 1-0   | W   | 40   | 0   | 0-1       | 80.0   | 0     | 0   | CS  |
+| 2016-02-13 | Serie A     | H Napoli      | 1-0   | W   | 90   | 1   | 1-2       | 87.0   | 2     | 0   | CS  |
+| 2016-02-19 | Serie A     | A Bologna     | 0-0   | D   | 90   | 1   | 2-1       | 80.7   | 1     | 0   | CS  |
+| 2016-03-06 | Serie A     | A Atalanta    | 2-0   | W   | 90   | 3   | 1-1       | 74.2   | 1     | 0   | CS  |
+| 2016-04-02 | Serie A     | H Empoli      | 1-0   | W   | 53   | 1   | 2-0       | 71.1   | 1     | 0   | CS  |
+| 2016-04-09 | Serie A     | A Milan       | 2-1   | W   | 84   | 0   | 1-0       | 62.5   | 0     | 0   |     |
+| 2016-04-17 | Serie A     | H Palermo     | 4-0   | W   | 76   | 2   | 5-0       | 85.7   | 3     | 0   | CS  |
+| 2016-04-24 | Serie A     | A Fiorentina  | 2-1   | W   | 90   | 0   | 1-2       | 73.9   | 0     | 0   |     |
+| 2016-05-01 | Serie A     | H Carpi       | 2-0   | W   | 90   | 1   | 3-0       | 95.6   | 0     | 0   | CS  |
+| 2016-05-14 | Serie A     | H Sampdoria   | 5-0   | W   | 90   | 3   | 0-0       | 87.7   | 0     | 0   | CS  |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2003   | Europe      | 1    | 1   | 1.0     | 1.0           | 20.0       | 75.0       | 64.0       | 1.00      | 0   | 3   |
+| 2008   | Europe      | 1    | 1   | 0.0     | 3.0           | 100.0      | 85.4       | 41.0       | 2.00      | 0   | 2   |
+| 2010   | Europe      | 1    | 1   | 4.0     | 3.0           | 60.0       | 81.3       | 32.0       | 0.00      | 0   | 3   |
+| 2014   | Europe      | 1    | 1   | 0.0     | 1.0           | 25.0       | 78.6       | 28.6       | 4.09      | 0   | 3   |
+| 2015   | Serie A     | 26   | 23  | 1.0     | 1.5           | 58.6       | 82.6       | 58.7       | 1.24      | 15  | 14  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Europe      | 4    | 4   | 1.3     | 2.0           | 47.1       | 79.4       | 0   | 11  |
+| Serie A     | 26   | 23  | 1.0     | 1.5           | 58.6       | 82.6       | 15  | 14  |
+
+| club     | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| -------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Juventus | 27   | 24  | 1.0     | 1.5           | 82.5       | 15  |
+
+| player        | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Eric Abidal   | 99   | 91  | 1.3     | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43  | 86  |
+| Lilian Thuram | 29   | 25  | 0.6     | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12  | 27  |
+| Patrice Evra  | 30   | 27  | 1.1     | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15  | 25  |
+
 ### Defensive output vs the defender average
 
 ```rust
@@ -728,7 +1077,7 @@ let players = LazyCsvReader::new("data/player.csv")
 let b_ids = col_str(&players, "id");
 let b_pos = col_str(&players, "position");
 let back_ids: Vec<String> = (0..players.height())
-    .filter(|i| b_pos[i].contains("BACK"))
+    .filter(|i| b_pos[*i].contains("BACK"))
     .map(|i| b_ids[i].clone())
     .collect();
 println!("defender-position players in master table: {}", back_ids.len());
@@ -819,6 +1168,88 @@ let bheaders = [
 mars_table(&bheaders, &brows);
 ```
 
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent      | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-05-26 | Europe      | H Porto       | 0-3   | L   | 90   | 1   | 1-4       | 75.0   | 1     | 0   |     |
+| 2009-05-27 | Europe      | A Barcelona   | 0-2   | L   | 90   | 0   | 3-0       | 85.4   | 2     | 0   |     |
+| 2011-05-28 | Europe      | A Barcelona   | 1-3   | L   | 90   | 4   | 3-2       | 81.3   | 0     | 0   |     |
+| 2015-06-06 | Europe      | H Barcelona   | 1-3   | L   | 88   | 0   | 1-3       | 78.6   | 4     | 0   |     |
+| 2015-08-23 | Serie A     | H Udinese     | 0-1   | L   | 90   | 0   | 1-1       | 76.5   | 1     | 0   |     |
+| 2015-08-30 | Serie A     | A Roma        | 1-2   | L   | 79   | 0   | 0-2       | 59.0   | 3     | 0   |     |
+| 2015-09-20 | Serie A     | A Genoa       | 2-0   | W   | 90   | 2   | 1-3       | 86.2   | 2     | 0   | CS  |
+| 2015-09-26 | Serie A     | A Napoli      | 1-2   | L   | 90   | 2   | 1-0       | 85.2   | 3     | 0   |     |
+| 2015-10-04 | Serie A     | H Bologna     | 3-1   | W   | 17   | 2   | 1-1       | 90.2   | 0     | 0   |     |
+| 2015-10-18 | Serie A     | A Inter Milan | 0-0   | D   | 90   | 2   | 1-1       | 76.9   | 1     | 0   | CS  |
+| 2015-10-25 | Serie A     | H Atalanta    | 2-0   | W   | 90   | 0   | 2-3       | 79.7   | 0     | 0   | CS  |
+| 2015-10-31 | Serie A     | H Torino      | 2-1   | W   | 90   | 0   | 0-1       | 91.2   | 2     | 0   |     |
+| 2015-11-08 | Serie A     | A Empoli      | 3-1   | W   | 68   | 0   | 1-0       | 90.3   | 2     | 0   |     |
+| 2015-11-21 | Serie A     | H Milan       | 1-0   | W   | 27   | 1   | 0-0       | 82.4   | 1     | 0   | CS  |
+| 2015-11-29 | Serie A     | A Palermo     | 3-0   | W   | 90   | 1   | 3-0       | 75.7   | 0     | 0   | CS  |
+| 2015-12-04 | Serie A     | A Lazio       | 2-0   | W   | 70   | 0   | 0-2       | 75.0   | 1     | 0   | CS  |
+| 2015-12-13 | Serie A     | H Fiorentina  | 3-1   | W   | 76   | 0   | 1-1       | 73.3   | 1     | 0   |     |
+| 2015-12-20 | Serie A     | A Carpi       | 3-2   | W   | 90   | 0   | 0-1       | 82.7   | 0     | 0   |     |
+| 2016-01-10 | Serie A     | A Sampdoria   | 2-1   | W   | 90   | 1   | 3-0       | 84.3   | 1     | 0   |     |
+| 2016-01-24 | Serie A     | H Roma        | 1-0   | W   | 90   | 0   | 3-1       | 90.6   | 2     | 0   | CS  |
+| 2016-02-03 | Serie A     | H Genoa       | 1-0   | W   | 40   | 0   | 0-1       | 80.0   | 0     | 0   | CS  |
+| 2016-02-13 | Serie A     | H Napoli      | 1-0   | W   | 90   | 1   | 1-2       | 87.0   | 2     | 0   | CS  |
+| 2016-02-19 | Serie A     | A Bologna     | 0-0   | D   | 90   | 1   | 2-1       | 80.7   | 1     | 0   | CS  |
+| 2016-03-06 | Serie A     | A Atalanta    | 2-0   | W   | 90   | 3   | 1-1       | 74.2   | 1     | 0   | CS  |
+| 2016-04-02 | Serie A     | H Empoli      | 1-0   | W   | 53   | 1   | 2-0       | 71.1   | 1     | 0   | CS  |
+| 2016-04-09 | Serie A     | A Milan       | 2-1   | W   | 84   | 0   | 1-0       | 62.5   | 0     | 0   |     |
+| 2016-04-17 | Serie A     | H Palermo     | 4-0   | W   | 76   | 2   | 5-0       | 85.7   | 3     | 0   | CS  |
+| 2016-04-24 | Serie A     | A Fiorentina  | 2-1   | W   | 90   | 0   | 1-2       | 73.9   | 0     | 0   |     |
+| 2016-05-01 | Serie A     | H Carpi       | 2-0   | W   | 90   | 1   | 3-0       | 95.6   | 0     | 0   | CS  |
+| 2016-05-14 | Serie A     | H Sampdoria   | 5-0   | W   | 90   | 3   | 0-0       | 87.7   | 0     | 0   | CS  |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2003   | Europe      | 1    | 1   | 1.0     | 1.0           | 20.0       | 75.0       | 64.0       | 1.00      | 0   | 3   |
+| 2008   | Europe      | 1    | 1   | 0.0     | 3.0           | 100.0      | 85.4       | 41.0       | 2.00      | 0   | 2   |
+| 2010   | Europe      | 1    | 1   | 4.0     | 3.0           | 60.0       | 81.3       | 32.0       | 0.00      | 0   | 3   |
+| 2014   | Europe      | 1    | 1   | 0.0     | 1.0           | 25.0       | 78.6       | 28.6       | 4.09      | 0   | 3   |
+| 2015   | Serie A     | 26   | 23  | 1.0     | 1.5           | 58.6       | 82.6       | 58.7       | 1.24      | 15  | 14  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Europe      | 4    | 4   | 1.3     | 2.0           | 47.1       | 79.4       | 0   | 11  |
+| Serie A     | 26   | 23  | 1.0     | 1.5           | 58.6       | 82.6       | 15  | 14  |
+
+| club     | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| -------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Juventus | 27   | 24  | 1.0     | 1.5           | 82.5       | 15  |
+
+| player        | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Eric Abidal   | 99   | 91  | 1.3     | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43  | 86  |
+| Lilian Thuram | 29   | 25  | 0.6     | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12  | 27  |
+| Patrice Evra  | 30   | 27  | 1.1     | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15  | 25  |
+
+| player        | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ------------- | ---- | ------------------- | ---------------- | ----- |
+| Eric Abidal   | 99   | 2.88                | 2.78             | +0.10 |
+| Lilian Thuram | 29   | 1.33                | 2.84             | -1.51 |
+| Patrice Evra  | 30   | 2.64                | 2.26             | +0.38 |
+
 ### Benchmark comparison
 
 ```rust
@@ -864,6 +1295,90 @@ let figure = plotters::evcxr::evcxr_figure((720, 380), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent      | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-05-26 | Europe      | H Porto       | 0-3   | L   | 90   | 1   | 1-4       | 75.0   | 1     | 0   |     |
+| 2009-05-27 | Europe      | A Barcelona   | 0-2   | L   | 90   | 0   | 3-0       | 85.4   | 2     | 0   |     |
+| 2011-05-28 | Europe      | A Barcelona   | 1-3   | L   | 90   | 4   | 3-2       | 81.3   | 0     | 0   |     |
+| 2015-06-06 | Europe      | H Barcelona   | 1-3   | L   | 88   | 0   | 1-3       | 78.6   | 4     | 0   |     |
+| 2015-08-23 | Serie A     | H Udinese     | 0-1   | L   | 90   | 0   | 1-1       | 76.5   | 1     | 0   |     |
+| 2015-08-30 | Serie A     | A Roma        | 1-2   | L   | 79   | 0   | 0-2       | 59.0   | 3     | 0   |     |
+| 2015-09-20 | Serie A     | A Genoa       | 2-0   | W   | 90   | 2   | 1-3       | 86.2   | 2     | 0   | CS  |
+| 2015-09-26 | Serie A     | A Napoli      | 1-2   | L   | 90   | 2   | 1-0       | 85.2   | 3     | 0   |     |
+| 2015-10-04 | Serie A     | H Bologna     | 3-1   | W   | 17   | 2   | 1-1       | 90.2   | 0     | 0   |     |
+| 2015-10-18 | Serie A     | A Inter Milan | 0-0   | D   | 90   | 2   | 1-1       | 76.9   | 1     | 0   | CS  |
+| 2015-10-25 | Serie A     | H Atalanta    | 2-0   | W   | 90   | 0   | 2-3       | 79.7   | 0     | 0   | CS  |
+| 2015-10-31 | Serie A     | H Torino      | 2-1   | W   | 90   | 0   | 0-1       | 91.2   | 2     | 0   |     |
+| 2015-11-08 | Serie A     | A Empoli      | 3-1   | W   | 68   | 0   | 1-0       | 90.3   | 2     | 0   |     |
+| 2015-11-21 | Serie A     | H Milan       | 1-0   | W   | 27   | 1   | 0-0       | 82.4   | 1     | 0   | CS  |
+| 2015-11-29 | Serie A     | A Palermo     | 3-0   | W   | 90   | 1   | 3-0       | 75.7   | 0     | 0   | CS  |
+| 2015-12-04 | Serie A     | A Lazio       | 2-0   | W   | 70   | 0   | 0-2       | 75.0   | 1     | 0   | CS  |
+| 2015-12-13 | Serie A     | H Fiorentina  | 3-1   | W   | 76   | 0   | 1-1       | 73.3   | 1     | 0   |     |
+| 2015-12-20 | Serie A     | A Carpi       | 3-2   | W   | 90   | 0   | 0-1       | 82.7   | 0     | 0   |     |
+| 2016-01-10 | Serie A     | A Sampdoria   | 2-1   | W   | 90   | 1   | 3-0       | 84.3   | 1     | 0   |     |
+| 2016-01-24 | Serie A     | H Roma        | 1-0   | W   | 90   | 0   | 3-1       | 90.6   | 2     | 0   | CS  |
+| 2016-02-03 | Serie A     | H Genoa       | 1-0   | W   | 40   | 0   | 0-1       | 80.0   | 0     | 0   | CS  |
+| 2016-02-13 | Serie A     | H Napoli      | 1-0   | W   | 90   | 1   | 1-2       | 87.0   | 2     | 0   | CS  |
+| 2016-02-19 | Serie A     | A Bologna     | 0-0   | D   | 90   | 1   | 2-1       | 80.7   | 1     | 0   | CS  |
+| 2016-03-06 | Serie A     | A Atalanta    | 2-0   | W   | 90   | 3   | 1-1       | 74.2   | 1     | 0   | CS  |
+| 2016-04-02 | Serie A     | H Empoli      | 1-0   | W   | 53   | 1   | 2-0       | 71.1   | 1     | 0   | CS  |
+| 2016-04-09 | Serie A     | A Milan       | 2-1   | W   | 84   | 0   | 1-0       | 62.5   | 0     | 0   |     |
+| 2016-04-17 | Serie A     | H Palermo     | 4-0   | W   | 76   | 2   | 5-0       | 85.7   | 3     | 0   | CS  |
+| 2016-04-24 | Serie A     | A Fiorentina  | 2-1   | W   | 90   | 0   | 1-2       | 73.9   | 0     | 0   |     |
+| 2016-05-01 | Serie A     | H Carpi       | 2-0   | W   | 90   | 1   | 3-0       | 95.6   | 0     | 0   | CS  |
+| 2016-05-14 | Serie A     | H Sampdoria   | 5-0   | W   | 90   | 3   | 0-0       | 87.7   | 0     | 0   | CS  |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2003   | Europe      | 1    | 1   | 1.0     | 1.0           | 20.0       | 75.0       | 64.0       | 1.00      | 0   | 3   |
+| 2008   | Europe      | 1    | 1   | 0.0     | 3.0           | 100.0      | 85.4       | 41.0       | 2.00      | 0   | 2   |
+| 2010   | Europe      | 1    | 1   | 4.0     | 3.0           | 60.0       | 81.3       | 32.0       | 0.00      | 0   | 3   |
+| 2014   | Europe      | 1    | 1   | 0.0     | 1.0           | 25.0       | 78.6       | 28.6       | 4.09      | 0   | 3   |
+| 2015   | Serie A     | 26   | 23  | 1.0     | 1.5           | 58.6       | 82.6       | 58.7       | 1.24      | 15  | 14  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Europe      | 4    | 4   | 1.3     | 2.0           | 47.1       | 79.4       | 0   | 11  |
+| Serie A     | 26   | 23  | 1.0     | 1.5           | 58.6       | 82.6       | 15  | 14  |
+
+| club     | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| -------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Juventus | 27   | 24  | 1.0     | 1.5           | 82.5       | 15  |
+
+| player        | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Eric Abidal   | 99   | 91  | 1.3     | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43  | 86  |
+| Lilian Thuram | 29   | 25  | 0.6     | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12  | 27  |
+| Patrice Evra  | 30   | 27  | 1.1     | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15  | 25  |
+
+| player        | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ------------- | ---- | ------------------- | ---------------- | ----- |
+| Eric Abidal   | 99   | 2.88                | 2.78             | +0.10 |
+| Lilian Thuram | 29   | 1.33                | 2.84             | -1.51 |
+| Patrice Evra  | 30   | 2.64                | 2.26             | +0.38 |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuOTAzMjI1ODA2NDUxNjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGVmZW5zaXZlIGFjdGlvbnMgcGVyIDkwOiBwbGF5ZXIgdnMgc2FtZSBsZWFndWUtc2Vhc29uIGRlZmVuZGVyIGF2ZXJhZ2UKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iOTAiIHkxPSIzMTkiIHgyPSI5MCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMzEiIHkxPSIzMTkiIHgyPSIxMzEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTczIiB5MT0iMzE5IiB4Mj0iMTczIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIxNCIgeTE9IjMxOSIgeDI9IjIxNCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjk2IiB5MT0iMzE5IiB4Mj0iMjk2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMzOCIgeTE9IjMxOSIgeDI9IjMzOCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDIwIiB5MT0iMzE5IiB4Mj0iNDIwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ2MiIgeTE9IjMxOSIgeDI9IjQ2MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDMiIHkxPSIzMTkiIHgyPSI1MDMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTQ0IiB5MT0iMzE5IiB4Mj0iNTQ0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU4NSIgeTE9IjMxOSIgeDI9IjU4NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjY4IiB5MT0iMzE5IiB4Mj0iNjY4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxNSIgeDI9IjY4OSIgeTI9IjMxNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTEiIHgyPSI2ODkiIHkyPSIzMTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzA3IiB4Mj0iNjg5IiB5Mj0iMzA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwMyIgeDI9IjY4OSIgeTI9IjMwMyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTkiIHgyPSI2ODkiIHkyPSIyOTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjk1IiB4Mj0iNjg5IiB5Mj0iMjk1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5MSIgeDI9IjY4OSIgeTI9IjI5MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODciIHgyPSI2ODkiIHkyPSIyODciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjgzIiB4Mj0iNjg5IiB5Mj0iMjgzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3OSIgeDI9IjY4OSIgeTI9IjI3OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzUiIHgyPSI2ODkiIHkyPSIyNzUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjcxIiB4Mj0iNjg5IiB5Mj0iMjcxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2NyIgeDI9IjY4OSIgeTI9IjI2NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjMiIHgyPSI2ODkiIHkyPSIyNjMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjU5IiB4Mj0iNjg5IiB5Mj0iMjU5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1NSIgeDI9IjY4OSIgeTI9IjI1NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTEiIHgyPSI2ODkiIHkyPSIyNTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQ3IiB4Mj0iNjg5IiB5Mj0iMjQ3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0MyIgeDI9IjY4OSIgeTI9IjI0MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzkiIHgyPSI2ODkiIHkyPSIyMzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM1IiB4Mj0iNjg5IiB5Mj0iMjM1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzMSIgeDI9IjY4OSIgeTI9IjIzMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjciIHgyPSI2ODkiIHkyPSIyMjciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjIzIiB4Mj0iNjg5IiB5Mj0iMjIzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxOSIgeDI9IjY4OSIgeTI9IjIxOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTUiIHgyPSI2ODkiIHkyPSIyMTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjExIiB4Mj0iNjg5IiB5Mj0iMjExIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwNyIgeDI9IjY4OSIgeTI9IjIwNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDMiIHgyPSI2ODkiIHkyPSIyMDMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk5IiB4Mj0iNjg5IiB5Mj0iMTk5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5NSIgeDI9IjY4OSIgeTI9IjE5NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTAiIHgyPSI2ODkiIHkyPSIxOTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTg2IiB4Mj0iNjg5IiB5Mj0iMTg2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MiIgeDI9IjY4OSIgeTI9IjE4MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzgiIHgyPSI2ODkiIHkyPSIxNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTc0IiB4Mj0iNjg5IiB5Mj0iMTc0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE3MCIgeDI9IjY4OSIgeTI9IjE3MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjYiIHgyPSI2ODkiIHkyPSIxNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTYyIiB4Mj0iNjg5IiB5Mj0iMTYyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1OCIgeDI9IjY4OSIgeTI9IjE1OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTQiIHgyPSI2ODkiIHkyPSIxNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTUwIiB4Mj0iNjg5IiB5Mj0iMTUwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0NiIgeDI9IjY4OSIgeTI9IjE0NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDIiIHgyPSI2ODkiIHkyPSIxNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM4IiB4Mj0iNjg5IiB5Mj0iMTM4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzNCIgeDI9IjY4OSIgeTI9IjEzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzAiIHgyPSI2ODkiIHkyPSIxMzAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTI2IiB4Mj0iNjg5IiB5Mj0iMTI2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyMiIgeDI9IjY4OSIgeTI9IjEyMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTgiIHgyPSI2ODkiIHkyPSIxMTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE0IiB4Mj0iNjg5IiB5Mj0iMTE0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExMCIgeDI9IjY4OSIgeTI9IjExMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDYiIHgyPSI2ODkiIHkyPSIxMDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAyIiB4Mj0iNjg5IiB5Mj0iMTAyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk4IiB4Mj0iNjg5IiB5Mj0iOTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTQiIHgyPSI2ODkiIHkyPSI5NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5MCIgeDI9IjY4OSIgeTI9IjkwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg2IiB4Mj0iNjg5IiB5Mj0iODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODIiIHgyPSI2ODkiIHkyPSI4MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI3OCIgeDI9IjY4OSIgeTI9Ijc4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc0IiB4Mj0iNjg5IiB5Mj0iNzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzAiIHgyPSI2ODkiIHkyPSI3MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2NSIgeDI9IjY4OSIgeTI9IjY1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjYxIiB4Mj0iNjg5IiB5Mj0iNjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNTciIHgyPSI2ODkiIHkyPSI1NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1MyIgeDI9IjY4OSIgeTI9IjUzIi8+Cjx0ZXh0IHg9IjMwIiB5PSIxODYiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHRyYW5zZm9ybT0icm90YXRlKDI3MCwgMzAsIDE4NikiPgpJTlQgKyBkdWVscyB3b24gcGVyIDkwCjwvdGV4dD4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3MyIgeTE9IjMxOSIgeDI9IjE3MyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTg1IiB5MT0iMzE5IiB4Mj0iNTg1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3OSIgeDI9IjY4OSIgeTI9IjI3OSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzkiIHgyPSI2ODkiIHkyPSIyMzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk5IiB4Mj0iNjg5IiB5Mj0iMTk5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1OCIgeDI9IjY4OSIgeTI9IjE1OCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTgiIHgyPSI2ODkiIHkyPSIxMTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzgiIHgyPSI2ODkiIHkyPSI3OCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTIgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzE5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMzE5IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjI3OSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI3OSA2OSwyNzkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyMzkiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyMzkgNjksMjM5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMTk5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTk5IDY5LDE5OSAiLz4KPHRleHQgeD0iNjAiIHk9IjE1OCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDE1OCA2OSwxNTggIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMTgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxMTggNjksMTE4ICIvPgo8dGV4dCB4PSI2MCIgeT0iNzgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCw3OCA2OSw3OCAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjcwLDMyMCA2ODksMzIwICIvPgo8dGV4dCB4PSIxNzMiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkVyaWMgQWJpZGFsCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjE3MywzMjAgMTczLDMyNSAiLz4KPHRleHQgeD0iMzc5IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpMaWxpYW4gVGh1cmFtCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM3OSwzMjAgMzc5LDMyNSAiLz4KPHRleHQgeD0iNTg1IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpQYXRyaWNlIEV2cmEKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTg1LDMyMCA1ODUsMzI1ICIvPgo8cmVjdCB4PSIxMTEiIHk9Ijg3IiB3aWR0aD0iNTgiIGhlaWdodD0iMjMyIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTc3IiB5PSI5NiIgd2lkdGg9IjU4IiBoZWlnaHQ9IjIyMyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjMxNyIgeT0iMjEyIiB3aWR0aD0iNTgiIGhlaWdodD0iMTA3IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMzgzIiB5PSI5MCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjIyOSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjUyMyIgeT0iMTA3IiB3aWR0aD0iNTgiIGhlaWdodD0iMjEyIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTg5IiB5PSIxMzciIHdpZHRoPSI1OCIgaGVpZ2h0PSIxODIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8L3N2Zz4=)
 
 ### Patrice Evra: defensive output by season
 
@@ -914,6 +1429,92 @@ let figure = plotters::evcxr::evcxr_figure((720, 380), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent      | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | ------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-05-26 | Europe      | H Porto       | 0-3   | L   | 90   | 1   | 1-4       | 75.0   | 1     | 0   |     |
+| 2009-05-27 | Europe      | A Barcelona   | 0-2   | L   | 90   | 0   | 3-0       | 85.4   | 2     | 0   |     |
+| 2011-05-28 | Europe      | A Barcelona   | 1-3   | L   | 90   | 4   | 3-2       | 81.3   | 0     | 0   |     |
+| 2015-06-06 | Europe      | H Barcelona   | 1-3   | L   | 88   | 0   | 1-3       | 78.6   | 4     | 0   |     |
+| 2015-08-23 | Serie A     | H Udinese     | 0-1   | L   | 90   | 0   | 1-1       | 76.5   | 1     | 0   |     |
+| 2015-08-30 | Serie A     | A Roma        | 1-2   | L   | 79   | 0   | 0-2       | 59.0   | 3     | 0   |     |
+| 2015-09-20 | Serie A     | A Genoa       | 2-0   | W   | 90   | 2   | 1-3       | 86.2   | 2     | 0   | CS  |
+| 2015-09-26 | Serie A     | A Napoli      | 1-2   | L   | 90   | 2   | 1-0       | 85.2   | 3     | 0   |     |
+| 2015-10-04 | Serie A     | H Bologna     | 3-1   | W   | 17   | 2   | 1-1       | 90.2   | 0     | 0   |     |
+| 2015-10-18 | Serie A     | A Inter Milan | 0-0   | D   | 90   | 2   | 1-1       | 76.9   | 1     | 0   | CS  |
+| 2015-10-25 | Serie A     | H Atalanta    | 2-0   | W   | 90   | 0   | 2-3       | 79.7   | 0     | 0   | CS  |
+| 2015-10-31 | Serie A     | H Torino      | 2-1   | W   | 90   | 0   | 0-1       | 91.2   | 2     | 0   |     |
+| 2015-11-08 | Serie A     | A Empoli      | 3-1   | W   | 68   | 0   | 1-0       | 90.3   | 2     | 0   |     |
+| 2015-11-21 | Serie A     | H Milan       | 1-0   | W   | 27   | 1   | 0-0       | 82.4   | 1     | 0   | CS  |
+| 2015-11-29 | Serie A     | A Palermo     | 3-0   | W   | 90   | 1   | 3-0       | 75.7   | 0     | 0   | CS  |
+| 2015-12-04 | Serie A     | A Lazio       | 2-0   | W   | 70   | 0   | 0-2       | 75.0   | 1     | 0   | CS  |
+| 2015-12-13 | Serie A     | H Fiorentina  | 3-1   | W   | 76   | 0   | 1-1       | 73.3   | 1     | 0   |     |
+| 2015-12-20 | Serie A     | A Carpi       | 3-2   | W   | 90   | 0   | 0-1       | 82.7   | 0     | 0   |     |
+| 2016-01-10 | Serie A     | A Sampdoria   | 2-1   | W   | 90   | 1   | 3-0       | 84.3   | 1     | 0   |     |
+| 2016-01-24 | Serie A     | H Roma        | 1-0   | W   | 90   | 0   | 3-1       | 90.6   | 2     | 0   | CS  |
+| 2016-02-03 | Serie A     | H Genoa       | 1-0   | W   | 40   | 0   | 0-1       | 80.0   | 0     | 0   | CS  |
+| 2016-02-13 | Serie A     | H Napoli      | 1-0   | W   | 90   | 1   | 1-2       | 87.0   | 2     | 0   | CS  |
+| 2016-02-19 | Serie A     | A Bologna     | 0-0   | D   | 90   | 1   | 2-1       | 80.7   | 1     | 0   | CS  |
+| 2016-03-06 | Serie A     | A Atalanta    | 2-0   | W   | 90   | 3   | 1-1       | 74.2   | 1     | 0   | CS  |
+| 2016-04-02 | Serie A     | H Empoli      | 1-0   | W   | 53   | 1   | 2-0       | 71.1   | 1     | 0   | CS  |
+| 2016-04-09 | Serie A     | A Milan       | 2-1   | W   | 84   | 0   | 1-0       | 62.5   | 0     | 0   |     |
+| 2016-04-17 | Serie A     | H Palermo     | 4-0   | W   | 76   | 2   | 5-0       | 85.7   | 3     | 0   | CS  |
+| 2016-04-24 | Serie A     | A Fiorentina  | 2-1   | W   | 90   | 0   | 1-2       | 73.9   | 0     | 0   |     |
+| 2016-05-01 | Serie A     | H Carpi       | 2-0   | W   | 90   | 1   | 3-0       | 95.6   | 0     | 0   | CS  |
+| 2016-05-14 | Serie A     | H Sampdoria   | 5-0   | W   | 90   | 3   | 0-0       | 87.7   | 0     | 0   | CS  |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2003   | Europe      | 1    | 1   | 1.0     | 1.0           | 20.0       | 75.0       | 64.0       | 1.00      | 0   | 3   |
+| 2008   | Europe      | 1    | 1   | 0.0     | 3.0           | 100.0      | 85.4       | 41.0       | 2.00      | 0   | 2   |
+| 2010   | Europe      | 1    | 1   | 4.0     | 3.0           | 60.0       | 81.3       | 32.0       | 0.00      | 0   | 3   |
+| 2014   | Europe      | 1    | 1   | 0.0     | 1.0           | 25.0       | 78.6       | 28.6       | 4.09      | 0   | 3   |
+| 2015   | Serie A     | 26   | 23  | 1.0     | 1.5           | 58.6       | 82.6       | 58.7       | 1.24      | 15  | 14  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Europe      | 4    | 4   | 1.3     | 2.0           | 47.1       | 79.4       | 0   | 11  |
+| Serie A     | 26   | 23  | 1.0     | 1.5           | 58.6       | 82.6       | 15  | 14  |
+
+| club     | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| -------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Juventus | 27   | 24  | 1.0     | 1.5           | 82.5       | 15  |
+
+| player        | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Eric Abidal   | 99   | 91  | 1.3     | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43  | 86  |
+| Lilian Thuram | 29   | 25  | 0.6     | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12  | 27  |
+| Patrice Evra  | 30   | 27  | 1.1     | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15  | 25  |
+
+| player        | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ------------- | ---- | ------------------- | ---------------- | ----- |
+| Eric Abidal   | 99   | 2.88                | 2.78             | +0.10 |
+| Lilian Thuram | 29   | 1.33                | 2.84             | -1.51 |
+| Patrice Evra  | 30   | 2.64                | 2.26             | +0.38 |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuOTAzMjI1ODA2NDUxNjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGVmZW5zaXZlIGFjdGlvbnMgcGVyIDkwOiBwbGF5ZXIgdnMgc2FtZSBsZWFndWUtc2Vhc29uIGRlZmVuZGVyIGF2ZXJhZ2UKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iOTAiIHkxPSIzMTkiIHgyPSI5MCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMzEiIHkxPSIzMTkiIHgyPSIxMzEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTczIiB5MT0iMzE5IiB4Mj0iMTczIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIxNCIgeTE9IjMxOSIgeDI9IjIxNCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjk2IiB5MT0iMzE5IiB4Mj0iMjk2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMzOCIgeTE9IjMxOSIgeDI9IjMzOCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDIwIiB5MT0iMzE5IiB4Mj0iNDIwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ2MiIgeTE9IjMxOSIgeDI9IjQ2MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDMiIHkxPSIzMTkiIHgyPSI1MDMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTQ0IiB5MT0iMzE5IiB4Mj0iNTQ0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU4NSIgeTE9IjMxOSIgeDI9IjU4NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjY4IiB5MT0iMzE5IiB4Mj0iNjY4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxNSIgeDI9IjY4OSIgeTI9IjMxNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTEiIHgyPSI2ODkiIHkyPSIzMTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzA3IiB4Mj0iNjg5IiB5Mj0iMzA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwMyIgeDI9IjY4OSIgeTI9IjMwMyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTkiIHgyPSI2ODkiIHkyPSIyOTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjk1IiB4Mj0iNjg5IiB5Mj0iMjk1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5MSIgeDI9IjY4OSIgeTI9IjI5MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODciIHgyPSI2ODkiIHkyPSIyODciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjgzIiB4Mj0iNjg5IiB5Mj0iMjgzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3OSIgeDI9IjY4OSIgeTI9IjI3OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzUiIHgyPSI2ODkiIHkyPSIyNzUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjcxIiB4Mj0iNjg5IiB5Mj0iMjcxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2NyIgeDI9IjY4OSIgeTI9IjI2NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjMiIHgyPSI2ODkiIHkyPSIyNjMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjU5IiB4Mj0iNjg5IiB5Mj0iMjU5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1NSIgeDI9IjY4OSIgeTI9IjI1NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTEiIHgyPSI2ODkiIHkyPSIyNTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQ3IiB4Mj0iNjg5IiB5Mj0iMjQ3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0MyIgeDI9IjY4OSIgeTI9IjI0MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzkiIHgyPSI2ODkiIHkyPSIyMzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM1IiB4Mj0iNjg5IiB5Mj0iMjM1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzMSIgeDI9IjY4OSIgeTI9IjIzMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjciIHgyPSI2ODkiIHkyPSIyMjciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjIzIiB4Mj0iNjg5IiB5Mj0iMjIzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxOSIgeDI9IjY4OSIgeTI9IjIxOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTUiIHgyPSI2ODkiIHkyPSIyMTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjExIiB4Mj0iNjg5IiB5Mj0iMjExIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwNyIgeDI9IjY4OSIgeTI9IjIwNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDMiIHgyPSI2ODkiIHkyPSIyMDMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk5IiB4Mj0iNjg5IiB5Mj0iMTk5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5NSIgeDI9IjY4OSIgeTI9IjE5NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTAiIHgyPSI2ODkiIHkyPSIxOTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTg2IiB4Mj0iNjg5IiB5Mj0iMTg2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MiIgeDI9IjY4OSIgeTI9IjE4MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzgiIHgyPSI2ODkiIHkyPSIxNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTc0IiB4Mj0iNjg5IiB5Mj0iMTc0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE3MCIgeDI9IjY4OSIgeTI9IjE3MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjYiIHgyPSI2ODkiIHkyPSIxNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTYyIiB4Mj0iNjg5IiB5Mj0iMTYyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1OCIgeDI9IjY4OSIgeTI9IjE1OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTQiIHgyPSI2ODkiIHkyPSIxNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTUwIiB4Mj0iNjg5IiB5Mj0iMTUwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0NiIgeDI9IjY4OSIgeTI9IjE0NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDIiIHgyPSI2ODkiIHkyPSIxNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM4IiB4Mj0iNjg5IiB5Mj0iMTM4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzNCIgeDI9IjY4OSIgeTI9IjEzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzAiIHgyPSI2ODkiIHkyPSIxMzAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTI2IiB4Mj0iNjg5IiB5Mj0iMTI2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyMiIgeDI9IjY4OSIgeTI9IjEyMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTgiIHgyPSI2ODkiIHkyPSIxMTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE0IiB4Mj0iNjg5IiB5Mj0iMTE0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExMCIgeDI9IjY4OSIgeTI9IjExMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDYiIHgyPSI2ODkiIHkyPSIxMDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAyIiB4Mj0iNjg5IiB5Mj0iMTAyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk4IiB4Mj0iNjg5IiB5Mj0iOTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTQiIHgyPSI2ODkiIHkyPSI5NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5MCIgeDI9IjY4OSIgeTI9IjkwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg2IiB4Mj0iNjg5IiB5Mj0iODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODIiIHgyPSI2ODkiIHkyPSI4MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI3OCIgeDI9IjY4OSIgeTI9Ijc4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc0IiB4Mj0iNjg5IiB5Mj0iNzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzAiIHgyPSI2ODkiIHkyPSI3MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2NSIgeDI9IjY4OSIgeTI9IjY1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjYxIiB4Mj0iNjg5IiB5Mj0iNjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNTciIHgyPSI2ODkiIHkyPSI1NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1MyIgeDI9IjY4OSIgeTI9IjUzIi8+Cjx0ZXh0IHg9IjMwIiB5PSIxODYiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHRyYW5zZm9ybT0icm90YXRlKDI3MCwgMzAsIDE4NikiPgpJTlQgKyBkdWVscyB3b24gcGVyIDkwCjwvdGV4dD4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3MyIgeTE9IjMxOSIgeDI9IjE3MyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTg1IiB5MT0iMzE5IiB4Mj0iNTg1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3OSIgeDI9IjY4OSIgeTI9IjI3OSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzkiIHgyPSI2ODkiIHkyPSIyMzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk5IiB4Mj0iNjg5IiB5Mj0iMTk5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1OCIgeDI9IjY4OSIgeTI9IjE1OCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTgiIHgyPSI2ODkiIHkyPSIxMTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzgiIHgyPSI2ODkiIHkyPSI3OCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTIgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzE5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMzE5IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjI3OSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI3OSA2OSwyNzkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyMzkiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyMzkgNjksMjM5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMTk5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTk5IDY5LDE5OSAiLz4KPHRleHQgeD0iNjAiIHk9IjE1OCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDE1OCA2OSwxNTggIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMTgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxMTggNjksMTE4ICIvPgo8dGV4dCB4PSI2MCIgeT0iNzgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCw3OCA2OSw3OCAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjcwLDMyMCA2ODksMzIwICIvPgo8dGV4dCB4PSIxNzMiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkVyaWMgQWJpZGFsCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjE3MywzMjAgMTczLDMyNSAiLz4KPHRleHQgeD0iMzc5IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpMaWxpYW4gVGh1cmFtCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM3OSwzMjAgMzc5LDMyNSAiLz4KPHRleHQgeD0iNTg1IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpQYXRyaWNlIEV2cmEKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTg1LDMyMCA1ODUsMzI1ICIvPgo8cmVjdCB4PSIxMTEiIHk9Ijg3IiB3aWR0aD0iNTgiIGhlaWdodD0iMjMyIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTc3IiB5PSI5NiIgd2lkdGg9IjU4IiBoZWlnaHQ9IjIyMyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjMxNyIgeT0iMjEyIiB3aWR0aD0iNTgiIGhlaWdodD0iMTA3IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMzgzIiB5PSI5MCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjIyOSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjUyMyIgeT0iMTA3IiB3aWR0aD0iNTgiIGhlaWdodD0iMjEyIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTg5IiB5PSIxMzciIHdpZHRoPSI1OCIgaGVpZ2h0PSIxODIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8L3N2Zz4=)
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KUGF0cmljZSBFdnJhOiBpbnRlcmNlcHRpb25zICsgZHVlbHMgd29uIHBlciA5MCBieSBzZWFzb24KPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iODIiIHkxPSIzMTkiIHgyPSI4MiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMDciIHkxPSIzMTkiIHgyPSIxMDciIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTMxIiB5MT0iMzE5IiB4Mj0iMTMxIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE1NiIgeTE9IjMxOSIgeDI9IjE1NiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxODEiIHkxPSIzMTkiIHgyPSIxODEiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjA2IiB5MT0iMzE5IiB4Mj0iMjA2IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIzMCIgeTE9IjMxOSIgeDI9IjIzMCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjgwIiB5MT0iMzE5IiB4Mj0iMjgwIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMwNSIgeTE9IjMxOSIgeDI9IjMwNSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMjkiIHkxPSIzMTkiIHgyPSIzMjkiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzU0IiB5MT0iMzE5IiB4Mj0iMzU0IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM3OSIgeTE9IjMxOSIgeDI9IjM3OSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MDQiIHkxPSIzMTkiIHgyPSI0MDQiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDI5IiB5MT0iMzE5IiB4Mj0iNDI5IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ1MyIgeTE9IjMxOSIgeDI9IjQ1MyIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NzgiIHkxPSIzMTkiIHgyPSI0NzgiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTAzIiB5MT0iMzE5IiB4Mj0iNTAzIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUyOCIgeTE9IjMxOSIgeDI9IjUyOCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NTIiIHkxPSIzMTkiIHgyPSI1NTIiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTc3IiB5MT0iMzE5IiB4Mj0iNTc3IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjYwMiIgeTE9IjMxOSIgeDI9IjYwMiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUxIiB5MT0iMzE5IiB4Mj0iNjUxIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxNiIgeDI9IjY4OSIgeTI9IjMxNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTMiIHgyPSI2ODkiIHkyPSIzMTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzEwIiB4Mj0iNjg5IiB5Mj0iMzEwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwNiIgeDI9IjY4OSIgeTI9IjMwNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDMiIHgyPSI2ODkiIHkyPSIzMDMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzAwIiB4Mj0iNjg5IiB5Mj0iMzAwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5NiIgeDI9IjY4OSIgeTI9IjI5NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTMiIHgyPSI2ODkiIHkyPSIyOTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjkwIiB4Mj0iNjg5IiB5Mj0iMjkwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4NyIgeDI9IjY4OSIgeTI9IjI4NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODMiIHgyPSI2ODkiIHkyPSIyODMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjgwIiB4Mj0iNjg5IiB5Mj0iMjgwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3NyIgeDI9IjY4OSIgeTI9IjI3NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzMiIHgyPSI2ODkiIHkyPSIyNzMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjcwIiB4Mj0iNjg5IiB5Mj0iMjcwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2NyIgeDI9IjY4OSIgeTI9IjI2NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjQiIHgyPSI2ODkiIHkyPSIyNjQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjYwIiB4Mj0iNjg5IiB5Mj0iMjYwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1NyIgeDI9IjY4OSIgeTI9IjI1NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTQiIHgyPSI2ODkiIHkyPSIyNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjUwIiB4Mj0iNjg5IiB5Mj0iMjUwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0NyIgeDI9IjY4OSIgeTI9IjI0NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDQiIHgyPSI2ODkiIHkyPSIyNDQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQwIiB4Mj0iNjg5IiB5Mj0iMjQwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzNyIgeDI9IjY4OSIgeTI9IjIzNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzQiIHgyPSI2ODkiIHkyPSIyMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjMxIiB4Mj0iNjg5IiB5Mj0iMjMxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyNyIgeDI9IjY4OSIgeTI9IjIyNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjQiIHgyPSI2ODkiIHkyPSIyMjQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjIxIiB4Mj0iNjg5IiB5Mj0iMjIxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxNyIgeDI9IjY4OSIgeTI9IjIxNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTQiIHgyPSI2ODkiIHkyPSIyMTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjExIiB4Mj0iNjg5IiB5Mj0iMjExIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwOCIgeDI9IjY4OSIgeTI9IjIwOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDQiIHgyPSI2ODkiIHkyPSIyMDQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjAxIiB4Mj0iNjg5IiB5Mj0iMjAxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5OCIgeDI9IjY4OSIgeTI9IjE5OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTQiIHgyPSI2ODkiIHkyPSIxOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTkxIiB4Mj0iNjg5IiB5Mj0iMTkxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4OCIgeDI9IjY4OSIgeTI9IjE4OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODUiIHgyPSI2ODkiIHkyPSIxODUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTgxIiB4Mj0iNjg5IiB5Mj0iMTgxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE3OCIgeDI9IjY4OSIgeTI9IjE3OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzUiIHgyPSI2ODkiIHkyPSIxNzUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTcxIiB4Mj0iNjg5IiB5Mj0iMTcxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2OCIgeDI9IjY4OSIgeTI9IjE2OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjUiIHgyPSI2ODkiIHkyPSIxNjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTYxIiB4Mj0iNjg5IiB5Mj0iMTYxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1OCIgeDI9IjY4OSIgeTI9IjE1OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTUiIHgyPSI2ODkiIHkyPSIxNTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTUyIiB4Mj0iNjg5IiB5Mj0iMTUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0OCIgeDI9IjY4OSIgeTI9IjE0OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDUiIHgyPSI2ODkiIHkyPSIxNDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTQyIiB4Mj0iNjg5IiB5Mj0iMTQyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzOCIgeDI9IjY4OSIgeTI9IjEzOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzUiIHgyPSI2ODkiIHkyPSIxMzUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTMyIiB4Mj0iNjg5IiB5Mj0iMTMyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyOSIgeDI9IjY4OSIgeTI9IjEyOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjUiIHgyPSI2ODkiIHkyPSIxMjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTIyIiB4Mj0iNjg5IiB5Mj0iMTIyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExOSIgeDI9IjY4OSIgeTI9IjExOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTUiIHgyPSI2ODkiIHkyPSIxMTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTEyIiB4Mj0iNjg5IiB5Mj0iMTEyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEwOSIgeDI9IjY4OSIgeTI9IjEwOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDYiIHgyPSI2ODkiIHkyPSIxMDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAyIiB4Mj0iNjg5IiB5Mj0iMTAyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk5IiB4Mj0iNjg5IiB5Mj0iOTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTYiIHgyPSI2ODkiIHkyPSI5NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5MiIgeDI9IjY4OSIgeTI9IjkyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg5IiB4Mj0iNjg5IiB5Mj0iODkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODYiIHgyPSI2ODkiIHkyPSI4NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4MiIgeDI9IjY4OSIgeTI9IjgyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc5IiB4Mj0iNjg5IiB5Mj0iNzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzYiIHgyPSI2ODkiIHkyPSI3NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI3MyIgeDI9IjY4OSIgeTI9IjczIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjY5IiB4Mj0iNjg5IiB5Mj0iNjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjYiIHgyPSI2ODkiIHkyPSI2NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2MyIgeDI9IjY4OSIgeTI9IjYzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjU5IiB4Mj0iNjg5IiB5Mj0iNTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNTYiIHgyPSI2ODkiIHkyPSI1NiIvPgo8dGV4dCB4PSIzMCIgeT0iMTg3IiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSgyNzAsIDMwLCAxODcpIj4KcGVyIDkwCjwvdGV4dD4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjEzMSIgeTE9IjMxOSIgeDI9IjEzMSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzc5IiB5MT0iMzE5IiB4Mj0iMzc5IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUwMyIgeTE9IjMxOSIgeDI9IjUwMyIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTkiIHgyPSI2ODkiIHkyPSIzMTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjg3IiB4Mj0iNjg5IiB5Mj0iMjg3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1NCIgeDI9IjY4OSIgeTI9IjI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjEiIHgyPSI2ODkiIHkyPSIyMjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTg4IiB4Mj0iNjg5IiB5Mj0iMTg4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1NSIgeDI9IjY4OSIgeTI9IjE1NSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjIiIHgyPSI2ODkiIHkyPSIxMjIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODkiIHgyPSI2ODkiIHkyPSI4OSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1NiIgeDI9IjY4OSIgeTI9IjU2Ii8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2OSw1NCA2OSwzMTkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIzMTkiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjAuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwzMTkgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMjg3IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjg3IDY5LDI4NyAiLz4KPHRleHQgeD0iNjAiIHk9IjI1NCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI1NCA2OSwyNTQgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyMjEiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyMjEgNjksMjIxICIvPgo8dGV4dCB4PSI2MCIgeT0iMTg4IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgo0LjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTg4IDY5LDE4OCAiLz4KPHRleHQgeD0iNjAiIHk9IjE1NSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KNS4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDE1NSA2OSwxNTUgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMjIiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjYuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxMjIgNjksMTIyICIvPgo8dGV4dCB4PSI2MCIgeT0iODkiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjcuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCw4OSA2OSw4OSAiLz4KPHRleHQgeD0iNjAiIHk9IjU2IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgo4LjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsNTYgNjksNTYgIi8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI3MCwzMjAgNjg5LDMyMCAiLz4KPHRleHQgeD0iMTMxIiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDAzCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjEzMSwzMjAgMTMxLDMyNSAiLz4KPHRleHQgeD0iMjU1IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDA4CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjI1NSwzMjAgMjU1LDMyNSAiLz4KPHRleHQgeD0iMzc5IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDEwCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM3OSwzMjAgMzc5LDMyNSAiLz4KPHRleHQgeD0iNTAzIiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDE0CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjUwMywzMjAgNTAzLDMyNSAiLz4KPHRleHQgeD0iNjI3IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDE1CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjYyNywzMjAgNjI3LDMyNSAiLz4KPHJlY3QgeD0iODgiIHk9IjI1NCIgd2lkdGg9Ijg3IiBoZWlnaHQ9IjY1IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMjEyIiB5PSIyMjEiIHdpZHRoPSI4NyIgaGVpZ2h0PSI5OCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjMzNiIgeT0iODkiIHdpZHRoPSI4NiIgaGVpZ2h0PSIyMzAiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI0NTkiIHk9IjI4NiIgd2lkdGg9Ijg3IiBoZWlnaHQ9IjMzIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTgzIiB5PSIyMzYiIHdpZHRoPSI4NyIgaGVpZ2h0PSI4MyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+Cjwvc3ZnPg==)
 
 ## Discussion
 

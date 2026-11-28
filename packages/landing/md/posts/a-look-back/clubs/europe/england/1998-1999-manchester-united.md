@@ -1,5 +1,19 @@
 ---
 title: Manchester United 1998–99
+description:
+  "This notebook looks back at **Manchester United**'s 1998–99 season through
+  the lens of the Soccers match database."
+author: hieudoan
+date: '2026-11-28T20:17'
+tags:
+  [
+    'a-look-back',
+    'clubs',
+    'Manchester United',
+    'season review',
+    'match data',
+    'Soccers',
+  ]
 ---
 
 # Manchester United 1998–99
@@ -62,7 +76,7 @@ use polars::prelude::*;
 use std::collections::BTreeMap;
 
 fn col_str(df: &DataFrame, name: &str) -> Vec<String> {
-    let c = df.column(name).unwrap().clone().cast(&DataType::Utf8).unwrap();
+    let c = df.column(name).unwrap().clone().cast(&DataType::String).unwrap();
     c.str().unwrap().iter().map(|o| o.unwrap_or("").to_string()).collect()
 }
 fn col_i64(df: &DataFrame, name: &str) -> Vec<i64> {
@@ -78,7 +92,7 @@ let matches = LazyCsvReader::new("data/matches.csv")
     .expect("collect matches.csv failed");
 let wanted_names = ["Manchester United"];
 let season = "1998";
-let skip_leagues = [];
+let skip_leagues: [&str; 0] = [];
 let date_v = col_str(&matches, "date");
 let season_v = col_str(&matches, "season");
 let league_v = col_str(&matches, "league");
@@ -105,6 +119,12 @@ println!("{} recorded matches for {} in season {}", club_rows.len(), "Manchester
 if club_rows.is_empty() {
     println!("No matches found — check team naming and season coverage in matches.csv.");
 }
+```
+
+```text
+0 recorded matches for Manchester United in season 1998
+No matches found — check team naming and season coverage in matches.csv.
+()
 ```
 
 ### Season record
@@ -154,6 +174,15 @@ let headers = ["competition", "P", "W-D-L", "GF-GA", "GD", "pts"];
 mars_table(&headers, &table);
 ```
 
+```text
+0 recorded matches for Manchester United in season 1998
+No matches found — check team naming and season coverage in matches.csv.
+```
+
+| competition | P   | W-D-L | GF-GA | GD  | pts |
+| ----------- | --- | ----- | ----- | --- | --- |
+| ALL         | 0   | 0-0-0 | 0-0   | +0  | 0   |
+
 ### Home and away
 
 Splitting the same fixtures by venue tests whether the season's record was built
@@ -178,6 +207,20 @@ let ha_headers = ["venue", "P", "W-D-L", "GF-GA", "GD", "pts"];
 mars_table(&ha_headers, &ha);
 ```
 
+```text
+0 recorded matches for Manchester United in season 1998
+No matches found — check team naming and season coverage in matches.csv.
+```
+
+| competition | P   | W-D-L | GF-GA | GD  | pts |
+| ----------- | --- | ----- | ----- | --- | --- |
+| ALL         | 0   | 0-0-0 | 0-0   | +0  | 0   |
+
+| venue | P   | W-D-L | GF-GA | GD  | pts |
+| ----- | --- | ----- | ----- | --- | --- |
+| Home  | 0   | 0-0-0 | 0-0   | +0  | 0   |
+| Away  | 0   | 0-0-0 | 0-0   | +0  | 0   |
+
 ### Match-by-match results
 
 Every recorded fixture in chronological order, with the opponent, venue and
@@ -198,6 +241,23 @@ for r in club_rows.iter() {
 let res_headers = ["date", "competition", "opponent", "venue", "score", "result"];
 mars_table(&res_headers, &res);
 ```
+
+```text
+0 recorded matches for Manchester United in season 1998
+No matches found — check team naming and season coverage in matches.csv.
+```
+
+| competition | P   | W-D-L | GF-GA | GD  | pts |
+| ----------- | --- | ----- | ----- | --- | --- |
+| ALL         | 0   | 0-0-0 | 0-0   | +0  | 0   |
+
+| venue | P   | W-D-L | GF-GA | GD  | pts |
+| ----- | --- | ----- | ----- | --- | --- |
+| Home  | 0   | 0-0-0 | 0-0   | +0  | 0   |
+| Away  | 0   | 0-0-0 | 0-0   | +0  | 0   |
+
+| date | competition | opponent | venue | score | result |
+| ---- | ----------- | -------- | ----- | ----- | ------ |
 
 ### Points progression
 
@@ -248,6 +308,25 @@ if !club_rows.is_empty() {
     println!("No recorded matches — nothing to chart.");
 }
 ```
+
+```text
+0 recorded matches for Manchester United in season 1998
+No matches found — check team naming and season coverage in matches.csv.
+No recorded matches — nothing to chart.
+()
+```
+
+| competition | P   | W-D-L | GF-GA | GD  | pts |
+| ----------- | --- | ----- | ----- | --- | --- |
+| ALL         | 0   | 0-0-0 | 0-0   | +0  | 0   |
+
+| venue | P   | W-D-L | GF-GA | GD  | pts |
+| ----- | --- | ----- | ----- | --- | --- |
+| Home  | 0   | 0-0-0 | 0-0   | +0  | 0   |
+| Away  | 0   | 0-0-0 | 0-0   | +0  | 0   |
+
+| date | competition | opponent | venue | score | result |
+| ---- | ----------- | -------- | ----- | ----- | ------ |
 
 ## Discussion
 

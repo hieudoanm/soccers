@@ -1,8 +1,11 @@
 ---
 title: 'A Look Back: Giovanni van Bronckhorst'
+description:
+  "How good were the era's most celebrated retired defenders, and what separated
+  a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
-tags: [football, analysis, player, defender, mars, sqlite]
 date: '2026-11-28T16:06'
+tags: ['football', 'analysis', 'player', 'defender', 'mars', 'sqlite']
 ---
 
 # A Look Back: Giovanni van Bronckhorst
@@ -501,6 +504,20 @@ fn duel_pct(t: &Tot) -> f64 {
 }
 ```
 
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+```
+
 ### Defensive overview
 
 ```rust
@@ -541,6 +558,27 @@ let headers = [
 mars_table(&headers, &overview);
 ```
 
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
 ### Giovanni van Bronckhorst: match-by-match
 
 ```rust
@@ -575,6 +613,59 @@ let headers = [
 ];
 mars_table(&headers, &mrows);
 ```
+
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-10-16 | La Liga     | A Espanyol            | 1-0   | W   | 90   | 0   | 1-1       | 66.0   | 3     | 0   | CS  |
+| 2004-10-24 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 1   | 1-1       | 63.2   | 2     | 0   | CS  |
+| 2004-12-04 | La Liga     | H Malaga              | 4-0   | W   | 74   | 1   | 0-0       | 77.8   | 0     | 0   | CS  |
+| 2004-12-11 | La Liga     | A Albacete            | 2-1   | W   | 90   | 1   | 1-0       | 62.7   | 4     | 0   |     |
+| 2004-12-21 | La Liga     | H Levante             | 2-1   | W   | 90   | 0   | 0-2       | 71.4   | 4     | 0   |     |
+| 2005-04-17 | La Liga     | H Getafe              | 2-0   | W   | 90   | 2   | 3-1       | 76.8   | 1     | 0   | CS  |
+| 2005-05-01 | La Liga     | H Albacete            | 2-0   | W   | 90   | 2   | 2-0       | 86.7   | 1     | 0   | CS  |
+| 2005-10-01 | La Liga     | H Real Zaragoza       | 2-2   | D   | 90   | 1   | 4-2       | 71.8   | 4     | 0   |     |
+| 2005-11-19 | La Liga     | A Real Madrid         | 3-0   | W   | 90   | 3   | 1-1       | 71.2   | 1     | 0   | CS  |
+| 2005-12-17 | La Liga     | A Cadiz               | 3-1   | W   | 90   | 1   | 2-2       | 57.1   | 7     | 0   |     |
+| 2006-01-07 | La Liga     | A Espanyol            | 2-1   | W   | 90   | 1   | 3-2       | 70.0   | 3     | 0   |     |
+| 2006-01-15 | La Liga     | H Athletic Club       | 2-1   | W   | 90   | 1   | 1-1       | 60.3   | 3     | 0   |     |
+| 2006-08-28 | La Liga     | A Celta Vigo          | 3-2   | W   | 90   | 1   | 0-0       | 88.0   | 2     | 0   |     |
+| 2006-09-24 | La Liga     | H Valencia            | 1-1   | D   | 90   | 0   | 2-0       | 84.9   | 1     | 0   |     |
+| 2006-09-30 | La Liga     | A Athletic Club       | 3-1   | W   | 90   | 1   | 3-1       | 91.1   | 2     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 82   | 0   | 1-3       | 81.1   | 3     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 0   | 1-0       | 84.8   | 1     | 0   | CS  |
+| 2007-03-03 | La Liga     | A Sevilla             | 1-2   | L   | 45   | 0   | 2-1       | 89.4   | 1     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 87   | 0   | 0-0       | 95.0   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 91   | 0   | 4-1       | 82.8   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 71   | 2   | 1-0       | 66.7   | 0     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 90   | 2   | 2-1       | 90.3   | 3     | 0   | CS  |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 61   | 1   | 0-0       | 65.7   | 2     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 2   | 2-0       | 73.2   | 4     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 0   | 0-0       | 67.9   | 6     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 84.7   | 3     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 3   | 1-1       | 78.0   | 1     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 45   | 0   | 0-0       | 58.3   | 6     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 90   | 0   | 1-1       | 88.0   | 2     | 0   |     |
 
 ### Giovanni van Bronckhorst: season-by-season
 
@@ -619,6 +710,65 @@ let sheaders = [
 mars_table(&sheaders, &srows);
 ```
 
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-10-16 | La Liga     | A Espanyol            | 1-0   | W   | 90   | 0   | 1-1       | 66.0   | 3     | 0   | CS  |
+| 2004-10-24 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 1   | 1-1       | 63.2   | 2     | 0   | CS  |
+| 2004-12-04 | La Liga     | H Malaga              | 4-0   | W   | 74   | 1   | 0-0       | 77.8   | 0     | 0   | CS  |
+| 2004-12-11 | La Liga     | A Albacete            | 2-1   | W   | 90   | 1   | 1-0       | 62.7   | 4     | 0   |     |
+| 2004-12-21 | La Liga     | H Levante             | 2-1   | W   | 90   | 0   | 0-2       | 71.4   | 4     | 0   |     |
+| 2005-04-17 | La Liga     | H Getafe              | 2-0   | W   | 90   | 2   | 3-1       | 76.8   | 1     | 0   | CS  |
+| 2005-05-01 | La Liga     | H Albacete            | 2-0   | W   | 90   | 2   | 2-0       | 86.7   | 1     | 0   | CS  |
+| 2005-10-01 | La Liga     | H Real Zaragoza       | 2-2   | D   | 90   | 1   | 4-2       | 71.8   | 4     | 0   |     |
+| 2005-11-19 | La Liga     | A Real Madrid         | 3-0   | W   | 90   | 3   | 1-1       | 71.2   | 1     | 0   | CS  |
+| 2005-12-17 | La Liga     | A Cadiz               | 3-1   | W   | 90   | 1   | 2-2       | 57.1   | 7     | 0   |     |
+| 2006-01-07 | La Liga     | A Espanyol            | 2-1   | W   | 90   | 1   | 3-2       | 70.0   | 3     | 0   |     |
+| 2006-01-15 | La Liga     | H Athletic Club       | 2-1   | W   | 90   | 1   | 1-1       | 60.3   | 3     | 0   |     |
+| 2006-08-28 | La Liga     | A Celta Vigo          | 3-2   | W   | 90   | 1   | 0-0       | 88.0   | 2     | 0   |     |
+| 2006-09-24 | La Liga     | H Valencia            | 1-1   | D   | 90   | 0   | 2-0       | 84.9   | 1     | 0   |     |
+| 2006-09-30 | La Liga     | A Athletic Club       | 3-1   | W   | 90   | 1   | 3-1       | 91.1   | 2     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 82   | 0   | 1-3       | 81.1   | 3     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 0   | 1-0       | 84.8   | 1     | 0   | CS  |
+| 2007-03-03 | La Liga     | A Sevilla             | 1-2   | L   | 45   | 0   | 2-1       | 89.4   | 1     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 87   | 0   | 0-0       | 95.0   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 91   | 0   | 4-1       | 82.8   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 71   | 2   | 1-0       | 66.7   | 0     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 90   | 2   | 2-1       | 90.3   | 3     | 0   | CS  |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 61   | 1   | 0-0       | 65.7   | 2     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 2   | 2-0       | 73.2   | 4     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 0   | 0-0       | 67.9   | 6     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 84.7   | 3     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 3   | 1-1       | 78.0   | 1     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 45   | 0   | 0-0       | 58.3   | 6     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 90   | 0   | 1-1       | 88.0   | 2     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2004   | La Liga     | 7    | 7   | 1.0     | 1.2           | 61.5       | 71.7       | 50.3       | 2.20      | 5   | 2   |
+| 2005   | La Liga     | 5    | 5   | 1.4     | 2.2           | 57.9       | 66.0       | 48.2       | 3.60      | 1   | 5   |
+| 2006   | La Liga     | 17   | 15  | 0.9     | 1.4           | 67.7       | 82.4       | 56.9       | 2.54      | 7   | 13  |
+
 ### Giovanni van Bronckhorst: competitions
 
 ```rust
@@ -650,6 +800,69 @@ let lheaders = [
 ];
 mars_table(&lheaders, &lrows);
 ```
+
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-10-16 | La Liga     | A Espanyol            | 1-0   | W   | 90   | 0   | 1-1       | 66.0   | 3     | 0   | CS  |
+| 2004-10-24 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 1   | 1-1       | 63.2   | 2     | 0   | CS  |
+| 2004-12-04 | La Liga     | H Malaga              | 4-0   | W   | 74   | 1   | 0-0       | 77.8   | 0     | 0   | CS  |
+| 2004-12-11 | La Liga     | A Albacete            | 2-1   | W   | 90   | 1   | 1-0       | 62.7   | 4     | 0   |     |
+| 2004-12-21 | La Liga     | H Levante             | 2-1   | W   | 90   | 0   | 0-2       | 71.4   | 4     | 0   |     |
+| 2005-04-17 | La Liga     | H Getafe              | 2-0   | W   | 90   | 2   | 3-1       | 76.8   | 1     | 0   | CS  |
+| 2005-05-01 | La Liga     | H Albacete            | 2-0   | W   | 90   | 2   | 2-0       | 86.7   | 1     | 0   | CS  |
+| 2005-10-01 | La Liga     | H Real Zaragoza       | 2-2   | D   | 90   | 1   | 4-2       | 71.8   | 4     | 0   |     |
+| 2005-11-19 | La Liga     | A Real Madrid         | 3-0   | W   | 90   | 3   | 1-1       | 71.2   | 1     | 0   | CS  |
+| 2005-12-17 | La Liga     | A Cadiz               | 3-1   | W   | 90   | 1   | 2-2       | 57.1   | 7     | 0   |     |
+| 2006-01-07 | La Liga     | A Espanyol            | 2-1   | W   | 90   | 1   | 3-2       | 70.0   | 3     | 0   |     |
+| 2006-01-15 | La Liga     | H Athletic Club       | 2-1   | W   | 90   | 1   | 1-1       | 60.3   | 3     | 0   |     |
+| 2006-08-28 | La Liga     | A Celta Vigo          | 3-2   | W   | 90   | 1   | 0-0       | 88.0   | 2     | 0   |     |
+| 2006-09-24 | La Liga     | H Valencia            | 1-1   | D   | 90   | 0   | 2-0       | 84.9   | 1     | 0   |     |
+| 2006-09-30 | La Liga     | A Athletic Club       | 3-1   | W   | 90   | 1   | 3-1       | 91.1   | 2     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 82   | 0   | 1-3       | 81.1   | 3     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 0   | 1-0       | 84.8   | 1     | 0   | CS  |
+| 2007-03-03 | La Liga     | A Sevilla             | 1-2   | L   | 45   | 0   | 2-1       | 89.4   | 1     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 87   | 0   | 0-0       | 95.0   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 91   | 0   | 4-1       | 82.8   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 71   | 2   | 1-0       | 66.7   | 0     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 90   | 2   | 2-1       | 90.3   | 3     | 0   | CS  |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 61   | 1   | 0-0       | 65.7   | 2     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 2   | 2-0       | 73.2   | 4     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 0   | 0-0       | 67.9   | 6     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 84.7   | 3     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 3   | 1-1       | 78.0   | 1     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 45   | 0   | 0-0       | 58.3   | 6     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 90   | 0   | 1-1       | 88.0   | 2     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2004   | La Liga     | 7    | 7   | 1.0     | 1.2           | 61.5       | 71.7       | 50.3       | 2.20      | 5   | 2   |
+| 2005   | La Liga     | 5    | 5   | 1.4     | 2.2           | 57.9       | 66.0       | 48.2       | 3.60      | 1   | 5   |
+| 2006   | La Liga     | 17   | 15  | 0.9     | 1.4           | 67.7       | 82.4       | 56.9       | 2.54      | 7   | 13  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| La Liga     | 29   | 27  | 1.0     | 1.5           | 63.5       | 77.2       | 13  | 20  |
 
 ### Giovanni van Bronckhorst: clubs
 
@@ -686,6 +899,73 @@ let cheaders = [
 mars_table(&cheaders, &crows);
 ```
 
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-10-16 | La Liga     | A Espanyol            | 1-0   | W   | 90   | 0   | 1-1       | 66.0   | 3     | 0   | CS  |
+| 2004-10-24 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 1   | 1-1       | 63.2   | 2     | 0   | CS  |
+| 2004-12-04 | La Liga     | H Malaga              | 4-0   | W   | 74   | 1   | 0-0       | 77.8   | 0     | 0   | CS  |
+| 2004-12-11 | La Liga     | A Albacete            | 2-1   | W   | 90   | 1   | 1-0       | 62.7   | 4     | 0   |     |
+| 2004-12-21 | La Liga     | H Levante             | 2-1   | W   | 90   | 0   | 0-2       | 71.4   | 4     | 0   |     |
+| 2005-04-17 | La Liga     | H Getafe              | 2-0   | W   | 90   | 2   | 3-1       | 76.8   | 1     | 0   | CS  |
+| 2005-05-01 | La Liga     | H Albacete            | 2-0   | W   | 90   | 2   | 2-0       | 86.7   | 1     | 0   | CS  |
+| 2005-10-01 | La Liga     | H Real Zaragoza       | 2-2   | D   | 90   | 1   | 4-2       | 71.8   | 4     | 0   |     |
+| 2005-11-19 | La Liga     | A Real Madrid         | 3-0   | W   | 90   | 3   | 1-1       | 71.2   | 1     | 0   | CS  |
+| 2005-12-17 | La Liga     | A Cadiz               | 3-1   | W   | 90   | 1   | 2-2       | 57.1   | 7     | 0   |     |
+| 2006-01-07 | La Liga     | A Espanyol            | 2-1   | W   | 90   | 1   | 3-2       | 70.0   | 3     | 0   |     |
+| 2006-01-15 | La Liga     | H Athletic Club       | 2-1   | W   | 90   | 1   | 1-1       | 60.3   | 3     | 0   |     |
+| 2006-08-28 | La Liga     | A Celta Vigo          | 3-2   | W   | 90   | 1   | 0-0       | 88.0   | 2     | 0   |     |
+| 2006-09-24 | La Liga     | H Valencia            | 1-1   | D   | 90   | 0   | 2-0       | 84.9   | 1     | 0   |     |
+| 2006-09-30 | La Liga     | A Athletic Club       | 3-1   | W   | 90   | 1   | 3-1       | 91.1   | 2     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 82   | 0   | 1-3       | 81.1   | 3     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 0   | 1-0       | 84.8   | 1     | 0   | CS  |
+| 2007-03-03 | La Liga     | A Sevilla             | 1-2   | L   | 45   | 0   | 2-1       | 89.4   | 1     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 87   | 0   | 0-0       | 95.0   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 91   | 0   | 4-1       | 82.8   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 71   | 2   | 1-0       | 66.7   | 0     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 90   | 2   | 2-1       | 90.3   | 3     | 0   | CS  |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 61   | 1   | 0-0       | 65.7   | 2     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 2   | 2-0       | 73.2   | 4     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 0   | 0-0       | 67.9   | 6     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 84.7   | 3     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 3   | 1-1       | 78.0   | 1     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 45   | 0   | 0-0       | 58.3   | 6     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 90   | 0   | 1-1       | 88.0   | 2     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2004   | La Liga     | 7    | 7   | 1.0     | 1.2           | 61.5       | 71.7       | 50.3       | 2.20      | 5   | 2   |
+| 2005   | La Liga     | 5    | 5   | 1.4     | 2.2           | 57.9       | 66.0       | 48.2       | 3.60      | 1   | 5   |
+| 2006   | La Liga     | 17   | 15  | 0.9     | 1.4           | 67.7       | 82.4       | 56.9       | 2.54      | 7   | 13  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| La Liga     | 29   | 27  | 1.0     | 1.5           | 63.5       | 77.2       | 13  | 20  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 29   | 27  | 1.0     | 1.5           | 77.2       | 13  |
+
 ### Head-to-head: the retired defenders
 
 ```rust
@@ -716,6 +996,80 @@ let comp_headers = [
 mars_table(&comp_headers, &comp);
 ```
 
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-10-16 | La Liga     | A Espanyol            | 1-0   | W   | 90   | 0   | 1-1       | 66.0   | 3     | 0   | CS  |
+| 2004-10-24 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 1   | 1-1       | 63.2   | 2     | 0   | CS  |
+| 2004-12-04 | La Liga     | H Malaga              | 4-0   | W   | 74   | 1   | 0-0       | 77.8   | 0     | 0   | CS  |
+| 2004-12-11 | La Liga     | A Albacete            | 2-1   | W   | 90   | 1   | 1-0       | 62.7   | 4     | 0   |     |
+| 2004-12-21 | La Liga     | H Levante             | 2-1   | W   | 90   | 0   | 0-2       | 71.4   | 4     | 0   |     |
+| 2005-04-17 | La Liga     | H Getafe              | 2-0   | W   | 90   | 2   | 3-1       | 76.8   | 1     | 0   | CS  |
+| 2005-05-01 | La Liga     | H Albacete            | 2-0   | W   | 90   | 2   | 2-0       | 86.7   | 1     | 0   | CS  |
+| 2005-10-01 | La Liga     | H Real Zaragoza       | 2-2   | D   | 90   | 1   | 4-2       | 71.8   | 4     | 0   |     |
+| 2005-11-19 | La Liga     | A Real Madrid         | 3-0   | W   | 90   | 3   | 1-1       | 71.2   | 1     | 0   | CS  |
+| 2005-12-17 | La Liga     | A Cadiz               | 3-1   | W   | 90   | 1   | 2-2       | 57.1   | 7     | 0   |     |
+| 2006-01-07 | La Liga     | A Espanyol            | 2-1   | W   | 90   | 1   | 3-2       | 70.0   | 3     | 0   |     |
+| 2006-01-15 | La Liga     | H Athletic Club       | 2-1   | W   | 90   | 1   | 1-1       | 60.3   | 3     | 0   |     |
+| 2006-08-28 | La Liga     | A Celta Vigo          | 3-2   | W   | 90   | 1   | 0-0       | 88.0   | 2     | 0   |     |
+| 2006-09-24 | La Liga     | H Valencia            | 1-1   | D   | 90   | 0   | 2-0       | 84.9   | 1     | 0   |     |
+| 2006-09-30 | La Liga     | A Athletic Club       | 3-1   | W   | 90   | 1   | 3-1       | 91.1   | 2     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 82   | 0   | 1-3       | 81.1   | 3     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 0   | 1-0       | 84.8   | 1     | 0   | CS  |
+| 2007-03-03 | La Liga     | A Sevilla             | 1-2   | L   | 45   | 0   | 2-1       | 89.4   | 1     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 87   | 0   | 0-0       | 95.0   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 91   | 0   | 4-1       | 82.8   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 71   | 2   | 1-0       | 66.7   | 0     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 90   | 2   | 2-1       | 90.3   | 3     | 0   | CS  |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 61   | 1   | 0-0       | 65.7   | 2     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 2   | 2-0       | 73.2   | 4     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 0   | 0-0       | 67.9   | 6     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 84.7   | 3     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 3   | 1-1       | 78.0   | 1     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 45   | 0   | 0-0       | 58.3   | 6     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 90   | 0   | 1-1       | 88.0   | 2     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2004   | La Liga     | 7    | 7   | 1.0     | 1.2           | 61.5       | 71.7       | 50.3       | 2.20      | 5   | 2   |
+| 2005   | La Liga     | 5    | 5   | 1.4     | 2.2           | 57.9       | 66.0       | 48.2       | 3.60      | 1   | 5   |
+| 2006   | La Liga     | 17   | 15  | 0.9     | 1.4           | 67.7       | 82.4       | 56.9       | 2.54      | 7   | 13  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| La Liga     | 29   | 27  | 1.0     | 1.5           | 63.5       | 77.2       | 13  | 20  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 29   | 27  | 1.0     | 1.5           | 77.2       | 13  |
+
+| player                   | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------------------ | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Daryl Janmaat            | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4   | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 1.0     | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13  | 20  |
+| Gregory van der Wiel     | 17   | 16  | 1.9     | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10  | 8   |
+| Wesley Hoedt             | 25   | 23  | 1.3     | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8   | 31  |
+
 ### Defensive output vs the defender average
 
 ```rust
@@ -731,7 +1085,7 @@ let players = LazyCsvReader::new("data/player.csv")
 let b_ids = col_str(&players, "id");
 let b_pos = col_str(&players, "position");
 let back_ids: Vec<String> = (0..players.height())
-    .filter(|i| b_pos[i].contains("BACK"))
+    .filter(|i| b_pos[*i].contains("BACK"))
     .map(|i| b_ids[i].clone())
     .collect();
 println!("defender-position players in master table: {}", back_ids.len());
@@ -822,6 +1176,89 @@ let bheaders = [
 mars_table(&bheaders, &brows);
 ```
 
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-10-16 | La Liga     | A Espanyol            | 1-0   | W   | 90   | 0   | 1-1       | 66.0   | 3     | 0   | CS  |
+| 2004-10-24 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 1   | 1-1       | 63.2   | 2     | 0   | CS  |
+| 2004-12-04 | La Liga     | H Malaga              | 4-0   | W   | 74   | 1   | 0-0       | 77.8   | 0     | 0   | CS  |
+| 2004-12-11 | La Liga     | A Albacete            | 2-1   | W   | 90   | 1   | 1-0       | 62.7   | 4     | 0   |     |
+| 2004-12-21 | La Liga     | H Levante             | 2-1   | W   | 90   | 0   | 0-2       | 71.4   | 4     | 0   |     |
+| 2005-04-17 | La Liga     | H Getafe              | 2-0   | W   | 90   | 2   | 3-1       | 76.8   | 1     | 0   | CS  |
+| 2005-05-01 | La Liga     | H Albacete            | 2-0   | W   | 90   | 2   | 2-0       | 86.7   | 1     | 0   | CS  |
+| 2005-10-01 | La Liga     | H Real Zaragoza       | 2-2   | D   | 90   | 1   | 4-2       | 71.8   | 4     | 0   |     |
+| 2005-11-19 | La Liga     | A Real Madrid         | 3-0   | W   | 90   | 3   | 1-1       | 71.2   | 1     | 0   | CS  |
+| 2005-12-17 | La Liga     | A Cadiz               | 3-1   | W   | 90   | 1   | 2-2       | 57.1   | 7     | 0   |     |
+| 2006-01-07 | La Liga     | A Espanyol            | 2-1   | W   | 90   | 1   | 3-2       | 70.0   | 3     | 0   |     |
+| 2006-01-15 | La Liga     | H Athletic Club       | 2-1   | W   | 90   | 1   | 1-1       | 60.3   | 3     | 0   |     |
+| 2006-08-28 | La Liga     | A Celta Vigo          | 3-2   | W   | 90   | 1   | 0-0       | 88.0   | 2     | 0   |     |
+| 2006-09-24 | La Liga     | H Valencia            | 1-1   | D   | 90   | 0   | 2-0       | 84.9   | 1     | 0   |     |
+| 2006-09-30 | La Liga     | A Athletic Club       | 3-1   | W   | 90   | 1   | 3-1       | 91.1   | 2     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 82   | 0   | 1-3       | 81.1   | 3     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 0   | 1-0       | 84.8   | 1     | 0   | CS  |
+| 2007-03-03 | La Liga     | A Sevilla             | 1-2   | L   | 45   | 0   | 2-1       | 89.4   | 1     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 87   | 0   | 0-0       | 95.0   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 91   | 0   | 4-1       | 82.8   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 71   | 2   | 1-0       | 66.7   | 0     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 90   | 2   | 2-1       | 90.3   | 3     | 0   | CS  |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 61   | 1   | 0-0       | 65.7   | 2     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 2   | 2-0       | 73.2   | 4     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 0   | 0-0       | 67.9   | 6     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 84.7   | 3     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 3   | 1-1       | 78.0   | 1     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 45   | 0   | 0-0       | 58.3   | 6     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 90   | 0   | 1-1       | 88.0   | 2     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2004   | La Liga     | 7    | 7   | 1.0     | 1.2           | 61.5       | 71.7       | 50.3       | 2.20      | 5   | 2   |
+| 2005   | La Liga     | 5    | 5   | 1.4     | 2.2           | 57.9       | 66.0       | 48.2       | 3.60      | 1   | 5   |
+| 2006   | La Liga     | 17   | 15  | 0.9     | 1.4           | 67.7       | 82.4       | 56.9       | 2.54      | 7   | 13  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| La Liga     | 29   | 27  | 1.0     | 1.5           | 63.5       | 77.2       | 13  | 20  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 29   | 27  | 1.0     | 1.5           | 77.2       | 13  |
+
+| player                   | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------------------ | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Daryl Janmaat            | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4   | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 1.0     | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13  | 20  |
+| Gregory van der Wiel     | 17   | 16  | 1.9     | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10  | 8   |
+| Wesley Hoedt             | 25   | 23  | 1.3     | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8   | 31  |
+
+| player                   | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ------------------------ | ---- | ------------------- | ---------------- | ----- |
+| Daryl Janmaat            | 32   | 2.48                | 2.54             | -0.06 |
+| Giovanni van Bronckhorst | 29   | 2.50                | 2.78             | -0.27 |
+| Gregory van der Wiel     | 17   | 3.00                | 2.74             | +0.26 |
+| Wesley Hoedt             | 25   | 2.07                | 2.32             | -0.25 |
+
 ### Benchmark comparison
 
 ```rust
@@ -867,6 +1304,91 @@ let figure = plotters::evcxr::evcxr_figure((720, 380), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-10-16 | La Liga     | A Espanyol            | 1-0   | W   | 90   | 0   | 1-1       | 66.0   | 3     | 0   | CS  |
+| 2004-10-24 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 1   | 1-1       | 63.2   | 2     | 0   | CS  |
+| 2004-12-04 | La Liga     | H Malaga              | 4-0   | W   | 74   | 1   | 0-0       | 77.8   | 0     | 0   | CS  |
+| 2004-12-11 | La Liga     | A Albacete            | 2-1   | W   | 90   | 1   | 1-0       | 62.7   | 4     | 0   |     |
+| 2004-12-21 | La Liga     | H Levante             | 2-1   | W   | 90   | 0   | 0-2       | 71.4   | 4     | 0   |     |
+| 2005-04-17 | La Liga     | H Getafe              | 2-0   | W   | 90   | 2   | 3-1       | 76.8   | 1     | 0   | CS  |
+| 2005-05-01 | La Liga     | H Albacete            | 2-0   | W   | 90   | 2   | 2-0       | 86.7   | 1     | 0   | CS  |
+| 2005-10-01 | La Liga     | H Real Zaragoza       | 2-2   | D   | 90   | 1   | 4-2       | 71.8   | 4     | 0   |     |
+| 2005-11-19 | La Liga     | A Real Madrid         | 3-0   | W   | 90   | 3   | 1-1       | 71.2   | 1     | 0   | CS  |
+| 2005-12-17 | La Liga     | A Cadiz               | 3-1   | W   | 90   | 1   | 2-2       | 57.1   | 7     | 0   |     |
+| 2006-01-07 | La Liga     | A Espanyol            | 2-1   | W   | 90   | 1   | 3-2       | 70.0   | 3     | 0   |     |
+| 2006-01-15 | La Liga     | H Athletic Club       | 2-1   | W   | 90   | 1   | 1-1       | 60.3   | 3     | 0   |     |
+| 2006-08-28 | La Liga     | A Celta Vigo          | 3-2   | W   | 90   | 1   | 0-0       | 88.0   | 2     | 0   |     |
+| 2006-09-24 | La Liga     | H Valencia            | 1-1   | D   | 90   | 0   | 2-0       | 84.9   | 1     | 0   |     |
+| 2006-09-30 | La Liga     | A Athletic Club       | 3-1   | W   | 90   | 1   | 3-1       | 91.1   | 2     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 82   | 0   | 1-3       | 81.1   | 3     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 0   | 1-0       | 84.8   | 1     | 0   | CS  |
+| 2007-03-03 | La Liga     | A Sevilla             | 1-2   | L   | 45   | 0   | 2-1       | 89.4   | 1     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 87   | 0   | 0-0       | 95.0   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 91   | 0   | 4-1       | 82.8   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 71   | 2   | 1-0       | 66.7   | 0     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 90   | 2   | 2-1       | 90.3   | 3     | 0   | CS  |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 61   | 1   | 0-0       | 65.7   | 2     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 2   | 2-0       | 73.2   | 4     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 0   | 0-0       | 67.9   | 6     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 84.7   | 3     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 3   | 1-1       | 78.0   | 1     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 45   | 0   | 0-0       | 58.3   | 6     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 90   | 0   | 1-1       | 88.0   | 2     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2004   | La Liga     | 7    | 7   | 1.0     | 1.2           | 61.5       | 71.7       | 50.3       | 2.20      | 5   | 2   |
+| 2005   | La Liga     | 5    | 5   | 1.4     | 2.2           | 57.9       | 66.0       | 48.2       | 3.60      | 1   | 5   |
+| 2006   | La Liga     | 17   | 15  | 0.9     | 1.4           | 67.7       | 82.4       | 56.9       | 2.54      | 7   | 13  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| La Liga     | 29   | 27  | 1.0     | 1.5           | 63.5       | 77.2       | 13  | 20  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 29   | 27  | 1.0     | 1.5           | 77.2       | 13  |
+
+| player                   | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------------------ | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Daryl Janmaat            | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4   | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 1.0     | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13  | 20  |
+| Gregory van der Wiel     | 17   | 16  | 1.9     | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10  | 8   |
+| Wesley Hoedt             | 25   | 23  | 1.3     | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8   | 31  |
+
+| player                   | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ------------------------ | ---- | ------------------- | ---------------- | ----- |
+| Daryl Janmaat            | 32   | 2.48                | 2.54             | -0.06 |
+| Giovanni van Bronckhorst | 29   | 2.50                | 2.78             | -0.27 |
+| Gregory van der Wiel     | 17   | 3.00                | 2.74             | +0.26 |
+| Wesley Hoedt             | 25   | 2.07                | 2.32             | -0.25 |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuOTAzMjI1ODA2NDUxNjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGVmZW5zaXZlIGFjdGlvbnMgcGVyIDkwOiBwbGF5ZXIgdnMgc2FtZSBsZWFndWUtc2Vhc29uIGRlZmVuZGVyIGF2ZXJhZ2UKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iODUiIHkxPSIzMTkiIHgyPSI4NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMTYiIHkxPSIzMTkiIHgyPSIxMTYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTQ3IiB5MT0iMzE5IiB4Mj0iMTQ3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3OCIgeTE9IjMxOSIgeDI9IjE3OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMDkiIHkxPSIzMTkiIHgyPSIyMDkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjQwIiB5MT0iMzE5IiB4Mj0iMjQwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI3MSIgeTE9IjMxOSIgeDI9IjI3MSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMDIiIHkxPSIzMTkiIHgyPSIzMDIiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzMzIiB5MT0iMzE5IiB4Mj0iMzMzIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM2NCIgeTE9IjMxOSIgeDI9IjM2NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzOTQiIHkxPSIzMTkiIHgyPSIzOTQiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDI1IiB5MT0iMzE5IiB4Mj0iNDI1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ1NiIgeTE9IjMxOSIgeDI9IjQ1NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0ODciIHkxPSIzMTkiIHgyPSI0ODciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTE4IiB5MT0iMzE5IiB4Mj0iNTE4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU0OSIgeTE9IjMxOSIgeDI9IjU0OSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1ODAiIHkxPSIzMTkiIHgyPSI1ODAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjExIiB5MT0iMzE5IiB4Mj0iNjExIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY0MiIgeTE9IjMxOSIgeDI9IjY0MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxOSIgeDI9IjY4OSIgeTI9IjMxOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTYiIHgyPSI2ODkiIHkyPSIzMTYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzEyIiB4Mj0iNjg5IiB5Mj0iMzEyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwOCIgeDI9IjY4OSIgeTI9IjMwOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDQiIHgyPSI2ODkiIHkyPSIzMDQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzAwIiB4Mj0iNjg5IiB5Mj0iMzAwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5NiIgeDI9IjY4OSIgeTI9IjI5NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTIiIHgyPSI2ODkiIHkyPSIyOTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjg5IiB4Mj0iNjg5IiB5Mj0iMjg5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4NSIgeDI9IjY4OSIgeTI9IjI4NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODEiIHgyPSI2ODkiIHkyPSIyODEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjc3IiB4Mj0iNjg5IiB5Mj0iMjc3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3MyIgeDI9IjY4OSIgeTI9IjI3MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjkiIHgyPSI2ODkiIHkyPSIyNjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjY1IiB4Mj0iNjg5IiB5Mj0iMjY1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2MiIgeDI9IjY4OSIgeTI9IjI2MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTgiIHgyPSI2ODkiIHkyPSIyNTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjU0IiB4Mj0iNjg5IiB5Mj0iMjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1MCIgeDI9IjY4OSIgeTI9IjI1MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDYiIHgyPSI2ODkiIHkyPSIyNDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQyIiB4Mj0iNjg5IiB5Mj0iMjQyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzOCIgeDI9IjY4OSIgeTI9IjIzOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzQiIHgyPSI2ODkiIHkyPSIyMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjMxIiB4Mj0iNjg5IiB5Mj0iMjMxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyNyIgeDI9IjY4OSIgeTI9IjIyNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjMiIHgyPSI2ODkiIHkyPSIyMjMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjE5IiB4Mj0iNjg5IiB5Mj0iMjE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxNSIgeDI9IjY4OSIgeTI9IjIxNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTEiIHgyPSI2ODkiIHkyPSIyMTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjA3IiB4Mj0iNjg5IiB5Mj0iMjA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwNCIgeDI9IjY4OSIgeTI9IjIwNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDAiIHgyPSI2ODkiIHkyPSIyMDAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk2IiB4Mj0iNjg5IiB5Mj0iMTk2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5MiIgeDI9IjY4OSIgeTI9IjE5MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODgiIHgyPSI2ODkiIHkyPSIxODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTg0IiB4Mj0iNjg5IiB5Mj0iMTg0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MCIgeDI9IjY4OSIgeTI9IjE4MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzciIHgyPSI2ODkiIHkyPSIxNzciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTczIiB4Mj0iNjg5IiB5Mj0iMTczIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2OSIgeDI9IjY4OSIgeTI9IjE2OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjUiIHgyPSI2ODkiIHkyPSIxNjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTYxIiB4Mj0iNjg5IiB5Mj0iMTYxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1NyIgeDI9IjY4OSIgeTI9IjE1NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTMiIHgyPSI2ODkiIHkyPSIxNTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTQ5IiB4Mj0iNjg5IiB5Mj0iMTQ5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0NiIgeDI9IjY4OSIgeTI9IjE0NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDIiIHgyPSI2ODkiIHkyPSIxNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM4IiB4Mj0iNjg5IiB5Mj0iMTM4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzNCIgeDI9IjY4OSIgeTI9IjEzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzAiIHgyPSI2ODkiIHkyPSIxMzAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTI2IiB4Mj0iNjg5IiB5Mj0iMTI2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyMiIgeDI9IjY4OSIgeTI9IjEyMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTkiIHgyPSI2ODkiIHkyPSIxMTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE1IiB4Mj0iNjg5IiB5Mj0iMTE1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExMSIgeDI9IjY4OSIgeTI9IjExMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDciIHgyPSI2ODkiIHkyPSIxMDciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAzIiB4Mj0iNjg5IiB5Mj0iMTAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk5IiB4Mj0iNjg5IiB5Mj0iOTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTUiIHgyPSI2ODkiIHkyPSI5NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5MiIgeDI9IjY4OSIgeTI9IjkyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg4IiB4Mj0iNjg5IiB5Mj0iODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODQiIHgyPSI2ODkiIHkyPSI4NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4MCIgeDI9IjY4OSIgeTI9IjgwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc2IiB4Mj0iNjg5IiB5Mj0iNzYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzIiIHgyPSI2ODkiIHkyPSI3MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2OCIgeDI9IjY4OSIgeTI9IjY4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjY0IiB4Mj0iNjg5IiB5Mj0iNjQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjEiIHgyPSI2ODkiIHkyPSI2MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1NyIgeDI9IjY4OSIgeTI9IjU3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjUzIiB4Mj0iNjg5IiB5Mj0iNTMiLz4KPHRleHQgeD0iMzAiIHk9IjE4NiIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwLCAzMCwgMTg2KSI+CklOVCArIGR1ZWxzIHdvbiBwZXIgOTAKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTQ3IiB5MT0iMzE5IiB4Mj0iMTQ3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMwMiIgeTE9IjMxOSIgeDI9IjMwMiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NTYiIHkxPSIzMTkiIHgyPSI0NTYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjExIiB5MT0iMzE5IiB4Mj0iNjExIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4MSIgeDI9IjY4OSIgeTI9IjI4MSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDIiIHgyPSI2ODkiIHkyPSIyNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjA0IiB4Mj0iNjg5IiB5Mj0iMjA0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2NSIgeDI9IjY4OSIgeTI9IjE2NSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjYiIHgyPSI2ODkiIHkyPSIxMjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODgiIHgyPSI2ODkiIHkyPSI4OCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTIgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzE5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMzE5IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjI4MSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI4MSA2OSwyODEgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyNDIiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyNDIgNjksMjQyICIvPgo8dGV4dCB4PSI2MCIgeT0iMjA0IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjA0IDY5LDIwNCAiLz4KPHRleHQgeD0iNjAiIHk9IjE2NSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDE2NSA2OSwxNjUgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMjYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxMjYgNjksMTI2ICIvPgo8dGV4dCB4PSI2MCIgeT0iODgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCw4OCA2OSw4OCAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjcwLDMyMCA2ODksMzIwICIvPgo8dGV4dCB4PSIxNDciIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkRhcnlsIEphbm1hYXQKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMTQ3LDMyMCAxNDcsMzI1ICIvPgo8dGV4dCB4PSIzMDIiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Ckdpb3Zhbm5pIHZhbiBCcm9uY2tob3JzdAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIzMDIsMzIwIDMwMiwzMjUgIi8+Cjx0ZXh0IHg9IjQ1NiIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KR3JlZ29yeSB2YW4gZGVyIFdpZWwKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNDU2LDMyMCA0NTYsMzI1ICIvPgo8dGV4dCB4PSI2MTEiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Cldlc2xleSBIb2VkdAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2MTEsMzIwIDYxMSwzMjUgIi8+CjxyZWN0IHg9IjEwMCIgeT0iMTI4IiB3aWR0aD0iNDQiIGhlaWdodD0iMTkxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTUwIiB5PSIxMjMiIHdpZHRoPSI0MyIgaGVpZ2h0PSIxOTYiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyNTUiIHk9IjEyNiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjE5MyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjMwNSIgeT0iMTA1IiB3aWR0aD0iNDMiIGhlaWdodD0iMjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDEwIiB5PSI4NyIgd2lkdGg9IjQzIiBoZWlnaHQ9IjIzMiIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQ1OSIgeT0iMTA4IiB3aWR0aD0iNDQiIGhlaWdodD0iMjExIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTY1IiB5PSIxNjAiIHdpZHRoPSI0MyIgaGVpZ2h0PSIxNTkiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MTQiIHk9IjE0MSIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjE3OCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+Cjwvc3ZnPg==)
 
 ### Giovanni van Bronckhorst: defensive output by season
 
@@ -917,6 +1439,93 @@ let figure = plotters::evcxr::evcxr_figure((720, 380), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+Giovanni van Bronckhorst -> player_id 13384
+Daryl Janmaat -> player_id 17270
+Gregory van der Wiel -> player_id 22168
+Wesley Hoedt -> player_id 14280
+player-match rows for the three players: 127
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 103 | bench-listed rows skipped: 24 | unresolved matches: 0
+  Giovanni van Bronckhorst: 29 appearances
+  Daryl Janmaat: 32 appearances
+  Gregory van der Wiel: 17 appearances
+  Wesley Hoedt: 25 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player                   | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------------------ | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Daryl Janmaat            | 32   | 29  | 2     | 4       | 0.20    | 1.1               | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4            | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 0     | 1       | 0.04    | 1.0               | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13           | 20  |
+| Gregory van der Wiel     | 17   | 16  | 2     | 3       | 0.32    | 1.9               | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10           | 8   |
+| Wesley Hoedt             | 25   | 23  | 0     | 0       | 0.00    | 1.3               | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8            | 31  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2004-10-16 | La Liga     | A Espanyol            | 1-0   | W   | 90   | 0   | 1-1       | 66.0   | 3     | 0   | CS  |
+| 2004-10-24 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 1   | 1-1       | 63.2   | 2     | 0   | CS  |
+| 2004-12-04 | La Liga     | H Malaga              | 4-0   | W   | 74   | 1   | 0-0       | 77.8   | 0     | 0   | CS  |
+| 2004-12-11 | La Liga     | A Albacete            | 2-1   | W   | 90   | 1   | 1-0       | 62.7   | 4     | 0   |     |
+| 2004-12-21 | La Liga     | H Levante             | 2-1   | W   | 90   | 0   | 0-2       | 71.4   | 4     | 0   |     |
+| 2005-04-17 | La Liga     | H Getafe              | 2-0   | W   | 90   | 2   | 3-1       | 76.8   | 1     | 0   | CS  |
+| 2005-05-01 | La Liga     | H Albacete            | 2-0   | W   | 90   | 2   | 2-0       | 86.7   | 1     | 0   | CS  |
+| 2005-10-01 | La Liga     | H Real Zaragoza       | 2-2   | D   | 90   | 1   | 4-2       | 71.8   | 4     | 0   |     |
+| 2005-11-19 | La Liga     | A Real Madrid         | 3-0   | W   | 90   | 3   | 1-1       | 71.2   | 1     | 0   | CS  |
+| 2005-12-17 | La Liga     | A Cadiz               | 3-1   | W   | 90   | 1   | 2-2       | 57.1   | 7     | 0   |     |
+| 2006-01-07 | La Liga     | A Espanyol            | 2-1   | W   | 90   | 1   | 3-2       | 70.0   | 3     | 0   |     |
+| 2006-01-15 | La Liga     | H Athletic Club       | 2-1   | W   | 90   | 1   | 1-1       | 60.3   | 3     | 0   |     |
+| 2006-08-28 | La Liga     | A Celta Vigo          | 3-2   | W   | 90   | 1   | 0-0       | 88.0   | 2     | 0   |     |
+| 2006-09-24 | La Liga     | H Valencia            | 1-1   | D   | 90   | 0   | 2-0       | 84.9   | 1     | 0   |     |
+| 2006-09-30 | La Liga     | A Athletic Club       | 3-1   | W   | 90   | 1   | 3-1       | 91.1   | 2     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 82   | 0   | 1-3       | 81.1   | 3     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 0   | 1-0       | 84.8   | 1     | 0   | CS  |
+| 2007-03-03 | La Liga     | A Sevilla             | 1-2   | L   | 45   | 0   | 2-1       | 89.4   | 1     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 87   | 0   | 0-0       | 95.0   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 91   | 0   | 4-1       | 82.8   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 71   | 2   | 1-0       | 66.7   | 0     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 90   | 2   | 2-1       | 90.3   | 3     | 0   | CS  |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 61   | 1   | 0-0       | 65.7   | 2     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 2   | 2-0       | 73.2   | 4     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 0   | 0-0       | 67.9   | 6     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 84.7   | 3     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 3   | 1-1       | 78.0   | 1     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 45   | 0   | 0-0       | 58.3   | 6     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 90   | 0   | 1-1       | 88.0   | 2     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2004   | La Liga     | 7    | 7   | 1.0     | 1.2           | 61.5       | 71.7       | 50.3       | 2.20      | 5   | 2   |
+| 2005   | La Liga     | 5    | 5   | 1.4     | 2.2           | 57.9       | 66.0       | 48.2       | 3.60      | 1   | 5   |
+| 2006   | La Liga     | 17   | 15  | 0.9     | 1.4           | 67.7       | 82.4       | 56.9       | 2.54      | 7   | 13  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| La Liga     | 29   | 27  | 1.0     | 1.5           | 63.5       | 77.2       | 13  | 20  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 29   | 27  | 1.0     | 1.5           | 77.2       | 13  |
+
+| player                   | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------------------ | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Daryl Janmaat            | 32   | 29  | 1.1     | 1.4           | 49.4       | 73.0       | 58.8       | 1.15      | 1.0         | 4   | 62  |
+| Giovanni van Bronckhorst | 29   | 27  | 1.0     | 1.5           | 63.5       | 77.2       | 53.6       | 2.65      | 0.0         | 13  | 20  |
+| Gregory van der Wiel     | 17   | 16  | 1.9     | 1.1           | 45.9       | 86.4       | 71.1       | 1.15      | 0.0         | 10  | 8   |
+| Wesley Hoedt             | 25   | 23  | 1.3     | 0.8           | 52.8       | 83.4       | 46.6       | 1.16      | 0.0         | 8   | 31  |
+
+| player                   | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ------------------------ | ---- | ------------------- | ---------------- | ----- |
+| Daryl Janmaat            | 32   | 2.48                | 2.54             | -0.06 |
+| Giovanni van Bronckhorst | 29   | 2.50                | 2.78             | -0.27 |
+| Gregory van der Wiel     | 17   | 3.00                | 2.74             | +0.26 |
+| Wesley Hoedt             | 25   | 2.07                | 2.32             | -0.25 |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuOTAzMjI1ODA2NDUxNjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGVmZW5zaXZlIGFjdGlvbnMgcGVyIDkwOiBwbGF5ZXIgdnMgc2FtZSBsZWFndWUtc2Vhc29uIGRlZmVuZGVyIGF2ZXJhZ2UKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iODUiIHkxPSIzMTkiIHgyPSI4NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMTYiIHkxPSIzMTkiIHgyPSIxMTYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTQ3IiB5MT0iMzE5IiB4Mj0iMTQ3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3OCIgeTE9IjMxOSIgeDI9IjE3OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMDkiIHkxPSIzMTkiIHgyPSIyMDkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjQwIiB5MT0iMzE5IiB4Mj0iMjQwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI3MSIgeTE9IjMxOSIgeDI9IjI3MSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMDIiIHkxPSIzMTkiIHgyPSIzMDIiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzMzIiB5MT0iMzE5IiB4Mj0iMzMzIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM2NCIgeTE9IjMxOSIgeDI9IjM2NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzOTQiIHkxPSIzMTkiIHgyPSIzOTQiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDI1IiB5MT0iMzE5IiB4Mj0iNDI1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ1NiIgeTE9IjMxOSIgeDI9IjQ1NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0ODciIHkxPSIzMTkiIHgyPSI0ODciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTE4IiB5MT0iMzE5IiB4Mj0iNTE4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU0OSIgeTE9IjMxOSIgeDI9IjU0OSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1ODAiIHkxPSIzMTkiIHgyPSI1ODAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjExIiB5MT0iMzE5IiB4Mj0iNjExIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY0MiIgeTE9IjMxOSIgeDI9IjY0MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxOSIgeDI9IjY4OSIgeTI9IjMxOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTYiIHgyPSI2ODkiIHkyPSIzMTYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzEyIiB4Mj0iNjg5IiB5Mj0iMzEyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwOCIgeDI9IjY4OSIgeTI9IjMwOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDQiIHgyPSI2ODkiIHkyPSIzMDQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzAwIiB4Mj0iNjg5IiB5Mj0iMzAwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5NiIgeDI9IjY4OSIgeTI9IjI5NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTIiIHgyPSI2ODkiIHkyPSIyOTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjg5IiB4Mj0iNjg5IiB5Mj0iMjg5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4NSIgeDI9IjY4OSIgeTI9IjI4NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODEiIHgyPSI2ODkiIHkyPSIyODEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjc3IiB4Mj0iNjg5IiB5Mj0iMjc3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3MyIgeDI9IjY4OSIgeTI9IjI3MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjkiIHgyPSI2ODkiIHkyPSIyNjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjY1IiB4Mj0iNjg5IiB5Mj0iMjY1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2MiIgeDI9IjY4OSIgeTI9IjI2MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTgiIHgyPSI2ODkiIHkyPSIyNTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjU0IiB4Mj0iNjg5IiB5Mj0iMjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1MCIgeDI9IjY4OSIgeTI9IjI1MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDYiIHgyPSI2ODkiIHkyPSIyNDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQyIiB4Mj0iNjg5IiB5Mj0iMjQyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzOCIgeDI9IjY4OSIgeTI9IjIzOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzQiIHgyPSI2ODkiIHkyPSIyMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjMxIiB4Mj0iNjg5IiB5Mj0iMjMxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyNyIgeDI9IjY4OSIgeTI9IjIyNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjMiIHgyPSI2ODkiIHkyPSIyMjMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjE5IiB4Mj0iNjg5IiB5Mj0iMjE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxNSIgeDI9IjY4OSIgeTI9IjIxNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTEiIHgyPSI2ODkiIHkyPSIyMTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjA3IiB4Mj0iNjg5IiB5Mj0iMjA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwNCIgeDI9IjY4OSIgeTI9IjIwNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDAiIHgyPSI2ODkiIHkyPSIyMDAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk2IiB4Mj0iNjg5IiB5Mj0iMTk2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5MiIgeDI9IjY4OSIgeTI9IjE5MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODgiIHgyPSI2ODkiIHkyPSIxODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTg0IiB4Mj0iNjg5IiB5Mj0iMTg0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MCIgeDI9IjY4OSIgeTI9IjE4MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzciIHgyPSI2ODkiIHkyPSIxNzciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTczIiB4Mj0iNjg5IiB5Mj0iMTczIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2OSIgeDI9IjY4OSIgeTI9IjE2OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjUiIHgyPSI2ODkiIHkyPSIxNjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTYxIiB4Mj0iNjg5IiB5Mj0iMTYxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1NyIgeDI9IjY4OSIgeTI9IjE1NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTMiIHgyPSI2ODkiIHkyPSIxNTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTQ5IiB4Mj0iNjg5IiB5Mj0iMTQ5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0NiIgeDI9IjY4OSIgeTI9IjE0NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDIiIHgyPSI2ODkiIHkyPSIxNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM4IiB4Mj0iNjg5IiB5Mj0iMTM4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzNCIgeDI9IjY4OSIgeTI9IjEzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzAiIHgyPSI2ODkiIHkyPSIxMzAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTI2IiB4Mj0iNjg5IiB5Mj0iMTI2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyMiIgeDI9IjY4OSIgeTI9IjEyMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTkiIHgyPSI2ODkiIHkyPSIxMTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE1IiB4Mj0iNjg5IiB5Mj0iMTE1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExMSIgeDI9IjY4OSIgeTI9IjExMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDciIHgyPSI2ODkiIHkyPSIxMDciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAzIiB4Mj0iNjg5IiB5Mj0iMTAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk5IiB4Mj0iNjg5IiB5Mj0iOTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTUiIHgyPSI2ODkiIHkyPSI5NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5MiIgeDI9IjY4OSIgeTI9IjkyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg4IiB4Mj0iNjg5IiB5Mj0iODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODQiIHgyPSI2ODkiIHkyPSI4NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4MCIgeDI9IjY4OSIgeTI9IjgwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc2IiB4Mj0iNjg5IiB5Mj0iNzYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzIiIHgyPSI2ODkiIHkyPSI3MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2OCIgeDI9IjY4OSIgeTI9IjY4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjY0IiB4Mj0iNjg5IiB5Mj0iNjQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjEiIHgyPSI2ODkiIHkyPSI2MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1NyIgeDI9IjY4OSIgeTI9IjU3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjUzIiB4Mj0iNjg5IiB5Mj0iNTMiLz4KPHRleHQgeD0iMzAiIHk9IjE4NiIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwLCAzMCwgMTg2KSI+CklOVCArIGR1ZWxzIHdvbiBwZXIgOTAKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTQ3IiB5MT0iMzE5IiB4Mj0iMTQ3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMwMiIgeTE9IjMxOSIgeDI9IjMwMiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NTYiIHkxPSIzMTkiIHgyPSI0NTYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjExIiB5MT0iMzE5IiB4Mj0iNjExIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4MSIgeDI9IjY4OSIgeTI9IjI4MSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDIiIHgyPSI2ODkiIHkyPSIyNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjA0IiB4Mj0iNjg5IiB5Mj0iMjA0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2NSIgeDI9IjY4OSIgeTI9IjE2NSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjYiIHgyPSI2ODkiIHkyPSIxMjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODgiIHgyPSI2ODkiIHkyPSI4OCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTIgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzE5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMzE5IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjI4MSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI4MSA2OSwyODEgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyNDIiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyNDIgNjksMjQyICIvPgo8dGV4dCB4PSI2MCIgeT0iMjA0IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjA0IDY5LDIwNCAiLz4KPHRleHQgeD0iNjAiIHk9IjE2NSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDE2NSA2OSwxNjUgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMjYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxMjYgNjksMTI2ICIvPgo8dGV4dCB4PSI2MCIgeT0iODgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCw4OCA2OSw4OCAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjcwLDMyMCA2ODksMzIwICIvPgo8dGV4dCB4PSIxNDciIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkRhcnlsIEphbm1hYXQKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMTQ3LDMyMCAxNDcsMzI1ICIvPgo8dGV4dCB4PSIzMDIiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Ckdpb3Zhbm5pIHZhbiBCcm9uY2tob3JzdAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIzMDIsMzIwIDMwMiwzMjUgIi8+Cjx0ZXh0IHg9IjQ1NiIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KR3JlZ29yeSB2YW4gZGVyIFdpZWwKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNDU2LDMyMCA0NTYsMzI1ICIvPgo8dGV4dCB4PSI2MTEiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Cldlc2xleSBIb2VkdAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2MTEsMzIwIDYxMSwzMjUgIi8+CjxyZWN0IHg9IjEwMCIgeT0iMTI4IiB3aWR0aD0iNDQiIGhlaWdodD0iMTkxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTUwIiB5PSIxMjMiIHdpZHRoPSI0MyIgaGVpZ2h0PSIxOTYiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyNTUiIHk9IjEyNiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjE5MyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjMwNSIgeT0iMTA1IiB3aWR0aD0iNDMiIGhlaWdodD0iMjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDEwIiB5PSI4NyIgd2lkdGg9IjQzIiBoZWlnaHQ9IjIzMiIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQ1OSIgeT0iMTA4IiB3aWR0aD0iNDQiIGhlaWdodD0iMjExIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTY1IiB5PSIxNjAiIHdpZHRoPSI0MyIgaGVpZ2h0PSIxNTkiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MTQiIHk9IjE0MSIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjE3OCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+Cjwvc3ZnPg==)
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KR2lvdmFubmkgdmFuIEJyb25ja2hvcnN0OiBpbnRlcmNlcHRpb25zICsgZHVlbHMgd29uIHBlciA5MCBieSBzZWFzb24KPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iOTAiIHkxPSIzMTkiIHgyPSI5MCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMzEiIHkxPSIzMTkiIHgyPSIxMzEiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTczIiB5MT0iMzE5IiB4Mj0iMTczIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIxNCIgeTE9IjMxOSIgeDI9IjIxNCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjk2IiB5MT0iMzE5IiB4Mj0iMjk2IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMzOCIgeTE9IjMxOSIgeDI9IjMzOCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDIwIiB5MT0iMzE5IiB4Mj0iNDIwIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ2MiIgeTE9IjMxOSIgeDI9IjQ2MiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDMiIHkxPSIzMTkiIHgyPSI1MDMiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTQ0IiB5MT0iMzE5IiB4Mj0iNTQ0IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU4NSIgeTE9IjMxOSIgeDI9IjU4NSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjY4IiB5MT0iMzE5IiB4Mj0iNjY4IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxNiIgeDI9IjY4OSIgeTI9IjMxNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTMiIHgyPSI2ODkiIHkyPSIzMTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzEwIiB4Mj0iNjg5IiB5Mj0iMzEwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwNyIgeDI9IjY4OSIgeTI9IjMwNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDMiIHgyPSI2ODkiIHkyPSIzMDMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzAwIiB4Mj0iNjg5IiB5Mj0iMzAwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5NyIgeDI9IjY4OSIgeTI9IjI5NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTQiIHgyPSI2ODkiIHkyPSIyOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjkxIiB4Mj0iNjg5IiB5Mj0iMjkxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4NyIgeDI9IjY4OSIgeTI9IjI4NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODQiIHgyPSI2ODkiIHkyPSIyODQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjgxIiB4Mj0iNjg5IiB5Mj0iMjgxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3OCIgeDI9IjY4OSIgeTI9IjI3OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzUiIHgyPSI2ODkiIHkyPSIyNzUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjcxIiB4Mj0iNjg5IiB5Mj0iMjcxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2OCIgeDI9IjY4OSIgeTI9IjI2OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjUiIHgyPSI2ODkiIHkyPSIyNjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjYyIiB4Mj0iNjg5IiB5Mj0iMjYyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1OSIgeDI9IjY4OSIgeTI9IjI1OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTUiIHgyPSI2ODkiIHkyPSIyNTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjUyIiB4Mj0iNjg5IiB5Mj0iMjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0OSIgeDI9IjY4OSIgeTI9IjI0OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDYiIHgyPSI2ODkiIHkyPSIyNDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQzIiB4Mj0iNjg5IiB5Mj0iMjQzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzOSIgeDI9IjY4OSIgeTI9IjIzOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzYiIHgyPSI2ODkiIHkyPSIyMzYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjMzIiB4Mj0iNjg5IiB5Mj0iMjMzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzMCIgeDI9IjY4OSIgeTI9IjIzMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjciIHgyPSI2ODkiIHkyPSIyMjciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjIzIiB4Mj0iNjg5IiB5Mj0iMjIzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyMCIgeDI9IjY4OSIgeTI9IjIyMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTciIHgyPSI2ODkiIHkyPSIyMTciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjE0IiB4Mj0iNjg5IiB5Mj0iMjE0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxMSIgeDI9IjY4OSIgeTI9IjIxMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDciIHgyPSI2ODkiIHkyPSIyMDciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjA0IiB4Mj0iNjg5IiB5Mj0iMjA0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwMSIgeDI9IjY4OSIgeTI9IjIwMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTgiIHgyPSI2ODkiIHkyPSIxOTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk1IiB4Mj0iNjg5IiB5Mj0iMTk1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5MSIgeDI9IjY4OSIgeTI9IjE5MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODgiIHgyPSI2ODkiIHkyPSIxODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTg1IiB4Mj0iNjg5IiB5Mj0iMTg1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MiIgeDI9IjY4OSIgeTI9IjE4MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzkiIHgyPSI2ODkiIHkyPSIxNzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTc1IiB4Mj0iNjg5IiB5Mj0iMTc1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE3MiIgeDI9IjY4OSIgeTI9IjE3MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjkiIHgyPSI2ODkiIHkyPSIxNjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTY2IiB4Mj0iNjg5IiB5Mj0iMTY2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2MyIgeDI9IjY4OSIgeTI9IjE2MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTkiIHgyPSI2ODkiIHkyPSIxNTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTU2IiB4Mj0iNjg5IiB5Mj0iMTU2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1MyIgeDI9IjY4OSIgeTI9IjE1MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTAiIHgyPSI2ODkiIHkyPSIxNTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTQ3IiB4Mj0iNjg5IiB5Mj0iMTQ3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0MyIgeDI9IjY4OSIgeTI9IjE0MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDAiIHgyPSI2ODkiIHkyPSIxNDAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM3IiB4Mj0iNjg5IiB5Mj0iMTM3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzNCIgeDI9IjY4OSIgeTI9IjEzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzEiIHgyPSI2ODkiIHkyPSIxMzEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTI3IiB4Mj0iNjg5IiB5Mj0iMTI3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyNCIgeDI9IjY4OSIgeTI9IjEyNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjEiIHgyPSI2ODkiIHkyPSIxMjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE4IiB4Mj0iNjg5IiB5Mj0iMTE4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExNSIgeDI9IjY4OSIgeTI9IjExNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTEiIHgyPSI2ODkiIHkyPSIxMTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTA4IiB4Mj0iNjg5IiB5Mj0iMTA4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEwNSIgeDI9IjY4OSIgeTI9IjEwNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDIiIHgyPSI2ODkiIHkyPSIxMDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTkiIHgyPSI2ODkiIHkyPSI5OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5NSIgeDI9IjY4OSIgeTI9Ijk1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjkyIiB4Mj0iNjg5IiB5Mj0iOTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODkiIHgyPSI2ODkiIHkyPSI4OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4NiIgeDI9IjY4OSIgeTI9Ijg2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjgzIiB4Mj0iNjg5IiB5Mj0iODMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzkiIHgyPSI2ODkiIHkyPSI3OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI3NiIgeDI9IjY4OSIgeTI9Ijc2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjczIiB4Mj0iNjg5IiB5Mj0iNzMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzAiIHgyPSI2ODkiIHkyPSI3MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2NyIgeDI9IjY4OSIgeTI9IjY3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjYzIiB4Mj0iNjg5IiB5Mj0iNjMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjAiIHgyPSI2ODkiIHkyPSI2MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1NyIgeDI9IjY4OSIgeTI9IjU3Ii8+Cjx0ZXh0IHg9IjMwIiB5PSIxODciIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHRyYW5zZm9ybT0icm90YXRlKDI3MCwgMzAsIDE4NykiPgpwZXIgOTAKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTczIiB5MT0iMzE5IiB4Mj0iMTczIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM3OSIgeTE9IjMxOSIgeDI9IjM3OSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1ODUiIHkxPSIzMTkiIHgyPSI1ODUiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTkiIHgyPSI2ODkiIHkyPSIzMTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjg3IiB4Mj0iNjg5IiB5Mj0iMjg3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1NSIgeDI9IjY4OSIgeTI9IjI1NSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjMiIHgyPSI2ODkiIHkyPSIyMjMiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTkxIiB4Mj0iNjg5IiB5Mj0iMTkxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1OSIgeDI9IjY4OSIgeTI9IjE1OSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjciIHgyPSI2ODkiIHkyPSIxMjciLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTUiIHgyPSI2ODkiIHkyPSI5NSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2MyIgeDI9IjY4OSIgeTI9IjYzIi8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2OSw1NCA2OSwzMTkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIzMTkiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjAuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwzMTkgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMjg3IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjg3IDY5LDI4NyAiLz4KPHRleHQgeD0iNjAiIHk9IjI1NSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMS4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI1NSA2OSwyNTUgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyMjMiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyMjMgNjksMjIzICIvPgo8dGV4dCB4PSI2MCIgeT0iMTkxIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTkxIDY5LDE5MSAiLz4KPHRleHQgeD0iNjAiIHk9IjE1OSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDE1OSA2OSwxNTkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMjciIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxMjcgNjksMTI3ICIvPgo8dGV4dCB4PSI2MCIgeT0iOTUiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCw5NSA2OSw5NSAiLz4KPHRleHQgeD0iNjAiIHk9IjYzIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgo0LjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsNjMgNjksNjMgIi8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI3MCwzMjAgNjg5LDMyMCAiLz4KPHRleHQgeD0iMTczIiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDA0CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjE3MywzMjAgMTczLDMyNSAiLz4KPHRleHQgeD0iMzc5IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDA1CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM3OSwzMjAgMzc5LDMyNSAiLz4KPHRleHQgeD0iNTg1IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDA2CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU4NSwzMjAgNTg1LDMyNSAiLz4KPHJlY3QgeD0iMTAwIiB5PSIxNzkiIHdpZHRoPSIxNDUiIGhlaWdodD0iMTQwIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMzA3IiB5PSI4OSIgd2lkdGg9IjE0NCIgaGVpZ2h0PSIyMzAiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI1MTMiIHk9IjE3NCIgd2lkdGg9IjE0NSIgaGVpZ2h0PSIxNDUiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8L3N2Zz4=)
 
 ## Discussion
 

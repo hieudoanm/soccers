@@ -1,8 +1,11 @@
 ---
 title: 'A Look Back: Kolo Touré'
+description:
+  "How good were the era's most celebrated retired defenders, and what separated
+  a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
-tags: [football, analysis, player, defender, mars, sqlite]
 date: '2026-11-28T17:08'
+tags: ['football', 'analysis', 'player', 'defender', 'mars', 'sqlite']
 ---
 
 # A Look Back: Kolo Touré
@@ -45,17 +48,20 @@ the extracted CSVs.
 
 ## Introduction
 
-This edition of the "A Look Back (Player Edition)" series profiles 8 retired
+This edition of the "A Look Back (Player Edition)" series profiles 15 retired
 defenders — Carles Puyol, Gerard Piqué, Javier Zanetti, Mats Hummels, Jordi
-Alba, Daniel Alves, Javier Mascherano, Kolo Touré — whose careers defined
-European football across three decades.
+Alba, Daniel Alves, Javier Mascherano, Kolo Touré, Philipp Lahm, Ashley Cole,
+Gary Neville, Andrea Barzagli, Fabio Cannavaro, Giorgio Chiellini, Leonardo
+Bonucci — whose careers defined European football across three decades.
 
 This edition turns to **Kolo Touré** (centre-back, the elegant destroyer) —
 Arsenal, Manchester City, Liverpool and Côte d'Ivoire's commanding defender, a
 ball-winning presence whose elegant technique and defensive range made him a
 cornerstone of City's Premier League rise before retiring in 2018. He is
 profiled alongside Carles Puyol, Gerard Piqué, Javier Zanetti, Mats Hummels,
-Jordi Alba, Daniel Alves and Javier Mascherano.
+Jordi Alba, Daniel Alves, Javier Mascherano, Philipp Lahm, Ashley Cole, Gary
+Neville, Andrea Barzagli, Fabio Cannavaro, Giorgio Chiellini and Leonardo
+Bonucci.
 
 Where a striker's record is measured in goals and a midfielder's in chances
 created, every career is measured in what the numbers can and cannot prove. This
@@ -76,7 +82,9 @@ commanding defender, a ball-winning presence whose elegant technique and
 defensive range made him a cornerstone of City's Premier League rise before
 retiring in 2018. He is one of the retired defenders profiled in this edition of
 the "A Look Back (Player Edition)" series, alongside Carles Puyol, Gerard Piqué,
-Javier Zanetti, Mats Hummels, Jordi Alba, Daniel Alves and Javier Mascherano.
+Javier Zanetti, Mats Hummels, Jordi Alba, Daniel Alves, Javier Mascherano,
+Philipp Lahm, Ashley Cole, Gary Neville, Andrea Barzagli, Fabio Cannavaro,
+Giorgio Chiellini and Leonardo Bonucci.
 
 Career totals alone are misleading for a long career, so every rate is expressed
 **per 90 minutes** and every player is benchmarked against the average defender
@@ -100,7 +108,7 @@ player per match), `matches` (fixture context: date, season, league, home/away,
 score, team ids) and `team` (club names).
 
 The analysis runs entirely in Rust inside the notebook: **polars** loads the
-CSVs and filters the 8 players' rows; plain Rust joins match context by fixture
+CSVs and filters the 15 players' rows; plain Rust joins match context by fixture
 id, derives results and clean sheets, and aggregates per player, season,
 competition and club; **plotters** renders figures as inline SVG; `mars_table`
 renders result tables.
@@ -178,8 +186,8 @@ let players = LazyCsvReader::new("data/player.csv")
     .select([col("id"), col("name"), col("position")])
     .collect()
     .expect("collect player.csv failed");
-let wanted = ["Carles Puyol i Saforcada", "Gerard Piqué Bernabéu", "Javier Aldemar Zanetti", "Mats Hummels", "Jordi Alba Ramos", "Daniel Alves da Silva", "Javier Alejandro Mascherano", "Kolo Habib Touré"];
-let short = ["Carles Puyol", "Gerard Piqué", "Javier Zanetti", "Mats Hummels", "Jordi Alba", "Daniel Alves", "Javier Mascherano", "Kolo Touré"];
+let wanted = ["Carles Puyol i Saforcada", "Gerard Piqué Bernabéu", "Javier Aldemar Zanetti", "Mats Hummels", "Jordi Alba Ramos", "Daniel Alves da Silva", "Javier Alejandro Mascherano", "Kolo Habib Touré", "Philipp Lahm", "Ashley Cole", "Gary Neville", "Andrea Barzagli", "Fabio Cannavaro", "Giorgio Chiellini", "Leonardo Bonucci"];
+let short = ["Carles Puyol", "Gerard Piqué", "Javier Zanetti", "Mats Hummels", "Jordi Alba", "Daniel Alves", "Javier Mascherano", "Kolo Touré", "Philipp Lahm", "Ashley Cole", "Gary Neville", "Andrea Barzagli", "Fabio Cannavaro", "Giorgio Chiellini", "Leonardo Bonucci"];
 let p_ids = col_str(&players, "id");
 let p_names = col_str(&players, "name");
 let pid_of = |name: &str| -> Option<String> {
@@ -502,6 +510,42 @@ fn duel_pct(t: &Tot) -> f64 {
 }
 ```
 
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+```
+
 ### Defensive overview
 
 ```rust
@@ -542,6 +586,60 @@ let headers = [
 mars_table(&headers, &overview);
 ```
 
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
 ### Kolo Touré: match-by-match
 
 ```rust
@@ -576,6 +674,111 @@ let headers = [
 ];
 mars_table(&headers, &mrows);
 ```
+
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition    | opponent                  | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ------------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2003-08-16 | Premier League | H Everton                 | 2-1   | W   | 46   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2003-08-24 | Premier League | A Middlesbrough           | 4-0   | W   | 90   | 0   | 2-1       | 84.8   | 0     | 0   | CS  |
+| 2003-08-27 | Premier League | H Aston Villa             | 2-0   | W   | 90   | 2   | 2-3       | 84.7   | 2     | 0   | CS  |
+| 2003-08-31 | Premier League | A Manchester City         | 2-1   | W   | 90   | 1   | 0-0       | 78.4   | 2     | 0   |     |
+| 2003-09-13 | Premier League | H Portsmouth              | 1-1   | D   | 90   | 1   | 2-0       | 81.6   | 2     | 0   |     |
+| 2003-09-21 | Premier League | A Manchester United       | 0-0   | D   | 90   | 0   | 0-1       | 69.7   | 2     | 0   | CS  |
+| 2003-09-26 | Premier League | H Newcastle United        | 3-2   | W   | 90   | 2   | 1-0       | 73.7   | 1     | 0   |     |
+| 2003-10-04 | Premier League | A Liverpool               | 2-1   | W   | 90   | 1   | 0-0       | 80.0   | 1     | 0   |     |
+| 2003-10-18 | Premier League | H Chelsea                 | 2-1   | W   | 90   | 0   | 0-0       | 86.4   | 0     | 0   |     |
+| 2003-10-26 | Premier League | A Charlton Athletic       | 1-1   | D   | 73   | 0   | 0-0       | 65.3   | 0     | 0   |     |
+| 2003-11-01 | Premier League | A Leeds United            | 4-1   | W   | 64   | 1   | 2-0       | 77.1   | 2     | 0   |     |
+| 2003-11-08 | Premier League | H Tottenham Hotspur       | 2-1   | W   | 61   | 1   | 4-1       | 70.0   | 1     | 0   |     |
+| 2003-11-22 | Premier League | A Birmingham City         | 3-0   | W   | 90   | 1   | 0-2       | 77.3   | 3     | 0   | CS  |
+| 2003-11-30 | Premier League | H Fulham                  | 0-0   | D   | 90   | 5   | 1-0       | 83.3   | 3     | 0   | CS  |
+| 2003-12-06 | Premier League | A Leicester City          | 1-1   | D   | 88   | 0   | 3-1       | 78.6   | 1     | 0   |     |
+| 2003-12-14 | Premier League | H Blackburn Rovers        | 1-0   | W   | 90   | 0   | 1-3       | 77.0   | 0     | 0   | CS  |
+| 2003-12-20 | Premier League | A Bolton Wanderers        | 1-1   | D   | 90   | 0   | 0-0       | 71.9   | 1     | 0   |     |
+| 2003-12-26 | Premier League | H Wolverhampton Wanderers | 3-0   | W   | 90   | 0   | 0-0       | 83.5   | 0     | 0   | CS  |
+| 2003-12-29 | Premier League | A Southampton             | 1-0   | W   | 90   | 0   | 2-1       | 82.2   | 0     | 0   | CS  |
+| 2004-01-07 | Premier League | A Everton                 | 1-1   | D   | 19   | 1   | 1-1       | 100.0  | 1     | 0   |     |
+| 2004-01-18 | Premier League | A Aston Villa             | 2-0   | W   | 77   | 0   | 0-0       | 75.0   | 0     | 0   | CS  |
+| 2004-02-01 | Premier League | H Manchester City         | 2-1   | W   | 90   | 1   | 2-1       | 72.9   | 1     | 0   |     |
+| 2004-02-07 | Premier League | A Wolverhampton Wanderers | 3-1   | W   | 90   | 3   | 1-0       | 65.8   | 3     | 0   |     |
+| 2004-02-10 | Premier League | H Southampton             | 2-0   | W   | 90   | 0   | 1-1       | 75.9   | 4     | 0   | CS  |
+| 2004-02-21 | Premier League | A Chelsea                 | 2-1   | W   | 8    | 1   | 0-2       | 88.9   | 1     | 0   |     |
+| 2004-02-28 | Premier League | H Charlton Athletic       | 2-1   | W   | 90   | 1   | 3-0       | 70.7   | 0     | 0   |     |
+| 2004-03-13 | Premier League | A Blackburn Rovers        | 2-0   | W   | 90   | 1   | 0-3       | 85.5   | 1     | 0   | CS  |
+| 2004-03-20 | Premier League | H Bolton Wanderers        | 2-1   | W   | 90   | 0   | 3-3       | 88.7   | 0     | 0   |     |
+| 2004-03-28 | Premier League | H Manchester United       | 1-1   | D   | 90   | 1   | 2-2       | 83.3   | 1     | 0   |     |
+| 2004-04-09 | Premier League | H Liverpool               | 4-2   | W   | 90   | 1   | 1-1       | 81.6   | 0     | 0   |     |
+| 2004-04-11 | Premier League | A Newcastle United        | 0-0   | D   | 90   | 0   | 0-1       | 63.2   | 1     | 0   | CS  |
+| 2004-04-16 | Premier League | H Leeds United            | 5-0   | W   | 90   | 2   | 1-2       | 74.3   | 0     | 0   | CS  |
+| 2004-04-25 | Premier League | A Tottenham Hotspur       | 2-2   | D   | 90   | 0   | 0-0       | 82.4   | 2     | 0   |     |
+| 2004-05-01 | Premier League | H Birmingham City         | 0-0   | D   | 90   | 0   | 1-1       | 95.3   | 1     | 0   | CS  |
+| 2004-05-04 | Premier League | A Portsmouth              | 1-1   | D   | 66   | 0   | 1-2       | 89.7   | 1     | 0   |     |
+| 2004-05-09 | Premier League | A Fulham                  | 1-0   | W   | 90   | 1   | 2-0       | 73.0   | 3     | 0   | CS  |
+| 2004-05-15 | Premier League | H Leicester City          | 2-1   | W   | 90   | 2   | 0-1       | 96.4   | 2     | 0   |     |
+| 2015-11-21 | Premier League | A Manchester City         | 4-1   | W   | 89   | 0   | 0-0       | 50.0   | 0     | 0   |     |
+| 2015-11-29 | Premier League | H Swansea City            | 1-0   | W   | 94   | 0   | 0-0       | 0.0    | 0     | 0   | CS  |
+| 2016-01-13 | Premier League | H Arsenal                 | 3-3   | D   | 90   | 3   | 2-1       | 84.3   | 0     | 0   |     |
+| 2016-01-17 | Premier League | H Manchester United       | 0-1   | L   | 80   | 3   | 1-1       | 90.9   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Norwich City            | 5-4   | W   | 90   | 0   | 0-1       | 82.9   | 1     | 0   |     |
+| 2016-02-14 | Premier League | A Aston Villa             | 6-0   | W   | 90   | 2   | 0-0       | 92.4   | 0     | 0   | CS  |
+| 2016-03-02 | Premier League | H Manchester City         | 3-0   | W   | 90   | 7   | 1-1       | 71.7   | 0     | 0   | CS  |
+| 2016-04-10 | Premier League | H Stoke City              | 4-1   | W   | 90   | 2   | 0-0       | 83.7   | 0     | 0   |     |
+| 2016-04-17 | Premier League | A Bournemouth             | 2-1   | W   | 66   | 2   | 1-0       | 79.5   | 1     | 0   |     |
+| 2016-04-23 | Premier League | H Newcastle United        | 2-2   | D   | 90   | 4   | 5-2       | 86.7   | 0     | 0   |     |
+| 2016-05-11 | Premier League | H Chelsea                 | 1-1   | D   | 87   | 1   | 2-1       | 88.6   | 1     | 0   |     |
 
 ### Kolo Touré: season-by-season
 
@@ -620,6 +823,116 @@ let sheaders = [
 mars_table(&sheaders, &srows);
 ```
 
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition    | opponent                  | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ------------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2003-08-16 | Premier League | H Everton                 | 2-1   | W   | 46   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2003-08-24 | Premier League | A Middlesbrough           | 4-0   | W   | 90   | 0   | 2-1       | 84.8   | 0     | 0   | CS  |
+| 2003-08-27 | Premier League | H Aston Villa             | 2-0   | W   | 90   | 2   | 2-3       | 84.7   | 2     | 0   | CS  |
+| 2003-08-31 | Premier League | A Manchester City         | 2-1   | W   | 90   | 1   | 0-0       | 78.4   | 2     | 0   |     |
+| 2003-09-13 | Premier League | H Portsmouth              | 1-1   | D   | 90   | 1   | 2-0       | 81.6   | 2     | 0   |     |
+| 2003-09-21 | Premier League | A Manchester United       | 0-0   | D   | 90   | 0   | 0-1       | 69.7   | 2     | 0   | CS  |
+| 2003-09-26 | Premier League | H Newcastle United        | 3-2   | W   | 90   | 2   | 1-0       | 73.7   | 1     | 0   |     |
+| 2003-10-04 | Premier League | A Liverpool               | 2-1   | W   | 90   | 1   | 0-0       | 80.0   | 1     | 0   |     |
+| 2003-10-18 | Premier League | H Chelsea                 | 2-1   | W   | 90   | 0   | 0-0       | 86.4   | 0     | 0   |     |
+| 2003-10-26 | Premier League | A Charlton Athletic       | 1-1   | D   | 73   | 0   | 0-0       | 65.3   | 0     | 0   |     |
+| 2003-11-01 | Premier League | A Leeds United            | 4-1   | W   | 64   | 1   | 2-0       | 77.1   | 2     | 0   |     |
+| 2003-11-08 | Premier League | H Tottenham Hotspur       | 2-1   | W   | 61   | 1   | 4-1       | 70.0   | 1     | 0   |     |
+| 2003-11-22 | Premier League | A Birmingham City         | 3-0   | W   | 90   | 1   | 0-2       | 77.3   | 3     | 0   | CS  |
+| 2003-11-30 | Premier League | H Fulham                  | 0-0   | D   | 90   | 5   | 1-0       | 83.3   | 3     | 0   | CS  |
+| 2003-12-06 | Premier League | A Leicester City          | 1-1   | D   | 88   | 0   | 3-1       | 78.6   | 1     | 0   |     |
+| 2003-12-14 | Premier League | H Blackburn Rovers        | 1-0   | W   | 90   | 0   | 1-3       | 77.0   | 0     | 0   | CS  |
+| 2003-12-20 | Premier League | A Bolton Wanderers        | 1-1   | D   | 90   | 0   | 0-0       | 71.9   | 1     | 0   |     |
+| 2003-12-26 | Premier League | H Wolverhampton Wanderers | 3-0   | W   | 90   | 0   | 0-0       | 83.5   | 0     | 0   | CS  |
+| 2003-12-29 | Premier League | A Southampton             | 1-0   | W   | 90   | 0   | 2-1       | 82.2   | 0     | 0   | CS  |
+| 2004-01-07 | Premier League | A Everton                 | 1-1   | D   | 19   | 1   | 1-1       | 100.0  | 1     | 0   |     |
+| 2004-01-18 | Premier League | A Aston Villa             | 2-0   | W   | 77   | 0   | 0-0       | 75.0   | 0     | 0   | CS  |
+| 2004-02-01 | Premier League | H Manchester City         | 2-1   | W   | 90   | 1   | 2-1       | 72.9   | 1     | 0   |     |
+| 2004-02-07 | Premier League | A Wolverhampton Wanderers | 3-1   | W   | 90   | 3   | 1-0       | 65.8   | 3     | 0   |     |
+| 2004-02-10 | Premier League | H Southampton             | 2-0   | W   | 90   | 0   | 1-1       | 75.9   | 4     | 0   | CS  |
+| 2004-02-21 | Premier League | A Chelsea                 | 2-1   | W   | 8    | 1   | 0-2       | 88.9   | 1     | 0   |     |
+| 2004-02-28 | Premier League | H Charlton Athletic       | 2-1   | W   | 90   | 1   | 3-0       | 70.7   | 0     | 0   |     |
+| 2004-03-13 | Premier League | A Blackburn Rovers        | 2-0   | W   | 90   | 1   | 0-3       | 85.5   | 1     | 0   | CS  |
+| 2004-03-20 | Premier League | H Bolton Wanderers        | 2-1   | W   | 90   | 0   | 3-3       | 88.7   | 0     | 0   |     |
+| 2004-03-28 | Premier League | H Manchester United       | 1-1   | D   | 90   | 1   | 2-2       | 83.3   | 1     | 0   |     |
+| 2004-04-09 | Premier League | H Liverpool               | 4-2   | W   | 90   | 1   | 1-1       | 81.6   | 0     | 0   |     |
+| 2004-04-11 | Premier League | A Newcastle United        | 0-0   | D   | 90   | 0   | 0-1       | 63.2   | 1     | 0   | CS  |
+| 2004-04-16 | Premier League | H Leeds United            | 5-0   | W   | 90   | 2   | 1-2       | 74.3   | 0     | 0   | CS  |
+| 2004-04-25 | Premier League | A Tottenham Hotspur       | 2-2   | D   | 90   | 0   | 0-0       | 82.4   | 2     | 0   |     |
+| 2004-05-01 | Premier League | H Birmingham City         | 0-0   | D   | 90   | 0   | 1-1       | 95.3   | 1     | 0   | CS  |
+| 2004-05-04 | Premier League | A Portsmouth              | 1-1   | D   | 66   | 0   | 1-2       | 89.7   | 1     | 0   |     |
+| 2004-05-09 | Premier League | A Fulham                  | 1-0   | W   | 90   | 1   | 2-0       | 73.0   | 3     | 0   | CS  |
+| 2004-05-15 | Premier League | H Leicester City          | 2-1   | W   | 90   | 2   | 0-1       | 96.4   | 2     | 0   |     |
+| 2015-11-21 | Premier League | A Manchester City         | 4-1   | W   | 89   | 0   | 0-0       | 50.0   | 0     | 0   |     |
+| 2015-11-29 | Premier League | H Swansea City            | 1-0   | W   | 94   | 0   | 0-0       | 0.0    | 0     | 0   | CS  |
+| 2016-01-13 | Premier League | H Arsenal                 | 3-3   | D   | 90   | 3   | 2-1       | 84.3   | 0     | 0   |     |
+| 2016-01-17 | Premier League | H Manchester United       | 0-1   | L   | 80   | 3   | 1-1       | 90.9   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Norwich City            | 5-4   | W   | 90   | 0   | 0-1       | 82.9   | 1     | 0   |     |
+| 2016-02-14 | Premier League | A Aston Villa             | 6-0   | W   | 90   | 2   | 0-0       | 92.4   | 0     | 0   | CS  |
+| 2016-03-02 | Premier League | H Manchester City         | 3-0   | W   | 90   | 7   | 1-1       | 71.7   | 0     | 0   | CS  |
+| 2016-04-10 | Premier League | H Stoke City              | 4-1   | W   | 90   | 2   | 0-0       | 83.7   | 0     | 0   |     |
+| 2016-04-17 | Premier League | A Bournemouth             | 2-1   | W   | 66   | 2   | 1-0       | 79.5   | 1     | 0   |     |
+| 2016-04-23 | Premier League | H Newcastle United        | 2-2   | D   | 90   | 4   | 5-2       | 86.7   | 0     | 0   |     |
+| 2016-05-11 | Premier League | H Chelsea                 | 1-1   | D   | 87   | 1   | 2-1       | 88.6   | 1     | 0   |     |
+
+| season | competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2003   | Premier League | 37   | 34  | 0.9     | 1.2           | 53.4       | 79.5       | 47.3       | 1.28      | 15  | 25  |
+| 2015   | Premier League | 11   | 11  | 2.3     | 1.1           | 63.2       | 84.2       | 38.2       | 0.28      | 3   | 14  |
+
 ### Kolo Touré: competitions
 
 ```rust
@@ -651,6 +964,120 @@ let lheaders = [
 ];
 mars_table(&lheaders, &lrows);
 ```
+
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition    | opponent                  | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ------------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2003-08-16 | Premier League | H Everton                 | 2-1   | W   | 46   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2003-08-24 | Premier League | A Middlesbrough           | 4-0   | W   | 90   | 0   | 2-1       | 84.8   | 0     | 0   | CS  |
+| 2003-08-27 | Premier League | H Aston Villa             | 2-0   | W   | 90   | 2   | 2-3       | 84.7   | 2     | 0   | CS  |
+| 2003-08-31 | Premier League | A Manchester City         | 2-1   | W   | 90   | 1   | 0-0       | 78.4   | 2     | 0   |     |
+| 2003-09-13 | Premier League | H Portsmouth              | 1-1   | D   | 90   | 1   | 2-0       | 81.6   | 2     | 0   |     |
+| 2003-09-21 | Premier League | A Manchester United       | 0-0   | D   | 90   | 0   | 0-1       | 69.7   | 2     | 0   | CS  |
+| 2003-09-26 | Premier League | H Newcastle United        | 3-2   | W   | 90   | 2   | 1-0       | 73.7   | 1     | 0   |     |
+| 2003-10-04 | Premier League | A Liverpool               | 2-1   | W   | 90   | 1   | 0-0       | 80.0   | 1     | 0   |     |
+| 2003-10-18 | Premier League | H Chelsea                 | 2-1   | W   | 90   | 0   | 0-0       | 86.4   | 0     | 0   |     |
+| 2003-10-26 | Premier League | A Charlton Athletic       | 1-1   | D   | 73   | 0   | 0-0       | 65.3   | 0     | 0   |     |
+| 2003-11-01 | Premier League | A Leeds United            | 4-1   | W   | 64   | 1   | 2-0       | 77.1   | 2     | 0   |     |
+| 2003-11-08 | Premier League | H Tottenham Hotspur       | 2-1   | W   | 61   | 1   | 4-1       | 70.0   | 1     | 0   |     |
+| 2003-11-22 | Premier League | A Birmingham City         | 3-0   | W   | 90   | 1   | 0-2       | 77.3   | 3     | 0   | CS  |
+| 2003-11-30 | Premier League | H Fulham                  | 0-0   | D   | 90   | 5   | 1-0       | 83.3   | 3     | 0   | CS  |
+| 2003-12-06 | Premier League | A Leicester City          | 1-1   | D   | 88   | 0   | 3-1       | 78.6   | 1     | 0   |     |
+| 2003-12-14 | Premier League | H Blackburn Rovers        | 1-0   | W   | 90   | 0   | 1-3       | 77.0   | 0     | 0   | CS  |
+| 2003-12-20 | Premier League | A Bolton Wanderers        | 1-1   | D   | 90   | 0   | 0-0       | 71.9   | 1     | 0   |     |
+| 2003-12-26 | Premier League | H Wolverhampton Wanderers | 3-0   | W   | 90   | 0   | 0-0       | 83.5   | 0     | 0   | CS  |
+| 2003-12-29 | Premier League | A Southampton             | 1-0   | W   | 90   | 0   | 2-1       | 82.2   | 0     | 0   | CS  |
+| 2004-01-07 | Premier League | A Everton                 | 1-1   | D   | 19   | 1   | 1-1       | 100.0  | 1     | 0   |     |
+| 2004-01-18 | Premier League | A Aston Villa             | 2-0   | W   | 77   | 0   | 0-0       | 75.0   | 0     | 0   | CS  |
+| 2004-02-01 | Premier League | H Manchester City         | 2-1   | W   | 90   | 1   | 2-1       | 72.9   | 1     | 0   |     |
+| 2004-02-07 | Premier League | A Wolverhampton Wanderers | 3-1   | W   | 90   | 3   | 1-0       | 65.8   | 3     | 0   |     |
+| 2004-02-10 | Premier League | H Southampton             | 2-0   | W   | 90   | 0   | 1-1       | 75.9   | 4     | 0   | CS  |
+| 2004-02-21 | Premier League | A Chelsea                 | 2-1   | W   | 8    | 1   | 0-2       | 88.9   | 1     | 0   |     |
+| 2004-02-28 | Premier League | H Charlton Athletic       | 2-1   | W   | 90   | 1   | 3-0       | 70.7   | 0     | 0   |     |
+| 2004-03-13 | Premier League | A Blackburn Rovers        | 2-0   | W   | 90   | 1   | 0-3       | 85.5   | 1     | 0   | CS  |
+| 2004-03-20 | Premier League | H Bolton Wanderers        | 2-1   | W   | 90   | 0   | 3-3       | 88.7   | 0     | 0   |     |
+| 2004-03-28 | Premier League | H Manchester United       | 1-1   | D   | 90   | 1   | 2-2       | 83.3   | 1     | 0   |     |
+| 2004-04-09 | Premier League | H Liverpool               | 4-2   | W   | 90   | 1   | 1-1       | 81.6   | 0     | 0   |     |
+| 2004-04-11 | Premier League | A Newcastle United        | 0-0   | D   | 90   | 0   | 0-1       | 63.2   | 1     | 0   | CS  |
+| 2004-04-16 | Premier League | H Leeds United            | 5-0   | W   | 90   | 2   | 1-2       | 74.3   | 0     | 0   | CS  |
+| 2004-04-25 | Premier League | A Tottenham Hotspur       | 2-2   | D   | 90   | 0   | 0-0       | 82.4   | 2     | 0   |     |
+| 2004-05-01 | Premier League | H Birmingham City         | 0-0   | D   | 90   | 0   | 1-1       | 95.3   | 1     | 0   | CS  |
+| 2004-05-04 | Premier League | A Portsmouth              | 1-1   | D   | 66   | 0   | 1-2       | 89.7   | 1     | 0   |     |
+| 2004-05-09 | Premier League | A Fulham                  | 1-0   | W   | 90   | 1   | 2-0       | 73.0   | 3     | 0   | CS  |
+| 2004-05-15 | Premier League | H Leicester City          | 2-1   | W   | 90   | 2   | 0-1       | 96.4   | 2     | 0   |     |
+| 2015-11-21 | Premier League | A Manchester City         | 4-1   | W   | 89   | 0   | 0-0       | 50.0   | 0     | 0   |     |
+| 2015-11-29 | Premier League | H Swansea City            | 1-0   | W   | 94   | 0   | 0-0       | 0.0    | 0     | 0   | CS  |
+| 2016-01-13 | Premier League | H Arsenal                 | 3-3   | D   | 90   | 3   | 2-1       | 84.3   | 0     | 0   |     |
+| 2016-01-17 | Premier League | H Manchester United       | 0-1   | L   | 80   | 3   | 1-1       | 90.9   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Norwich City            | 5-4   | W   | 90   | 0   | 0-1       | 82.9   | 1     | 0   |     |
+| 2016-02-14 | Premier League | A Aston Villa             | 6-0   | W   | 90   | 2   | 0-0       | 92.4   | 0     | 0   | CS  |
+| 2016-03-02 | Premier League | H Manchester City         | 3-0   | W   | 90   | 7   | 1-1       | 71.7   | 0     | 0   | CS  |
+| 2016-04-10 | Premier League | H Stoke City              | 4-1   | W   | 90   | 2   | 0-0       | 83.7   | 0     | 0   |     |
+| 2016-04-17 | Premier League | A Bournemouth             | 2-1   | W   | 66   | 2   | 1-0       | 79.5   | 1     | 0   |     |
+| 2016-04-23 | Premier League | H Newcastle United        | 2-2   | D   | 90   | 4   | 5-2       | 86.7   | 0     | 0   |     |
+| 2016-05-11 | Premier League | H Chelsea                 | 1-1   | D   | 87   | 1   | 2-1       | 88.6   | 1     | 0   |     |
+
+| season | competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2003   | Premier League | 37   | 34  | 0.9     | 1.2           | 53.4       | 79.5       | 47.3       | 1.28      | 15  | 25  |
+| 2015   | Premier League | 11   | 11  | 2.3     | 1.1           | 63.2       | 84.2       | 38.2       | 0.28      | 3   | 14  |
+
+| competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Premier League | 48   | 44  | 1.2     | 1.2           | 55.4       | 80.5       | 18  | 39  |
 
 ### Kolo Touré: clubs
 
@@ -687,6 +1114,125 @@ let cheaders = [
 mars_table(&cheaders, &crows);
 ```
 
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition    | opponent                  | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ------------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2003-08-16 | Premier League | H Everton                 | 2-1   | W   | 46   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2003-08-24 | Premier League | A Middlesbrough           | 4-0   | W   | 90   | 0   | 2-1       | 84.8   | 0     | 0   | CS  |
+| 2003-08-27 | Premier League | H Aston Villa             | 2-0   | W   | 90   | 2   | 2-3       | 84.7   | 2     | 0   | CS  |
+| 2003-08-31 | Premier League | A Manchester City         | 2-1   | W   | 90   | 1   | 0-0       | 78.4   | 2     | 0   |     |
+| 2003-09-13 | Premier League | H Portsmouth              | 1-1   | D   | 90   | 1   | 2-0       | 81.6   | 2     | 0   |     |
+| 2003-09-21 | Premier League | A Manchester United       | 0-0   | D   | 90   | 0   | 0-1       | 69.7   | 2     | 0   | CS  |
+| 2003-09-26 | Premier League | H Newcastle United        | 3-2   | W   | 90   | 2   | 1-0       | 73.7   | 1     | 0   |     |
+| 2003-10-04 | Premier League | A Liverpool               | 2-1   | W   | 90   | 1   | 0-0       | 80.0   | 1     | 0   |     |
+| 2003-10-18 | Premier League | H Chelsea                 | 2-1   | W   | 90   | 0   | 0-0       | 86.4   | 0     | 0   |     |
+| 2003-10-26 | Premier League | A Charlton Athletic       | 1-1   | D   | 73   | 0   | 0-0       | 65.3   | 0     | 0   |     |
+| 2003-11-01 | Premier League | A Leeds United            | 4-1   | W   | 64   | 1   | 2-0       | 77.1   | 2     | 0   |     |
+| 2003-11-08 | Premier League | H Tottenham Hotspur       | 2-1   | W   | 61   | 1   | 4-1       | 70.0   | 1     | 0   |     |
+| 2003-11-22 | Premier League | A Birmingham City         | 3-0   | W   | 90   | 1   | 0-2       | 77.3   | 3     | 0   | CS  |
+| 2003-11-30 | Premier League | H Fulham                  | 0-0   | D   | 90   | 5   | 1-0       | 83.3   | 3     | 0   | CS  |
+| 2003-12-06 | Premier League | A Leicester City          | 1-1   | D   | 88   | 0   | 3-1       | 78.6   | 1     | 0   |     |
+| 2003-12-14 | Premier League | H Blackburn Rovers        | 1-0   | W   | 90   | 0   | 1-3       | 77.0   | 0     | 0   | CS  |
+| 2003-12-20 | Premier League | A Bolton Wanderers        | 1-1   | D   | 90   | 0   | 0-0       | 71.9   | 1     | 0   |     |
+| 2003-12-26 | Premier League | H Wolverhampton Wanderers | 3-0   | W   | 90   | 0   | 0-0       | 83.5   | 0     | 0   | CS  |
+| 2003-12-29 | Premier League | A Southampton             | 1-0   | W   | 90   | 0   | 2-1       | 82.2   | 0     | 0   | CS  |
+| 2004-01-07 | Premier League | A Everton                 | 1-1   | D   | 19   | 1   | 1-1       | 100.0  | 1     | 0   |     |
+| 2004-01-18 | Premier League | A Aston Villa             | 2-0   | W   | 77   | 0   | 0-0       | 75.0   | 0     | 0   | CS  |
+| 2004-02-01 | Premier League | H Manchester City         | 2-1   | W   | 90   | 1   | 2-1       | 72.9   | 1     | 0   |     |
+| 2004-02-07 | Premier League | A Wolverhampton Wanderers | 3-1   | W   | 90   | 3   | 1-0       | 65.8   | 3     | 0   |     |
+| 2004-02-10 | Premier League | H Southampton             | 2-0   | W   | 90   | 0   | 1-1       | 75.9   | 4     | 0   | CS  |
+| 2004-02-21 | Premier League | A Chelsea                 | 2-1   | W   | 8    | 1   | 0-2       | 88.9   | 1     | 0   |     |
+| 2004-02-28 | Premier League | H Charlton Athletic       | 2-1   | W   | 90   | 1   | 3-0       | 70.7   | 0     | 0   |     |
+| 2004-03-13 | Premier League | A Blackburn Rovers        | 2-0   | W   | 90   | 1   | 0-3       | 85.5   | 1     | 0   | CS  |
+| 2004-03-20 | Premier League | H Bolton Wanderers        | 2-1   | W   | 90   | 0   | 3-3       | 88.7   | 0     | 0   |     |
+| 2004-03-28 | Premier League | H Manchester United       | 1-1   | D   | 90   | 1   | 2-2       | 83.3   | 1     | 0   |     |
+| 2004-04-09 | Premier League | H Liverpool               | 4-2   | W   | 90   | 1   | 1-1       | 81.6   | 0     | 0   |     |
+| 2004-04-11 | Premier League | A Newcastle United        | 0-0   | D   | 90   | 0   | 0-1       | 63.2   | 1     | 0   | CS  |
+| 2004-04-16 | Premier League | H Leeds United            | 5-0   | W   | 90   | 2   | 1-2       | 74.3   | 0     | 0   | CS  |
+| 2004-04-25 | Premier League | A Tottenham Hotspur       | 2-2   | D   | 90   | 0   | 0-0       | 82.4   | 2     | 0   |     |
+| 2004-05-01 | Premier League | H Birmingham City         | 0-0   | D   | 90   | 0   | 1-1       | 95.3   | 1     | 0   | CS  |
+| 2004-05-04 | Premier League | A Portsmouth              | 1-1   | D   | 66   | 0   | 1-2       | 89.7   | 1     | 0   |     |
+| 2004-05-09 | Premier League | A Fulham                  | 1-0   | W   | 90   | 1   | 2-0       | 73.0   | 3     | 0   | CS  |
+| 2004-05-15 | Premier League | H Leicester City          | 2-1   | W   | 90   | 2   | 0-1       | 96.4   | 2     | 0   |     |
+| 2015-11-21 | Premier League | A Manchester City         | 4-1   | W   | 89   | 0   | 0-0       | 50.0   | 0     | 0   |     |
+| 2015-11-29 | Premier League | H Swansea City            | 1-0   | W   | 94   | 0   | 0-0       | 0.0    | 0     | 0   | CS  |
+| 2016-01-13 | Premier League | H Arsenal                 | 3-3   | D   | 90   | 3   | 2-1       | 84.3   | 0     | 0   |     |
+| 2016-01-17 | Premier League | H Manchester United       | 0-1   | L   | 80   | 3   | 1-1       | 90.9   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Norwich City            | 5-4   | W   | 90   | 0   | 0-1       | 82.9   | 1     | 0   |     |
+| 2016-02-14 | Premier League | A Aston Villa             | 6-0   | W   | 90   | 2   | 0-0       | 92.4   | 0     | 0   | CS  |
+| 2016-03-02 | Premier League | H Manchester City         | 3-0   | W   | 90   | 7   | 1-1       | 71.7   | 0     | 0   | CS  |
+| 2016-04-10 | Premier League | H Stoke City              | 4-1   | W   | 90   | 2   | 0-0       | 83.7   | 0     | 0   |     |
+| 2016-04-17 | Premier League | A Bournemouth             | 2-1   | W   | 66   | 2   | 1-0       | 79.5   | 1     | 0   |     |
+| 2016-04-23 | Premier League | H Newcastle United        | 2-2   | D   | 90   | 4   | 5-2       | 86.7   | 0     | 0   |     |
+| 2016-05-11 | Premier League | H Chelsea                 | 1-1   | D   | 87   | 1   | 2-1       | 88.6   | 1     | 0   |     |
+
+| season | competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2003   | Premier League | 37   | 34  | 0.9     | 1.2           | 53.4       | 79.5       | 47.3       | 1.28      | 15  | 25  |
+| 2015   | Premier League | 11   | 11  | 2.3     | 1.1           | 63.2       | 84.2       | 38.2       | 0.28      | 3   | 14  |
+
+| competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Premier League | 48   | 44  | 1.2     | 1.2           | 55.4       | 80.5       | 18  | 39  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Arsenal   | 37   | 34  | 0.9     | 1.2           | 79.5       | 15  |
+| Liverpool | 11   | 11  | 2.3     | 1.1           | 84.2       | 3   |
+
 ### Head-to-head: the retired defenders
 
 ```rust
@@ -717,6 +1263,143 @@ let comp_headers = [
 mars_table(&comp_headers, &comp);
 ```
 
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition    | opponent                  | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ------------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2003-08-16 | Premier League | H Everton                 | 2-1   | W   | 46   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2003-08-24 | Premier League | A Middlesbrough           | 4-0   | W   | 90   | 0   | 2-1       | 84.8   | 0     | 0   | CS  |
+| 2003-08-27 | Premier League | H Aston Villa             | 2-0   | W   | 90   | 2   | 2-3       | 84.7   | 2     | 0   | CS  |
+| 2003-08-31 | Premier League | A Manchester City         | 2-1   | W   | 90   | 1   | 0-0       | 78.4   | 2     | 0   |     |
+| 2003-09-13 | Premier League | H Portsmouth              | 1-1   | D   | 90   | 1   | 2-0       | 81.6   | 2     | 0   |     |
+| 2003-09-21 | Premier League | A Manchester United       | 0-0   | D   | 90   | 0   | 0-1       | 69.7   | 2     | 0   | CS  |
+| 2003-09-26 | Premier League | H Newcastle United        | 3-2   | W   | 90   | 2   | 1-0       | 73.7   | 1     | 0   |     |
+| 2003-10-04 | Premier League | A Liverpool               | 2-1   | W   | 90   | 1   | 0-0       | 80.0   | 1     | 0   |     |
+| 2003-10-18 | Premier League | H Chelsea                 | 2-1   | W   | 90   | 0   | 0-0       | 86.4   | 0     | 0   |     |
+| 2003-10-26 | Premier League | A Charlton Athletic       | 1-1   | D   | 73   | 0   | 0-0       | 65.3   | 0     | 0   |     |
+| 2003-11-01 | Premier League | A Leeds United            | 4-1   | W   | 64   | 1   | 2-0       | 77.1   | 2     | 0   |     |
+| 2003-11-08 | Premier League | H Tottenham Hotspur       | 2-1   | W   | 61   | 1   | 4-1       | 70.0   | 1     | 0   |     |
+| 2003-11-22 | Premier League | A Birmingham City         | 3-0   | W   | 90   | 1   | 0-2       | 77.3   | 3     | 0   | CS  |
+| 2003-11-30 | Premier League | H Fulham                  | 0-0   | D   | 90   | 5   | 1-0       | 83.3   | 3     | 0   | CS  |
+| 2003-12-06 | Premier League | A Leicester City          | 1-1   | D   | 88   | 0   | 3-1       | 78.6   | 1     | 0   |     |
+| 2003-12-14 | Premier League | H Blackburn Rovers        | 1-0   | W   | 90   | 0   | 1-3       | 77.0   | 0     | 0   | CS  |
+| 2003-12-20 | Premier League | A Bolton Wanderers        | 1-1   | D   | 90   | 0   | 0-0       | 71.9   | 1     | 0   |     |
+| 2003-12-26 | Premier League | H Wolverhampton Wanderers | 3-0   | W   | 90   | 0   | 0-0       | 83.5   | 0     | 0   | CS  |
+| 2003-12-29 | Premier League | A Southampton             | 1-0   | W   | 90   | 0   | 2-1       | 82.2   | 0     | 0   | CS  |
+| 2004-01-07 | Premier League | A Everton                 | 1-1   | D   | 19   | 1   | 1-1       | 100.0  | 1     | 0   |     |
+| 2004-01-18 | Premier League | A Aston Villa             | 2-0   | W   | 77   | 0   | 0-0       | 75.0   | 0     | 0   | CS  |
+| 2004-02-01 | Premier League | H Manchester City         | 2-1   | W   | 90   | 1   | 2-1       | 72.9   | 1     | 0   |     |
+| 2004-02-07 | Premier League | A Wolverhampton Wanderers | 3-1   | W   | 90   | 3   | 1-0       | 65.8   | 3     | 0   |     |
+| 2004-02-10 | Premier League | H Southampton             | 2-0   | W   | 90   | 0   | 1-1       | 75.9   | 4     | 0   | CS  |
+| 2004-02-21 | Premier League | A Chelsea                 | 2-1   | W   | 8    | 1   | 0-2       | 88.9   | 1     | 0   |     |
+| 2004-02-28 | Premier League | H Charlton Athletic       | 2-1   | W   | 90   | 1   | 3-0       | 70.7   | 0     | 0   |     |
+| 2004-03-13 | Premier League | A Blackburn Rovers        | 2-0   | W   | 90   | 1   | 0-3       | 85.5   | 1     | 0   | CS  |
+| 2004-03-20 | Premier League | H Bolton Wanderers        | 2-1   | W   | 90   | 0   | 3-3       | 88.7   | 0     | 0   |     |
+| 2004-03-28 | Premier League | H Manchester United       | 1-1   | D   | 90   | 1   | 2-2       | 83.3   | 1     | 0   |     |
+| 2004-04-09 | Premier League | H Liverpool               | 4-2   | W   | 90   | 1   | 1-1       | 81.6   | 0     | 0   |     |
+| 2004-04-11 | Premier League | A Newcastle United        | 0-0   | D   | 90   | 0   | 0-1       | 63.2   | 1     | 0   | CS  |
+| 2004-04-16 | Premier League | H Leeds United            | 5-0   | W   | 90   | 2   | 1-2       | 74.3   | 0     | 0   | CS  |
+| 2004-04-25 | Premier League | A Tottenham Hotspur       | 2-2   | D   | 90   | 0   | 0-0       | 82.4   | 2     | 0   |     |
+| 2004-05-01 | Premier League | H Birmingham City         | 0-0   | D   | 90   | 0   | 1-1       | 95.3   | 1     | 0   | CS  |
+| 2004-05-04 | Premier League | A Portsmouth              | 1-1   | D   | 66   | 0   | 1-2       | 89.7   | 1     | 0   |     |
+| 2004-05-09 | Premier League | A Fulham                  | 1-0   | W   | 90   | 1   | 2-0       | 73.0   | 3     | 0   | CS  |
+| 2004-05-15 | Premier League | H Leicester City          | 2-1   | W   | 90   | 2   | 0-1       | 96.4   | 2     | 0   |     |
+| 2015-11-21 | Premier League | A Manchester City         | 4-1   | W   | 89   | 0   | 0-0       | 50.0   | 0     | 0   |     |
+| 2015-11-29 | Premier League | H Swansea City            | 1-0   | W   | 94   | 0   | 0-0       | 0.0    | 0     | 0   | CS  |
+| 2016-01-13 | Premier League | H Arsenal                 | 3-3   | D   | 90   | 3   | 2-1       | 84.3   | 0     | 0   |     |
+| 2016-01-17 | Premier League | H Manchester United       | 0-1   | L   | 80   | 3   | 1-1       | 90.9   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Norwich City            | 5-4   | W   | 90   | 0   | 0-1       | 82.9   | 1     | 0   |     |
+| 2016-02-14 | Premier League | A Aston Villa             | 6-0   | W   | 90   | 2   | 0-0       | 92.4   | 0     | 0   | CS  |
+| 2016-03-02 | Premier League | H Manchester City         | 3-0   | W   | 90   | 7   | 1-1       | 71.7   | 0     | 0   | CS  |
+| 2016-04-10 | Premier League | H Stoke City              | 4-1   | W   | 90   | 2   | 0-0       | 83.7   | 0     | 0   |     |
+| 2016-04-17 | Premier League | A Bournemouth             | 2-1   | W   | 66   | 2   | 1-0       | 79.5   | 1     | 0   |     |
+| 2016-04-23 | Premier League | H Newcastle United        | 2-2   | D   | 90   | 4   | 5-2       | 86.7   | 0     | 0   |     |
+| 2016-05-11 | Premier League | H Chelsea                 | 1-1   | D   | 87   | 1   | 2-1       | 88.6   | 1     | 0   |     |
+
+| season | competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2003   | Premier League | 37   | 34  | 0.9     | 1.2           | 53.4       | 79.5       | 47.3       | 1.28      | 15  | 25  |
+| 2015   | Premier League | 11   | 11  | 2.3     | 1.1           | 63.2       | 84.2       | 38.2       | 0.28      | 3   | 14  |
+
+| competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Premier League | 48   | 44  | 1.2     | 1.2           | 55.4       | 80.5       | 18  | 39  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Arsenal   | 37   | 34  | 0.9     | 1.2           | 79.5       | 15  |
+| Liverpool | 11   | 11  | 2.3     | 1.1           | 84.2       | 3   |
+
+| player            | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ----------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Andrea Barzagli   | 33   | 30  | 1.0     | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18  | 22  |
+| Ashley Cole       | 33   | 32  | 1.1     | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12  | 24  |
+| Carles Puyol      | 177  | 155 | 1.1     | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79  | 145 |
+| Daniel Alves      | 222  | 202 | 1.0     | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101 | 181 |
+| Fabio Cannavaro   | 3    | 3   | 1.7     | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1   | 8   |
+| Gary Neville      | 3    | 3   | 0.0     | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1   | 3   |
+| Gerard Piqué      | 333  | 310 | 1.1     | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140 | 284 |
+| Giorgio Chiellini | 31   | 26  | 1.5     | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15  | 25  |
+| Javier Mascherano | 181  | 159 | 1.4     | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77  | 153 |
+| Javier Zanetti    | 1    | 1   | 0.0     | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1   | 0   |
+| Jordi Alba        | 247  | 233 | 1.5     | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107 | 220 |
+| Kolo Touré        | 48   | 44  | 1.2     | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18  | 39  |
+| Leonardo Bonucci  | 46   | 41  | 1.4     | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23  | 35  |
+| Mats Hummels      | 11   | 10  | 1.9     | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2   | 14  |
+| Philipp Lahm      | 5    | 5   | 1.2     | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2   | 4   |
+
 ### Defensive output vs the defender average
 
 ```rust
@@ -732,7 +1415,7 @@ let players = LazyCsvReader::new("data/player.csv")
 let b_ids = col_str(&players, "id");
 let b_pos = col_str(&players, "position");
 let back_ids: Vec<String> = (0..players.height())
-    .filter(|i| b_pos[i].contains("BACK"))
+    .filter(|i| b_pos[*i].contains("BACK"))
     .map(|i| b_ids[i].clone())
     .collect();
 println!("defender-position players in master table: {}", back_ids.len());
@@ -823,6 +1506,163 @@ let bheaders = [
 mars_table(&bheaders, &brows);
 ```
 
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition    | opponent                  | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ------------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2003-08-16 | Premier League | H Everton                 | 2-1   | W   | 46   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2003-08-24 | Premier League | A Middlesbrough           | 4-0   | W   | 90   | 0   | 2-1       | 84.8   | 0     | 0   | CS  |
+| 2003-08-27 | Premier League | H Aston Villa             | 2-0   | W   | 90   | 2   | 2-3       | 84.7   | 2     | 0   | CS  |
+| 2003-08-31 | Premier League | A Manchester City         | 2-1   | W   | 90   | 1   | 0-0       | 78.4   | 2     | 0   |     |
+| 2003-09-13 | Premier League | H Portsmouth              | 1-1   | D   | 90   | 1   | 2-0       | 81.6   | 2     | 0   |     |
+| 2003-09-21 | Premier League | A Manchester United       | 0-0   | D   | 90   | 0   | 0-1       | 69.7   | 2     | 0   | CS  |
+| 2003-09-26 | Premier League | H Newcastle United        | 3-2   | W   | 90   | 2   | 1-0       | 73.7   | 1     | 0   |     |
+| 2003-10-04 | Premier League | A Liverpool               | 2-1   | W   | 90   | 1   | 0-0       | 80.0   | 1     | 0   |     |
+| 2003-10-18 | Premier League | H Chelsea                 | 2-1   | W   | 90   | 0   | 0-0       | 86.4   | 0     | 0   |     |
+| 2003-10-26 | Premier League | A Charlton Athletic       | 1-1   | D   | 73   | 0   | 0-0       | 65.3   | 0     | 0   |     |
+| 2003-11-01 | Premier League | A Leeds United            | 4-1   | W   | 64   | 1   | 2-0       | 77.1   | 2     | 0   |     |
+| 2003-11-08 | Premier League | H Tottenham Hotspur       | 2-1   | W   | 61   | 1   | 4-1       | 70.0   | 1     | 0   |     |
+| 2003-11-22 | Premier League | A Birmingham City         | 3-0   | W   | 90   | 1   | 0-2       | 77.3   | 3     | 0   | CS  |
+| 2003-11-30 | Premier League | H Fulham                  | 0-0   | D   | 90   | 5   | 1-0       | 83.3   | 3     | 0   | CS  |
+| 2003-12-06 | Premier League | A Leicester City          | 1-1   | D   | 88   | 0   | 3-1       | 78.6   | 1     | 0   |     |
+| 2003-12-14 | Premier League | H Blackburn Rovers        | 1-0   | W   | 90   | 0   | 1-3       | 77.0   | 0     | 0   | CS  |
+| 2003-12-20 | Premier League | A Bolton Wanderers        | 1-1   | D   | 90   | 0   | 0-0       | 71.9   | 1     | 0   |     |
+| 2003-12-26 | Premier League | H Wolverhampton Wanderers | 3-0   | W   | 90   | 0   | 0-0       | 83.5   | 0     | 0   | CS  |
+| 2003-12-29 | Premier League | A Southampton             | 1-0   | W   | 90   | 0   | 2-1       | 82.2   | 0     | 0   | CS  |
+| 2004-01-07 | Premier League | A Everton                 | 1-1   | D   | 19   | 1   | 1-1       | 100.0  | 1     | 0   |     |
+| 2004-01-18 | Premier League | A Aston Villa             | 2-0   | W   | 77   | 0   | 0-0       | 75.0   | 0     | 0   | CS  |
+| 2004-02-01 | Premier League | H Manchester City         | 2-1   | W   | 90   | 1   | 2-1       | 72.9   | 1     | 0   |     |
+| 2004-02-07 | Premier League | A Wolverhampton Wanderers | 3-1   | W   | 90   | 3   | 1-0       | 65.8   | 3     | 0   |     |
+| 2004-02-10 | Premier League | H Southampton             | 2-0   | W   | 90   | 0   | 1-1       | 75.9   | 4     | 0   | CS  |
+| 2004-02-21 | Premier League | A Chelsea                 | 2-1   | W   | 8    | 1   | 0-2       | 88.9   | 1     | 0   |     |
+| 2004-02-28 | Premier League | H Charlton Athletic       | 2-1   | W   | 90   | 1   | 3-0       | 70.7   | 0     | 0   |     |
+| 2004-03-13 | Premier League | A Blackburn Rovers        | 2-0   | W   | 90   | 1   | 0-3       | 85.5   | 1     | 0   | CS  |
+| 2004-03-20 | Premier League | H Bolton Wanderers        | 2-1   | W   | 90   | 0   | 3-3       | 88.7   | 0     | 0   |     |
+| 2004-03-28 | Premier League | H Manchester United       | 1-1   | D   | 90   | 1   | 2-2       | 83.3   | 1     | 0   |     |
+| 2004-04-09 | Premier League | H Liverpool               | 4-2   | W   | 90   | 1   | 1-1       | 81.6   | 0     | 0   |     |
+| 2004-04-11 | Premier League | A Newcastle United        | 0-0   | D   | 90   | 0   | 0-1       | 63.2   | 1     | 0   | CS  |
+| 2004-04-16 | Premier League | H Leeds United            | 5-0   | W   | 90   | 2   | 1-2       | 74.3   | 0     | 0   | CS  |
+| 2004-04-25 | Premier League | A Tottenham Hotspur       | 2-2   | D   | 90   | 0   | 0-0       | 82.4   | 2     | 0   |     |
+| 2004-05-01 | Premier League | H Birmingham City         | 0-0   | D   | 90   | 0   | 1-1       | 95.3   | 1     | 0   | CS  |
+| 2004-05-04 | Premier League | A Portsmouth              | 1-1   | D   | 66   | 0   | 1-2       | 89.7   | 1     | 0   |     |
+| 2004-05-09 | Premier League | A Fulham                  | 1-0   | W   | 90   | 1   | 2-0       | 73.0   | 3     | 0   | CS  |
+| 2004-05-15 | Premier League | H Leicester City          | 2-1   | W   | 90   | 2   | 0-1       | 96.4   | 2     | 0   |     |
+| 2015-11-21 | Premier League | A Manchester City         | 4-1   | W   | 89   | 0   | 0-0       | 50.0   | 0     | 0   |     |
+| 2015-11-29 | Premier League | H Swansea City            | 1-0   | W   | 94   | 0   | 0-0       | 0.0    | 0     | 0   | CS  |
+| 2016-01-13 | Premier League | H Arsenal                 | 3-3   | D   | 90   | 3   | 2-1       | 84.3   | 0     | 0   |     |
+| 2016-01-17 | Premier League | H Manchester United       | 0-1   | L   | 80   | 3   | 1-1       | 90.9   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Norwich City            | 5-4   | W   | 90   | 0   | 0-1       | 82.9   | 1     | 0   |     |
+| 2016-02-14 | Premier League | A Aston Villa             | 6-0   | W   | 90   | 2   | 0-0       | 92.4   | 0     | 0   | CS  |
+| 2016-03-02 | Premier League | H Manchester City         | 3-0   | W   | 90   | 7   | 1-1       | 71.7   | 0     | 0   | CS  |
+| 2016-04-10 | Premier League | H Stoke City              | 4-1   | W   | 90   | 2   | 0-0       | 83.7   | 0     | 0   |     |
+| 2016-04-17 | Premier League | A Bournemouth             | 2-1   | W   | 66   | 2   | 1-0       | 79.5   | 1     | 0   |     |
+| 2016-04-23 | Premier League | H Newcastle United        | 2-2   | D   | 90   | 4   | 5-2       | 86.7   | 0     | 0   |     |
+| 2016-05-11 | Premier League | H Chelsea                 | 1-1   | D   | 87   | 1   | 2-1       | 88.6   | 1     | 0   |     |
+
+| season | competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2003   | Premier League | 37   | 34  | 0.9     | 1.2           | 53.4       | 79.5       | 47.3       | 1.28      | 15  | 25  |
+| 2015   | Premier League | 11   | 11  | 2.3     | 1.1           | 63.2       | 84.2       | 38.2       | 0.28      | 3   | 14  |
+
+| competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Premier League | 48   | 44  | 1.2     | 1.2           | 55.4       | 80.5       | 18  | 39  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Arsenal   | 37   | 34  | 0.9     | 1.2           | 79.5       | 15  |
+| Liverpool | 11   | 11  | 2.3     | 1.1           | 84.2       | 3   |
+
+| player            | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ----------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Andrea Barzagli   | 33   | 30  | 1.0     | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18  | 22  |
+| Ashley Cole       | 33   | 32  | 1.1     | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12  | 24  |
+| Carles Puyol      | 177  | 155 | 1.1     | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79  | 145 |
+| Daniel Alves      | 222  | 202 | 1.0     | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101 | 181 |
+| Fabio Cannavaro   | 3    | 3   | 1.7     | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1   | 8   |
+| Gary Neville      | 3    | 3   | 0.0     | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1   | 3   |
+| Gerard Piqué      | 333  | 310 | 1.1     | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140 | 284 |
+| Giorgio Chiellini | 31   | 26  | 1.5     | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15  | 25  |
+| Javier Mascherano | 181  | 159 | 1.4     | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77  | 153 |
+| Javier Zanetti    | 1    | 1   | 0.0     | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1   | 0   |
+| Jordi Alba        | 247  | 233 | 1.5     | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107 | 220 |
+| Kolo Touré        | 48   | 44  | 1.2     | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18  | 39  |
+| Leonardo Bonucci  | 46   | 41  | 1.4     | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23  | 35  |
+| Mats Hummels      | 11   | 10  | 1.9     | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2   | 14  |
+| Philipp Lahm      | 5    | 5   | 1.2     | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2   | 4   |
+
+| player            | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ----------------- | ---- | ------------------- | ---------------- | ----- |
+| Andrea Barzagli   | 33   | 1.76                | 2.27             | -0.51 |
+| Ashley Cole       | 33   | 2.24                | 2.20             | +0.04 |
+| Carles Puyol      | 177  | 2.60                | 2.78             | -0.18 |
+| Daniel Alves      | 222  | 3.36                | 2.78             | +0.58 |
+| Fabio Cannavaro   | 3    | 4.33                | 2.77             | +1.57 |
+| Gary Neville      | 3    | 0.37                | 2.20             | -1.83 |
+| Gerard Piqué      | 333  | 2.05                | 2.72             | -0.68 |
+| Giorgio Chiellini | 31   | 2.38                | 2.35             | +0.03 |
+| Javier Mascherano | 181  | 3.36                | 2.82             | +0.54 |
+| Javier Zanetti    | 1    | 0.00                | 1.88             | -1.88 |
+| Jordi Alba        | 247  | 2.48                | 2.71             | -0.23 |
+| Kolo Touré        | 48   | 2.38                | 2.27             | +0.10 |
+| Leonardo Bonucci  | 46   | 2.08                | 2.32             | -0.24 |
+| Mats Hummels      | 11   | 3.97                | 2.35             | +1.63 |
+| Philipp Lahm      | 5    | 3.20                | 2.33             | +0.87 |
+
 ### Benchmark comparison
 
 ```rust
@@ -868,6 +1708,165 @@ let figure = plotters::evcxr::evcxr_figure((720, 380), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition    | opponent                  | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ------------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2003-08-16 | Premier League | H Everton                 | 2-1   | W   | 46   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2003-08-24 | Premier League | A Middlesbrough           | 4-0   | W   | 90   | 0   | 2-1       | 84.8   | 0     | 0   | CS  |
+| 2003-08-27 | Premier League | H Aston Villa             | 2-0   | W   | 90   | 2   | 2-3       | 84.7   | 2     | 0   | CS  |
+| 2003-08-31 | Premier League | A Manchester City         | 2-1   | W   | 90   | 1   | 0-0       | 78.4   | 2     | 0   |     |
+| 2003-09-13 | Premier League | H Portsmouth              | 1-1   | D   | 90   | 1   | 2-0       | 81.6   | 2     | 0   |     |
+| 2003-09-21 | Premier League | A Manchester United       | 0-0   | D   | 90   | 0   | 0-1       | 69.7   | 2     | 0   | CS  |
+| 2003-09-26 | Premier League | H Newcastle United        | 3-2   | W   | 90   | 2   | 1-0       | 73.7   | 1     | 0   |     |
+| 2003-10-04 | Premier League | A Liverpool               | 2-1   | W   | 90   | 1   | 0-0       | 80.0   | 1     | 0   |     |
+| 2003-10-18 | Premier League | H Chelsea                 | 2-1   | W   | 90   | 0   | 0-0       | 86.4   | 0     | 0   |     |
+| 2003-10-26 | Premier League | A Charlton Athletic       | 1-1   | D   | 73   | 0   | 0-0       | 65.3   | 0     | 0   |     |
+| 2003-11-01 | Premier League | A Leeds United            | 4-1   | W   | 64   | 1   | 2-0       | 77.1   | 2     | 0   |     |
+| 2003-11-08 | Premier League | H Tottenham Hotspur       | 2-1   | W   | 61   | 1   | 4-1       | 70.0   | 1     | 0   |     |
+| 2003-11-22 | Premier League | A Birmingham City         | 3-0   | W   | 90   | 1   | 0-2       | 77.3   | 3     | 0   | CS  |
+| 2003-11-30 | Premier League | H Fulham                  | 0-0   | D   | 90   | 5   | 1-0       | 83.3   | 3     | 0   | CS  |
+| 2003-12-06 | Premier League | A Leicester City          | 1-1   | D   | 88   | 0   | 3-1       | 78.6   | 1     | 0   |     |
+| 2003-12-14 | Premier League | H Blackburn Rovers        | 1-0   | W   | 90   | 0   | 1-3       | 77.0   | 0     | 0   | CS  |
+| 2003-12-20 | Premier League | A Bolton Wanderers        | 1-1   | D   | 90   | 0   | 0-0       | 71.9   | 1     | 0   |     |
+| 2003-12-26 | Premier League | H Wolverhampton Wanderers | 3-0   | W   | 90   | 0   | 0-0       | 83.5   | 0     | 0   | CS  |
+| 2003-12-29 | Premier League | A Southampton             | 1-0   | W   | 90   | 0   | 2-1       | 82.2   | 0     | 0   | CS  |
+| 2004-01-07 | Premier League | A Everton                 | 1-1   | D   | 19   | 1   | 1-1       | 100.0  | 1     | 0   |     |
+| 2004-01-18 | Premier League | A Aston Villa             | 2-0   | W   | 77   | 0   | 0-0       | 75.0   | 0     | 0   | CS  |
+| 2004-02-01 | Premier League | H Manchester City         | 2-1   | W   | 90   | 1   | 2-1       | 72.9   | 1     | 0   |     |
+| 2004-02-07 | Premier League | A Wolverhampton Wanderers | 3-1   | W   | 90   | 3   | 1-0       | 65.8   | 3     | 0   |     |
+| 2004-02-10 | Premier League | H Southampton             | 2-0   | W   | 90   | 0   | 1-1       | 75.9   | 4     | 0   | CS  |
+| 2004-02-21 | Premier League | A Chelsea                 | 2-1   | W   | 8    | 1   | 0-2       | 88.9   | 1     | 0   |     |
+| 2004-02-28 | Premier League | H Charlton Athletic       | 2-1   | W   | 90   | 1   | 3-0       | 70.7   | 0     | 0   |     |
+| 2004-03-13 | Premier League | A Blackburn Rovers        | 2-0   | W   | 90   | 1   | 0-3       | 85.5   | 1     | 0   | CS  |
+| 2004-03-20 | Premier League | H Bolton Wanderers        | 2-1   | W   | 90   | 0   | 3-3       | 88.7   | 0     | 0   |     |
+| 2004-03-28 | Premier League | H Manchester United       | 1-1   | D   | 90   | 1   | 2-2       | 83.3   | 1     | 0   |     |
+| 2004-04-09 | Premier League | H Liverpool               | 4-2   | W   | 90   | 1   | 1-1       | 81.6   | 0     | 0   |     |
+| 2004-04-11 | Premier League | A Newcastle United        | 0-0   | D   | 90   | 0   | 0-1       | 63.2   | 1     | 0   | CS  |
+| 2004-04-16 | Premier League | H Leeds United            | 5-0   | W   | 90   | 2   | 1-2       | 74.3   | 0     | 0   | CS  |
+| 2004-04-25 | Premier League | A Tottenham Hotspur       | 2-2   | D   | 90   | 0   | 0-0       | 82.4   | 2     | 0   |     |
+| 2004-05-01 | Premier League | H Birmingham City         | 0-0   | D   | 90   | 0   | 1-1       | 95.3   | 1     | 0   | CS  |
+| 2004-05-04 | Premier League | A Portsmouth              | 1-1   | D   | 66   | 0   | 1-2       | 89.7   | 1     | 0   |     |
+| 2004-05-09 | Premier League | A Fulham                  | 1-0   | W   | 90   | 1   | 2-0       | 73.0   | 3     | 0   | CS  |
+| 2004-05-15 | Premier League | H Leicester City          | 2-1   | W   | 90   | 2   | 0-1       | 96.4   | 2     | 0   |     |
+| 2015-11-21 | Premier League | A Manchester City         | 4-1   | W   | 89   | 0   | 0-0       | 50.0   | 0     | 0   |     |
+| 2015-11-29 | Premier League | H Swansea City            | 1-0   | W   | 94   | 0   | 0-0       | 0.0    | 0     | 0   | CS  |
+| 2016-01-13 | Premier League | H Arsenal                 | 3-3   | D   | 90   | 3   | 2-1       | 84.3   | 0     | 0   |     |
+| 2016-01-17 | Premier League | H Manchester United       | 0-1   | L   | 80   | 3   | 1-1       | 90.9   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Norwich City            | 5-4   | W   | 90   | 0   | 0-1       | 82.9   | 1     | 0   |     |
+| 2016-02-14 | Premier League | A Aston Villa             | 6-0   | W   | 90   | 2   | 0-0       | 92.4   | 0     | 0   | CS  |
+| 2016-03-02 | Premier League | H Manchester City         | 3-0   | W   | 90   | 7   | 1-1       | 71.7   | 0     | 0   | CS  |
+| 2016-04-10 | Premier League | H Stoke City              | 4-1   | W   | 90   | 2   | 0-0       | 83.7   | 0     | 0   |     |
+| 2016-04-17 | Premier League | A Bournemouth             | 2-1   | W   | 66   | 2   | 1-0       | 79.5   | 1     | 0   |     |
+| 2016-04-23 | Premier League | H Newcastle United        | 2-2   | D   | 90   | 4   | 5-2       | 86.7   | 0     | 0   |     |
+| 2016-05-11 | Premier League | H Chelsea                 | 1-1   | D   | 87   | 1   | 2-1       | 88.6   | 1     | 0   |     |
+
+| season | competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2003   | Premier League | 37   | 34  | 0.9     | 1.2           | 53.4       | 79.5       | 47.3       | 1.28      | 15  | 25  |
+| 2015   | Premier League | 11   | 11  | 2.3     | 1.1           | 63.2       | 84.2       | 38.2       | 0.28      | 3   | 14  |
+
+| competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Premier League | 48   | 44  | 1.2     | 1.2           | 55.4       | 80.5       | 18  | 39  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Arsenal   | 37   | 34  | 0.9     | 1.2           | 79.5       | 15  |
+| Liverpool | 11   | 11  | 2.3     | 1.1           | 84.2       | 3   |
+
+| player            | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ----------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Andrea Barzagli   | 33   | 30  | 1.0     | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18  | 22  |
+| Ashley Cole       | 33   | 32  | 1.1     | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12  | 24  |
+| Carles Puyol      | 177  | 155 | 1.1     | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79  | 145 |
+| Daniel Alves      | 222  | 202 | 1.0     | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101 | 181 |
+| Fabio Cannavaro   | 3    | 3   | 1.7     | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1   | 8   |
+| Gary Neville      | 3    | 3   | 0.0     | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1   | 3   |
+| Gerard Piqué      | 333  | 310 | 1.1     | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140 | 284 |
+| Giorgio Chiellini | 31   | 26  | 1.5     | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15  | 25  |
+| Javier Mascherano | 181  | 159 | 1.4     | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77  | 153 |
+| Javier Zanetti    | 1    | 1   | 0.0     | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1   | 0   |
+| Jordi Alba        | 247  | 233 | 1.5     | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107 | 220 |
+| Kolo Touré        | 48   | 44  | 1.2     | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18  | 39  |
+| Leonardo Bonucci  | 46   | 41  | 1.4     | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23  | 35  |
+| Mats Hummels      | 11   | 10  | 1.9     | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2   | 14  |
+| Philipp Lahm      | 5    | 5   | 1.2     | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2   | 4   |
+
+| player            | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ----------------- | ---- | ------------------- | ---------------- | ----- |
+| Andrea Barzagli   | 33   | 1.76                | 2.27             | -0.51 |
+| Ashley Cole       | 33   | 2.24                | 2.20             | +0.04 |
+| Carles Puyol      | 177  | 2.60                | 2.78             | -0.18 |
+| Daniel Alves      | 222  | 3.36                | 2.78             | +0.58 |
+| Fabio Cannavaro   | 3    | 4.33                | 2.77             | +1.57 |
+| Gary Neville      | 3    | 0.37                | 2.20             | -1.83 |
+| Gerard Piqué      | 333  | 2.05                | 2.72             | -0.68 |
+| Giorgio Chiellini | 31   | 2.38                | 2.35             | +0.03 |
+| Javier Mascherano | 181  | 3.36                | 2.82             | +0.54 |
+| Javier Zanetti    | 1    | 0.00                | 1.88             | -1.88 |
+| Jordi Alba        | 247  | 2.48                | 2.71             | -0.23 |
+| Kolo Touré        | 48   | 2.38                | 2.27             | +0.10 |
+| Leonardo Bonucci  | 46   | 2.08                | 2.32             | -0.24 |
+| Mats Hummels      | 11   | 3.97                | 2.35             | +1.63 |
+| Philipp Lahm      | 5    | 3.20                | 2.33             | +0.87 |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuOTAzMjI1ODA2NDUxNjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGVmZW5zaXZlIGFjdGlvbnMgcGVyIDkwOiBwbGF5ZXIgdnMgc2FtZSBsZWFndWUtc2Vhc29uIGRlZmVuZGVyIGF2ZXJhZ2UKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzQiIHkxPSIzMTkiIHgyPSI3NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI4MiIgeTE9IjMxOSIgeDI9IjgyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjkwIiB5MT0iMzE5IiB4Mj0iOTAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iOTgiIHkxPSIzMTkiIHgyPSI5OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMDciIHkxPSIzMTkiIHgyPSIxMDciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTE1IiB5MT0iMzE5IiB4Mj0iMTE1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjEyMyIgeTE9IjMxOSIgeDI9IjEyMyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMzEiIHkxPSIzMTkiIHgyPSIxMzEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTQwIiB5MT0iMzE5IiB4Mj0iMTQwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE0OCIgeTE9IjMxOSIgeDI9IjE0OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxNTYiIHkxPSIzMTkiIHgyPSIxNTYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTY0IiB5MT0iMzE5IiB4Mj0iMTY0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3MyIgeTE9IjMxOSIgeDI9IjE3MyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxODEiIHkxPSIzMTkiIHgyPSIxODEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTg5IiB5MT0iMzE5IiB4Mj0iMTg5IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE5NyIgeTE9IjMxOSIgeDI9IjE5NyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMDYiIHkxPSIzMTkiIHgyPSIyMDYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjE0IiB5MT0iMzE5IiB4Mj0iMjE0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIyMiIgeTE9IjMxOSIgeDI9IjIyMiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMzAiIHkxPSIzMTkiIHgyPSIyMzAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjM5IiB5MT0iMzE5IiB4Mj0iMjM5IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI0NyIgeTE9IjMxOSIgeDI9IjI0NyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjYzIiB5MT0iMzE5IiB4Mj0iMjYzIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI3MiIgeTE9IjMxOSIgeDI9IjI3MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyODAiIHkxPSIzMTkiIHgyPSIyODAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjg4IiB5MT0iMzE5IiB4Mj0iMjg4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI5NiIgeTE9IjMxOSIgeDI9IjI5NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMDUiIHkxPSIzMTkiIHgyPSIzMDUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzEzIiB5MT0iMzE5IiB4Mj0iMzEzIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMyMSIgeTE9IjMxOSIgeDI9IjMyMSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMjkiIHkxPSIzMTkiIHgyPSIzMjkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzM4IiB5MT0iMzE5IiB4Mj0iMzM4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM0NiIgeTE9IjMxOSIgeDI9IjM0NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNTQiIHkxPSIzMTkiIHgyPSIzNTQiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzYyIiB5MT0iMzE5IiB4Mj0iMzYyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM3MSIgeTE9IjMxOSIgeDI9IjM3MSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzg3IiB5MT0iMzE5IiB4Mj0iMzg3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM5NiIgeTE9IjMxOSIgeDI9IjM5NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MDQiIHkxPSIzMTkiIHgyPSI0MDQiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDEyIiB5MT0iMzE5IiB4Mj0iNDEyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQyMCIgeTE9IjMxOSIgeDI9IjQyMCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MjkiIHkxPSIzMTkiIHgyPSI0MjkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDM3IiB5MT0iMzE5IiB4Mj0iNDM3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ0NSIgeTE9IjMxOSIgeDI9IjQ0NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NTMiIHkxPSIzMTkiIHgyPSI0NTMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDYyIiB5MT0iMzE5IiB4Mj0iNDYyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ3MCIgeTE9IjMxOSIgeDI9IjQ3MCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NzgiIHkxPSIzMTkiIHgyPSI0NzgiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDg2IiB5MT0iMzE5IiB4Mj0iNDg2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ5NSIgeTE9IjMxOSIgeDI9IjQ5NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDMiIHkxPSIzMTkiIHgyPSI1MDMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTExIiB5MT0iMzE5IiB4Mj0iNTExIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUxOSIgeTE9IjMxOSIgeDI9IjUxOSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MjgiIHkxPSIzMTkiIHgyPSI1MjgiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTM2IiB5MT0iMzE5IiB4Mj0iNTM2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU0NCIgeTE9IjMxOSIgeDI9IjU0NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NTIiIHkxPSIzMTkiIHgyPSI1NTIiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTYxIiB5MT0iMzE5IiB4Mj0iNTYxIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU2OSIgeTE9IjMxOSIgeDI9IjU2OSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NzciIHkxPSIzMTkiIHgyPSI1NzciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTg1IiB5MT0iMzE5IiB4Mj0iNTg1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU5NCIgeTE9IjMxOSIgeDI9IjU5NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MDIiIHkxPSIzMTkiIHgyPSI2MDIiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjEwIiB5MT0iMzE5IiB4Mj0iNjEwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjYxOCIgeTE9IjMxOSIgeDI9IjYxOCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjM1IiB5MT0iMzE5IiB4Mj0iNjM1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY0MyIgeTE9IjMxOSIgeDI9IjY0MyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NTEiIHkxPSIzMTkiIHgyPSI2NTEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjYwIiB5MT0iMzE5IiB4Mj0iNjYwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY2OCIgeTE9IjMxOSIgeDI9IjY2OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NzYiIHkxPSIzMTkiIHgyPSI2NzYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjg0IiB5MT0iMzE5IiB4Mj0iNjg0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxNyIgeDI9IjY4OSIgeTI9IjMxNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTQiIHgyPSI2ODkiIHkyPSIzMTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzExIiB4Mj0iNjg5IiB5Mj0iMzExIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwOSIgeDI9IjY4OSIgeTI9IjMwOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDYiIHgyPSI2ODkiIHkyPSIzMDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzAzIiB4Mj0iNjg5IiB5Mj0iMzAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwMSIgeDI9IjY4OSIgeTI9IjMwMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTgiIHgyPSI2ODkiIHkyPSIyOTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjk1IiB4Mj0iNjg5IiB5Mj0iMjk1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5MyIgeDI9IjY4OSIgeTI9IjI5MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTAiIHgyPSI2ODkiIHkyPSIyOTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjg3IiB4Mj0iNjg5IiB5Mj0iMjg3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4NSIgeDI9IjY4OSIgeTI9IjI4NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODIiIHgyPSI2ODkiIHkyPSIyODIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjc5IiB4Mj0iNjg5IiB5Mj0iMjc5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3NyIgeDI9IjY4OSIgeTI9IjI3NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzQiIHgyPSI2ODkiIHkyPSIyNzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjcxIiB4Mj0iNjg5IiB5Mj0iMjcxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2OSIgeDI9IjY4OSIgeTI9IjI2OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjYiIHgyPSI2ODkiIHkyPSIyNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjYzIiB4Mj0iNjg5IiB5Mj0iMjYzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2MSIgeDI9IjY4OSIgeTI9IjI2MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTgiIHgyPSI2ODkiIHkyPSIyNTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjU1IiB4Mj0iNjg5IiB5Mj0iMjU1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1MyIgeDI9IjY4OSIgeTI9IjI1MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTAiIHgyPSI2ODkiIHkyPSIyNTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQ3IiB4Mj0iNjg5IiB5Mj0iMjQ3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0NCIgeDI9IjY4OSIgeTI9IjI0NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDIiIHgyPSI2ODkiIHkyPSIyNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM5IiB4Mj0iNjg5IiB5Mj0iMjM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzNiIgeDI9IjY4OSIgeTI9IjIzNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzQiIHgyPSI2ODkiIHkyPSIyMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjMxIiB4Mj0iNjg5IiB5Mj0iMjMxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyOCIgeDI9IjY4OSIgeTI9IjIyOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjYiIHgyPSI2ODkiIHkyPSIyMjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjIzIiB4Mj0iNjg5IiB5Mj0iMjIzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyMCIgeDI9IjY4OSIgeTI9IjIyMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTgiIHgyPSI2ODkiIHkyPSIyMTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjE1IiB4Mj0iNjg5IiB5Mj0iMjE1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxMiIgeDI9IjY4OSIgeTI9IjIxMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTAiIHgyPSI2ODkiIHkyPSIyMTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjA3IiB4Mj0iNjg5IiB5Mj0iMjA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwNCIgeDI9IjY4OSIgeTI9IjIwNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDIiIHgyPSI2ODkiIHkyPSIyMDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk5IiB4Mj0iNjg5IiB5Mj0iMTk5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5NiIgeDI9IjY4OSIgeTI9IjE5NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTQiIHgyPSI2ODkiIHkyPSIxOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTkxIiB4Mj0iNjg5IiB5Mj0iMTkxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4OCIgeDI9IjY4OSIgeTI9IjE4OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODYiIHgyPSI2ODkiIHkyPSIxODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTgzIiB4Mj0iNjg5IiB5Mj0iMTgzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MCIgeDI9IjY4OSIgeTI9IjE4MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzgiIHgyPSI2ODkiIHkyPSIxNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTc1IiB4Mj0iNjg5IiB5Mj0iMTc1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE3MiIgeDI9IjY4OSIgeTI9IjE3MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjkiIHgyPSI2ODkiIHkyPSIxNjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTY3IiB4Mj0iNjg5IiB5Mj0iMTY3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2NCIgeDI9IjY4OSIgeTI9IjE2NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjEiIHgyPSI2ODkiIHkyPSIxNjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTU5IiB4Mj0iNjg5IiB5Mj0iMTU5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1NiIgeDI9IjY4OSIgeTI9IjE1NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTMiIHgyPSI2ODkiIHkyPSIxNTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTUxIiB4Mj0iNjg5IiB5Mj0iMTUxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0OCIgeDI9IjY4OSIgeTI9IjE0OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDUiIHgyPSI2ODkiIHkyPSIxNDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTQzIiB4Mj0iNjg5IiB5Mj0iMTQzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0MCIgeDI9IjY4OSIgeTI9IjE0MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzciIHgyPSI2ODkiIHkyPSIxMzciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM1IiB4Mj0iNjg5IiB5Mj0iMTM1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzMiIgeDI9IjY4OSIgeTI9IjEzMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjkiIHgyPSI2ODkiIHkyPSIxMjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTI3IiB4Mj0iNjg5IiB5Mj0iMTI3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyNCIgeDI9IjY4OSIgeTI9IjEyNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjEiIHgyPSI2ODkiIHkyPSIxMjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE5IiB4Mj0iNjg5IiB5Mj0iMTE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExNiIgeDI9IjY4OSIgeTI9IjExNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTMiIHgyPSI2ODkiIHkyPSIxMTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTExIiB4Mj0iNjg5IiB5Mj0iMTExIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEwOCIgeDI9IjY4OSIgeTI9IjEwOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDUiIHgyPSI2ODkiIHkyPSIxMDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAzIiB4Mj0iNjg5IiB5Mj0iMTAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEwMCIgeDI9IjY4OSIgeTI9IjEwMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5NyIgeDI9IjY4OSIgeTI9Ijk3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk0IiB4Mj0iNjg5IiB5Mj0iOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTIiIHgyPSI2ODkiIHkyPSI5MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4OSIgeDI9IjY4OSIgeTI9Ijg5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg2IiB4Mj0iNjg5IiB5Mj0iODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODQiIHgyPSI2ODkiIHkyPSI4NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4MSIgeDI9IjY4OSIgeTI9IjgxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc4IiB4Mj0iNjg5IiB5Mj0iNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzYiIHgyPSI2ODkiIHkyPSI3NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI3MyIgeDI9IjY4OSIgeTI9IjczIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjcwIiB4Mj0iNjg5IiB5Mj0iNzAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjgiIHgyPSI2ODkiIHkyPSI2OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2NSIgeDI9IjY4OSIgeTI9IjY1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjYyIiB4Mj0iNjg5IiB5Mj0iNjIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjAiIHgyPSI2ODkiIHkyPSI2MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1NyIgeDI9IjY4OSIgeTI9IjU3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjU0IiB4Mj0iNjg5IiB5Mj0iNTQiLz4KPHRleHQgeD0iMzAiIHk9IjE4NiIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwLCAzMCwgMTg2KSI+CklOVCArIGR1ZWxzIHdvbiBwZXIgOTAKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iOTAiIHkxPSIzMTkiIHgyPSI5MCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMzEiIHkxPSIzMTkiIHgyPSIxMzEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTczIiB5MT0iMzE5IiB4Mj0iMTczIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIxNCIgeTE9IjMxOSIgeDI9IjIxNCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjk2IiB5MT0iMzE5IiB4Mj0iMjk2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMzOCIgeTE9IjMxOSIgeDI9IjMzOCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDIwIiB5MT0iMzE5IiB4Mj0iNDIwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ2MiIgeTE9IjMxOSIgeDI9IjQ2MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDMiIHkxPSIzMTkiIHgyPSI1MDMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTQ0IiB5MT0iMzE5IiB4Mj0iNTQ0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU4NSIgeTE9IjMxOSIgeDI9IjU4NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjY4IiB5MT0iMzE5IiB4Mj0iNjY4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5MyIgeDI9IjY4OSIgeTI9IjI5MyIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjYiIHgyPSI2ODkiIHkyPSIyNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM5IiB4Mj0iNjg5IiB5Mj0iMjM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxMiIgeDI9IjY4OSIgeTI9IjIxMiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODYiIHgyPSI2ODkiIHkyPSIxODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTU5IiB4Mj0iNjg5IiB5Mj0iMTU5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzMiIgeDI9IjY4OSIgeTI9IjEzMiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDUiIHgyPSI2ODkiIHkyPSIxMDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzgiIHgyPSI2ODkiIHkyPSI3OCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTIgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzE5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMzE5IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjI5MyIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI5MyA2OSwyOTMgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyNjYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyNjYgNjksMjY2ICIvPgo8dGV4dCB4PSI2MCIgeT0iMjM5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjM5IDY5LDIzOSAiLz4KPHRleHQgeD0iNjAiIHk9IjIxMiIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDIxMiA2OSwyMTIgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxODYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxODYgNjksMTg2ICIvPgo8dGV4dCB4PSI2MCIgeT0iMTU5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgozLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTU5IDY5LDE1OSAiLz4KPHRleHQgeD0iNjAiIHk9IjEzMiIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMy41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDEzMiA2OSwxMzIgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMDUiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjQuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxMDUgNjksMTA1ICIvPgo8dGV4dCB4PSI2MCIgeT0iNzgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjQuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCw3OCA2OSw3OCAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjcwLDMyMCA2ODksMzIwICIvPgo8dGV4dCB4PSI5MCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KQW5kcmVhIEJhcnphZ2xpCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjkwLDMyMCA5MCwzMjUgIi8+Cjx0ZXh0IHg9IjEzMSIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KQXNobGV5IENvbGUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMTMxLDMyMCAxMzEsMzI1ICIvPgo8dGV4dCB4PSIxNzMiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkNhcmxlcyBQdXlvbAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIxNzMsMzIwIDE3MywzMjUgIi8+Cjx0ZXh0IHg9IjIxNCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGFuaWVsIEFsdmVzCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjIxNCwzMjAgMjE0LDMyNSAiLz4KPHRleHQgeD0iMjU1IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpGYWJpbyBDYW5uYXZhcm8KPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMjU1LDMyMCAyNTUsMzI1ICIvPgo8dGV4dCB4PSIyOTYiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkdhcnkgTmV2aWxsZQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIyOTYsMzIwIDI5NiwzMjUgIi8+Cjx0ZXh0IHg9IjMzOCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KR2VyYXJkIFBpcXXDqQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIzMzgsMzIwIDMzOCwzMjUgIi8+Cjx0ZXh0IHg9IjM3OSIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KR2lvcmdpbyBDaGllbGxpbmkKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMzc5LDMyMCAzNzksMzI1ICIvPgo8dGV4dCB4PSI0MjAiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkphdmllciBNYXNjaGVyYW5vCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjQyMCwzMjAgNDIwLDMyNSAiLz4KPHRleHQgeD0iNDYyIiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpKYXZpZXIgWmFuZXR0aQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI0NjIsMzIwIDQ2MiwzMjUgIi8+Cjx0ZXh0IHg9IjUwMyIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KSm9yZGkgQWxiYQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1MDMsMzIwIDUwMywzMjUgIi8+Cjx0ZXh0IHg9IjU0NCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KS29sbyBUb3Vyw6kKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTQ0LDMyMCA1NDQsMzI1ICIvPgo8dGV4dCB4PSI1ODUiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Ckxlb25hcmRvIEJvbnVjY2kKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTg1LDMyMCA1ODUsMzI1ICIvPgo8dGV4dCB4PSI2MjciIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Ck1hdHMgSHVtbWVscwo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2MjcsMzIwIDYyNywzMjUgIi8+Cjx0ZXh0IHg9IjY2OCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KUGhpbGlwcCBMYWhtCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY2OCwzMjAgNjY4LDMyNSAiLz4KPHJlY3QgeD0iNzgiIHk9IjIyNSIgd2lkdGg9IjExIiBoZWlnaHQ9Ijk0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iOTEiIHk9IjE5OCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyMSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjExOSIgeT0iMTk5IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIwIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTMyIiB5PSIyMDEiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMTgiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIxNjAiIHk9IjE4MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEzOSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjE3MyIgeT0iMTcwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTQ5IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMjAyIiB5PSIxMzkiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxODAiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyMTUiIHk9IjE3MSIgd2lkdGg9IjExIiBoZWlnaHQ9IjE0OCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjI0MyIgeT0iODciIHdpZHRoPSIxMSIgaGVpZ2h0PSIyMzIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyNTYiIHk9IjE3MSIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE0OCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjI4NCIgeT0iMzAwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTkiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyOTciIHk9IjIwMiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjExNyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjMyNSIgeT0iMjEwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTA5IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMzM5IiB5PSIxNzQiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxNDUiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIzNjciIHk9IjE5MiIgd2lkdGg9IjExIiBoZWlnaHQ9IjEyNyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjM4MCIgeT0iMTk0IiB3aWR0aD0iMTEiIGhlaWdodD0iMTI1IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDA4IiB5PSIxMzkiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxODAiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI0MjEiIHk9IjE2OCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE1MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQ0OSIgeT0iMzE5IiB3aWR0aD0iMTIiIGhlaWdodD0iMCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQ2MiIgeT0iMjE5IiB3aWR0aD0iMTIiIGhlaWdodD0iMTAwIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDkwIiB5PSIxODciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMzIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI1MDQiIHk9IjE3NCIgd2lkdGg9IjExIiBoZWlnaHQ9IjE0NSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjUzMiIgeT0iMTkyIiB3aWR0aD0iMTEiIGhlaWdodD0iMTI3IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTQ1IiB5PSIxOTgiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxMjEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI1NzMiIHk9IjIwOCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjExMSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjU4NiIgeT0iMTk1IiB3aWR0aD0iMTIiIGhlaWdodD0iMTI0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNjE0IiB5PSIxMDciIHdpZHRoPSIxMiIgaGVpZ2h0PSIyMTIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MjciIHk9IjE5NCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyNSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjY1NSIgeT0iMTQ4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNjY5IiB5PSIxOTQiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxMjUiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8L3N2Zz4=)
 
 ### Kolo Touré: defensive output by season
 
@@ -918,6 +1917,167 @@ let figure = plotters::evcxr::evcxr_figure((720, 380), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+Carles Puyol i Saforcada -> player_id 12420
+Gerard Piqué Bernabéu -> player_id 11801
+Javier Aldemar Zanetti -> player_id 16421
+Mats Hummels -> player_id 16479
+Jordi Alba Ramos -> player_id 11805
+Daniel Alves da Silva -> player_id 12421
+Javier Alejandro Mascherano -> player_id 11928
+Kolo Habib Touré -> player_id 17209
+Philipp Lahm -> player_id 16423
+Ashley Cole -> player_id 16459
+Gary Neville -> player_id 16639
+Andrea Barzagli -> player_id 14667
+Fabio Cannavaro -> player_id 13610
+Giorgio Chiellini -> player_id 14665
+Leonardo Bonucci -> player_id 14661
+player-match rows for the three players: 1541
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 1374 | bench-listed rows skipped: 167 | unresolved matches: 0
+  Carles Puyol i Saforcada: 0 appearances
+  Gerard Piqué Bernabéu: 0 appearances
+  Javier Aldemar Zanetti: 0 appearances
+  Mats Hummels: 11 appearances
+  Jordi Alba Ramos: 0 appearances
+  Daniel Alves da Silva: 0 appearances
+  Javier Alejandro Mascherano: 0 appearances
+  Kolo Habib Touré: 0 appearances
+  Philipp Lahm: 5 appearances
+  Ashley Cole: 33 appearances
+  Gary Neville: 3 appearances
+  Andrea Barzagli: 33 appearances
+  Fabio Cannavaro: 3 appearances
+  Giorgio Chiellini: 31 appearances
+  Leonardo Bonucci: 46 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player            | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ----------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Andrea Barzagli   | 33   | 30  | 1     | 0       | 0.03    | 1.0               | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18           | 22  |
+| Ashley Cole       | 33   | 32  | 1     | 3       | 0.13    | 1.1               | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12           | 24  |
+| Carles Puyol      | 177  | 155 | 10    | 3       | 0.08    | 1.1               | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79           | 145 |
+| Daniel Alves      | 222  | 202 | 15    | 59      | 0.37    | 1.0               | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101          | 181 |
+| Fabio Cannavaro   | 3    | 3   | 0     | 0       | 0.00    | 1.7               | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1            | 8   |
+| Gary Neville      | 3    | 3   | 0     | 0       | 0.00    | 0.0               | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1            | 3   |
+| Gerard Piqué      | 333  | 310 | 25    | 4       | 0.09    | 1.1               | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140          | 284 |
+| Giorgio Chiellini | 31   | 26  | 1     | 0       | 0.04    | 1.5               | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15           | 25  |
+| Javier Mascherano | 181  | 159 | 1     | 2       | 0.02    | 1.4               | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77           | 153 |
+| Javier Zanetti    | 1    | 1   | 0     | 0       | 0.00    | 0.0               | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1            | 0   |
+| Jordi Alba        | 247  | 233 | 13    | 43      | 0.24    | 1.5               | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107          | 220 |
+| Kolo Touré        | 48   | 44  | 2     | 1       | 0.07    | 1.2               | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18           | 39  |
+| Leonardo Bonucci  | 46   | 41  | 6     | 1       | 0.17    | 1.4               | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23           | 35  |
+| Mats Hummels      | 11   | 10  | 0     | 0       | 0.00    | 1.9               | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2            | 14  |
+| Philipp Lahm      | 5    | 5   | 1     | 0       | 0.20    | 1.2               | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2            | 4   |
+
+| date       | competition    | opponent                  | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | -------------- | ------------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2003-08-16 | Premier League | H Everton                 | 2-1   | W   | 46   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2003-08-24 | Premier League | A Middlesbrough           | 4-0   | W   | 90   | 0   | 2-1       | 84.8   | 0     | 0   | CS  |
+| 2003-08-27 | Premier League | H Aston Villa             | 2-0   | W   | 90   | 2   | 2-3       | 84.7   | 2     | 0   | CS  |
+| 2003-08-31 | Premier League | A Manchester City         | 2-1   | W   | 90   | 1   | 0-0       | 78.4   | 2     | 0   |     |
+| 2003-09-13 | Premier League | H Portsmouth              | 1-1   | D   | 90   | 1   | 2-0       | 81.6   | 2     | 0   |     |
+| 2003-09-21 | Premier League | A Manchester United       | 0-0   | D   | 90   | 0   | 0-1       | 69.7   | 2     | 0   | CS  |
+| 2003-09-26 | Premier League | H Newcastle United        | 3-2   | W   | 90   | 2   | 1-0       | 73.7   | 1     | 0   |     |
+| 2003-10-04 | Premier League | A Liverpool               | 2-1   | W   | 90   | 1   | 0-0       | 80.0   | 1     | 0   |     |
+| 2003-10-18 | Premier League | H Chelsea                 | 2-1   | W   | 90   | 0   | 0-0       | 86.4   | 0     | 0   |     |
+| 2003-10-26 | Premier League | A Charlton Athletic       | 1-1   | D   | 73   | 0   | 0-0       | 65.3   | 0     | 0   |     |
+| 2003-11-01 | Premier League | A Leeds United            | 4-1   | W   | 64   | 1   | 2-0       | 77.1   | 2     | 0   |     |
+| 2003-11-08 | Premier League | H Tottenham Hotspur       | 2-1   | W   | 61   | 1   | 4-1       | 70.0   | 1     | 0   |     |
+| 2003-11-22 | Premier League | A Birmingham City         | 3-0   | W   | 90   | 1   | 0-2       | 77.3   | 3     | 0   | CS  |
+| 2003-11-30 | Premier League | H Fulham                  | 0-0   | D   | 90   | 5   | 1-0       | 83.3   | 3     | 0   | CS  |
+| 2003-12-06 | Premier League | A Leicester City          | 1-1   | D   | 88   | 0   | 3-1       | 78.6   | 1     | 0   |     |
+| 2003-12-14 | Premier League | H Blackburn Rovers        | 1-0   | W   | 90   | 0   | 1-3       | 77.0   | 0     | 0   | CS  |
+| 2003-12-20 | Premier League | A Bolton Wanderers        | 1-1   | D   | 90   | 0   | 0-0       | 71.9   | 1     | 0   |     |
+| 2003-12-26 | Premier League | H Wolverhampton Wanderers | 3-0   | W   | 90   | 0   | 0-0       | 83.5   | 0     | 0   | CS  |
+| 2003-12-29 | Premier League | A Southampton             | 1-0   | W   | 90   | 0   | 2-1       | 82.2   | 0     | 0   | CS  |
+| 2004-01-07 | Premier League | A Everton                 | 1-1   | D   | 19   | 1   | 1-1       | 100.0  | 1     | 0   |     |
+| 2004-01-18 | Premier League | A Aston Villa             | 2-0   | W   | 77   | 0   | 0-0       | 75.0   | 0     | 0   | CS  |
+| 2004-02-01 | Premier League | H Manchester City         | 2-1   | W   | 90   | 1   | 2-1       | 72.9   | 1     | 0   |     |
+| 2004-02-07 | Premier League | A Wolverhampton Wanderers | 3-1   | W   | 90   | 3   | 1-0       | 65.8   | 3     | 0   |     |
+| 2004-02-10 | Premier League | H Southampton             | 2-0   | W   | 90   | 0   | 1-1       | 75.9   | 4     | 0   | CS  |
+| 2004-02-21 | Premier League | A Chelsea                 | 2-1   | W   | 8    | 1   | 0-2       | 88.9   | 1     | 0   |     |
+| 2004-02-28 | Premier League | H Charlton Athletic       | 2-1   | W   | 90   | 1   | 3-0       | 70.7   | 0     | 0   |     |
+| 2004-03-13 | Premier League | A Blackburn Rovers        | 2-0   | W   | 90   | 1   | 0-3       | 85.5   | 1     | 0   | CS  |
+| 2004-03-20 | Premier League | H Bolton Wanderers        | 2-1   | W   | 90   | 0   | 3-3       | 88.7   | 0     | 0   |     |
+| 2004-03-28 | Premier League | H Manchester United       | 1-1   | D   | 90   | 1   | 2-2       | 83.3   | 1     | 0   |     |
+| 2004-04-09 | Premier League | H Liverpool               | 4-2   | W   | 90   | 1   | 1-1       | 81.6   | 0     | 0   |     |
+| 2004-04-11 | Premier League | A Newcastle United        | 0-0   | D   | 90   | 0   | 0-1       | 63.2   | 1     | 0   | CS  |
+| 2004-04-16 | Premier League | H Leeds United            | 5-0   | W   | 90   | 2   | 1-2       | 74.3   | 0     | 0   | CS  |
+| 2004-04-25 | Premier League | A Tottenham Hotspur       | 2-2   | D   | 90   | 0   | 0-0       | 82.4   | 2     | 0   |     |
+| 2004-05-01 | Premier League | H Birmingham City         | 0-0   | D   | 90   | 0   | 1-1       | 95.3   | 1     | 0   | CS  |
+| 2004-05-04 | Premier League | A Portsmouth              | 1-1   | D   | 66   | 0   | 1-2       | 89.7   | 1     | 0   |     |
+| 2004-05-09 | Premier League | A Fulham                  | 1-0   | W   | 90   | 1   | 2-0       | 73.0   | 3     | 0   | CS  |
+| 2004-05-15 | Premier League | H Leicester City          | 2-1   | W   | 90   | 2   | 0-1       | 96.4   | 2     | 0   |     |
+| 2015-11-21 | Premier League | A Manchester City         | 4-1   | W   | 89   | 0   | 0-0       | 50.0   | 0     | 0   |     |
+| 2015-11-29 | Premier League | H Swansea City            | 1-0   | W   | 94   | 0   | 0-0       | 0.0    | 0     | 0   | CS  |
+| 2016-01-13 | Premier League | H Arsenal                 | 3-3   | D   | 90   | 3   | 2-1       | 84.3   | 0     | 0   |     |
+| 2016-01-17 | Premier League | H Manchester United       | 0-1   | L   | 80   | 3   | 1-1       | 90.9   | 0     | 0   |     |
+| 2016-01-23 | Premier League | A Norwich City            | 5-4   | W   | 90   | 0   | 0-1       | 82.9   | 1     | 0   |     |
+| 2016-02-14 | Premier League | A Aston Villa             | 6-0   | W   | 90   | 2   | 0-0       | 92.4   | 0     | 0   | CS  |
+| 2016-03-02 | Premier League | H Manchester City         | 3-0   | W   | 90   | 7   | 1-1       | 71.7   | 0     | 0   | CS  |
+| 2016-04-10 | Premier League | H Stoke City              | 4-1   | W   | 90   | 2   | 0-0       | 83.7   | 0     | 0   |     |
+| 2016-04-17 | Premier League | A Bournemouth             | 2-1   | W   | 66   | 2   | 1-0       | 79.5   | 1     | 0   |     |
+| 2016-04-23 | Premier League | H Newcastle United        | 2-2   | D   | 90   | 4   | 5-2       | 86.7   | 0     | 0   |     |
+| 2016-05-11 | Premier League | H Chelsea                 | 1-1   | D   | 87   | 1   | 2-1       | 88.6   | 1     | 0   |     |
+
+| season | competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2003   | Premier League | 37   | 34  | 0.9     | 1.2           | 53.4       | 79.5       | 47.3       | 1.28      | 15  | 25  |
+| 2015   | Premier League | 11   | 11  | 2.3     | 1.1           | 63.2       | 84.2       | 38.2       | 0.28      | 3   | 14  |
+
+| competition    | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| -------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| Premier League | 48   | 44  | 1.2     | 1.2           | 55.4       | 80.5       | 18  | 39  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Arsenal   | 37   | 34  | 0.9     | 1.2           | 79.5       | 15  |
+| Liverpool | 11   | 11  | 2.3     | 1.1           | 84.2       | 3   |
+
+| player            | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ----------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Andrea Barzagli   | 33   | 30  | 1.0     | 0.8           | 56.1       | 87.9       | 67.2       | 0.37      | 0.0         | 18  | 22  |
+| Ashley Cole       | 33   | 32  | 1.1     | 1.2           | 50.7       | 85.4       | 60.0       | 1.04      | 1.0         | 12  | 24  |
+| Carles Puyol      | 177  | 155 | 1.1     | 1.5           | 63.5       | 89.6       | 58.8       | 1.03      | 3.0         | 79  | 145 |
+| Daniel Alves      | 222  | 202 | 1.0     | 2.3           | 65.6       | 82.9       | 88.4       | 2.27      | 8.0         | 101 | 181 |
+| Fabio Cannavaro   | 3    | 3   | 1.7     | 2.7           | 88.9       | 78.0       | 19.7       | 1.67      | 0.0         | 1   | 8   |
+| Gary Neville      | 3    | 3   | 0.0     | 0.4           | 50.0       | 75.2       | 78.1       | 2.23      | 0.0         | 1   | 3   |
+| Gerard Piqué      | 333  | 310 | 1.1     | 1.0           | 60.3       | 90.5       | 69.2       | 0.92      | 22.0        | 140 | 284 |
+| Giorgio Chiellini | 31   | 26  | 1.5     | 0.8           | 48.9       | 86.9       | 68.9       | 1.46      | 1.0         | 15  | 25  |
+| Javier Mascherano | 181  | 159 | 1.4     | 2.0           | 63.2       | 90.7       | 75.8       | 1.43      | 6.1         | 77  | 153 |
+| Javier Zanetti    | 1    | 1   | 0.0     | 0.0           | 0.0        | 87.5       | 21.2       | 1.32      | 0.0         | 1   | 0   |
+| Jordi Alba        | 247  | 233 | 1.5     | 0.9           | 61.7       | 86.6       | 84.8       | 0.98      | 25.2        | 107 | 220 |
+| Kolo Touré        | 48   | 44  | 1.2     | 1.2           | 55.4       | 80.5       | 45.1       | 1.04      | 0.0         | 18  | 39  |
+| Leonardo Bonucci  | 46   | 41  | 1.4     | 0.7           | 55.1       | 86.6       | 70.1       | 1.01      | 3.0         | 23  | 35  |
+| Mats Hummels      | 11   | 10  | 1.9     | 2.0           | 61.8       | 86.4       | 67.0       | 0.78      | 0.0         | 2   | 14  |
+| Philipp Lahm      | 5    | 5   | 1.2     | 2.0           | 62.5       | 87.4       | 78.0       | 0.60      | 0.0         | 2   | 4   |
+
+| player            | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ----------------- | ---- | ------------------- | ---------------- | ----- |
+| Andrea Barzagli   | 33   | 1.76                | 2.27             | -0.51 |
+| Ashley Cole       | 33   | 2.24                | 2.20             | +0.04 |
+| Carles Puyol      | 177  | 2.60                | 2.78             | -0.18 |
+| Daniel Alves      | 222  | 3.36                | 2.78             | +0.58 |
+| Fabio Cannavaro   | 3    | 4.33                | 2.77             | +1.57 |
+| Gary Neville      | 3    | 0.37                | 2.20             | -1.83 |
+| Gerard Piqué      | 333  | 2.05                | 2.72             | -0.68 |
+| Giorgio Chiellini | 31   | 2.38                | 2.35             | +0.03 |
+| Javier Mascherano | 181  | 3.36                | 2.82             | +0.54 |
+| Javier Zanetti    | 1    | 0.00                | 1.88             | -1.88 |
+| Jordi Alba        | 247  | 2.48                | 2.71             | -0.23 |
+| Kolo Touré        | 48   | 2.38                | 2.27             | +0.10 |
+| Leonardo Bonucci  | 46   | 2.08                | 2.32             | -0.24 |
+| Mats Hummels      | 11   | 3.97                | 2.35             | +1.63 |
+| Philipp Lahm      | 5    | 3.20                | 2.33             | +0.87 |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuOTAzMjI1ODA2NDUxNjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGVmZW5zaXZlIGFjdGlvbnMgcGVyIDkwOiBwbGF5ZXIgdnMgc2FtZSBsZWFndWUtc2Vhc29uIGRlZmVuZGVyIGF2ZXJhZ2UKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzQiIHkxPSIzMTkiIHgyPSI3NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI4MiIgeTE9IjMxOSIgeDI9IjgyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjkwIiB5MT0iMzE5IiB4Mj0iOTAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iOTgiIHkxPSIzMTkiIHgyPSI5OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMDciIHkxPSIzMTkiIHgyPSIxMDciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTE1IiB5MT0iMzE5IiB4Mj0iMTE1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjEyMyIgeTE9IjMxOSIgeDI9IjEyMyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMzEiIHkxPSIzMTkiIHgyPSIxMzEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTQwIiB5MT0iMzE5IiB4Mj0iMTQwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE0OCIgeTE9IjMxOSIgeDI9IjE0OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxNTYiIHkxPSIzMTkiIHgyPSIxNTYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTY0IiB5MT0iMzE5IiB4Mj0iMTY0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3MyIgeTE9IjMxOSIgeDI9IjE3MyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxODEiIHkxPSIzMTkiIHgyPSIxODEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTg5IiB5MT0iMzE5IiB4Mj0iMTg5IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE5NyIgeTE9IjMxOSIgeDI9IjE5NyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMDYiIHkxPSIzMTkiIHgyPSIyMDYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjE0IiB5MT0iMzE5IiB4Mj0iMjE0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIyMiIgeTE9IjMxOSIgeDI9IjIyMiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMzAiIHkxPSIzMTkiIHgyPSIyMzAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjM5IiB5MT0iMzE5IiB4Mj0iMjM5IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI0NyIgeTE9IjMxOSIgeDI9IjI0NyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjYzIiB5MT0iMzE5IiB4Mj0iMjYzIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI3MiIgeTE9IjMxOSIgeDI9IjI3MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyODAiIHkxPSIzMTkiIHgyPSIyODAiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjg4IiB5MT0iMzE5IiB4Mj0iMjg4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI5NiIgeTE9IjMxOSIgeDI9IjI5NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMDUiIHkxPSIzMTkiIHgyPSIzMDUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzEzIiB5MT0iMzE5IiB4Mj0iMzEzIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMyMSIgeTE9IjMxOSIgeDI9IjMyMSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMjkiIHkxPSIzMTkiIHgyPSIzMjkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzM4IiB5MT0iMzE5IiB4Mj0iMzM4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM0NiIgeTE9IjMxOSIgeDI9IjM0NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNTQiIHkxPSIzMTkiIHgyPSIzNTQiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzYyIiB5MT0iMzE5IiB4Mj0iMzYyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM3MSIgeTE9IjMxOSIgeDI9IjM3MSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzg3IiB5MT0iMzE5IiB4Mj0iMzg3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM5NiIgeTE9IjMxOSIgeDI9IjM5NiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MDQiIHkxPSIzMTkiIHgyPSI0MDQiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDEyIiB5MT0iMzE5IiB4Mj0iNDEyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQyMCIgeTE9IjMxOSIgeDI9IjQyMCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MjkiIHkxPSIzMTkiIHgyPSI0MjkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDM3IiB5MT0iMzE5IiB4Mj0iNDM3IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ0NSIgeTE9IjMxOSIgeDI9IjQ0NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NTMiIHkxPSIzMTkiIHgyPSI0NTMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDYyIiB5MT0iMzE5IiB4Mj0iNDYyIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ3MCIgeTE9IjMxOSIgeDI9IjQ3MCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NzgiIHkxPSIzMTkiIHgyPSI0NzgiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDg2IiB5MT0iMzE5IiB4Mj0iNDg2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ5NSIgeTE9IjMxOSIgeDI9IjQ5NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDMiIHkxPSIzMTkiIHgyPSI1MDMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTExIiB5MT0iMzE5IiB4Mj0iNTExIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUxOSIgeTE9IjMxOSIgeDI9IjUxOSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MjgiIHkxPSIzMTkiIHgyPSI1MjgiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTM2IiB5MT0iMzE5IiB4Mj0iNTM2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU0NCIgeTE9IjMxOSIgeDI9IjU0NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NTIiIHkxPSIzMTkiIHgyPSI1NTIiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTYxIiB5MT0iMzE5IiB4Mj0iNTYxIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU2OSIgeTE9IjMxOSIgeDI9IjU2OSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NzciIHkxPSIzMTkiIHgyPSI1NzciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTg1IiB5MT0iMzE5IiB4Mj0iNTg1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU5NCIgeTE9IjMxOSIgeDI9IjU5NCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MDIiIHkxPSIzMTkiIHgyPSI2MDIiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjEwIiB5MT0iMzE5IiB4Mj0iNjEwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjYxOCIgeTE9IjMxOSIgeDI9IjYxOCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjM1IiB5MT0iMzE5IiB4Mj0iNjM1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY0MyIgeTE9IjMxOSIgeDI9IjY0MyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NTEiIHkxPSIzMTkiIHgyPSI2NTEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjYwIiB5MT0iMzE5IiB4Mj0iNjYwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY2OCIgeTE9IjMxOSIgeDI9IjY2OCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NzYiIHkxPSIzMTkiIHgyPSI2NzYiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjg0IiB5MT0iMzE5IiB4Mj0iNjg0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxNyIgeDI9IjY4OSIgeTI9IjMxNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTQiIHgyPSI2ODkiIHkyPSIzMTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzExIiB4Mj0iNjg5IiB5Mj0iMzExIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwOSIgeDI9IjY4OSIgeTI9IjMwOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDYiIHgyPSI2ODkiIHkyPSIzMDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzAzIiB4Mj0iNjg5IiB5Mj0iMzAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwMSIgeDI9IjY4OSIgeTI9IjMwMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTgiIHgyPSI2ODkiIHkyPSIyOTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjk1IiB4Mj0iNjg5IiB5Mj0iMjk1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5MyIgeDI9IjY4OSIgeTI9IjI5MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTAiIHgyPSI2ODkiIHkyPSIyOTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjg3IiB4Mj0iNjg5IiB5Mj0iMjg3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4NSIgeDI9IjY4OSIgeTI9IjI4NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODIiIHgyPSI2ODkiIHkyPSIyODIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjc5IiB4Mj0iNjg5IiB5Mj0iMjc5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3NyIgeDI9IjY4OSIgeTI9IjI3NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzQiIHgyPSI2ODkiIHkyPSIyNzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjcxIiB4Mj0iNjg5IiB5Mj0iMjcxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2OSIgeDI9IjY4OSIgeTI9IjI2OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjYiIHgyPSI2ODkiIHkyPSIyNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjYzIiB4Mj0iNjg5IiB5Mj0iMjYzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2MSIgeDI9IjY4OSIgeTI9IjI2MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTgiIHgyPSI2ODkiIHkyPSIyNTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjU1IiB4Mj0iNjg5IiB5Mj0iMjU1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1MyIgeDI9IjY4OSIgeTI9IjI1MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTAiIHgyPSI2ODkiIHkyPSIyNTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQ3IiB4Mj0iNjg5IiB5Mj0iMjQ3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0NCIgeDI9IjY4OSIgeTI9IjI0NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDIiIHgyPSI2ODkiIHkyPSIyNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM5IiB4Mj0iNjg5IiB5Mj0iMjM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzNiIgeDI9IjY4OSIgeTI9IjIzNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzQiIHgyPSI2ODkiIHkyPSIyMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjMxIiB4Mj0iNjg5IiB5Mj0iMjMxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyOCIgeDI9IjY4OSIgeTI9IjIyOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjYiIHgyPSI2ODkiIHkyPSIyMjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjIzIiB4Mj0iNjg5IiB5Mj0iMjIzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyMCIgeDI9IjY4OSIgeTI9IjIyMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTgiIHgyPSI2ODkiIHkyPSIyMTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjE1IiB4Mj0iNjg5IiB5Mj0iMjE1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxMiIgeDI9IjY4OSIgeTI9IjIxMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTAiIHgyPSI2ODkiIHkyPSIyMTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjA3IiB4Mj0iNjg5IiB5Mj0iMjA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwNCIgeDI9IjY4OSIgeTI9IjIwNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDIiIHgyPSI2ODkiIHkyPSIyMDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk5IiB4Mj0iNjg5IiB5Mj0iMTk5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5NiIgeDI9IjY4OSIgeTI9IjE5NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTQiIHgyPSI2ODkiIHkyPSIxOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTkxIiB4Mj0iNjg5IiB5Mj0iMTkxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4OCIgeDI9IjY4OSIgeTI9IjE4OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODYiIHgyPSI2ODkiIHkyPSIxODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTgzIiB4Mj0iNjg5IiB5Mj0iMTgzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MCIgeDI9IjY4OSIgeTI9IjE4MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzgiIHgyPSI2ODkiIHkyPSIxNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTc1IiB4Mj0iNjg5IiB5Mj0iMTc1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE3MiIgeDI9IjY4OSIgeTI9IjE3MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjkiIHgyPSI2ODkiIHkyPSIxNjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTY3IiB4Mj0iNjg5IiB5Mj0iMTY3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2NCIgeDI9IjY4OSIgeTI9IjE2NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjEiIHgyPSI2ODkiIHkyPSIxNjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTU5IiB4Mj0iNjg5IiB5Mj0iMTU5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1NiIgeDI9IjY4OSIgeTI9IjE1NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTMiIHgyPSI2ODkiIHkyPSIxNTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTUxIiB4Mj0iNjg5IiB5Mj0iMTUxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0OCIgeDI9IjY4OSIgeTI9IjE0OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDUiIHgyPSI2ODkiIHkyPSIxNDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTQzIiB4Mj0iNjg5IiB5Mj0iMTQzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0MCIgeDI9IjY4OSIgeTI9IjE0MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzciIHgyPSI2ODkiIHkyPSIxMzciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM1IiB4Mj0iNjg5IiB5Mj0iMTM1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzMiIgeDI9IjY4OSIgeTI9IjEzMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjkiIHgyPSI2ODkiIHkyPSIxMjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTI3IiB4Mj0iNjg5IiB5Mj0iMTI3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyNCIgeDI9IjY4OSIgeTI9IjEyNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjEiIHgyPSI2ODkiIHkyPSIxMjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE5IiB4Mj0iNjg5IiB5Mj0iMTE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExNiIgeDI9IjY4OSIgeTI9IjExNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTMiIHgyPSI2ODkiIHkyPSIxMTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTExIiB4Mj0iNjg5IiB5Mj0iMTExIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEwOCIgeDI9IjY4OSIgeTI9IjEwOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDUiIHgyPSI2ODkiIHkyPSIxMDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAzIiB4Mj0iNjg5IiB5Mj0iMTAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEwMCIgeDI9IjY4OSIgeTI9IjEwMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5NyIgeDI9IjY4OSIgeTI9Ijk3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk0IiB4Mj0iNjg5IiB5Mj0iOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTIiIHgyPSI2ODkiIHkyPSI5MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4OSIgeDI9IjY4OSIgeTI9Ijg5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg2IiB4Mj0iNjg5IiB5Mj0iODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODQiIHgyPSI2ODkiIHkyPSI4NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4MSIgeDI9IjY4OSIgeTI9IjgxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc4IiB4Mj0iNjg5IiB5Mj0iNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzYiIHgyPSI2ODkiIHkyPSI3NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI3MyIgeDI9IjY4OSIgeTI9IjczIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjcwIiB4Mj0iNjg5IiB5Mj0iNzAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjgiIHgyPSI2ODkiIHkyPSI2OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2NSIgeDI9IjY4OSIgeTI9IjY1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjYyIiB4Mj0iNjg5IiB5Mj0iNjIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjAiIHgyPSI2ODkiIHkyPSI2MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1NyIgeDI9IjY4OSIgeTI9IjU3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjU0IiB4Mj0iNjg5IiB5Mj0iNTQiLz4KPHRleHQgeD0iMzAiIHk9IjE4NiIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwLCAzMCwgMTg2KSI+CklOVCArIGR1ZWxzIHdvbiBwZXIgOTAKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iOTAiIHkxPSIzMTkiIHgyPSI5MCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMzEiIHkxPSIzMTkiIHgyPSIxMzEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTczIiB5MT0iMzE5IiB4Mj0iMTczIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIxNCIgeTE9IjMxOSIgeDI9IjIxNCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjk2IiB5MT0iMzE5IiB4Mj0iMjk2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMzOCIgeTE9IjMxOSIgeDI9IjMzOCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDIwIiB5MT0iMzE5IiB4Mj0iNDIwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ2MiIgeTE9IjMxOSIgeDI9IjQ2MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDMiIHkxPSIzMTkiIHgyPSI1MDMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTQ0IiB5MT0iMzE5IiB4Mj0iNTQ0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU4NSIgeTE9IjMxOSIgeDI9IjU4NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjY4IiB5MT0iMzE5IiB4Mj0iNjY4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5MyIgeDI9IjY4OSIgeTI9IjI5MyIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjYiIHgyPSI2ODkiIHkyPSIyNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM5IiB4Mj0iNjg5IiB5Mj0iMjM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxMiIgeDI9IjY4OSIgeTI9IjIxMiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODYiIHgyPSI2ODkiIHkyPSIxODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTU5IiB4Mj0iNjg5IiB5Mj0iMTU5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzMiIgeDI9IjY4OSIgeTI9IjEzMiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDUiIHgyPSI2ODkiIHkyPSIxMDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzgiIHgyPSI2ODkiIHkyPSI3OCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTIgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzE5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMzE5IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjI5MyIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI5MyA2OSwyOTMgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyNjYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyNjYgNjksMjY2ICIvPgo8dGV4dCB4PSI2MCIgeT0iMjM5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjM5IDY5LDIzOSAiLz4KPHRleHQgeD0iNjAiIHk9IjIxMiIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDIxMiA2OSwyMTIgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxODYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxODYgNjksMTg2ICIvPgo8dGV4dCB4PSI2MCIgeT0iMTU5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgozLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTU5IDY5LDE1OSAiLz4KPHRleHQgeD0iNjAiIHk9IjEzMiIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMy41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDEzMiA2OSwxMzIgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMDUiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjQuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxMDUgNjksMTA1ICIvPgo8dGV4dCB4PSI2MCIgeT0iNzgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjQuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCw3OCA2OSw3OCAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjcwLDMyMCA2ODksMzIwICIvPgo8dGV4dCB4PSI5MCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KQW5kcmVhIEJhcnphZ2xpCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjkwLDMyMCA5MCwzMjUgIi8+Cjx0ZXh0IHg9IjEzMSIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KQXNobGV5IENvbGUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMTMxLDMyMCAxMzEsMzI1ICIvPgo8dGV4dCB4PSIxNzMiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkNhcmxlcyBQdXlvbAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIxNzMsMzIwIDE3MywzMjUgIi8+Cjx0ZXh0IHg9IjIxNCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGFuaWVsIEFsdmVzCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjIxNCwzMjAgMjE0LDMyNSAiLz4KPHRleHQgeD0iMjU1IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpGYWJpbyBDYW5uYXZhcm8KPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMjU1LDMyMCAyNTUsMzI1ICIvPgo8dGV4dCB4PSIyOTYiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkdhcnkgTmV2aWxsZQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIyOTYsMzIwIDI5NiwzMjUgIi8+Cjx0ZXh0IHg9IjMzOCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KR2VyYXJkIFBpcXXDqQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIzMzgsMzIwIDMzOCwzMjUgIi8+Cjx0ZXh0IHg9IjM3OSIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KR2lvcmdpbyBDaGllbGxpbmkKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMzc5LDMyMCAzNzksMzI1ICIvPgo8dGV4dCB4PSI0MjAiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkphdmllciBNYXNjaGVyYW5vCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjQyMCwzMjAgNDIwLDMyNSAiLz4KPHRleHQgeD0iNDYyIiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpKYXZpZXIgWmFuZXR0aQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI0NjIsMzIwIDQ2MiwzMjUgIi8+Cjx0ZXh0IHg9IjUwMyIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KSm9yZGkgQWxiYQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1MDMsMzIwIDUwMywzMjUgIi8+Cjx0ZXh0IHg9IjU0NCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KS29sbyBUb3Vyw6kKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTQ0LDMyMCA1NDQsMzI1ICIvPgo8dGV4dCB4PSI1ODUiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Ckxlb25hcmRvIEJvbnVjY2kKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTg1LDMyMCA1ODUsMzI1ICIvPgo8dGV4dCB4PSI2MjciIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Ck1hdHMgSHVtbWVscwo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2MjcsMzIwIDYyNywzMjUgIi8+Cjx0ZXh0IHg9IjY2OCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KUGhpbGlwcCBMYWhtCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY2OCwzMjAgNjY4LDMyNSAiLz4KPHJlY3QgeD0iNzgiIHk9IjIyNSIgd2lkdGg9IjExIiBoZWlnaHQ9Ijk0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iOTEiIHk9IjE5OCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyMSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjExOSIgeT0iMTk5IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIwIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTMyIiB5PSIyMDEiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMTgiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIxNjAiIHk9IjE4MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEzOSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjE3MyIgeT0iMTcwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTQ5IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMjAyIiB5PSIxMzkiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxODAiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyMTUiIHk9IjE3MSIgd2lkdGg9IjExIiBoZWlnaHQ9IjE0OCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjI0MyIgeT0iODciIHdpZHRoPSIxMSIgaGVpZ2h0PSIyMzIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyNTYiIHk9IjE3MSIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE0OCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjI4NCIgeT0iMzAwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTkiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyOTciIHk9IjIwMiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjExNyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjMyNSIgeT0iMjEwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTA5IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMzM5IiB5PSIxNzQiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxNDUiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIzNjciIHk9IjE5MiIgd2lkdGg9IjExIiBoZWlnaHQ9IjEyNyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjM4MCIgeT0iMTk0IiB3aWR0aD0iMTEiIGhlaWdodD0iMTI1IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDA4IiB5PSIxMzkiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxODAiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI0MjEiIHk9IjE2OCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE1MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQ0OSIgeT0iMzE5IiB3aWR0aD0iMTIiIGhlaWdodD0iMCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQ2MiIgeT0iMjE5IiB3aWR0aD0iMTIiIGhlaWdodD0iMTAwIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDkwIiB5PSIxODciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMzIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI1MDQiIHk9IjE3NCIgd2lkdGg9IjExIiBoZWlnaHQ9IjE0NSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjUzMiIgeT0iMTkyIiB3aWR0aD0iMTEiIGhlaWdodD0iMTI3IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTQ1IiB5PSIxOTgiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxMjEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI1NzMiIHk9IjIwOCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjExMSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjU4NiIgeT0iMTk1IiB3aWR0aD0iMTIiIGhlaWdodD0iMTI0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNjE0IiB5PSIxMDciIHdpZHRoPSIxMiIgaGVpZ2h0PSIyMTIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MjciIHk9IjE5NCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyNSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjY1NSIgeT0iMTQ4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNjY5IiB5PSIxOTQiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxMjUiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8L3N2Zz4=)
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KS29sbyBUb3Vyw6k6IGludGVyY2VwdGlvbnMgKyBkdWVscyB3b24gcGVyIDkwIGJ5IHNlYXNvbgo8L3RleHQ+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMDAiIHkxPSIzMTkiIHgyPSIxMDAiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTYyIiB5MT0iMzE5IiB4Mj0iMTYyIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIyNCIgeTE9IjMxOSIgeDI9IjIyNCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyODYiIHkxPSIzMTkiIHgyPSIyODYiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzQ4IiB5MT0iMzE5IiB4Mj0iMzQ4IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQxMCIgeTE9IjMxOSIgeDI9IjQxMCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NzIiIHkxPSIzMTkiIHgyPSI0NzIiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTM0IiB5MT0iMzE5IiB4Mj0iNTM0IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU5NiIgeTE9IjMxOSIgeDI9IjU5NiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NTgiIHkxPSIzMTkiIHgyPSI2NTgiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTkiIHgyPSI2ODkiIHkyPSIzMTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE2IiB4Mj0iNjg5IiB5Mj0iMzE2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxMyIgeDI9IjY4OSIgeTI9IjMxMyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDkiIHgyPSI2ODkiIHkyPSIzMDkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzA2IiB4Mj0iNjg5IiB5Mj0iMzA2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwMyIgeDI9IjY4OSIgeTI9IjMwMyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTkiIHgyPSI2ODkiIHkyPSIyOTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjk2IiB4Mj0iNjg5IiB5Mj0iMjk2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5MiIgeDI9IjY4OSIgeTI9IjI5MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODkiIHgyPSI2ODkiIHkyPSIyODkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjg2IiB4Mj0iNjg5IiB5Mj0iMjg2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4MiIgeDI9IjY4OSIgeTI9IjI4MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzkiIHgyPSI2ODkiIHkyPSIyNzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjc1IiB4Mj0iNjg5IiB5Mj0iMjc1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3MiIgeDI9IjY4OSIgeTI9IjI3MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjkiIHgyPSI2ODkiIHkyPSIyNjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjY1IiB4Mj0iNjg5IiB5Mj0iMjY1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2MiIgeDI9IjY4OSIgeTI9IjI2MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTgiIHgyPSI2ODkiIHkyPSIyNTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjU1IiB4Mj0iNjg5IiB5Mj0iMjU1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1MiIgeDI9IjY4OSIgeTI9IjI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDgiIHgyPSI2ODkiIHkyPSIyNDgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQ1IiB4Mj0iNjg5IiB5Mj0iMjQ1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0MSIgeDI9IjY4OSIgeTI9IjI0MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzgiIHgyPSI2ODkiIHkyPSIyMzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM1IiB4Mj0iNjg5IiB5Mj0iMjM1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzMSIgeDI9IjY4OSIgeTI9IjIzMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjgiIHgyPSI2ODkiIHkyPSIyMjgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjI0IiB4Mj0iNjg5IiB5Mj0iMjI0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyMSIgeDI9IjY4OSIgeTI9IjIyMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTgiIHgyPSI2ODkiIHkyPSIyMTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjE0IiB4Mj0iNjg5IiB5Mj0iMjE0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxMSIgeDI9IjY4OSIgeTI9IjIxMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDciIHgyPSI2ODkiIHkyPSIyMDciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjA0IiB4Mj0iNjg5IiB5Mj0iMjA0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwMSIgeDI9IjY4OSIgeTI9IjIwMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTciIHgyPSI2ODkiIHkyPSIxOTciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk0IiB4Mj0iNjg5IiB5Mj0iMTk0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5MCIgeDI9IjY4OSIgeTI9IjE5MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODciIHgyPSI2ODkiIHkyPSIxODciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTg0IiB4Mj0iNjg5IiB5Mj0iMTg0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MCIgeDI9IjY4OSIgeTI9IjE4MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzciIHgyPSI2ODkiIHkyPSIxNzciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTczIiB4Mj0iNjg5IiB5Mj0iMTczIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE3MCIgeDI9IjY4OSIgeTI9IjE3MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjciIHgyPSI2ODkiIHkyPSIxNjciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTYzIiB4Mj0iNjg5IiB5Mj0iMTYzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2MCIgeDI9IjY4OSIgeTI9IjE2MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTYiIHgyPSI2ODkiIHkyPSIxNTYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTUzIiB4Mj0iNjg5IiB5Mj0iMTUzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1MCIgeDI9IjY4OSIgeTI9IjE1MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDYiIHgyPSI2ODkiIHkyPSIxNDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTQzIiB4Mj0iNjg5IiB5Mj0iMTQzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzOSIgeDI9IjY4OSIgeTI9IjEzOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzYiIHgyPSI2ODkiIHkyPSIxMzYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTMzIiB4Mj0iNjg5IiB5Mj0iMTMzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyOSIgeDI9IjY4OSIgeTI9IjEyOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjYiIHgyPSI2ODkiIHkyPSIxMjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTIyIiB4Mj0iNjg5IiB5Mj0iMTIyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExOSIgeDI9IjY4OSIgeTI9IjExOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTYiIHgyPSI2ODkiIHkyPSIxMTYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTEyIiB4Mj0iNjg5IiB5Mj0iMTEyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEwOSIgeDI9IjY4OSIgeTI9IjEwOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDUiIHgyPSI2ODkiIHkyPSIxMDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAyIiB4Mj0iNjg5IiB5Mj0iMTAyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk5IiB4Mj0iNjg5IiB5Mj0iOTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTUiIHgyPSI2ODkiIHkyPSI5NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5MiIgeDI9IjY4OSIgeTI9IjkyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg4IiB4Mj0iNjg5IiB5Mj0iODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODUiIHgyPSI2ODkiIHkyPSI4NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4MiIgeDI9IjY4OSIgeTI9IjgyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc4IiB4Mj0iNjg5IiB5Mj0iNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzUiIHgyPSI2ODkiIHkyPSI3NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI3MSIgeDI9IjY4OSIgeTI9IjcxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjY4IiB4Mj0iNjg5IiB5Mj0iNjgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjUiIHgyPSI2ODkiIHkyPSI2NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2MSIgeDI9IjY4OSIgeTI9IjYxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjU4IiB4Mj0iNjg5IiB5Mj0iNTgiLz4KPHRleHQgeD0iMzAiIHk9IjE4NyIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwLCAzMCwgMTg3KSI+CnBlciA5MAo8L3RleHQ+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMjQiIHkxPSIzMTkiIHgyPSIyMjQiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTM0IiB5MT0iMzE5IiB4Mj0iNTM0IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4NiIgeDI9IjY4OSIgeTI9IjI4NiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTIiIHgyPSI2ODkiIHkyPSIyNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjE4IiB4Mj0iNjg5IiB5Mj0iMjE4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4NCIgeDI9IjY4OSIgeTI9IjE4NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTAiIHgyPSI2ODkiIHkyPSIxNTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE2IiB4Mj0iNjg5IiB5Mj0iMTE2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjgyIiB4Mj0iNjg5IiB5Mj0iODIiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY5LDU0IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjMxOSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDMxOSA2OSwzMTkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyODYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjAuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyODYgNjksMjg2ICIvPgo8dGV4dCB4PSI2MCIgeT0iMjUyIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjUyIDY5LDI1MiAiLz4KPHRleHQgeD0iNjAiIHk9IjIxOCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMS41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDIxOCA2OSwyMTggIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxODQiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxODQgNjksMTg0ICIvPgo8dGV4dCB4PSI2MCIgeT0iMTUwIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTUwIDY5LDE1MCAiLz4KPHRleHQgeD0iNjAiIHk9IjExNiIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMy4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDExNiA2OSwxMTYgIi8+Cjx0ZXh0IHg9IjYwIiB5PSI4MiIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMy41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDgyIDY5LDgyICIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNzAsMzIwIDY4OSwzMjAgIi8+Cjx0ZXh0IHg9IjIyNCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMjAwMwo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIyMjQsMzIwIDIyNCwzMjUgIi8+Cjx0ZXh0IHg9IjUzNCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMjAxNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1MzQsMzIwIDUzNCwzMjUgIi8+CjxyZWN0IHg9IjExNiIgeT0iMTgwIiB3aWR0aD0iMjE3IiBoZWlnaHQ9IjEzOSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQyNSIgeT0iODkiIHdpZHRoPSIyMTciIGhlaWdodD0iMjMwIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPC9zdmc+)
 
 ## Discussion
 

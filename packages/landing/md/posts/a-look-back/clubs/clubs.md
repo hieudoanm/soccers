@@ -1,5 +1,12 @@
 ---
 title: 'A Look Back: Clubs'
+description:
+  The **Club Edition** of *A Look Back* revisits famous seasons through the
+  Soccers match database — every record, split and points progression is
+  recomputed from `matches.csv`.
+author: hieudoan
+date: '2026-11-28T20:17'
+tags: ['clubs', 'season-review']
 ---
 
 # A Look Back: Clubs

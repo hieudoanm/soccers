@@ -1,8 +1,11 @@
 ---
 title: 'A Look Back: Lilian Thuram'
+description:
+  "How good were the era's most celebrated retired defenders, and what separated
+  a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
-tags: [football, analysis, player, defender, mars, sqlite]
 date: '2026-11-28T16:06'
+tags: ['football', 'analysis', 'player', 'defender', 'mars', 'sqlite']
 ---
 
 # A Look Back: Lilian Thuram
@@ -500,6 +503,18 @@ fn duel_pct(t: &Tot) -> f64 {
 }
 ```
 
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+```
+
 ### Defensive overview
 
 ```rust
@@ -540,6 +555,24 @@ let headers = [
 mars_table(&headers, &overview);
 ```
 
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
 ### Lilian Thuram: match-by-match
 
 ```rust
@@ -574,6 +607,56 @@ let headers = [
 ];
 mars_table(&headers, &mrows);
 ```
+
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-09-09 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 0   | 1-1       | 96.7   | 1     | 0   | CS  |
+| 2006-10-15 | La Liga     | H Sevilla             | 3-1   | W   | 90   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2006-10-22 | La Liga     | A Real Madrid         | 0-2   | L   | 90   | 0   | 0-0       | 94.7   | 0     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 68   | 0   | 0-0       | 91.0   | 6     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 3   | 3-0       | 92.0   | 0     | 0   | CS  |
+| 2007-03-10 | La Liga     | H Real Madrid         | 3-3   | D   | 49   | 0   | 2-0       | 90.2   | 0     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 1    | 0   | 1-0       | 94.4   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 90   | 0   | 0-1       | 94.9   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 45   | 2   | 1-0       | 86.3   | 3     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 58   | 1   | 1-1       | 85.7   | 2     | 0   | CS  |
+| 2007-04-22 | La Liga     | A Villarreal          | 0-2   | L   | 90   | 0   | 0-0       | 94.0   | 2     | 0   |     |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 90   | 0   | 1-0       | 88.0   | 0     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 0   | 0-0       | 86.8   | 1     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 1   | 0-0       | 84.4   | 2     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 87.9   | 2     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 0   | 0-1       | 85.4   | 2     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 90   | 1   | 0-0       | 92.2   | 1     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 72   | 0   | 0-0       | 93.6   | 1     | 0   |     |
+| 2007-08-26 | La Liga     | A Racing Santander    | 0-0   | D   | 90   | 0   | 1-0       | 91.0   | 1     | 0   | CS  |
+| 2007-09-29 | La Liga     | A Levante             | 4-1   | W   | 90   | 2   | 1-0       | 93.9   | 2     | 0   |     |
+| 2007-11-04 | La Liga     | H Real Betis          | 3-0   | W   | 90   | 0   | 0-0       | 91.8   | 1     | 0   | CS  |
+| 2007-11-10 | La Liga     | A Getafe              | 0-2   | L   | 45   | 0   | 0-1       | 77.8   | 0     | 0   |     |
+| 2008-01-27 | La Liga     | A Athletic Club       | 1-1   | D   | 90   | 1   | 1-0       | 91.7   | 1     | 0   |     |
+| 2008-02-03 | La Liga     | H Osasuna             | 1-0   | W   | 90   | 2   | 2-1       | 96.1   | 1     | 0   | CS  |
+| 2008-02-09 | La Liga     | A Sevilla             | 1-1   | D   | 45   | 1   | 0-0       | 83.3   | 0     | 0   |     |
+| 2008-02-24 | La Liga     | H Levante             | 5-1   | W   | 67   | 0   | 0-0       | 100.0  | 0     | 0   |     |
+| 2008-05-04 | La Liga     | H Valencia            | 6-0   | W   | 90   | 0   | 1-0       | 96.1   | 1     | 0   | CS  |
+| 2008-05-11 | La Liga     | H Mallorca            | 2-3   | L   | 90   | 0   | 0-2       | 86.5   | 2     | 0   |     |
+| 2008-05-17 | La Liga     | A Real Murcia CF      | 5-3   | W   | 70   | 0   | 0-0       | 95.2   | 0     | 0   |     |
 
 ### Lilian Thuram: season-by-season
 
@@ -618,6 +701,61 @@ let sheaders = [
 mars_table(&sheaders, &srows);
 ```
 
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-09-09 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 0   | 1-1       | 96.7   | 1     | 0   | CS  |
+| 2006-10-15 | La Liga     | H Sevilla             | 3-1   | W   | 90   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2006-10-22 | La Liga     | A Real Madrid         | 0-2   | L   | 90   | 0   | 0-0       | 94.7   | 0     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 68   | 0   | 0-0       | 91.0   | 6     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 3   | 3-0       | 92.0   | 0     | 0   | CS  |
+| 2007-03-10 | La Liga     | H Real Madrid         | 3-3   | D   | 49   | 0   | 2-0       | 90.2   | 0     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 1    | 0   | 1-0       | 94.4   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 90   | 0   | 0-1       | 94.9   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 45   | 2   | 1-0       | 86.3   | 3     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 58   | 1   | 1-1       | 85.7   | 2     | 0   | CS  |
+| 2007-04-22 | La Liga     | A Villarreal          | 0-2   | L   | 90   | 0   | 0-0       | 94.0   | 2     | 0   |     |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 90   | 0   | 1-0       | 88.0   | 0     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 0   | 0-0       | 86.8   | 1     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 1   | 0-0       | 84.4   | 2     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 87.9   | 2     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 0   | 0-1       | 85.4   | 2     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 90   | 1   | 0-0       | 92.2   | 1     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 72   | 0   | 0-0       | 93.6   | 1     | 0   |     |
+| 2007-08-26 | La Liga     | A Racing Santander    | 0-0   | D   | 90   | 0   | 1-0       | 91.0   | 1     | 0   | CS  |
+| 2007-09-29 | La Liga     | A Levante             | 4-1   | W   | 90   | 2   | 1-0       | 93.9   | 2     | 0   |     |
+| 2007-11-04 | La Liga     | H Real Betis          | 3-0   | W   | 90   | 0   | 0-0       | 91.8   | 1     | 0   | CS  |
+| 2007-11-10 | La Liga     | A Getafe              | 0-2   | L   | 45   | 0   | 0-1       | 77.8   | 0     | 0   |     |
+| 2008-01-27 | La Liga     | A Athletic Club       | 1-1   | D   | 90   | 1   | 1-0       | 91.7   | 1     | 0   |     |
+| 2008-02-03 | La Liga     | H Osasuna             | 1-0   | W   | 90   | 2   | 2-1       | 96.1   | 1     | 0   | CS  |
+| 2008-02-09 | La Liga     | A Sevilla             | 1-1   | D   | 45   | 1   | 0-0       | 83.3   | 0     | 0   |     |
+| 2008-02-24 | La Liga     | H Levante             | 5-1   | W   | 67   | 0   | 0-0       | 100.0  | 0     | 0   |     |
+| 2008-05-04 | La Liga     | H Valencia            | 6-0   | W   | 90   | 0   | 1-0       | 96.1   | 1     | 0   | CS  |
+| 2008-05-11 | La Liga     | H Mallorca            | 2-3   | L   | 90   | 0   | 0-2       | 86.5   | 2     | 0   |     |
+| 2008-05-17 | La Liga     | A Real Murcia CF      | 5-3   | W   | 70   | 0   | 0-0       | 95.2   | 0     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2006   | La Liga     | 18   | 15  | 0.7     | 0.7           | 68.8       | 90.9       | 73.5       | 1.64      | 8   | 15  |
+| 2007   | La Liga     | 11   | 10  | 0.6     | 0.6           | 60.0       | 91.7       | 55.8       | 0.95      | 4   | 12  |
+
 ### Lilian Thuram: competitions
 
 ```rust
@@ -649,6 +787,65 @@ let lheaders = [
 ];
 mars_table(&lheaders, &lrows);
 ```
+
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-09-09 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 0   | 1-1       | 96.7   | 1     | 0   | CS  |
+| 2006-10-15 | La Liga     | H Sevilla             | 3-1   | W   | 90   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2006-10-22 | La Liga     | A Real Madrid         | 0-2   | L   | 90   | 0   | 0-0       | 94.7   | 0     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 68   | 0   | 0-0       | 91.0   | 6     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 3   | 3-0       | 92.0   | 0     | 0   | CS  |
+| 2007-03-10 | La Liga     | H Real Madrid         | 3-3   | D   | 49   | 0   | 2-0       | 90.2   | 0     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 1    | 0   | 1-0       | 94.4   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 90   | 0   | 0-1       | 94.9   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 45   | 2   | 1-0       | 86.3   | 3     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 58   | 1   | 1-1       | 85.7   | 2     | 0   | CS  |
+| 2007-04-22 | La Liga     | A Villarreal          | 0-2   | L   | 90   | 0   | 0-0       | 94.0   | 2     | 0   |     |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 90   | 0   | 1-0       | 88.0   | 0     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 0   | 0-0       | 86.8   | 1     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 1   | 0-0       | 84.4   | 2     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 87.9   | 2     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 0   | 0-1       | 85.4   | 2     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 90   | 1   | 0-0       | 92.2   | 1     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 72   | 0   | 0-0       | 93.6   | 1     | 0   |     |
+| 2007-08-26 | La Liga     | A Racing Santander    | 0-0   | D   | 90   | 0   | 1-0       | 91.0   | 1     | 0   | CS  |
+| 2007-09-29 | La Liga     | A Levante             | 4-1   | W   | 90   | 2   | 1-0       | 93.9   | 2     | 0   |     |
+| 2007-11-04 | La Liga     | H Real Betis          | 3-0   | W   | 90   | 0   | 0-0       | 91.8   | 1     | 0   | CS  |
+| 2007-11-10 | La Liga     | A Getafe              | 0-2   | L   | 45   | 0   | 0-1       | 77.8   | 0     | 0   |     |
+| 2008-01-27 | La Liga     | A Athletic Club       | 1-1   | D   | 90   | 1   | 1-0       | 91.7   | 1     | 0   |     |
+| 2008-02-03 | La Liga     | H Osasuna             | 1-0   | W   | 90   | 2   | 2-1       | 96.1   | 1     | 0   | CS  |
+| 2008-02-09 | La Liga     | A Sevilla             | 1-1   | D   | 45   | 1   | 0-0       | 83.3   | 0     | 0   |     |
+| 2008-02-24 | La Liga     | H Levante             | 5-1   | W   | 67   | 0   | 0-0       | 100.0  | 0     | 0   |     |
+| 2008-05-04 | La Liga     | H Valencia            | 6-0   | W   | 90   | 0   | 1-0       | 96.1   | 1     | 0   | CS  |
+| 2008-05-11 | La Liga     | H Mallorca            | 2-3   | L   | 90   | 0   | 0-2       | 86.5   | 2     | 0   |     |
+| 2008-05-17 | La Liga     | A Real Murcia CF      | 5-3   | W   | 70   | 0   | 0-0       | 95.2   | 0     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2006   | La Liga     | 18   | 15  | 0.7     | 0.7           | 68.8       | 90.9       | 73.5       | 1.64      | 8   | 15  |
+| 2007   | La Liga     | 11   | 10  | 0.6     | 0.6           | 60.0       | 91.7       | 55.8       | 0.95      | 4   | 12  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| La Liga     | 29   | 25  | 0.6     | 0.7           | 65.4       | 91.2       | 12  | 27  |
 
 ### Lilian Thuram: clubs
 
@@ -685,6 +882,69 @@ let cheaders = [
 mars_table(&cheaders, &crows);
 ```
 
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-09-09 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 0   | 1-1       | 96.7   | 1     | 0   | CS  |
+| 2006-10-15 | La Liga     | H Sevilla             | 3-1   | W   | 90   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2006-10-22 | La Liga     | A Real Madrid         | 0-2   | L   | 90   | 0   | 0-0       | 94.7   | 0     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 68   | 0   | 0-0       | 91.0   | 6     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 3   | 3-0       | 92.0   | 0     | 0   | CS  |
+| 2007-03-10 | La Liga     | H Real Madrid         | 3-3   | D   | 49   | 0   | 2-0       | 90.2   | 0     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 1    | 0   | 1-0       | 94.4   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 90   | 0   | 0-1       | 94.9   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 45   | 2   | 1-0       | 86.3   | 3     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 58   | 1   | 1-1       | 85.7   | 2     | 0   | CS  |
+| 2007-04-22 | La Liga     | A Villarreal          | 0-2   | L   | 90   | 0   | 0-0       | 94.0   | 2     | 0   |     |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 90   | 0   | 1-0       | 88.0   | 0     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 0   | 0-0       | 86.8   | 1     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 1   | 0-0       | 84.4   | 2     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 87.9   | 2     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 0   | 0-1       | 85.4   | 2     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 90   | 1   | 0-0       | 92.2   | 1     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 72   | 0   | 0-0       | 93.6   | 1     | 0   |     |
+| 2007-08-26 | La Liga     | A Racing Santander    | 0-0   | D   | 90   | 0   | 1-0       | 91.0   | 1     | 0   | CS  |
+| 2007-09-29 | La Liga     | A Levante             | 4-1   | W   | 90   | 2   | 1-0       | 93.9   | 2     | 0   |     |
+| 2007-11-04 | La Liga     | H Real Betis          | 3-0   | W   | 90   | 0   | 0-0       | 91.8   | 1     | 0   | CS  |
+| 2007-11-10 | La Liga     | A Getafe              | 0-2   | L   | 45   | 0   | 0-1       | 77.8   | 0     | 0   |     |
+| 2008-01-27 | La Liga     | A Athletic Club       | 1-1   | D   | 90   | 1   | 1-0       | 91.7   | 1     | 0   |     |
+| 2008-02-03 | La Liga     | H Osasuna             | 1-0   | W   | 90   | 2   | 2-1       | 96.1   | 1     | 0   | CS  |
+| 2008-02-09 | La Liga     | A Sevilla             | 1-1   | D   | 45   | 1   | 0-0       | 83.3   | 0     | 0   |     |
+| 2008-02-24 | La Liga     | H Levante             | 5-1   | W   | 67   | 0   | 0-0       | 100.0  | 0     | 0   |     |
+| 2008-05-04 | La Liga     | H Valencia            | 6-0   | W   | 90   | 0   | 1-0       | 96.1   | 1     | 0   | CS  |
+| 2008-05-11 | La Liga     | H Mallorca            | 2-3   | L   | 90   | 0   | 0-2       | 86.5   | 2     | 0   |     |
+| 2008-05-17 | La Liga     | A Real Murcia CF      | 5-3   | W   | 70   | 0   | 0-0       | 95.2   | 0     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2006   | La Liga     | 18   | 15  | 0.7     | 0.7           | 68.8       | 90.9       | 73.5       | 1.64      | 8   | 15  |
+| 2007   | La Liga     | 11   | 10  | 0.6     | 0.6           | 60.0       | 91.7       | 55.8       | 0.95      | 4   | 12  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| La Liga     | 29   | 25  | 0.6     | 0.7           | 65.4       | 91.2       | 12  | 27  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 29   | 25  | 0.6     | 0.7           | 91.2       | 12  |
+
 ### Head-to-head: the retired defenders
 
 ```rust
@@ -715,6 +975,75 @@ let comp_headers = [
 mars_table(&comp_headers, &comp);
 ```
 
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-09-09 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 0   | 1-1       | 96.7   | 1     | 0   | CS  |
+| 2006-10-15 | La Liga     | H Sevilla             | 3-1   | W   | 90   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2006-10-22 | La Liga     | A Real Madrid         | 0-2   | L   | 90   | 0   | 0-0       | 94.7   | 0     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 68   | 0   | 0-0       | 91.0   | 6     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 3   | 3-0       | 92.0   | 0     | 0   | CS  |
+| 2007-03-10 | La Liga     | H Real Madrid         | 3-3   | D   | 49   | 0   | 2-0       | 90.2   | 0     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 1    | 0   | 1-0       | 94.4   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 90   | 0   | 0-1       | 94.9   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 45   | 2   | 1-0       | 86.3   | 3     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 58   | 1   | 1-1       | 85.7   | 2     | 0   | CS  |
+| 2007-04-22 | La Liga     | A Villarreal          | 0-2   | L   | 90   | 0   | 0-0       | 94.0   | 2     | 0   |     |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 90   | 0   | 1-0       | 88.0   | 0     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 0   | 0-0       | 86.8   | 1     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 1   | 0-0       | 84.4   | 2     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 87.9   | 2     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 0   | 0-1       | 85.4   | 2     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 90   | 1   | 0-0       | 92.2   | 1     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 72   | 0   | 0-0       | 93.6   | 1     | 0   |     |
+| 2007-08-26 | La Liga     | A Racing Santander    | 0-0   | D   | 90   | 0   | 1-0       | 91.0   | 1     | 0   | CS  |
+| 2007-09-29 | La Liga     | A Levante             | 4-1   | W   | 90   | 2   | 1-0       | 93.9   | 2     | 0   |     |
+| 2007-11-04 | La Liga     | H Real Betis          | 3-0   | W   | 90   | 0   | 0-0       | 91.8   | 1     | 0   | CS  |
+| 2007-11-10 | La Liga     | A Getafe              | 0-2   | L   | 45   | 0   | 0-1       | 77.8   | 0     | 0   |     |
+| 2008-01-27 | La Liga     | A Athletic Club       | 1-1   | D   | 90   | 1   | 1-0       | 91.7   | 1     | 0   |     |
+| 2008-02-03 | La Liga     | H Osasuna             | 1-0   | W   | 90   | 2   | 2-1       | 96.1   | 1     | 0   | CS  |
+| 2008-02-09 | La Liga     | A Sevilla             | 1-1   | D   | 45   | 1   | 0-0       | 83.3   | 0     | 0   |     |
+| 2008-02-24 | La Liga     | H Levante             | 5-1   | W   | 67   | 0   | 0-0       | 100.0  | 0     | 0   |     |
+| 2008-05-04 | La Liga     | H Valencia            | 6-0   | W   | 90   | 0   | 1-0       | 96.1   | 1     | 0   | CS  |
+| 2008-05-11 | La Liga     | H Mallorca            | 2-3   | L   | 90   | 0   | 0-2       | 86.5   | 2     | 0   |     |
+| 2008-05-17 | La Liga     | A Real Murcia CF      | 5-3   | W   | 70   | 0   | 0-0       | 95.2   | 0     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2006   | La Liga     | 18   | 15  | 0.7     | 0.7           | 68.8       | 90.9       | 73.5       | 1.64      | 8   | 15  |
+| 2007   | La Liga     | 11   | 10  | 0.6     | 0.6           | 60.0       | 91.7       | 55.8       | 0.95      | 4   | 12  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| La Liga     | 29   | 25  | 0.6     | 0.7           | 65.4       | 91.2       | 12  | 27  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 29   | 25  | 0.6     | 0.7           | 91.2       | 12  |
+
+| player        | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Eric Abidal   | 99   | 91  | 1.3     | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43  | 86  |
+| Lilian Thuram | 29   | 25  | 0.6     | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12  | 27  |
+| Patrice Evra  | 30   | 27  | 1.1     | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15  | 25  |
+
 ### Defensive output vs the defender average
 
 ```rust
@@ -730,7 +1059,7 @@ let players = LazyCsvReader::new("data/player.csv")
 let b_ids = col_str(&players, "id");
 let b_pos = col_str(&players, "position");
 let back_ids: Vec<String> = (0..players.height())
-    .filter(|i| b_pos[i].contains("BACK"))
+    .filter(|i| b_pos[*i].contains("BACK"))
     .map(|i| b_ids[i].clone())
     .collect();
 println!("defender-position players in master table: {}", back_ids.len());
@@ -821,6 +1150,83 @@ let bheaders = [
 mars_table(&bheaders, &brows);
 ```
 
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-09-09 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 0   | 1-1       | 96.7   | 1     | 0   | CS  |
+| 2006-10-15 | La Liga     | H Sevilla             | 3-1   | W   | 90   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2006-10-22 | La Liga     | A Real Madrid         | 0-2   | L   | 90   | 0   | 0-0       | 94.7   | 0     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 68   | 0   | 0-0       | 91.0   | 6     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 3   | 3-0       | 92.0   | 0     | 0   | CS  |
+| 2007-03-10 | La Liga     | H Real Madrid         | 3-3   | D   | 49   | 0   | 2-0       | 90.2   | 0     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 1    | 0   | 1-0       | 94.4   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 90   | 0   | 0-1       | 94.9   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 45   | 2   | 1-0       | 86.3   | 3     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 58   | 1   | 1-1       | 85.7   | 2     | 0   | CS  |
+| 2007-04-22 | La Liga     | A Villarreal          | 0-2   | L   | 90   | 0   | 0-0       | 94.0   | 2     | 0   |     |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 90   | 0   | 1-0       | 88.0   | 0     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 0   | 0-0       | 86.8   | 1     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 1   | 0-0       | 84.4   | 2     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 87.9   | 2     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 0   | 0-1       | 85.4   | 2     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 90   | 1   | 0-0       | 92.2   | 1     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 72   | 0   | 0-0       | 93.6   | 1     | 0   |     |
+| 2007-08-26 | La Liga     | A Racing Santander    | 0-0   | D   | 90   | 0   | 1-0       | 91.0   | 1     | 0   | CS  |
+| 2007-09-29 | La Liga     | A Levante             | 4-1   | W   | 90   | 2   | 1-0       | 93.9   | 2     | 0   |     |
+| 2007-11-04 | La Liga     | H Real Betis          | 3-0   | W   | 90   | 0   | 0-0       | 91.8   | 1     | 0   | CS  |
+| 2007-11-10 | La Liga     | A Getafe              | 0-2   | L   | 45   | 0   | 0-1       | 77.8   | 0     | 0   |     |
+| 2008-01-27 | La Liga     | A Athletic Club       | 1-1   | D   | 90   | 1   | 1-0       | 91.7   | 1     | 0   |     |
+| 2008-02-03 | La Liga     | H Osasuna             | 1-0   | W   | 90   | 2   | 2-1       | 96.1   | 1     | 0   | CS  |
+| 2008-02-09 | La Liga     | A Sevilla             | 1-1   | D   | 45   | 1   | 0-0       | 83.3   | 0     | 0   |     |
+| 2008-02-24 | La Liga     | H Levante             | 5-1   | W   | 67   | 0   | 0-0       | 100.0  | 0     | 0   |     |
+| 2008-05-04 | La Liga     | H Valencia            | 6-0   | W   | 90   | 0   | 1-0       | 96.1   | 1     | 0   | CS  |
+| 2008-05-11 | La Liga     | H Mallorca            | 2-3   | L   | 90   | 0   | 0-2       | 86.5   | 2     | 0   |     |
+| 2008-05-17 | La Liga     | A Real Murcia CF      | 5-3   | W   | 70   | 0   | 0-0       | 95.2   | 0     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2006   | La Liga     | 18   | 15  | 0.7     | 0.7           | 68.8       | 90.9       | 73.5       | 1.64      | 8   | 15  |
+| 2007   | La Liga     | 11   | 10  | 0.6     | 0.6           | 60.0       | 91.7       | 55.8       | 0.95      | 4   | 12  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| La Liga     | 29   | 25  | 0.6     | 0.7           | 65.4       | 91.2       | 12  | 27  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 29   | 25  | 0.6     | 0.7           | 91.2       | 12  |
+
+| player        | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Eric Abidal   | 99   | 91  | 1.3     | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43  | 86  |
+| Lilian Thuram | 29   | 25  | 0.6     | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12  | 27  |
+| Patrice Evra  | 30   | 27  | 1.1     | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15  | 25  |
+
+| player        | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ------------- | ---- | ------------------- | ---------------- | ----- |
+| Eric Abidal   | 99   | 2.88                | 2.78             | +0.10 |
+| Lilian Thuram | 29   | 1.33                | 2.84             | -1.51 |
+| Patrice Evra  | 30   | 2.64                | 2.26             | +0.38 |
+
 ### Benchmark comparison
 
 ```rust
@@ -866,6 +1272,85 @@ let figure = plotters::evcxr::evcxr_figure((720, 380), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-09-09 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 0   | 1-1       | 96.7   | 1     | 0   | CS  |
+| 2006-10-15 | La Liga     | H Sevilla             | 3-1   | W   | 90   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2006-10-22 | La Liga     | A Real Madrid         | 0-2   | L   | 90   | 0   | 0-0       | 94.7   | 0     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 68   | 0   | 0-0       | 91.0   | 6     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 3   | 3-0       | 92.0   | 0     | 0   | CS  |
+| 2007-03-10 | La Liga     | H Real Madrid         | 3-3   | D   | 49   | 0   | 2-0       | 90.2   | 0     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 1    | 0   | 1-0       | 94.4   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 90   | 0   | 0-1       | 94.9   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 45   | 2   | 1-0       | 86.3   | 3     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 58   | 1   | 1-1       | 85.7   | 2     | 0   | CS  |
+| 2007-04-22 | La Liga     | A Villarreal          | 0-2   | L   | 90   | 0   | 0-0       | 94.0   | 2     | 0   |     |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 90   | 0   | 1-0       | 88.0   | 0     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 0   | 0-0       | 86.8   | 1     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 1   | 0-0       | 84.4   | 2     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 87.9   | 2     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 0   | 0-1       | 85.4   | 2     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 90   | 1   | 0-0       | 92.2   | 1     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 72   | 0   | 0-0       | 93.6   | 1     | 0   |     |
+| 2007-08-26 | La Liga     | A Racing Santander    | 0-0   | D   | 90   | 0   | 1-0       | 91.0   | 1     | 0   | CS  |
+| 2007-09-29 | La Liga     | A Levante             | 4-1   | W   | 90   | 2   | 1-0       | 93.9   | 2     | 0   |     |
+| 2007-11-04 | La Liga     | H Real Betis          | 3-0   | W   | 90   | 0   | 0-0       | 91.8   | 1     | 0   | CS  |
+| 2007-11-10 | La Liga     | A Getafe              | 0-2   | L   | 45   | 0   | 0-1       | 77.8   | 0     | 0   |     |
+| 2008-01-27 | La Liga     | A Athletic Club       | 1-1   | D   | 90   | 1   | 1-0       | 91.7   | 1     | 0   |     |
+| 2008-02-03 | La Liga     | H Osasuna             | 1-0   | W   | 90   | 2   | 2-1       | 96.1   | 1     | 0   | CS  |
+| 2008-02-09 | La Liga     | A Sevilla             | 1-1   | D   | 45   | 1   | 0-0       | 83.3   | 0     | 0   |     |
+| 2008-02-24 | La Liga     | H Levante             | 5-1   | W   | 67   | 0   | 0-0       | 100.0  | 0     | 0   |     |
+| 2008-05-04 | La Liga     | H Valencia            | 6-0   | W   | 90   | 0   | 1-0       | 96.1   | 1     | 0   | CS  |
+| 2008-05-11 | La Liga     | H Mallorca            | 2-3   | L   | 90   | 0   | 0-2       | 86.5   | 2     | 0   |     |
+| 2008-05-17 | La Liga     | A Real Murcia CF      | 5-3   | W   | 70   | 0   | 0-0       | 95.2   | 0     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2006   | La Liga     | 18   | 15  | 0.7     | 0.7           | 68.8       | 90.9       | 73.5       | 1.64      | 8   | 15  |
+| 2007   | La Liga     | 11   | 10  | 0.6     | 0.6           | 60.0       | 91.7       | 55.8       | 0.95      | 4   | 12  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| La Liga     | 29   | 25  | 0.6     | 0.7           | 65.4       | 91.2       | 12  | 27  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 29   | 25  | 0.6     | 0.7           | 91.2       | 12  |
+
+| player        | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Eric Abidal   | 99   | 91  | 1.3     | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43  | 86  |
+| Lilian Thuram | 29   | 25  | 0.6     | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12  | 27  |
+| Patrice Evra  | 30   | 27  | 1.1     | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15  | 25  |
+
+| player        | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ------------- | ---- | ------------------- | ---------------- | ----- |
+| Eric Abidal   | 99   | 2.88                | 2.78             | +0.10 |
+| Lilian Thuram | 29   | 1.33                | 2.84             | -1.51 |
+| Patrice Evra  | 30   | 2.64                | 2.26             | +0.38 |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuOTAzMjI1ODA2NDUxNjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGVmZW5zaXZlIGFjdGlvbnMgcGVyIDkwOiBwbGF5ZXIgdnMgc2FtZSBsZWFndWUtc2Vhc29uIGRlZmVuZGVyIGF2ZXJhZ2UKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iOTAiIHkxPSIzMTkiIHgyPSI5MCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMzEiIHkxPSIzMTkiIHgyPSIxMzEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTczIiB5MT0iMzE5IiB4Mj0iMTczIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIxNCIgeTE9IjMxOSIgeDI9IjIxNCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjk2IiB5MT0iMzE5IiB4Mj0iMjk2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMzOCIgeTE9IjMxOSIgeDI9IjMzOCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDIwIiB5MT0iMzE5IiB4Mj0iNDIwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ2MiIgeTE9IjMxOSIgeDI9IjQ2MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDMiIHkxPSIzMTkiIHgyPSI1MDMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTQ0IiB5MT0iMzE5IiB4Mj0iNTQ0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU4NSIgeTE9IjMxOSIgeDI9IjU4NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjY4IiB5MT0iMzE5IiB4Mj0iNjY4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxNSIgeDI9IjY4OSIgeTI9IjMxNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTEiIHgyPSI2ODkiIHkyPSIzMTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzA3IiB4Mj0iNjg5IiB5Mj0iMzA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwMyIgeDI9IjY4OSIgeTI9IjMwMyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTkiIHgyPSI2ODkiIHkyPSIyOTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjk1IiB4Mj0iNjg5IiB5Mj0iMjk1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5MSIgeDI9IjY4OSIgeTI9IjI5MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODciIHgyPSI2ODkiIHkyPSIyODciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjgzIiB4Mj0iNjg5IiB5Mj0iMjgzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3OSIgeDI9IjY4OSIgeTI9IjI3OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzUiIHgyPSI2ODkiIHkyPSIyNzUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjcxIiB4Mj0iNjg5IiB5Mj0iMjcxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2NyIgeDI9IjY4OSIgeTI9IjI2NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjMiIHgyPSI2ODkiIHkyPSIyNjMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjU5IiB4Mj0iNjg5IiB5Mj0iMjU5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1NSIgeDI9IjY4OSIgeTI9IjI1NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTEiIHgyPSI2ODkiIHkyPSIyNTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQ3IiB4Mj0iNjg5IiB5Mj0iMjQ3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0MyIgeDI9IjY4OSIgeTI9IjI0MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzkiIHgyPSI2ODkiIHkyPSIyMzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM1IiB4Mj0iNjg5IiB5Mj0iMjM1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzMSIgeDI9IjY4OSIgeTI9IjIzMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjciIHgyPSI2ODkiIHkyPSIyMjciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjIzIiB4Mj0iNjg5IiB5Mj0iMjIzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxOSIgeDI9IjY4OSIgeTI9IjIxOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTUiIHgyPSI2ODkiIHkyPSIyMTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjExIiB4Mj0iNjg5IiB5Mj0iMjExIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwNyIgeDI9IjY4OSIgeTI9IjIwNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDMiIHgyPSI2ODkiIHkyPSIyMDMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk5IiB4Mj0iNjg5IiB5Mj0iMTk5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5NSIgeDI9IjY4OSIgeTI9IjE5NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTAiIHgyPSI2ODkiIHkyPSIxOTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTg2IiB4Mj0iNjg5IiB5Mj0iMTg2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MiIgeDI9IjY4OSIgeTI9IjE4MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzgiIHgyPSI2ODkiIHkyPSIxNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTc0IiB4Mj0iNjg5IiB5Mj0iMTc0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE3MCIgeDI9IjY4OSIgeTI9IjE3MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjYiIHgyPSI2ODkiIHkyPSIxNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTYyIiB4Mj0iNjg5IiB5Mj0iMTYyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1OCIgeDI9IjY4OSIgeTI9IjE1OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTQiIHgyPSI2ODkiIHkyPSIxNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTUwIiB4Mj0iNjg5IiB5Mj0iMTUwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0NiIgeDI9IjY4OSIgeTI9IjE0NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDIiIHgyPSI2ODkiIHkyPSIxNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM4IiB4Mj0iNjg5IiB5Mj0iMTM4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzNCIgeDI9IjY4OSIgeTI9IjEzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzAiIHgyPSI2ODkiIHkyPSIxMzAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTI2IiB4Mj0iNjg5IiB5Mj0iMTI2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyMiIgeDI9IjY4OSIgeTI9IjEyMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTgiIHgyPSI2ODkiIHkyPSIxMTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE0IiB4Mj0iNjg5IiB5Mj0iMTE0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExMCIgeDI9IjY4OSIgeTI9IjExMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDYiIHgyPSI2ODkiIHkyPSIxMDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAyIiB4Mj0iNjg5IiB5Mj0iMTAyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk4IiB4Mj0iNjg5IiB5Mj0iOTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTQiIHgyPSI2ODkiIHkyPSI5NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5MCIgeDI9IjY4OSIgeTI9IjkwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg2IiB4Mj0iNjg5IiB5Mj0iODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODIiIHgyPSI2ODkiIHkyPSI4MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI3OCIgeDI9IjY4OSIgeTI9Ijc4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc0IiB4Mj0iNjg5IiB5Mj0iNzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzAiIHgyPSI2ODkiIHkyPSI3MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2NSIgeDI9IjY4OSIgeTI9IjY1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjYxIiB4Mj0iNjg5IiB5Mj0iNjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNTciIHgyPSI2ODkiIHkyPSI1NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1MyIgeDI9IjY4OSIgeTI9IjUzIi8+Cjx0ZXh0IHg9IjMwIiB5PSIxODYiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHRyYW5zZm9ybT0icm90YXRlKDI3MCwgMzAsIDE4NikiPgpJTlQgKyBkdWVscyB3b24gcGVyIDkwCjwvdGV4dD4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3MyIgeTE9IjMxOSIgeDI9IjE3MyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTg1IiB5MT0iMzE5IiB4Mj0iNTg1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3OSIgeDI9IjY4OSIgeTI9IjI3OSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzkiIHgyPSI2ODkiIHkyPSIyMzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk5IiB4Mj0iNjg5IiB5Mj0iMTk5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1OCIgeDI9IjY4OSIgeTI9IjE1OCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTgiIHgyPSI2ODkiIHkyPSIxMTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzgiIHgyPSI2ODkiIHkyPSI3OCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTIgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzE5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMzE5IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjI3OSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI3OSA2OSwyNzkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyMzkiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyMzkgNjksMjM5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMTk5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTk5IDY5LDE5OSAiLz4KPHRleHQgeD0iNjAiIHk9IjE1OCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDE1OCA2OSwxNTggIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMTgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxMTggNjksMTE4ICIvPgo8dGV4dCB4PSI2MCIgeT0iNzgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCw3OCA2OSw3OCAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjcwLDMyMCA2ODksMzIwICIvPgo8dGV4dCB4PSIxNzMiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkVyaWMgQWJpZGFsCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjE3MywzMjAgMTczLDMyNSAiLz4KPHRleHQgeD0iMzc5IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpMaWxpYW4gVGh1cmFtCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM3OSwzMjAgMzc5LDMyNSAiLz4KPHRleHQgeD0iNTg1IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpQYXRyaWNlIEV2cmEKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTg1LDMyMCA1ODUsMzI1ICIvPgo8cmVjdCB4PSIxMTEiIHk9Ijg3IiB3aWR0aD0iNTgiIGhlaWdodD0iMjMyIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTc3IiB5PSI5NiIgd2lkdGg9IjU4IiBoZWlnaHQ9IjIyMyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjMxNyIgeT0iMjEyIiB3aWR0aD0iNTgiIGhlaWdodD0iMTA3IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMzgzIiB5PSI5MCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjIyOSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjUyMyIgeT0iMTA3IiB3aWR0aD0iNTgiIGhlaWdodD0iMjEyIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTg5IiB5PSIxMzciIHdpZHRoPSI1OCIgaGVpZ2h0PSIxODIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8L3N2Zz4=)
 
 ### Lilian Thuram: defensive output by season
 
@@ -916,6 +1401,87 @@ let figure = plotters::evcxr::evcxr_figure((720, 380), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+Eric-Sylvain Bilal Abidal -> player_id 12448
+Patrice Evra -> player_id 14664
+Lilian Thuram -> player_id 13573
+player-match rows for the three players: 181
+match context loaded: 313022 fixtures
+appearance rows (minutes > 0): 158 | bench-listed rows skipped: 23 | unresolved matches: 0
+  Eric-Sylvain Bilal Abidal: 0 appearances
+  Patrice Evra: 30 appearances
+  Lilian Thuram: 29 appearances
+defender-position players in master table: 2892
+league-season defender pools: 80
+```
+
+| player        | apps | 90s | goals | assists | G+A /90 | interceptions /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | clean sheets | GA  |
+| ------------- | ---- | --- | ----- | ------- | ------- | ----------------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | ------------ | --- |
+| Eric Abidal   | 99   | 91  | 0     | 7       | 0.08    | 1.3               | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43           | 86  |
+| Lilian Thuram | 29   | 25  | 0     | 1       | 0.04    | 0.6               | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12           | 27  |
+| Patrice Evra  | 30   | 27  | 2     | 3       | 0.19    | 1.1               | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15           | 25  |
+
+| date       | competition | opponent              | score | res | mins | INT | duels W-L | pass % | fouls | Y   | CS  |
+| ---------- | ----------- | --------------------- | ----- | --- | ---- | --- | --------- | ------ | ----- | --- | --- |
+| 2006-09-09 | La Liga     | H Osasuna             | 3-0   | W   | 90   | 0   | 1-1       | 96.7   | 1     | 0   | CS  |
+| 2006-10-15 | La Liga     | H Sevilla             | 3-1   | W   | 90   | 0   | 0-0       | 88.9   | 0     | 0   |     |
+| 2006-10-22 | La Liga     | A Real Madrid         | 0-2   | L   | 90   | 0   | 0-0       | 94.7   | 0     | 0   |     |
+| 2006-11-04 | La Liga     | A La Coruna           | 1-1   | D   | 68   | 0   | 0-0       | 91.0   | 6     | 0   |     |
+| 2007-02-25 | La Liga     | H Athletic Club       | 3-0   | W   | 90   | 3   | 3-0       | 92.0   | 0     | 0   | CS  |
+| 2007-03-10 | La Liga     | H Real Madrid         | 3-3   | D   | 49   | 0   | 2-0       | 90.2   | 0     | 0   |     |
+| 2007-03-17 | La Liga     | A Recreativo Huelva   | 4-0   | W   | 1    | 0   | 1-0       | 94.4   | 0     | 0   | CS  |
+| 2007-03-31 | La Liga     | H La Coruna           | 2-1   | W   | 90   | 0   | 0-1       | 94.9   | 2     | 0   |     |
+| 2007-04-07 | La Liga     | A Real Zaragoza       | 0-1   | L   | 45   | 2   | 1-0       | 86.3   | 3     | 0   |     |
+| 2007-04-15 | La Liga     | H Mallorca            | 1-0   | W   | 58   | 1   | 1-1       | 85.7   | 2     | 0   | CS  |
+| 2007-04-22 | La Liga     | A Villarreal          | 0-2   | L   | 90   | 0   | 0-0       | 94.0   | 2     | 0   |     |
+| 2007-04-29 | La Liga     | H Levante             | 1-0   | W   | 90   | 0   | 1-0       | 88.0   | 0     | 0   | CS  |
+| 2007-05-05 | La Liga     | A Real Sociedad       | 2-0   | W   | 90   | 0   | 0-0       | 86.8   | 1     | 0   | CS  |
+| 2007-05-13 | La Liga     | H Real Betis          | 1-1   | D   | 90   | 1   | 0-0       | 84.4   | 2     | 0   |     |
+| 2007-05-20 | La Liga     | A Atlético Madrid     | 6-0   | W   | 90   | 2   | 1-1       | 87.9   | 2     | 0   | CS  |
+| 2007-05-26 | La Liga     | H Getafe              | 1-0   | W   | 90   | 0   | 0-1       | 85.4   | 2     | 0   | CS  |
+| 2007-06-09 | La Liga     | H Espanyol            | 2-2   | D   | 90   | 1   | 0-0       | 92.2   | 1     | 0   |     |
+| 2007-06-17 | La Liga     | A Gimnàstic Tarragona | 5-1   | W   | 72   | 0   | 0-0       | 93.6   | 1     | 0   |     |
+| 2007-08-26 | La Liga     | A Racing Santander    | 0-0   | D   | 90   | 0   | 1-0       | 91.0   | 1     | 0   | CS  |
+| 2007-09-29 | La Liga     | A Levante             | 4-1   | W   | 90   | 2   | 1-0       | 93.9   | 2     | 0   |     |
+| 2007-11-04 | La Liga     | H Real Betis          | 3-0   | W   | 90   | 0   | 0-0       | 91.8   | 1     | 0   | CS  |
+| 2007-11-10 | La Liga     | A Getafe              | 0-2   | L   | 45   | 0   | 0-1       | 77.8   | 0     | 0   |     |
+| 2008-01-27 | La Liga     | A Athletic Club       | 1-1   | D   | 90   | 1   | 1-0       | 91.7   | 1     | 0   |     |
+| 2008-02-03 | La Liga     | H Osasuna             | 1-0   | W   | 90   | 2   | 2-1       | 96.1   | 1     | 0   | CS  |
+| 2008-02-09 | La Liga     | A Sevilla             | 1-1   | D   | 45   | 1   | 0-0       | 83.3   | 0     | 0   |     |
+| 2008-02-24 | La Liga     | H Levante             | 5-1   | W   | 67   | 0   | 0-0       | 100.0  | 0     | 0   |     |
+| 2008-05-04 | La Liga     | H Valencia            | 6-0   | W   | 90   | 0   | 1-0       | 96.1   | 1     | 0   | CS  |
+| 2008-05-11 | La Liga     | H Mallorca            | 2-3   | L   | 90   | 0   | 0-2       | 86.5   | 2     | 0   |     |
+| 2008-05-17 | La Liga     | A Real Murcia CF      | 5-3   | W   | 70   | 0   | 0-0       | 95.2   | 0     | 0   |     |
+
+| season | competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | CS  | GA  |
+| ------ | ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | --- | --- |
+| 2006   | La Liga     | 18   | 15  | 0.7     | 0.7           | 68.8       | 90.9       | 73.5       | 1.64      | 8   | 15  |
+| 2007   | La Liga     | 11   | 10  | 0.6     | 0.6           | 60.0       | 91.7       | 55.8       | 0.95      | 4   | 12  |
+
+| competition | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | CS  | GA  |
+| ----------- | ---- | --- | ------- | ------------- | ---------- | ---------- | --- | --- |
+| La Liga     | 29   | 25  | 0.6     | 0.7           | 65.4       | 91.2       | 12  | 27  |
+
+| club      | apps | 90s | INT /90 | duels won /90 | pass acc % | CS  |
+| --------- | ---- | --- | ------- | ------------- | ---------- | --- |
+| Barcelona | 29   | 25  | 0.6     | 0.7           | 91.2       | 12  |
+
+| player        | apps | 90s | INT /90 | duels won /90 | duel win % | pass acc % | passes /90 | fouls /90 | cards (Y.R) | CS  | GA  |
+| ------------- | ---- | --- | ------- | ------------- | ---------- | ---------- | ---------- | --------- | ----------- | --- | --- |
+| Eric Abidal   | 99   | 91  | 1.3     | 1.6           | 56.0       | 86.0       | 74.7       | 1.21      | 0.0         | 43  | 86  |
+| Lilian Thuram | 29   | 25  | 0.6     | 0.7           | 65.4       | 91.2       | 66.7       | 1.37      | 0.0         | 12  | 27  |
+| Patrice Evra  | 30   | 27  | 1.1     | 1.6           | 56.0       | 82.2       | 56.1       | 1.32      | 0.0         | 15  | 25  |
+
+| player        | apps | INT + duels won /90 | defender avg /90 | diff  |
+| ------------- | ---- | ------------------- | ---------------- | ----- |
+| Eric Abidal   | 99   | 2.88                | 2.78             | +0.10 |
+| Lilian Thuram | 29   | 1.33                | 2.84             | -1.51 |
+| Patrice Evra  | 30   | 2.64                | 2.26             | +0.38 |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIuOTAzMjI1ODA2NDUxNjE0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRGVmZW5zaXZlIGFjdGlvbnMgcGVyIDkwOiBwbGF5ZXIgdnMgc2FtZSBsZWFndWUtc2Vhc29uIGRlZmVuZGVyIGF2ZXJhZ2UKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iOTAiIHkxPSIzMTkiIHgyPSI5MCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMzEiIHkxPSIzMTkiIHgyPSIxMzEiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTczIiB5MT0iMzE5IiB4Mj0iMTczIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIxNCIgeTE9IjMxOSIgeDI9IjIxNCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTUiIHkxPSIzMTkiIHgyPSIyNTUiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjk2IiB5MT0iMzE5IiB4Mj0iMjk2IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMzOCIgeTE9IjMxOSIgeDI9IjMzOCIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDIwIiB5MT0iMzE5IiB4Mj0iNDIwIiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ2MiIgeTE9IjMxOSIgeDI9IjQ2MiIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDMiIHkxPSIzMTkiIHgyPSI1MDMiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTQ0IiB5MT0iMzE5IiB4Mj0iNTQ0IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU4NSIgeTE9IjMxOSIgeDI9IjU4NSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjciIHkxPSIzMTkiIHgyPSI2MjciIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjY4IiB5MT0iMzE5IiB4Mj0iNjY4IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxNSIgeDI9IjY4OSIgeTI9IjMxNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTEiIHgyPSI2ODkiIHkyPSIzMTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzA3IiB4Mj0iNjg5IiB5Mj0iMzA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwMyIgeDI9IjY4OSIgeTI9IjMwMyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTkiIHgyPSI2ODkiIHkyPSIyOTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjk1IiB4Mj0iNjg5IiB5Mj0iMjk1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5MSIgeDI9IjY4OSIgeTI9IjI5MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODciIHgyPSI2ODkiIHkyPSIyODciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjgzIiB4Mj0iNjg5IiB5Mj0iMjgzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3OSIgeDI9IjY4OSIgeTI9IjI3OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzUiIHgyPSI2ODkiIHkyPSIyNzUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjcxIiB4Mj0iNjg5IiB5Mj0iMjcxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2NyIgeDI9IjY4OSIgeTI9IjI2NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjMiIHgyPSI2ODkiIHkyPSIyNjMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjU5IiB4Mj0iNjg5IiB5Mj0iMjU5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1NSIgeDI9IjY4OSIgeTI9IjI1NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTEiIHgyPSI2ODkiIHkyPSIyNTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQ3IiB4Mj0iNjg5IiB5Mj0iMjQ3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0MyIgeDI9IjY4OSIgeTI9IjI0MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzkiIHgyPSI2ODkiIHkyPSIyMzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM1IiB4Mj0iNjg5IiB5Mj0iMjM1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzMSIgeDI9IjY4OSIgeTI9IjIzMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjciIHgyPSI2ODkiIHkyPSIyMjciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjIzIiB4Mj0iNjg5IiB5Mj0iMjIzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxOSIgeDI9IjY4OSIgeTI9IjIxOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTUiIHgyPSI2ODkiIHkyPSIyMTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjExIiB4Mj0iNjg5IiB5Mj0iMjExIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwNyIgeDI9IjY4OSIgeTI9IjIwNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDMiIHgyPSI2ODkiIHkyPSIyMDMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk5IiB4Mj0iNjg5IiB5Mj0iMTk5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5NSIgeDI9IjY4OSIgeTI9IjE5NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTAiIHgyPSI2ODkiIHkyPSIxOTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTg2IiB4Mj0iNjg5IiB5Mj0iMTg2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4MiIgeDI9IjY4OSIgeTI9IjE4MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzgiIHgyPSI2ODkiIHkyPSIxNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTc0IiB4Mj0iNjg5IiB5Mj0iMTc0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE3MCIgeDI9IjY4OSIgeTI9IjE3MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjYiIHgyPSI2ODkiIHkyPSIxNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTYyIiB4Mj0iNjg5IiB5Mj0iMTYyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1OCIgeDI9IjY4OSIgeTI9IjE1OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTQiIHgyPSI2ODkiIHkyPSIxNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTUwIiB4Mj0iNjg5IiB5Mj0iMTUwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0NiIgeDI9IjY4OSIgeTI9IjE0NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDIiIHgyPSI2ODkiIHkyPSIxNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM4IiB4Mj0iNjg5IiB5Mj0iMTM4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzNCIgeDI9IjY4OSIgeTI9IjEzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzAiIHgyPSI2ODkiIHkyPSIxMzAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTI2IiB4Mj0iNjg5IiB5Mj0iMTI2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyMiIgeDI9IjY4OSIgeTI9IjEyMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTgiIHgyPSI2ODkiIHkyPSIxMTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE0IiB4Mj0iNjg5IiB5Mj0iMTE0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExMCIgeDI9IjY4OSIgeTI9IjExMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDYiIHgyPSI2ODkiIHkyPSIxMDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAyIiB4Mj0iNjg5IiB5Mj0iMTAyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk4IiB4Mj0iNjg5IiB5Mj0iOTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTQiIHgyPSI2ODkiIHkyPSI5NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5MCIgeDI9IjY4OSIgeTI9IjkwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg2IiB4Mj0iNjg5IiB5Mj0iODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODIiIHgyPSI2ODkiIHkyPSI4MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI3OCIgeDI9IjY4OSIgeTI9Ijc4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc0IiB4Mj0iNjg5IiB5Mj0iNzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzAiIHgyPSI2ODkiIHkyPSI3MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2NSIgeDI9IjY4OSIgeTI9IjY1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjYxIiB4Mj0iNjg5IiB5Mj0iNjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNTciIHgyPSI2ODkiIHkyPSI1NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1MyIgeDI9IjY4OSIgeTI9IjUzIi8+Cjx0ZXh0IHg9IjMwIiB5PSIxODYiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHRyYW5zZm9ybT0icm90YXRlKDI3MCwgMzAsIDE4NikiPgpJTlQgKyBkdWVscyB3b24gcGVyIDkwCjwvdGV4dD4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3MyIgeTE9IjMxOSIgeDI9IjE3MyIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzkiIHkxPSIzMTkiIHgyPSIzNzkiIHkyPSI1MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTg1IiB5MT0iMzE5IiB4Mj0iNTg1IiB5Mj0iNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3OSIgeDI9IjY4OSIgeTI9IjI3OSIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzkiIHgyPSI2ODkiIHkyPSIyMzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTk5IiB4Mj0iNjg5IiB5Mj0iMTk5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1OCIgeDI9IjY4OSIgeTI9IjE1OCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTgiIHgyPSI2ODkiIHkyPSIxMTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzgiIHgyPSI2ODkiIHkyPSI3OCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTIgNjksMzE5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzE5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMzE5IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjI3OSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI3OSA2OSwyNzkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyMzkiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyMzkgNjksMjM5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMTk5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTk5IDY5LDE5OSAiLz4KPHRleHQgeD0iNjAiIHk9IjE1OCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDE1OCA2OSwxNTggIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMTgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIuNQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxMTggNjksMTE4ICIvPgo8dGV4dCB4PSI2MCIgeT0iNzgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCw3OCA2OSw3OCAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjcwLDMyMCA2ODksMzIwICIvPgo8dGV4dCB4PSIxNzMiIHk9IjMzMCIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkVyaWMgQWJpZGFsCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjE3MywzMjAgMTczLDMyNSAiLz4KPHRleHQgeD0iMzc5IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpMaWxpYW4gVGh1cmFtCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM3OSwzMjAgMzc5LDMyNSAiLz4KPHRleHQgeD0iNTg1IiB5PSIzMzAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpQYXRyaWNlIEV2cmEKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTg1LDMyMCA1ODUsMzI1ICIvPgo8cmVjdCB4PSIxMTEiIHk9Ijg3IiB3aWR0aD0iNTgiIGhlaWdodD0iMjMyIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTc3IiB5PSI5NiIgd2lkdGg9IjU4IiBoZWlnaHQ9IjIyMyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjMxNyIgeT0iMjEyIiB3aWR0aD0iNTgiIGhlaWdodD0iMTA3IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMzgzIiB5PSI5MCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjIyOSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjUyMyIgeT0iMTA3IiB3aWR0aD0iNTgiIGhlaWdodD0iMjEyIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNTg5IiB5PSIxMzciIHdpZHRoPSI1OCIgaGVpZ2h0PSIxODIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIvPgo8L3N2Zz4=)
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDcyMCAzODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzgwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KTGlsaWFuIFRodXJhbTogaW50ZXJjZXB0aW9ucyArIGR1ZWxzIHdvbiBwZXIgOTAgYnkgc2Vhc29uCjwvdGV4dD4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjEwMCIgeTE9IjMxOSIgeDI9IjEwMCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxNjIiIHkxPSIzMTkiIHgyPSIxNjIiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjI0IiB5MT0iMzE5IiB4Mj0iMjI0IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI4NiIgeTE9IjMxOSIgeDI9IjI4NiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNDgiIHkxPSIzMTkiIHgyPSIzNDgiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDEwIiB5MT0iMzE5IiB4Mj0iNDEwIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ3MiIgeTE9IjMxOSIgeDI9IjQ3MiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MzQiIHkxPSIzMTkiIHgyPSI1MzQiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTk2IiB5MT0iMzE5IiB4Mj0iNTk2IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1OCIgeTE9IjMxOSIgeDI9IjY1OCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxOSIgeDI9IjY4OSIgeTI9IjMxOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMTYiIHgyPSI2ODkiIHkyPSIzMTYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzEzIiB4Mj0iNjg5IiB5Mj0iMzEzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMwOSIgeDI9IjY4OSIgeTI9IjMwOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDYiIHgyPSI2ODkiIHkyPSIzMDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzAzIiB4Mj0iNjg5IiB5Mj0iMzAzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5OSIgeDI9IjY4OSIgeTI9IjI5OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTYiIHgyPSI2ODkiIHkyPSIyOTYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjkzIiB4Mj0iNjg5IiB5Mj0iMjkzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4OSIgeDI9IjY4OSIgeTI9IjI4OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODYiIHgyPSI2ODkiIHkyPSIyODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjgzIiB4Mj0iNjg5IiB5Mj0iMjgzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3OSIgeDI9IjY4OSIgeTI9IjI3OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzYiIHgyPSI2ODkiIHkyPSIyNzYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjczIiB4Mj0iNjg5IiB5Mj0iMjczIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI2OSIgeDI9IjY4OSIgeTI9IjI2OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNjYiIHgyPSI2ODkiIHkyPSIyNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjYzIiB4Mj0iNjg5IiB5Mj0iMjYzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1OSIgeDI9IjY4OSIgeTI9IjI1OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTYiIHgyPSI2ODkiIHkyPSIyNTYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjUzIiB4Mj0iNjg5IiB5Mj0iMjUzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0OSIgeDI9IjY4OSIgeTI9IjI0OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNDYiIHgyPSI2ODkiIHkyPSIyNDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQyIiB4Mj0iNjg5IiB5Mj0iMjQyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIzOSIgeDI9IjY4OSIgeTI9IjIzOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzYiIHgyPSI2ODkiIHkyPSIyMzYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjMyIiB4Mj0iNjg5IiB5Mj0iMjMyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyOSIgeDI9IjY4OSIgeTI9IjIyOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMjYiIHgyPSI2ODkiIHkyPSIyMjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjIyIiB4Mj0iNjg5IiB5Mj0iMjIyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIxOSIgeDI9IjY4OSIgeTI9IjIxOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTYiIHgyPSI2ODkiIHkyPSIyMTYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjEyIiB4Mj0iNjg5IiB5Mj0iMjEyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwOSIgeDI9IjY4OSIgeTI9IjIwOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMDYiIHgyPSI2ODkiIHkyPSIyMDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjAyIiB4Mj0iNjg5IiB5Mj0iMjAyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE5OSIgeDI9IjY4OSIgeTI9IjE5OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTYiIHgyPSI2ODkiIHkyPSIxOTYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTkyIiB4Mj0iNjg5IiB5Mj0iMTkyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4OSIgeDI9IjY4OSIgeTI9IjE4OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODYiIHgyPSI2ODkiIHkyPSIxODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTgyIiB4Mj0iNjg5IiB5Mj0iMTgyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE3OSIgeDI9IjY4OSIgeTI9IjE3OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNzYiIHgyPSI2ODkiIHkyPSIxNzYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTcyIiB4Mj0iNjg5IiB5Mj0iMTcyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2OSIgeDI9IjY4OSIgeTI9IjE2OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjUiIHgyPSI2ODkiIHkyPSIxNjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTYyIiB4Mj0iNjg5IiB5Mj0iMTYyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1OSIgeDI9IjY4OSIgeTI9IjE1OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTUiIHgyPSI2ODkiIHkyPSIxNTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTUyIiB4Mj0iNjg5IiB5Mj0iMTUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0OSIgeDI9IjY4OSIgeTI9IjE0OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDUiIHgyPSI2ODkiIHkyPSIxNDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTQyIiB4Mj0iNjg5IiB5Mj0iMTQyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzOSIgeDI9IjY4OSIgeTI9IjEzOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMzUiIHgyPSI2ODkiIHkyPSIxMzUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTMyIiB4Mj0iNjg5IiB5Mj0iMTMyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEyOSIgeDI9IjY4OSIgeTI9IjEyOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjUiIHgyPSI2ODkiIHkyPSIxMjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTIyIiB4Mj0iNjg5IiB5Mj0iMTIyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExOSIgeDI9IjY4OSIgeTI9IjExOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTUiIHgyPSI2ODkiIHkyPSIxMTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTEyIiB4Mj0iNjg5IiB5Mj0iMTEyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEwOSIgeDI9IjY4OSIgeTI9IjEwOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDUiIHgyPSI2ODkiIHkyPSIxMDUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAyIiB4Mj0iNjg5IiB5Mj0iMTAyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk5IiB4Mj0iNjg5IiB5Mj0iOTkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTUiIHgyPSI2ODkiIHkyPSI5NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI5MiIgeDI9IjY4OSIgeTI9IjkyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg4IiB4Mj0iNjg5IiB5Mj0iODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iODUiIHgyPSI2ODkiIHkyPSI4NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4MiIgeDI9IjY4OSIgeTI9IjgyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc4IiB4Mj0iNjg5IiB5Mj0iNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzUiIHgyPSI2ODkiIHkyPSI3NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI3MiIgeDI9IjY4OSIgeTI9IjcyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjY4IiB4Mj0iNjg5IiB5Mj0iNjgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNjUiIHgyPSI2ODkiIHkyPSI2NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2MiIgeDI9IjY4OSIgeTI9IjYyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjU4IiB4Mj0iNjg5IiB5Mj0iNTgiLz4KPHRleHQgeD0iMzAiIHk9IjE4NyIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwLCAzMCwgMTg3KSI+CnBlciA5MAo8L3RleHQ+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMjQiIHkxPSIzMTkiIHgyPSIyMjQiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTM0IiB5MT0iMzE5IiB4Mj0iNTM0IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE5IiB4Mj0iNjg5IiB5Mj0iMzE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI4NiIgeDI9IjY4OSIgeTI9IjI4NiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTMiIHgyPSI2ODkiIHkyPSIyNTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjE5IiB4Mj0iNjg5IiB5Mj0iMjE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4NiIgeDI9IjY4OSIgeTI9IjE4NiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNTIiIHgyPSI2ODkiIHkyPSIxNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTE5IiB4Mj0iNjg5IiB5Mj0iMTE5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijg1IiB4Mj0iNjg5IiB5Mj0iODUiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY5LDU0IDY5LDMxOSAiLz4KPHRleHQgeD0iNjAiIHk9IjMxOSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDMxOSA2OSwzMTkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyODYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjAuMgo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyODYgNjksMjg2ICIvPgo8dGV4dCB4PSI2MCIgeT0iMjUzIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjQKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjUzIDY5LDI1MyAiLz4KPHRleHQgeD0iNjAiIHk9IjIxOSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC42CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDIxOSA2OSwyMTkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxODYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjAuOAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxODYgNjksMTg2ICIvPgo8dGV4dCB4PSI2MCIgeT0iMTUyIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTUyIDY5LDE1MiAiLz4KPHRleHQgeD0iNjAiIHk9IjExOSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMS4yCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDExOSA2OSwxMTkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSI4NSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMS40CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDg1IDY5LDg1ICIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNzAsMzIwIDY4OSwzMjAgIi8+Cjx0ZXh0IHg9IjIyNCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMjAwNgo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIyMjQsMzIwIDIyNCwzMjUgIi8+Cjx0ZXh0IHg9IjUzNCIgeT0iMzMwIiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMjAwNwo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1MzQsMzIwIDUzNCwzMjUgIi8+CjxyZWN0IHg9IjExNiIgeT0iODkiIHdpZHRoPSIyMTciIGhlaWdodD0iMjMwIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDI1IiB5PSIxMDkiIHdpZHRoPSIyMTciIGhlaWdodD0iMjEwIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPC9zdmc+)
 
 ## Discussion
 

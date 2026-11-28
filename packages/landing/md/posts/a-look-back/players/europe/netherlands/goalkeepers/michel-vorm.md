@@ -1,8 +1,11 @@
 ---
 title: 'A Look Back: Michel Vorm'
+description:
+  This study profiles **Michel Vorm**, using the per-match player statistics
+  held in the Soccers football database.
 author: hieudoan
-tags: [football, analysis, player, goalkeeper, mars, sqlite]
 date: '2026-11-28T16:06'
+tags: ['football', 'analysis', 'player', 'goalkeeper', 'mars', 'sqlite']
 ---
 
 # A Look Back: Michel Vorm
@@ -419,6 +422,12 @@ fn league_group(l: &str) -> &'static str {
 }
 ```
 
+```text
+Michel Vorm -> player_id 16596
+player-match rows for Michel Vorm: 39
+appearance rows (minutes > 0): 1
+```
+
 ### Coverage check
 
 ```rust
@@ -447,6 +456,15 @@ println!(
     dates.first().map(|s| s.as_str()).unwrap_or("-"),
     dates.last().map(|s| s.as_str()).unwrap_or("-")
 );
+```
+
+```text
+Michel Vorm -> player_id 16596
+player-match rows for Michel Vorm: 39
+appearance rows (minutes > 0): 1
+appearances: 1 | seasons: ["2015"] | leagues: ["English Premier League"]
+clubs: ["Tottenham Hotspur"]
+date range: 2015-08-08 to 2015-08-08
 ```
 
 ### Career overview
@@ -542,6 +560,19 @@ let headers = [
 mars_table(&headers, &overview);
 ```
 
+```text
+Michel Vorm -> player_id 16596
+player-match rows for Michel Vorm: 39
+appearance rows (minutes > 0): 1
+appearances: 1 | seasons: ["2015"] | leagues: ["English Premier League"]
+clubs: ["Tottenham Hotspur"]
+date range: 2015-08-08 to 2015-08-08
+```
+
+| player      | apps | 90s | saves | saves /90 | saves /app | GA  | GA /90 | clean sheets | CS % | shots faced /90 | passes /90 | G+A /90 |
+| ----------- | ---- | --- | ----- | --------- | ---------- | --- | ------ | ------------ | ---- | --------------- | ---------- | ------- |
+| Michel Vorm | 1    | 1   | 1     | 1.00      | 1.00       | 1   | 1.00   | 0            | 0.0% | 2.00            | 49.0       | 0.00    |
+
 ### Season-by-season
 
 ```rust
@@ -580,6 +611,23 @@ let sheaders = [
 mars_table(&sheaders, &srows);
 ```
 
+```text
+Michel Vorm -> player_id 16596
+player-match rows for Michel Vorm: 39
+appearance rows (minutes > 0): 1
+appearances: 1 | seasons: ["2015"] | leagues: ["English Premier League"]
+clubs: ["Tottenham Hotspur"]
+date range: 2015-08-08 to 2015-08-08
+```
+
+| player      | apps | 90s | saves | saves /90 | saves /app | GA  | GA /90 | clean sheets | CS % | shots faced /90 | passes /90 | G+A /90 |
+| ----------- | ---- | --- | ----- | --------- | ---------- | --- | ------ | ------------ | ---- | --------------- | ---------- | ------- |
+| Michel Vorm | 1    | 1   | 1     | 1.00      | 1.00       | 1   | 1.00   | 0            | 0.0% | 2.00            | 49.0       | 0.00    |
+
+| season | league         | apps | 90s | saves | saves /90 | GA  | GA /90 | clean sheets | CS % | shots faced /90 |
+| ------ | -------------- | ---- | --- | ----- | --------- | --- | ------ | ------------ | ---- | --------------- |
+| 2015   | Premier League | 1    | 1   | 1     | 1.00      | 1   | 1.00   | 0            | 0.0% | 2.00            |
+
 ### Competitions
 
 ```rust
@@ -608,6 +656,27 @@ let lheaders = [
 ];
 mars_table(&lheaders, &lrows);
 ```
+
+```text
+Michel Vorm -> player_id 16596
+player-match rows for Michel Vorm: 39
+appearance rows (minutes > 0): 1
+appearances: 1 | seasons: ["2015"] | leagues: ["English Premier League"]
+clubs: ["Tottenham Hotspur"]
+date range: 2015-08-08 to 2015-08-08
+```
+
+| player      | apps | 90s | saves | saves /90 | saves /app | GA  | GA /90 | clean sheets | CS % | shots faced /90 | passes /90 | G+A /90 |
+| ----------- | ---- | --- | ----- | --------- | ---------- | --- | ------ | ------------ | ---- | --------------- | ---------- | ------- |
+| Michel Vorm | 1    | 1   | 1     | 1.00      | 1.00       | 1   | 1.00   | 0            | 0.0% | 2.00            | 49.0       | 0.00    |
+
+| season | league         | apps | 90s | saves | saves /90 | GA  | GA /90 | clean sheets | CS % | shots faced /90 |
+| ------ | -------------- | ---- | --- | ----- | --------- | --- | ------ | ------------ | ---- | --------------- |
+| 2015   | Premier League | 1    | 1   | 1     | 1.00      | 1   | 1.00   | 0            | 0.0% | 2.00            |
+
+| competition    | apps | saves | saves /90 | GA  | GA /90 | clean sheets | CS % |
+| -------------- | ---- | ----- | --------- | --- | ------ | ------------ | ---- |
+| Premier League | 1    | 1     | 1.00      | 1   | 1.00   | 0            | 0.0% |
 
 ### Clubs
 
@@ -646,6 +715,31 @@ let cheaders = [
 ];
 mars_table(&cheaders, &crows);
 ```
+
+```text
+Michel Vorm -> player_id 16596
+player-match rows for Michel Vorm: 39
+appearance rows (minutes > 0): 1
+appearances: 1 | seasons: ["2015"] | leagues: ["English Premier League"]
+clubs: ["Tottenham Hotspur"]
+date range: 2015-08-08 to 2015-08-08
+```
+
+| player      | apps | 90s | saves | saves /90 | saves /app | GA  | GA /90 | clean sheets | CS % | shots faced /90 | passes /90 | G+A /90 |
+| ----------- | ---- | --- | ----- | --------- | ---------- | --- | ------ | ------------ | ---- | --------------- | ---------- | ------- |
+| Michel Vorm | 1    | 1   | 1     | 1.00      | 1.00       | 1   | 1.00   | 0            | 0.0% | 2.00            | 49.0       | 0.00    |
+
+| season | league         | apps | 90s | saves | saves /90 | GA  | GA /90 | clean sheets | CS % | shots faced /90 |
+| ------ | -------------- | ---- | --- | ----- | --------- | --- | ------ | ------------ | ---- | --------------- |
+| 2015   | Premier League | 1    | 1   | 1     | 1.00      | 1   | 1.00   | 0            | 0.0% | 2.00            |
+
+| competition    | apps | saves | saves /90 | GA  | GA /90 | clean sheets | CS % |
+| -------------- | ---- | ----- | --------- | --- | ------ | ------------ | ---- |
+| Premier League | 1    | 1     | 1.00      | 1   | 1.00   | 0            | 0.0% |
+
+| club              | apps | 90s | saves | saves /90 | GA  | GA /90 | clean sheets |
+| ----------------- | ---- | --- | ----- | --------- | --- | ------ | ------------ |
+| Tottenham Hotspur | 1    | 1   | 1     | 1.00      | 1   | 1.00   | 0            |
 
 ### Saves and goals conceded by appearance
 
@@ -694,6 +788,33 @@ let figure = plotters::evcxr::evcxr_figure((760, 400), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+Michel Vorm -> player_id 16596
+player-match rows for Michel Vorm: 39
+appearance rows (minutes > 0): 1
+appearances: 1 | seasons: ["2015"] | leagues: ["English Premier League"]
+clubs: ["Tottenham Hotspur"]
+date range: 2015-08-08 to 2015-08-08
+```
+
+| player      | apps | 90s | saves | saves /90 | saves /app | GA  | GA /90 | clean sheets | CS % | shots faced /90 | passes /90 | G+A /90 |
+| ----------- | ---- | --- | ----- | --------- | ---------- | --- | ------ | ------------ | ---- | --------------- | ---------- | ------- |
+| Michel Vorm | 1    | 1   | 1     | 1.00      | 1.00       | 1   | 1.00   | 0            | 0.0% | 2.00            | 49.0       | 0.00    |
+
+| season | league         | apps | 90s | saves | saves /90 | GA  | GA /90 | clean sheets | CS % | shots faced /90 |
+| ------ | -------------- | ---- | --- | ----- | --------- | --- | ------ | ------------ | ---- | --------------- |
+| 2015   | Premier League | 1    | 1   | 1     | 1.00      | 1   | 1.00   | 0            | 0.0% | 2.00            |
+
+| competition    | apps | saves | saves /90 | GA  | GA /90 | clean sheets | CS % |
+| -------------- | ---- | ----- | --------- | --- | ------ | ------------ | ---- |
+| Premier League | 1    | 1     | 1.00      | 1   | 1.00   | 0            | 0.0% |
+
+| club              | apps | 90s | saves | saves /90 | GA  | GA /90 | clean sheets |
+| ----------------- | ---- | --- | ----- | --------- | --- | ------ | ------------ |
+| Tottenham Hotspur | 1    | 1   | 1     | 1.00      | 1   | 1.00   | 0            |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzYwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDc2MCA0MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3NjAiIGhlaWdodD0iNDAwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzgwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KTWljaGVsIFZvcm06IHNhdmVzIGFuZCBnb2FscyBjb25jZWRlZCBieSBhcHBlYXJhbmNlCjwvdGV4dD4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjEzNSIgeTE9IjMzOSIgeDI9IjEzNSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNjciIHkxPSIzMzkiIHgyPSIyNjciIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzk5IiB5MT0iMzM5IiB4Mj0iMzk5IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUzMSIgeTE9IjMzOSIgeDI9IjUzMSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NjMiIHkxPSIzMzkiIHgyPSI2NjMiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMzkiIHgyPSI3MjkiIHkyPSIzMzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQ0IiB4Mj0iNzI5IiB5Mj0iMjQ0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0OSIgeDI9IjcyOSIgeTI9IjE0OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1NCIgeDI9IjcyOSIgeTI9IjU0Ii8+Cjx0ZXh0IHg9IjMwIiB5PSIxOTciIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHRyYW5zZm9ybT0icm90YXRlKDI3MCwgMzAsIDE5NykiPgpwZXIgbWF0Y2gKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzk5IiB5MT0iMzM5IiB4Mj0iMzk5IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzM5IiB4Mj0iNzI5IiB5Mj0iMzM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0NCIgeDI9IjcyOSIgeTI9IjI0NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDkiIHgyPSI3MjkiIHkyPSIxNDkiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNTQiIHgyPSI3MjkiIHkyPSI1NCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTQgNjksMzM5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzM5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDMzOSA2OSwzMzkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyNDQiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjQ0IDY5LDI0NCAiLz4KPHRleHQgeD0iNjAiIHk9IjE0OSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMgo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxNDkgNjksMTQ5ICIvPgo8dGV4dCB4PSI2MCIgeT0iNTQiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsNTQgNjksNTQgIi8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI3MCwzNDAgNzI5LDM0MCAiLz4KPHRleHQgeD0iMzk5IiB5PSIzNTAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDE1LTA4CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM5OSwzNDAgMzk5LDM0NSAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDBGRiIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM5OSwyNDQgIi8+CjxjaXJjbGUgY3g9IjM5OSIgY3k9IjI0NCIgcj0iMyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iI0ZGMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM5OSwyNDQgIi8+CjxjaXJjbGUgY3g9IjM5OSIgY3k9IjI0NCIgcj0iMyIgb3BhY2l0eT0iMSIgZmlsbD0iI0ZGMDAwMCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPC9zdmc+)
 
 ### The 2015/16 Premier League goalkeeper benchmark
 
@@ -846,6 +967,83 @@ println!(
 );
 ```
 
+```text
+Michel Vorm -> player_id 16596
+player-match rows for Michel Vorm: 39
+appearance rows (minutes > 0): 1
+appearances: 1 | seasons: ["2015"] | leagues: ["English Premier League"]
+clubs: ["Tottenham Hotspur"]
+date range: 2015-08-08 to 2015-08-08
+qualified Premier League goalkeepers (>=1 apps): 46; Michel Vorm GA/90 rank: 7
+```
+
+| player      | apps | 90s | saves | saves /90 | saves /app | GA  | GA /90 | clean sheets | CS % | shots faced /90 | passes /90 | G+A /90 |
+| ----------- | ---- | --- | ----- | --------- | ---------- | --- | ------ | ------------ | ---- | --------------- | ---------- | ------- |
+| Michel Vorm | 1    | 1   | 1     | 1.00      | 1.00       | 1   | 1.00   | 0            | 0.0% | 2.00            | 49.0       | 0.00    |
+
+| season | league         | apps | 90s | saves | saves /90 | GA  | GA /90 | clean sheets | CS % | shots faced /90 |
+| ------ | -------------- | ---- | --- | ----- | --------- | --- | ------ | ------------ | ---- | --------------- |
+| 2015   | Premier League | 1    | 1   | 1     | 1.00      | 1   | 1.00   | 0            | 0.0% | 2.00            |
+
+| competition    | apps | saves | saves /90 | GA  | GA /90 | clean sheets | CS % |
+| -------------- | ---- | ----- | --------- | --- | ------ | ------------ | ---- |
+| Premier League | 1    | 1     | 1.00      | 1   | 1.00   | 0            | 0.0% |
+
+| club              | apps | 90s | saves | saves /90 | GA  | GA /90 | clean sheets |
+| ----------------- | ---- | --- | ----- | --------- | --- | ------ | ------------ |
+| Tottenham Hotspur | 1    | 1   | 1     | 1.00      | 1   | 1.00   | 0            |
+
+| rank | goalkeeper                     | apps | GA /90 | saves /90 | CS %  |
+| ---- | ------------------------------ | ---- | ------ | --------- | ----- |
+| 1    | Sergio Germán Romero           | 4    | 0.50   | 2.25      | 75.0% |
+| 2    | Petr Čech                      | 34   | 0.91   | 2.94      | 47.1% |
+| 3    | Hugo Lloris                    | 37   | 0.92   | 2.32      | 35.1% |
+| 4    | Fraser Forster                 | 18   | 0.94   | 3.00      | 33.3% |
+| 5    | Kasper Schmeichel              | 38   | 0.95   | 2.63      | 39.5% |
+| 6    | David de Gea Quintana          | 34   | 0.97   | 2.41      | 44.1% |
+| 7    | Michel Vorm                    | 1    | 1.00   | 1.00      | 0.0%  |
+| 8    | Kristoffer Nordfeldt           | 1    | 1.00   | 4.00      | 0.0%  |
+| 9    | Joe Hart                       | 35   | 1.04   | 2.11      | 42.9% |
+| 10   | Maarten Stekelenburg           | 17   | 1.12   | 1.94      | 35.3% |
+| 11   | Ben Foster                     | 15   | 1.13   | 3.07      | 26.7% |
+| 12   | Jack Butland                   | 31   | 1.19   | 3.16      | 32.3% |
+| 13   | Vito Mannone                   | 19   | 1.21   | 3.84      | 21.1% |
+| 14   | Adrián San Miguel del Castillo | 32   | 1.22   | 3.06      | 28.1% |
+| 15   | Karl Darlow                    | 9    | 1.22   | 2.44      | 33.3% |
+| 16   | Simon Mignolet                 | 34   | 1.24   | 2.03      | 32.4% |
+| 17   | Wayne Hennessey                | 29   | 1.24   | 2.79      | 27.6% |
+| 18   | David Ospina Ramírez           | 4    | 1.25   | 4.25      | 50.0% |
+| 19   | Alex McCarthy                  | 7    | 1.29   | 4.71      | 0.0%  |
+| 20   | Heurelho da Silva Gomes        | 38   | 1.33   | 3.26      | 28.9% |
+| 21   | Glyn Oliver Myhill             | 23   | 1.35   | 2.83      | 30.4% |
+| 22   | Thibaut Courtois               | 23   | 1.38   | 2.89      | 21.7% |
+| 23   | Łukasz Fabiański               | 36   | 1.39   | 3.33      | 25.0% |
+| 24   | Tim Howard                     | 25   | 1.40   | 3.48      | 28.0% |
+| 25   | Paulo Dino Gazzaniga           | 2    | 1.50   | 4.00      | 0.0%  |
+| 26   | Joel Robles Blázquez           | 13   | 1.54   | 3.62      | 23.1% |
+| 27   | Artur Boruc                    | 32   | 1.59   | 2.22      | 21.9% |
+| 28   | John Ruddy                     | 27   | 1.63   | 2.56      | 11.1% |
+| 29   | Asmir Begović                  | 17   | 1.64   | 3.58      | 23.5% |
+| 30   | Wilfredo Daniel Caballero      | 3    | 1.67   | 4.00      | 33.3% |
+| 31   | Rob Elliot                     | 21   | 1.76   | 2.71      | 19.0% |
+| 32   | Mark Bunn                      | 10   | 1.80   | 2.20      | 40.0% |
+| 33   | Costel Fane Pantilimon         | 17   | 1.94   | 4.18      | 17.6% |
+| 34   | Ádám Bogdán                    | 2    | 2.00   | 1.00      | 0.0%  |
+| 35   | Darren Randolph                | 6    | 2.00   | 2.17      | 33.3% |
+| 36   | Kelvin Davis                   | 1    | 2.00   | 5.00      | 0.0%  |
+| 37   | Danny Ward                     | 2    | 2.00   | 5.50      | 0.0%  |
+| 38   | Bradley Guzan                  | 28   | 2.07   | 3.07      | 7.1%  |
+| 39   | Declan Rudd                    | 11   | 2.09   | 2.82      | 18.2% |
+| 40   | Timothy Michael Krul           | 8    | 2.12   | 4.38      | 12.5% |
+| 41   | Jakob Haugaard                 | 4    | 2.25   | 2.50      | 0.0%  |
+| 42   | Adam Federici                  | 6    | 2.91   | 2.36      | 0.0%  |
+| 43   | Julián Speroni                 | 2    | 3.00   | 5.00      | 0.0%  |
+| 44   | Jordan Pickford                | 2    | 3.00   | 5.50      | 0.0%  |
+| 45   | Shay Given                     | 3    | 3.60   | 2.80      | 0.0%  |
+| 46   | Ryan Allsop                    | 1    | 6.00   | 0.00      | 0.0%  |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzYwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDc2MCA0MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3NjAiIGhlaWdodD0iNDAwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzgwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KTWljaGVsIFZvcm06IHNhdmVzIGFuZCBnb2FscyBjb25jZWRlZCBieSBhcHBlYXJhbmNlCjwvdGV4dD4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjEzNSIgeTE9IjMzOSIgeDI9IjEzNSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNjciIHkxPSIzMzkiIHgyPSIyNjciIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzk5IiB5MT0iMzM5IiB4Mj0iMzk5IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUzMSIgeTE9IjMzOSIgeDI9IjUzMSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NjMiIHkxPSIzMzkiIHgyPSI2NjMiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMzkiIHgyPSI3MjkiIHkyPSIzMzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQ0IiB4Mj0iNzI5IiB5Mj0iMjQ0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0OSIgeDI9IjcyOSIgeTI9IjE0OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1NCIgeDI9IjcyOSIgeTI9IjU0Ii8+Cjx0ZXh0IHg9IjMwIiB5PSIxOTciIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHRyYW5zZm9ybT0icm90YXRlKDI3MCwgMzAsIDE5NykiPgpwZXIgbWF0Y2gKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzk5IiB5MT0iMzM5IiB4Mj0iMzk5IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzM5IiB4Mj0iNzI5IiB5Mj0iMzM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0NCIgeDI9IjcyOSIgeTI9IjI0NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDkiIHgyPSI3MjkiIHkyPSIxNDkiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNTQiIHgyPSI3MjkiIHkyPSI1NCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTQgNjksMzM5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzM5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDMzOSA2OSwzMzkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyNDQiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjQ0IDY5LDI0NCAiLz4KPHRleHQgeD0iNjAiIHk9IjE0OSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMgo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxNDkgNjksMTQ5ICIvPgo8dGV4dCB4PSI2MCIgeT0iNTQiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsNTQgNjksNTQgIi8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI3MCwzNDAgNzI5LDM0MCAiLz4KPHRleHQgeD0iMzk5IiB5PSIzNTAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDE1LTA4CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM5OSwzNDAgMzk5LDM0NSAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDBGRiIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM5OSwyNDQgIi8+CjxjaXJjbGUgY3g9IjM5OSIgY3k9IjI0NCIgcj0iMyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iI0ZGMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM5OSwyNDQgIi8+CjxjaXJjbGUgY3g9IjM5OSIgY3k9IjI0NCIgcj0iMyIgb3BhY2l0eT0iMSIgZmlsbD0iI0ZGMDAwMCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPC9zdmc+)
+
 ### Goals conceded vs saves: the league landscape
 
 ```rust
@@ -891,6 +1089,85 @@ let figure = plotters::evcxr::evcxr_figure((720, 420), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+Michel Vorm -> player_id 16596
+player-match rows for Michel Vorm: 39
+appearance rows (minutes > 0): 1
+appearances: 1 | seasons: ["2015"] | leagues: ["English Premier League"]
+clubs: ["Tottenham Hotspur"]
+date range: 2015-08-08 to 2015-08-08
+qualified Premier League goalkeepers (>=1 apps): 46; Michel Vorm GA/90 rank: 7
+```
+
+| player      | apps | 90s | saves | saves /90 | saves /app | GA  | GA /90 | clean sheets | CS % | shots faced /90 | passes /90 | G+A /90 |
+| ----------- | ---- | --- | ----- | --------- | ---------- | --- | ------ | ------------ | ---- | --------------- | ---------- | ------- |
+| Michel Vorm | 1    | 1   | 1     | 1.00      | 1.00       | 1   | 1.00   | 0            | 0.0% | 2.00            | 49.0       | 0.00    |
+
+| season | league         | apps | 90s | saves | saves /90 | GA  | GA /90 | clean sheets | CS % | shots faced /90 |
+| ------ | -------------- | ---- | --- | ----- | --------- | --- | ------ | ------------ | ---- | --------------- |
+| 2015   | Premier League | 1    | 1   | 1     | 1.00      | 1   | 1.00   | 0            | 0.0% | 2.00            |
+
+| competition    | apps | saves | saves /90 | GA  | GA /90 | clean sheets | CS % |
+| -------------- | ---- | ----- | --------- | --- | ------ | ------------ | ---- |
+| Premier League | 1    | 1     | 1.00      | 1   | 1.00   | 0            | 0.0% |
+
+| club              | apps | 90s | saves | saves /90 | GA  | GA /90 | clean sheets |
+| ----------------- | ---- | --- | ----- | --------- | --- | ------ | ------------ |
+| Tottenham Hotspur | 1    | 1   | 1     | 1.00      | 1   | 1.00   | 0            |
+
+| rank | goalkeeper                     | apps | GA /90 | saves /90 | CS %  |
+| ---- | ------------------------------ | ---- | ------ | --------- | ----- |
+| 1    | Sergio Germán Romero           | 4    | 0.50   | 2.25      | 75.0% |
+| 2    | Petr Čech                      | 34   | 0.91   | 2.94      | 47.1% |
+| 3    | Hugo Lloris                    | 37   | 0.92   | 2.32      | 35.1% |
+| 4    | Fraser Forster                 | 18   | 0.94   | 3.00      | 33.3% |
+| 5    | Kasper Schmeichel              | 38   | 0.95   | 2.63      | 39.5% |
+| 6    | David de Gea Quintana          | 34   | 0.97   | 2.41      | 44.1% |
+| 7    | Michel Vorm                    | 1    | 1.00   | 1.00      | 0.0%  |
+| 8    | Kristoffer Nordfeldt           | 1    | 1.00   | 4.00      | 0.0%  |
+| 9    | Joe Hart                       | 35   | 1.04   | 2.11      | 42.9% |
+| 10   | Maarten Stekelenburg           | 17   | 1.12   | 1.94      | 35.3% |
+| 11   | Ben Foster                     | 15   | 1.13   | 3.07      | 26.7% |
+| 12   | Jack Butland                   | 31   | 1.19   | 3.16      | 32.3% |
+| 13   | Vito Mannone                   | 19   | 1.21   | 3.84      | 21.1% |
+| 14   | Adrián San Miguel del Castillo | 32   | 1.22   | 3.06      | 28.1% |
+| 15   | Karl Darlow                    | 9    | 1.22   | 2.44      | 33.3% |
+| 16   | Simon Mignolet                 | 34   | 1.24   | 2.03      | 32.4% |
+| 17   | Wayne Hennessey                | 29   | 1.24   | 2.79      | 27.6% |
+| 18   | David Ospina Ramírez           | 4    | 1.25   | 4.25      | 50.0% |
+| 19   | Alex McCarthy                  | 7    | 1.29   | 4.71      | 0.0%  |
+| 20   | Heurelho da Silva Gomes        | 38   | 1.33   | 3.26      | 28.9% |
+| 21   | Glyn Oliver Myhill             | 23   | 1.35   | 2.83      | 30.4% |
+| 22   | Thibaut Courtois               | 23   | 1.38   | 2.89      | 21.7% |
+| 23   | Łukasz Fabiański               | 36   | 1.39   | 3.33      | 25.0% |
+| 24   | Tim Howard                     | 25   | 1.40   | 3.48      | 28.0% |
+| 25   | Paulo Dino Gazzaniga           | 2    | 1.50   | 4.00      | 0.0%  |
+| 26   | Joel Robles Blázquez           | 13   | 1.54   | 3.62      | 23.1% |
+| 27   | Artur Boruc                    | 32   | 1.59   | 2.22      | 21.9% |
+| 28   | John Ruddy                     | 27   | 1.63   | 2.56      | 11.1% |
+| 29   | Asmir Begović                  | 17   | 1.64   | 3.58      | 23.5% |
+| 30   | Wilfredo Daniel Caballero      | 3    | 1.67   | 4.00      | 33.3% |
+| 31   | Rob Elliot                     | 21   | 1.76   | 2.71      | 19.0% |
+| 32   | Mark Bunn                      | 10   | 1.80   | 2.20      | 40.0% |
+| 33   | Costel Fane Pantilimon         | 17   | 1.94   | 4.18      | 17.6% |
+| 34   | Ádám Bogdán                    | 2    | 2.00   | 1.00      | 0.0%  |
+| 35   | Darren Randolph                | 6    | 2.00   | 2.17      | 33.3% |
+| 36   | Kelvin Davis                   | 1    | 2.00   | 5.00      | 0.0%  |
+| 37   | Danny Ward                     | 2    | 2.00   | 5.50      | 0.0%  |
+| 38   | Bradley Guzan                  | 28   | 2.07   | 3.07      | 7.1%  |
+| 39   | Declan Rudd                    | 11   | 2.09   | 2.82      | 18.2% |
+| 40   | Timothy Michael Krul           | 8    | 2.12   | 4.38      | 12.5% |
+| 41   | Jakob Haugaard                 | 4    | 2.25   | 2.50      | 0.0%  |
+| 42   | Adam Federici                  | 6    | 2.91   | 2.36      | 0.0%  |
+| 43   | Julián Speroni                 | 2    | 3.00   | 5.00      | 0.0%  |
+| 44   | Jordan Pickford                | 2    | 3.00   | 5.50      | 0.0%  |
+| 45   | Shay Given                     | 3    | 3.60   | 2.80      | 0.0%  |
+| 46   | Ryan Allsop                    | 1    | 6.00   | 0.00      | 0.0%  |
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzYwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDc2MCA0MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3NjAiIGhlaWdodD0iNDAwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzgwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KTWljaGVsIFZvcm06IHNhdmVzIGFuZCBnb2FscyBjb25jZWRlZCBieSBhcHBlYXJhbmNlCjwvdGV4dD4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjEzNSIgeTE9IjMzOSIgeDI9IjEzNSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNjciIHkxPSIzMzkiIHgyPSIyNjciIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzk5IiB5MT0iMzM5IiB4Mj0iMzk5IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUzMSIgeTE9IjMzOSIgeDI9IjUzMSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NjMiIHkxPSIzMzkiIHgyPSI2NjMiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMzkiIHgyPSI3MjkiIHkyPSIzMzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQ0IiB4Mj0iNzI5IiB5Mj0iMjQ0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE0OSIgeDI9IjcyOSIgeTI9IjE0OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI1NCIgeDI9IjcyOSIgeTI9IjU0Ii8+Cjx0ZXh0IHg9IjMwIiB5PSIxOTciIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiIHRyYW5zZm9ybT0icm90YXRlKDI3MCwgMzAsIDE5NykiPgpwZXIgbWF0Y2gKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzk5IiB5MT0iMzM5IiB4Mj0iMzk5IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzM5IiB4Mj0iNzI5IiB5Mj0iMzM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0NCIgeDI9IjcyOSIgeTI9IjI0NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDkiIHgyPSI3MjkiIHkyPSIxNDkiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNTQiIHgyPSI3MjkiIHkyPSI1NCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTQgNjksMzM5ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzM5IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDMzOSA2OSwzMzkgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyNDQiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMjQ0IDY5LDI0NCAiLz4KPHRleHQgeD0iNjAiIHk9IjE0OSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMgo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwxNDkgNjksMTQ5ICIvPgo8dGV4dCB4PSI2MCIgeT0iNTQiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsNTQgNjksNTQgIi8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI3MCwzNDAgNzI5LDM0MCAiLz4KPHRleHQgeD0iMzk5IiB5PSIzNTAiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDE1LTA4CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM5OSwzNDAgMzk5LDM0NSAiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDBGRiIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM5OSwyNDQgIi8+CjxjaXJjbGUgY3g9IjM5OSIgY3k9IjI0NCIgcj0iMyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iI0ZGMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM5OSwyNDQgIi8+CjxjaXJjbGUgY3g9IjM5OSIgY3k9IjI0NCIgcj0iMyIgb3BhY2l0eT0iMSIgZmlsbD0iI0ZGMDAwMCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPC9zdmc+)
+
+![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIwIiBoZWlnaHQ9IjQyMCIgdmlld0JveD0iMCAwIDcyMCA0MjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3MjAiIGhlaWdodD0iNDIwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzYwIiB5PSIzNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMjAxNS8xNiBQcmVtaWVyIExlYWd1ZSBnb2Fsa2VlcGVyczogc2hvdHMgZmFjZWQgdnMgZ29hbHMgY29uY2VkZWQKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzNTQiIHgyPSI3MCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI4MCIgeTE9IjM1NCIgeDI9IjgwIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjkwIiB5MT0iMzU0IiB4Mj0iOTAiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTAwIiB5MT0iMzU0IiB4Mj0iMTAwIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjExMSIgeTE9IjM1NCIgeDI9IjExMSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMjEiIHkxPSIzNTQiIHgyPSIxMjEiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTMxIiB5MT0iMzU0IiB4Mj0iMTMxIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE0MiIgeTE9IjM1NCIgeDI9IjE0MiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxNTIiIHkxPSIzNTQiIHgyPSIxNTIiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTYyIiB5MT0iMzU0IiB4Mj0iMTYyIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3MyIgeTE9IjM1NCIgeDI9IjE3MyIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxODMiIHkxPSIzNTQiIHgyPSIxODMiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTkzIiB5MT0iMzU0IiB4Mj0iMTkzIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIwNCIgeTE9IjM1NCIgeDI9IjIwNCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMTQiIHkxPSIzNTQiIHgyPSIyMTQiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjI0IiB5MT0iMzU0IiB4Mj0iMjI0IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIzNSIgeTE9IjM1NCIgeDI9IjIzNSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNDUiIHkxPSIzNTQiIHgyPSIyNDUiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjU1IiB5MT0iMzU0IiB4Mj0iMjU1IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI2NiIgeTE9IjM1NCIgeDI9IjI2NiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNzYiIHkxPSIzNTQiIHgyPSIyNzYiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjg2IiB5MT0iMzU0IiB4Mj0iMjg2IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI5NiIgeTE9IjM1NCIgeDI9IjI5NiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMDciIHkxPSIzNTQiIHgyPSIzMDciIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzE3IiB5MT0iMzU0IiB4Mj0iMzE3IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMyNyIgeTE9IjM1NCIgeDI9IjMyNyIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMzgiIHkxPSIzNTQiIHgyPSIzMzgiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzQ4IiB5MT0iMzU0IiB4Mj0iMzQ4IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM1OCIgeTE9IjM1NCIgeDI9IjM1OCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNjkiIHkxPSIzNTQiIHgyPSIzNjkiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzc5IiB5MT0iMzU0IiB4Mj0iMzc5IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM4OSIgeTE9IjM1NCIgeDI9IjM4OSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MDAiIHkxPSIzNTQiIHgyPSI0MDAiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDEwIiB5MT0iMzU0IiB4Mj0iNDEwIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQyMCIgeTE9IjM1NCIgeDI9IjQyMCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MzEiIHkxPSIzNTQiIHgyPSI0MzEiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDQxIiB5MT0iMzU0IiB4Mj0iNDQxIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ1MSIgeTE9IjM1NCIgeDI9IjQ1MSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NjIiIHkxPSIzNTQiIHgyPSI0NjIiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDcyIiB5MT0iMzU0IiB4Mj0iNDcyIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ4MiIgeTE9IjM1NCIgeDI9IjQ4MiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0OTIiIHkxPSIzNTQiIHgyPSI0OTIiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTAzIiB5MT0iMzU0IiB4Mj0iNTAzIiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUxMyIgeTE9IjM1NCIgeDI9IjUxMyIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MjMiIHkxPSIzNTQiIHgyPSI1MjMiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTM0IiB5MT0iMzU0IiB4Mj0iNTM0IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU0NCIgeTE9IjM1NCIgeDI9IjU0NCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NTQiIHkxPSIzNTQiIHgyPSI1NTQiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTY1IiB5MT0iMzU0IiB4Mj0iNTY1IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU3NSIgeTE9IjM1NCIgeDI9IjU3NSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1ODUiIHkxPSIzNTQiIHgyPSI1ODUiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTk2IiB5MT0iMzU0IiB4Mj0iNTk2IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjYwNiIgeTE9IjM1NCIgeDI9IjYwNiIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MTYiIHkxPSIzNTQiIHgyPSI2MTYiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjI3IiB5MT0iMzU0IiB4Mj0iNjI3IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjYzNyIgeTE9IjM1NCIgeDI9IjYzNyIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NDciIHkxPSIzNTQiIHgyPSI2NDciIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjU4IiB5MT0iMzU0IiB4Mj0iNjU4IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY2OCIgeTE9IjM1NCIgeDI9IjY2OCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NzgiIHkxPSIzNTQiIHgyPSI2NzgiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjg5IiB5MT0iMzU0IiB4Mj0iNjg5IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzU0IiB4Mj0iNjg5IiB5Mj0iMzU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjM0OCIgeDI9IjY4OSIgeTI9IjM0OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzNDIiIHgyPSI2ODkiIHkyPSIzNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzM2IiB4Mj0iNjg5IiB5Mj0iMzM2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMzMCIgeDI9IjY4OSIgeTI9IjMzMCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMjQiIHgyPSI2ODkiIHkyPSIzMjQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzE4IiB4Mj0iNjg5IiB5Mj0iMzE4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjMxMiIgeDI9IjY4OSIgeTI9IjMxMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzMDYiIHgyPSI2ODkiIHkyPSIzMDYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzAwIiB4Mj0iNjg5IiB5Mj0iMzAwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI5NCIgeDI9IjY4OSIgeTI9IjI5NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyODgiIHgyPSI2ODkiIHkyPSIyODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjgyIiB4Mj0iNjg5IiB5Mj0iMjgyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI3NiIgeDI9IjY4OSIgeTI9IjI3NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNzAiIHgyPSI2ODkiIHkyPSIyNzAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjY0IiB4Mj0iNjg5IiB5Mj0iMjY0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI1OCIgeDI9IjY4OSIgeTI9IjI1OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyNTIiIHgyPSI2ODkiIHkyPSIyNTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjQ2IiB4Mj0iNjg5IiB5Mj0iMjQ2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjI0MCIgeDI9IjY4OSIgeTI9IjI0MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMzQiIHgyPSI2ODkiIHkyPSIyMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjI4IiB4Mj0iNjg5IiB5Mj0iMjI4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIyMiIgeDI9IjY4OSIgeTI9IjIyMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyMTYiIHgyPSI2ODkiIHkyPSIyMTYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjEwIiB4Mj0iNjg5IiB5Mj0iMjEwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjIwNCIgeDI9IjY4OSIgeTI9IjIwNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxOTgiIHgyPSI2ODkiIHkyPSIxOTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTkyIiB4Mj0iNjg5IiB5Mj0iMTkyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE4NiIgeDI9IjY4OSIgeTI9IjE4NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxODAiIHgyPSI2ODkiIHkyPSIxODAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTc0IiB4Mj0iNjg5IiB5Mj0iMTc0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE2OCIgeDI9IjY4OSIgeTI9IjE2OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNjIiIHgyPSI2ODkiIHkyPSIxNjIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTU2IiB4Mj0iNjg5IiB5Mj0iMTU2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE1MCIgeDI9IjY4OSIgeTI9IjE1MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxNDQiIHgyPSI2ODkiIHkyPSIxNDQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTM4IiB4Mj0iNjg5IiB5Mj0iMTM4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjEzMiIgeDI9IjY4OSIgeTI9IjEzMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMjYiIHgyPSI2ODkiIHkyPSIxMjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTIwIiB4Mj0iNjg5IiB5Mj0iMTIwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjExNCIgeDI9IjY4OSIgeTI9IjExNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMDgiIHgyPSI2ODkiIHkyPSIxMDgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMTAyIiB4Mj0iNjg5IiB5Mj0iMTAyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijk2IiB4Mj0iNjg5IiB5Mj0iOTYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iOTAiIHgyPSI2ODkiIHkyPSI5MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI4NCIgeDI9IjY4OSIgeTI9Ijg0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9Ijc4IiB4Mj0iNjg5IiB5Mj0iNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNzIiIHgyPSI2ODkiIHkyPSI3MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSI2NiIgeDI9IjY4OSIgeTI9IjY2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjYwIiB4Mj0iNjg5IiB5Mj0iNjAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNTQiIHgyPSI2ODkiIHkyPSI1NCIvPgo8dGV4dCB4PSIzMCIgeT0iMjA0IiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSgyNzAsIDMwLCAyMDQpIj4KZ29hbHMgY29uY2VkZWQgcGVyIDkwCjwvdGV4dD4KPHRleHQgeD0iMzgwIiB5PSIzOTAiIGR5PSItMC41ZXgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpzYXZlcyBwZXIgOTAKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzNTQiIHgyPSI3MCIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxNzMiIHkxPSIzNTQiIHgyPSIxNzMiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjc2IiB5MT0iMzU0IiB4Mj0iMjc2IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM3OSIgeTE9IjM1NCIgeDI9IjM3OSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0ODIiIHkxPSIzNTQiIHgyPSI0ODIiIHkyPSI1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTg1IiB5MT0iMzU0IiB4Mj0iNTg1IiB5Mj0iNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY4OSIgeTE9IjM1NCIgeDI9IjY4OSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjM1NCIgeDI9IjY4OSIgeTI9IjM1NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIyOTQiIHgyPSI2ODkiIHkyPSIyOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMjM0IiB4Mj0iNjg5IiB5Mj0iMjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MCIgeTE9IjE3NCIgeDI9IjY4OSIgeTI9IjE3NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIxMTQiIHgyPSI2ODkiIHkyPSIxMTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iNTQiIHgyPSI2ODkiIHkyPSI1NCIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjksNTQgNjksMzU0ICIvPgo8dGV4dCB4PSI2MCIgeT0iMzU0IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMzU0IDY5LDM1NCAiLz4KPHRleHQgeD0iNjAiIHk9IjI5NCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDI5NCA2OSwyOTQgIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyMzQiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwyMzQgNjksMjM0ICIvPgo8dGV4dCB4PSI2MCIgeT0iMTc0IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjQsMTc0IDY5LDE3NCAiLz4KPHRleHQgeD0iNjAiIHk9IjExNCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDExNCA2OSwxMTQgIi8+Cjx0ZXh0IHg9IjYwIiB5PSI1NCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMi41CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDU0IDY5LDU0ICIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNzAsMzU1IDY4OSwzNTUgIi8+Cjx0ZXh0IHg9IjcwIiB5PSIzNjUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNzAsMzU1IDcwLDM2MCAiLz4KPHRleHQgeD0iMTczIiB5PSIzNjUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgozLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMTczLDM1NSAxNzMsMzYwICIvPgo8dGV4dCB4PSIyNzYiIHk9IjM2NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjQuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIyNzYsMzU1IDI3NiwzNjAgIi8+Cjx0ZXh0IHg9IjM3OSIgeT0iMzY1IiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KNS4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM3OSwzNTUgMzc5LDM2MCAiLz4KPHRleHQgeD0iNDgyIiB5PSIzNjUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgo2LjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNDgyLDM1NSA0ODIsMzYwICIvPgo8dGV4dCB4PSI1ODUiIHk9IjM2NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjcuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1ODUsMzU1IDU4NSwzNjAgIi8+Cjx0ZXh0IHg9IjY4OSIgeT0iMzY1IiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KOC4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY4OSwzNTUgNjg5LDM2MCAiLz4KPGNpcmNsZSBjeD0iMTEyIiBjeT0iMjM4IiByPSIzIiBvcGFjaXR5PSIwLjYiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjIzNiIgY3k9IjE3MCIgcj0iMyIgb3BhY2l0eT0iMC42IiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSIxNjIiIGN5PSIxODkiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMjc2IiBjeT0iMTU0IiByPSIzIiBvcGFjaXR5PSIwLjYiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjE3OSIgY3k9IjIwOCIgcj0iMyIgb3BhY2l0eT0iMC42IiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSIyNzYiIGN5PSIxNzQiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iNzMiIGN5PSIyMDYiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMTY3IiBjeT0iMjQ1IiByPSIzIiBvcGFjaXR5PSIwLjYiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjEwMyIgY3k9IjI0NCIgcj0iMyIgb3BhY2l0eT0iMC42IiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSIyMzMiIGN5PSIxNTgiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMzAyIiBjeT0iMjA0IiByPSIzIiBvcGFjaXR5PSIwLjYiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjE4MCIgY3k9IjEwNiIgcj0iMyIgb3BhY2l0eT0iMC42IiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSI5MCIgY3k9IjEzOCIgcj0iMyIgb3BhY2l0eT0iMC42IiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSI4MSIgY3k9IjIyOSIgcj0iMyIgb3BhY2l0eT0iMC42IiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSIyMDciIGN5PSIxODgiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMjc2IiBjeT0iMjM0IiByPSIzIiBvcGFjaXR5PSIwLjYiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjI5NCIgY3k9IjEyMiIgcj0iMyIgb3BhY2l0eT0iMC42IiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSIyNjAiIGN5PSIyMDkiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iNzAiIGN5PSIxMTQiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iNzAiIGN5PSIyMjAiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMTM1IiBjeT0iMjQxIiByPSIzIiBvcGFjaXR5PSIwLjYiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjkyIiBjeT0iMTYzIiByPSIzIiBvcGFjaXR5PSIwLjYiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjEwNyIgY3k9IjU0IiByPSIzIiBvcGFjaXR5PSIwLjYiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjE1NSIgY3k9IjE5MyIgcj0iMyIgb3BhY2l0eT0iMC42IiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSIxNDMiIGN5PSIxNDMiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMTE1IiBjeT0iMjA4IiByPSIzIiBvcGFjaXR5PSIwLjYiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjIyMiIgY3k9IjE4NiIgcj0iMyIgb3BhY2l0eT0iMC42IiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSIxNTEiIGN5PSIyMDYiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMTk5IiBjeT0iMTk1IiByPSIzIiBvcGFjaXR5PSIwLjYiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjM3OSIgY3k9IjU0IiByPSIzIiBvcGFjaXR5PSIwLjYiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjE4MCIgY3k9IjIxOCIgcj0iMyIgb3BhY2l0eT0iMC42IiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSIzNTAiIGN5PSIyMDAiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMTI3IiBjeT0iMTU5IiByPSIzIiBvcGFjaXR5PSIwLjYiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjE1NCIgY3k9IjEwNCIgcj0iMyIgb3BhY2l0eT0iMC42IiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSI0MzEiIGN5PSI1NCIgcj0iMyIgb3BhY2l0eT0iMC42IiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSIxODkiIGN5PSIyMTEiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iOTUiIGN5PSIyOTQiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMTIxIiBjeT0iODQiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMTUyIiBjeT0iNTQiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iODciIGN5PSIxMTQiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iNzAiIGN5PSI1NCIgcj0iMyIgb3BhY2l0eT0iMC42IiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSIzNzkiIGN5PSIxMTQiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMzE1IiBjeT0iOTkiIHI9IjMiIG9wYWNpdHk9IjAuNiIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPGNpcmNsZSBjeD0iMTczIiBjeT0iMjQxIiByPSIzIiBvcGFjaXR5PSIwLjYiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjQzMSIgY3k9IjExNCIgcj0iMyIgb3BhY2l0eT0iMC42IiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSI3MCIgY3k9IjIzNCIgcj0iNyIgb3BhY2l0eT0iMSIgZmlsbD0iI0ZGMDAwMCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPC9zdmc+)
 
 ## Discussion
 

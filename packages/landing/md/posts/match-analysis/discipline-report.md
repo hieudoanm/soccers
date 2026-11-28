@@ -70,6 +70,7 @@ code cell produces one output — a table, a chart, or a short text summary.
 
 ```rust
 
+
 use polars::prelude::*;
 use std::collections::HashMap;
 
@@ -170,10 +171,15 @@ players with stats: 11794, total cards: 2855
 
 ```rust
 
+
 // most cards per 90 (min 30 apps)
 let mut cards: Vec<&P> = players.iter().filter(|p| p.apps >= 30).collect();
 cards.sort_by(|a,b| ((b.y+b.r)*90.0/b.mins).partial_cmp(&((a.y+a.r)*90.0/a.mins)).unwrap());
 mars_table(&hdr, &cards.iter().take(20).map(|p| row_of(p)).collect::<Vec<_>>());
+```
+
+```text
+players with stats: 11794, total cards: 2855
 ```
 
 | player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
@@ -203,11 +209,39 @@ mars_table(&hdr, &cards.iter().take(20).map(|p| row_of(p)).collect::<Vec<_>>());
 
 ```rust
 
+
 // most fouls committed per 90 (min 30 apps)
 let mut fouls: Vec<&P> = players.iter().filter(|p| p.apps >= 30).collect();
 fouls.sort_by(|a,b| (b.f*90.0/b.mins).partial_cmp(&(a.f*90.0/a.mins)).unwrap());
 mars_table(&hdr, &fouls.iter().take(20).map(|p| row_of(p)).collect::<Vec<_>>());
 ```
+
+```text
+players with stats: 11794, total cards: 2855
+```
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Fabián Ariel Orellana Vale | FWD | 49   | 50    | 1.10     | 13    | 0.29     | 122         |
+| Yannick Cahuzac            | FWD | 33   | 60    | 2.23     | 7     | 0.26     | 32          |
+| Deyverson Brum Silva Acost | FWD | 40   | 55    | 1.53     | 9     | 0.25     | 82          |
+| Alexis Ruano Delgado       | DEF | 31   | 24    | 0.80     | 7     | 0.23     | 15          |
+| Domenico Berardi           | FWD | 35   | 52    | 1.69     | 7     | 0.23     | 92          |
+| Iago Aspas Juncal          | FWD | 49   | 53    | 1.30     | 9     | 0.22     | 71          |
+| Roberto Trashorras Gayoso  | DEF | 43   | 62    | 1.58     | 8     | 0.20     | 95          |
+| Manuel Agudo Durán         | MID | 42   | 62    | 1.56     | 8     | 0.20     | 87          |
+| Jonathas Cristian de Jesus | FWD | 48   | 76    | 1.74     | 8     | 0.18     | 74          |
+| Isaac Ajayi Success        | FWD | 32   | 58    | 2.09     | 5     | 0.18     | 97          |
+| Younousse Sankharé         | DEF | 33   | 54    | 1.86     | 5     | 0.17     | 53          |
+| Esteban Félix Granero Moli | MID | 31   | 38    | 1.30     | 5     | 0.17     | 42          |
+| Danilo Soddimo             | MID | 33   | 42    | 1.43     | 5     | 0.17     | 49          |
+| Radja Nainggolan           | MID | 35   | 53    | 1.80     | 5     | 0.17     | 57          |
+| Juan Torres Ruiz           | DEF | 31   | 44    | 1.47     | 5     | 0.17     | 28          |
+| Charles Días Barbosa de Ol | FWD | 44   | 83    | 1.97     | 7     | 0.17     | 58          |
+| Aleksandar Mitrović        | FWD | 45   | 63    | 1.49     | 7     | 0.17     | 76          |
+| María Dolores Gallardo Nuñ | GK  | 37   | 0     | 0.00     | 6     | 0.16     | 1           |
+| Fabrizio Cacciatore        | MID | 35   | 24    | 0.75     | 5     | 0.16     | 16          |
+| Gary Alexis Medel Soto     | MID | 39   | 38    | 1.13     | 5     | 0.15     | 28          |
 
 | player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
 | -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
@@ -236,11 +270,62 @@ mars_table(&hdr, &fouls.iter().take(20).map(|p| row_of(p)).collect::<Vec<_>>());
 
 ```rust
 
+
 // most fouls drawn per 90 — the players defenders can't stop fouling
 let mut drawn: Vec<&P> = players.iter().filter(|p| p.apps >= 30).collect();
 drawn.sort_by(|a,b| (b.fd*90.0/b.mins).partial_cmp(&(a.fd*90.0/a.mins)).unwrap());
 mars_table(&hdr, &drawn.iter().take(20).map(|p| row_of(p)).collect::<Vec<_>>());
 ```
+
+```text
+players with stats: 11794, total cards: 2855
+```
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Fabián Ariel Orellana Vale | FWD | 49   | 50    | 1.10     | 13    | 0.29     | 122         |
+| Yannick Cahuzac            | FWD | 33   | 60    | 2.23     | 7     | 0.26     | 32          |
+| Deyverson Brum Silva Acost | FWD | 40   | 55    | 1.53     | 9     | 0.25     | 82          |
+| Alexis Ruano Delgado       | DEF | 31   | 24    | 0.80     | 7     | 0.23     | 15          |
+| Domenico Berardi           | FWD | 35   | 52    | 1.69     | 7     | 0.23     | 92          |
+| Iago Aspas Juncal          | FWD | 49   | 53    | 1.30     | 9     | 0.22     | 71          |
+| Roberto Trashorras Gayoso  | DEF | 43   | 62    | 1.58     | 8     | 0.20     | 95          |
+| Manuel Agudo Durán         | MID | 42   | 62    | 1.56     | 8     | 0.20     | 87          |
+| Jonathas Cristian de Jesus | FWD | 48   | 76    | 1.74     | 8     | 0.18     | 74          |
+| Isaac Ajayi Success        | FWD | 32   | 58    | 2.09     | 5     | 0.18     | 97          |
+| Younousse Sankharé         | DEF | 33   | 54    | 1.86     | 5     | 0.17     | 53          |
+| Esteban Félix Granero Moli | MID | 31   | 38    | 1.30     | 5     | 0.17     | 42          |
+| Danilo Soddimo             | MID | 33   | 42    | 1.43     | 5     | 0.17     | 49          |
+| Radja Nainggolan           | MID | 35   | 53    | 1.80     | 5     | 0.17     | 57          |
+| Juan Torres Ruiz           | DEF | 31   | 44    | 1.47     | 5     | 0.17     | 28          |
+| Charles Días Barbosa de Ol | FWD | 44   | 83    | 1.97     | 7     | 0.17     | 58          |
+| Aleksandar Mitrović        | FWD | 45   | 63    | 1.49     | 7     | 0.17     | 76          |
+| María Dolores Gallardo Nuñ | GK  | 37   | 0     | 0.00     | 6     | 0.16     | 1           |
+| Fabrizio Cacciatore        | MID | 35   | 24    | 0.75     | 5     | 0.16     | 16          |
+| Gary Alexis Medel Soto     | MID | 39   | 38    | 1.13     | 5     | 0.15     | 28          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Franco Damián Vázquez      | MID | 46   | 145   | 3.81     | 4     | 0.11     | 223         |
+| Papa Kouly Diop            | DEF | 47   | 151   | 3.79     | 2     | 0.05     | 81          |
+| Hernán Arsenio Pérez Gonzá | FWD | 36   | 104   | 3.51     | 1     | 0.03     | 63          |
+| Pedro Pablo Hernández      | MID | 36   | 100   | 3.37     | 4     | 0.13     | 123         |
+| Lorenzo Lollo              | MID | 31   | 86    | 3.28     | 0     | 0.00     | 46          |
+| Gabriel Fernández Arenas   | DEF | 55   | 156   | 3.24     | 2     | 0.04     | 80          |
+| Gonzalo Escalante          | DEF | 41   | 121   | 3.22     | 3     | 0.08     | 39          |
+| Raúl García Escudero       | FWD | 55   | 150   | 3.08     | 5     | 0.10     | 128         |
+| Cheikh N''Doye             | MID | 35   | 88    | 2.98     | 2     | 0.07     | 53          |
+| Anderson Luís de Souza     | MID | 57   | 149   | 2.95     | 5     | 0.10     | 176         |
+| Ignacio Camacho Barnola    | DEF | 31   | 84    | 2.90     | 3     | 0.10     | 56          |
+| Lassana Diarra             | DEF | 31   | 78    | 2.85     | 0     | 0.00     | 40          |
+| Paul Pogba                 | MID | 48   | 125   | 2.80     | 4     | 0.09     | 99          |
+| Artur Ioniţă               | MID | 31   | 68    | 2.73     | 1     | 0.04     | 36          |
+| Didier Ndong Ibrahim       | DEF | 34   | 80    | 2.70     | 0     | 0.00     | 43          |
+| Karim Bellarabi            | FWD | 33   | 70    | 2.60     | 4     | 0.15     | 69          |
+| Víctor Sánchez Mata        | FWD | 49   | 114   | 2.60     | 3     | 0.07     | 66          |
+| Juraj Kucka                | DEF | 38   | 89    | 2.58     | 2     | 0.06     | 65          |
+| Sofiane Boufal             | MID | 41   | 88    | 2.57     | 1     | 0.03     | 96          |
+| José Luis García del Pozo  | DEF | 44   | 98    | 2.56     | 2     | 0.05     | 59          |
 
 | player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
 | -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
@@ -268,11 +353,85 @@ mars_table(&hdr, &drawn.iter().take(20).map(|p| row_of(p)).collect::<Vec<_>>());
 ### Raw card totals (volume kings)
 
 ```rust
+
 // raw card totals (volume kings)
 let mut vol: Vec<&P> = players.iter().collect();
 vol.sort_by(|a,b| (b.y+b.r).partial_cmp(&(a.y+a.r)).unwrap());
 mars_table(&hdr, &vol.iter().take(20).map(|p| row_of(p)).collect::<Vec<_>>());
 ```
+
+```text
+players with stats: 11794, total cards: 2855
+```
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Fabián Ariel Orellana Vale | FWD | 49   | 50    | 1.10     | 13    | 0.29     | 122         |
+| Yannick Cahuzac            | FWD | 33   | 60    | 2.23     | 7     | 0.26     | 32          |
+| Deyverson Brum Silva Acost | FWD | 40   | 55    | 1.53     | 9     | 0.25     | 82          |
+| Alexis Ruano Delgado       | DEF | 31   | 24    | 0.80     | 7     | 0.23     | 15          |
+| Domenico Berardi           | FWD | 35   | 52    | 1.69     | 7     | 0.23     | 92          |
+| Iago Aspas Juncal          | FWD | 49   | 53    | 1.30     | 9     | 0.22     | 71          |
+| Roberto Trashorras Gayoso  | DEF | 43   | 62    | 1.58     | 8     | 0.20     | 95          |
+| Manuel Agudo Durán         | MID | 42   | 62    | 1.56     | 8     | 0.20     | 87          |
+| Jonathas Cristian de Jesus | FWD | 48   | 76    | 1.74     | 8     | 0.18     | 74          |
+| Isaac Ajayi Success        | FWD | 32   | 58    | 2.09     | 5     | 0.18     | 97          |
+| Younousse Sankharé         | DEF | 33   | 54    | 1.86     | 5     | 0.17     | 53          |
+| Esteban Félix Granero Moli | MID | 31   | 38    | 1.30     | 5     | 0.17     | 42          |
+| Danilo Soddimo             | MID | 33   | 42    | 1.43     | 5     | 0.17     | 49          |
+| Radja Nainggolan           | MID | 35   | 53    | 1.80     | 5     | 0.17     | 57          |
+| Juan Torres Ruiz           | DEF | 31   | 44    | 1.47     | 5     | 0.17     | 28          |
+| Charles Días Barbosa de Ol | FWD | 44   | 83    | 1.97     | 7     | 0.17     | 58          |
+| Aleksandar Mitrović        | FWD | 45   | 63    | 1.49     | 7     | 0.17     | 76          |
+| María Dolores Gallardo Nuñ | GK  | 37   | 0     | 0.00     | 6     | 0.16     | 1           |
+| Fabrizio Cacciatore        | MID | 35   | 24    | 0.75     | 5     | 0.16     | 16          |
+| Gary Alexis Medel Soto     | MID | 39   | 38    | 1.13     | 5     | 0.15     | 28          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Franco Damián Vázquez      | MID | 46   | 145   | 3.81     | 4     | 0.11     | 223         |
+| Papa Kouly Diop            | DEF | 47   | 151   | 3.79     | 2     | 0.05     | 81          |
+| Hernán Arsenio Pérez Gonzá | FWD | 36   | 104   | 3.51     | 1     | 0.03     | 63          |
+| Pedro Pablo Hernández      | MID | 36   | 100   | 3.37     | 4     | 0.13     | 123         |
+| Lorenzo Lollo              | MID | 31   | 86    | 3.28     | 0     | 0.00     | 46          |
+| Gabriel Fernández Arenas   | DEF | 55   | 156   | 3.24     | 2     | 0.04     | 80          |
+| Gonzalo Escalante          | DEF | 41   | 121   | 3.22     | 3     | 0.08     | 39          |
+| Raúl García Escudero       | FWD | 55   | 150   | 3.08     | 5     | 0.10     | 128         |
+| Cheikh N''Doye             | MID | 35   | 88    | 2.98     | 2     | 0.07     | 53          |
+| Anderson Luís de Souza     | MID | 57   | 149   | 2.95     | 5     | 0.10     | 176         |
+| Ignacio Camacho Barnola    | DEF | 31   | 84    | 2.90     | 3     | 0.10     | 56          |
+| Lassana Diarra             | DEF | 31   | 78    | 2.85     | 0     | 0.00     | 40          |
+| Paul Pogba                 | MID | 48   | 125   | 2.80     | 4     | 0.09     | 99          |
+| Artur Ioniţă               | MID | 31   | 68    | 2.73     | 1     | 0.04     | 36          |
+| Didier Ndong Ibrahim       | DEF | 34   | 80    | 2.70     | 0     | 0.00     | 43          |
+| Karim Bellarabi            | FWD | 33   | 70    | 2.60     | 4     | 0.15     | 69          |
+| Víctor Sánchez Mata        | FWD | 49   | 114   | 2.60     | 3     | 0.07     | 66          |
+| Juraj Kucka                | DEF | 38   | 89    | 2.58     | 2     | 0.06     | 65          |
+| Sofiane Boufal             | MID | 41   | 88    | 2.57     | 1     | 0.03     | 96          |
+| José Luis García del Pozo  | DEF | 44   | 98    | 2.56     | 2     | 0.05     | 59          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Franco Damián Vázquez      | MID | 46   | 145   | 3.81     | 4     | 0.11     | 223         |
+| Neymar da Silva Santos Jun | FWD | 158  | 204   | 1.41     | 15    | 0.10     | 665         |
+| Pedro Pablo Hernández      | MID | 36   | 100   | 3.37     | 4     | 0.13     | 123         |
+| Bryan Dabo                 | DEF | 37   | 64    | 2.05     | 2     | 0.06     | 122         |
+| Ronaldo de Assis Moreira   | FWD | 59   | 75    | 1.41     | 3     | 0.06     | 202         |
+| Wilfried Zaha              | FWD | 34   | 43    | 1.57     | 2     | 0.07     | 102         |
+| Isaac Ajayi Success        | FWD | 32   | 58    | 2.09     | 5     | 0.18     | 97          |
+| Anderson Luís de Souza     | MID | 57   | 149   | 2.95     | 5     | 0.10     | 176         |
+| Borja Valero Iglesias      | DEF | 44   | 52    | 1.39     | 3     | 0.08     | 129         |
+| Nicolas de Roussel de Prév | MID | 36   | 67    | 2.24     | 0     | 0.00     | 103         |
+| Eden Hazard                | FWD | 45   | 26    | 0.66     | 0     | 0.00     | 129         |
+| Lionel Andrés Messi Cuccit | FWD | 603  | 417   | 0.77     | 27    | 0.05     | 1747        |
+| Carlos Alberto Vela Garrid | FWD | 50   | 68    | 1.58     | 1     | 0.02     | 133         |
+| Daniel Ceballos Fernández  | MID | 39   | 51    | 1.53     | 4     | 0.12     | 102         |
+| Emmanuel Agyemang-Badu     | MID | 34   | 30    | 1.02     | 0     | 0.00     | 90          |
+| Juan Guillermo Cuadrado Be | DEF | 43   | 41    | 1.09     | 1     | 0.03     | 113         |
+| Domenico Berardi           | FWD | 35   | 52    | 1.69     | 7     | 0.23     | 92          |
+| Andrea Belotti             | FWD | 45   | 72    | 1.83     | 0     | 0.00     | 117         |
+| Federico Dionisi           | FWD | 34   | 62    | 2.03     | 3     | 0.10     | 90          |
+| Gilles Sunu                | FWD | 32   | 33    | 1.24     | 0     | 0.00     | 78          |
 
 | player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
 | -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
@@ -300,6 +459,7 @@ mars_table(&hdr, &vol.iter().take(20).map(|p| row_of(p)).collect::<Vec<_>>());
 ### Red cards — every dismissal on record
 
 ```rust
+
 // red cards — every dismissal on record
 let mut reds: Vec<&P> = players.iter().filter(|p| p.r > 0.0).collect();
 reds.sort_by(|a,b| b.r.partial_cmp(&a.r).unwrap().then(b.apps.cmp(&a.apps)));
@@ -311,6 +471,102 @@ let rrows: Vec<Vec<String>> = reds.iter().take(20).map(|p| vec![
 ]).collect();
 mars_table(&["player","pos","apps","red cards"], &rrows);
 ```
+
+```text
+players with stats: 11794, total cards: 2855
+```
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Fabián Ariel Orellana Vale | FWD | 49   | 50    | 1.10     | 13    | 0.29     | 122         |
+| Yannick Cahuzac            | FWD | 33   | 60    | 2.23     | 7     | 0.26     | 32          |
+| Deyverson Brum Silva Acost | FWD | 40   | 55    | 1.53     | 9     | 0.25     | 82          |
+| Alexis Ruano Delgado       | DEF | 31   | 24    | 0.80     | 7     | 0.23     | 15          |
+| Domenico Berardi           | FWD | 35   | 52    | 1.69     | 7     | 0.23     | 92          |
+| Iago Aspas Juncal          | FWD | 49   | 53    | 1.30     | 9     | 0.22     | 71          |
+| Roberto Trashorras Gayoso  | DEF | 43   | 62    | 1.58     | 8     | 0.20     | 95          |
+| Manuel Agudo Durán         | MID | 42   | 62    | 1.56     | 8     | 0.20     | 87          |
+| Jonathas Cristian de Jesus | FWD | 48   | 76    | 1.74     | 8     | 0.18     | 74          |
+| Isaac Ajayi Success        | FWD | 32   | 58    | 2.09     | 5     | 0.18     | 97          |
+| Younousse Sankharé         | DEF | 33   | 54    | 1.86     | 5     | 0.17     | 53          |
+| Esteban Félix Granero Moli | MID | 31   | 38    | 1.30     | 5     | 0.17     | 42          |
+| Danilo Soddimo             | MID | 33   | 42    | 1.43     | 5     | 0.17     | 49          |
+| Radja Nainggolan           | MID | 35   | 53    | 1.80     | 5     | 0.17     | 57          |
+| Juan Torres Ruiz           | DEF | 31   | 44    | 1.47     | 5     | 0.17     | 28          |
+| Charles Días Barbosa de Ol | FWD | 44   | 83    | 1.97     | 7     | 0.17     | 58          |
+| Aleksandar Mitrović        | FWD | 45   | 63    | 1.49     | 7     | 0.17     | 76          |
+| María Dolores Gallardo Nuñ | GK  | 37   | 0     | 0.00     | 6     | 0.16     | 1           |
+| Fabrizio Cacciatore        | MID | 35   | 24    | 0.75     | 5     | 0.16     | 16          |
+| Gary Alexis Medel Soto     | MID | 39   | 38    | 1.13     | 5     | 0.15     | 28          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Franco Damián Vázquez      | MID | 46   | 145   | 3.81     | 4     | 0.11     | 223         |
+| Papa Kouly Diop            | DEF | 47   | 151   | 3.79     | 2     | 0.05     | 81          |
+| Hernán Arsenio Pérez Gonzá | FWD | 36   | 104   | 3.51     | 1     | 0.03     | 63          |
+| Pedro Pablo Hernández      | MID | 36   | 100   | 3.37     | 4     | 0.13     | 123         |
+| Lorenzo Lollo              | MID | 31   | 86    | 3.28     | 0     | 0.00     | 46          |
+| Gabriel Fernández Arenas   | DEF | 55   | 156   | 3.24     | 2     | 0.04     | 80          |
+| Gonzalo Escalante          | DEF | 41   | 121   | 3.22     | 3     | 0.08     | 39          |
+| Raúl García Escudero       | FWD | 55   | 150   | 3.08     | 5     | 0.10     | 128         |
+| Cheikh N''Doye             | MID | 35   | 88    | 2.98     | 2     | 0.07     | 53          |
+| Anderson Luís de Souza     | MID | 57   | 149   | 2.95     | 5     | 0.10     | 176         |
+| Ignacio Camacho Barnola    | DEF | 31   | 84    | 2.90     | 3     | 0.10     | 56          |
+| Lassana Diarra             | DEF | 31   | 78    | 2.85     | 0     | 0.00     | 40          |
+| Paul Pogba                 | MID | 48   | 125   | 2.80     | 4     | 0.09     | 99          |
+| Artur Ioniţă               | MID | 31   | 68    | 2.73     | 1     | 0.04     | 36          |
+| Didier Ndong Ibrahim       | DEF | 34   | 80    | 2.70     | 0     | 0.00     | 43          |
+| Karim Bellarabi            | FWD | 33   | 70    | 2.60     | 4     | 0.15     | 69          |
+| Víctor Sánchez Mata        | FWD | 49   | 114   | 2.60     | 3     | 0.07     | 66          |
+| Juraj Kucka                | DEF | 38   | 89    | 2.58     | 2     | 0.06     | 65          |
+| Sofiane Boufal             | MID | 41   | 88    | 2.57     | 1     | 0.03     | 96          |
+| José Luis García del Pozo  | DEF | 44   | 98    | 2.56     | 2     | 0.05     | 59          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Franco Damián Vázquez      | MID | 46   | 145   | 3.81     | 4     | 0.11     | 223         |
+| Neymar da Silva Santos Jun | FWD | 158  | 204   | 1.41     | 15    | 0.10     | 665         |
+| Pedro Pablo Hernández      | MID | 36   | 100   | 3.37     | 4     | 0.13     | 123         |
+| Bryan Dabo                 | DEF | 37   | 64    | 2.05     | 2     | 0.06     | 122         |
+| Ronaldo de Assis Moreira   | FWD | 59   | 75    | 1.41     | 3     | 0.06     | 202         |
+| Wilfried Zaha              | FWD | 34   | 43    | 1.57     | 2     | 0.07     | 102         |
+| Isaac Ajayi Success        | FWD | 32   | 58    | 2.09     | 5     | 0.18     | 97          |
+| Anderson Luís de Souza     | MID | 57   | 149   | 2.95     | 5     | 0.10     | 176         |
+| Borja Valero Iglesias      | DEF | 44   | 52    | 1.39     | 3     | 0.08     | 129         |
+| Nicolas de Roussel de Prév | MID | 36   | 67    | 2.24     | 0     | 0.00     | 103         |
+| Eden Hazard                | FWD | 45   | 26    | 0.66     | 0     | 0.00     | 129         |
+| Lionel Andrés Messi Cuccit | FWD | 603  | 417   | 0.77     | 27    | 0.05     | 1747        |
+| Carlos Alberto Vela Garrid | FWD | 50   | 68    | 1.58     | 1     | 0.02     | 133         |
+| Daniel Ceballos Fernández  | MID | 39   | 51    | 1.53     | 4     | 0.12     | 102         |
+| Emmanuel Agyemang-Badu     | MID | 34   | 30    | 1.02     | 0     | 0.00     | 90          |
+| Juan Guillermo Cuadrado Be | DEF | 43   | 41    | 1.09     | 1     | 0.03     | 113         |
+| Domenico Berardi           | FWD | 35   | 52    | 1.69     | 7     | 0.23     | 92          |
+| Andrea Belotti             | FWD | 45   | 72    | 1.83     | 0     | 0.00     | 117         |
+| Federico Dionisi           | FWD | 34   | 62    | 2.03     | 3     | 0.10     | 90          |
+| Gilles Sunu                | FWD | 32   | 33    | 1.24     | 0     | 0.00     | 78          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Jordi Alba Ramos           | DEF | 284  | 234   | 0.87     | 28    | 0.10     | 200         |
+| Lionel Andrés Messi Cuccit | FWD | 603  | 417   | 0.77     | 27    | 0.05     | 1747        |
+| Gerard Piqué Bernabéu      | DEF | 358  | 285   | 0.85     | 24    | 0.07     | 187         |
+| Víctor Valdés Arribas      | GK  | 256  | 5     | 0.02     | 20    | 0.08     | 30          |
+| Luis Alberto Suárez Díaz   | FWD | 204  | 201   | 1.05     | 19    | 0.10     | 349         |
+| Sergio Busquets i Burgos   | DEF | 420  | 586   | 1.54     | 18    | 0.05     | 944         |
+| Neymar da Silva Santos Jun | FWD | 158  | 204   | 1.41     | 15    | 0.10     | 665         |
+| Fabián Ariel Orellana Vale | FWD | 49   | 50    | 1.10     | 13    | 0.29     | 122         |
+| Xavier Hernández Creus     | MID | 266  | 126   | 0.52     | 12    | 0.05     | 406         |
+| Samuel Yves Umtiti         | DEF | 162  | 124   | 0.80     | 11    | 0.07     | 126         |
+| Francesc Fàbregas i Soler  | MID | 121  | 138   | 1.33     | 10    | 0.10     | 191         |
+| Iago Aspas Juncal          | FWD | 49   | 53    | 1.30     | 9     | 0.22     | 71          |
+| Gianluigi Donnarumma       | GK  | 104  | 2     | 0.02     | 9     | 0.09     | 15          |
+| Deyverson Brum Silva Acost | FWD | 40   | 55    | 1.53     | 9     | 0.25     | 82          |
+| Katie McCabe               | DEF | 79   | 73    | 1.03     | 8     | 0.11     | 104         |
+| Daniel Alves da Silva      | DEF | 250  | 473   | 2.06     | 8     | 0.03     | 392         |
+| Manuel Agudo Durán         | MID | 42   | 62    | 1.56     | 8     | 0.20     | 87          |
+| Jonathas Cristian de Jesus | FWD | 48   | 76    | 1.74     | 8     | 0.18     | 74          |
+| Roberto Trashorras Gayoso  | DEF | 43   | 62    | 1.58     | 8     | 0.20     | 95          |
+| Cristiano Ronaldo dos Sant | FWD | 76   | 63    | 0.93     | 7     | 0.10     | 135         |
 
 | player                     | pos                | apps | red cards |
 | -------------------------- | ------------------ | ---- | --------- |
@@ -338,6 +594,7 @@ mars_table(&["player","pos","apps","red cards"], &rrows);
 ### Position-level discipline averages
 
 ```rust
+
 // position-level discipline averages
 let mut pos_stats: HashMap<&str,(i64,f64,f64,f64,f64)> = HashMap::new();
 for p in &players {
@@ -356,6 +613,125 @@ let prows: Vec<Vec<String>> = ["FWD","MID","DEF","GK","UNK"].iter().filter_map(|
 mars_table(&["pos","apps","fouls committed/90","fouls drawn/90","cards/90"], &prows);
 ```
 
+```text
+players with stats: 11794, total cards: 2855
+```
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Fabián Ariel Orellana Vale | FWD | 49   | 50    | 1.10     | 13    | 0.29     | 122         |
+| Yannick Cahuzac            | FWD | 33   | 60    | 2.23     | 7     | 0.26     | 32          |
+| Deyverson Brum Silva Acost | FWD | 40   | 55    | 1.53     | 9     | 0.25     | 82          |
+| Alexis Ruano Delgado       | DEF | 31   | 24    | 0.80     | 7     | 0.23     | 15          |
+| Domenico Berardi           | FWD | 35   | 52    | 1.69     | 7     | 0.23     | 92          |
+| Iago Aspas Juncal          | FWD | 49   | 53    | 1.30     | 9     | 0.22     | 71          |
+| Roberto Trashorras Gayoso  | DEF | 43   | 62    | 1.58     | 8     | 0.20     | 95          |
+| Manuel Agudo Durán         | MID | 42   | 62    | 1.56     | 8     | 0.20     | 87          |
+| Jonathas Cristian de Jesus | FWD | 48   | 76    | 1.74     | 8     | 0.18     | 74          |
+| Isaac Ajayi Success        | FWD | 32   | 58    | 2.09     | 5     | 0.18     | 97          |
+| Younousse Sankharé         | DEF | 33   | 54    | 1.86     | 5     | 0.17     | 53          |
+| Esteban Félix Granero Moli | MID | 31   | 38    | 1.30     | 5     | 0.17     | 42          |
+| Danilo Soddimo             | MID | 33   | 42    | 1.43     | 5     | 0.17     | 49          |
+| Radja Nainggolan           | MID | 35   | 53    | 1.80     | 5     | 0.17     | 57          |
+| Juan Torres Ruiz           | DEF | 31   | 44    | 1.47     | 5     | 0.17     | 28          |
+| Charles Días Barbosa de Ol | FWD | 44   | 83    | 1.97     | 7     | 0.17     | 58          |
+| Aleksandar Mitrović        | FWD | 45   | 63    | 1.49     | 7     | 0.17     | 76          |
+| María Dolores Gallardo Nuñ | GK  | 37   | 0     | 0.00     | 6     | 0.16     | 1           |
+| Fabrizio Cacciatore        | MID | 35   | 24    | 0.75     | 5     | 0.16     | 16          |
+| Gary Alexis Medel Soto     | MID | 39   | 38    | 1.13     | 5     | 0.15     | 28          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Franco Damián Vázquez      | MID | 46   | 145   | 3.81     | 4     | 0.11     | 223         |
+| Papa Kouly Diop            | DEF | 47   | 151   | 3.79     | 2     | 0.05     | 81          |
+| Hernán Arsenio Pérez Gonzá | FWD | 36   | 104   | 3.51     | 1     | 0.03     | 63          |
+| Pedro Pablo Hernández      | MID | 36   | 100   | 3.37     | 4     | 0.13     | 123         |
+| Lorenzo Lollo              | MID | 31   | 86    | 3.28     | 0     | 0.00     | 46          |
+| Gabriel Fernández Arenas   | DEF | 55   | 156   | 3.24     | 2     | 0.04     | 80          |
+| Gonzalo Escalante          | DEF | 41   | 121   | 3.22     | 3     | 0.08     | 39          |
+| Raúl García Escudero       | FWD | 55   | 150   | 3.08     | 5     | 0.10     | 128         |
+| Cheikh N''Doye             | MID | 35   | 88    | 2.98     | 2     | 0.07     | 53          |
+| Anderson Luís de Souza     | MID | 57   | 149   | 2.95     | 5     | 0.10     | 176         |
+| Ignacio Camacho Barnola    | DEF | 31   | 84    | 2.90     | 3     | 0.10     | 56          |
+| Lassana Diarra             | DEF | 31   | 78    | 2.85     | 0     | 0.00     | 40          |
+| Paul Pogba                 | MID | 48   | 125   | 2.80     | 4     | 0.09     | 99          |
+| Artur Ioniţă               | MID | 31   | 68    | 2.73     | 1     | 0.04     | 36          |
+| Didier Ndong Ibrahim       | DEF | 34   | 80    | 2.70     | 0     | 0.00     | 43          |
+| Karim Bellarabi            | FWD | 33   | 70    | 2.60     | 4     | 0.15     | 69          |
+| Víctor Sánchez Mata        | FWD | 49   | 114   | 2.60     | 3     | 0.07     | 66          |
+| Juraj Kucka                | DEF | 38   | 89    | 2.58     | 2     | 0.06     | 65          |
+| Sofiane Boufal             | MID | 41   | 88    | 2.57     | 1     | 0.03     | 96          |
+| José Luis García del Pozo  | DEF | 44   | 98    | 2.56     | 2     | 0.05     | 59          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Franco Damián Vázquez      | MID | 46   | 145   | 3.81     | 4     | 0.11     | 223         |
+| Neymar da Silva Santos Jun | FWD | 158  | 204   | 1.41     | 15    | 0.10     | 665         |
+| Pedro Pablo Hernández      | MID | 36   | 100   | 3.37     | 4     | 0.13     | 123         |
+| Bryan Dabo                 | DEF | 37   | 64    | 2.05     | 2     | 0.06     | 122         |
+| Ronaldo de Assis Moreira   | FWD | 59   | 75    | 1.41     | 3     | 0.06     | 202         |
+| Wilfried Zaha              | FWD | 34   | 43    | 1.57     | 2     | 0.07     | 102         |
+| Isaac Ajayi Success        | FWD | 32   | 58    | 2.09     | 5     | 0.18     | 97          |
+| Anderson Luís de Souza     | MID | 57   | 149   | 2.95     | 5     | 0.10     | 176         |
+| Borja Valero Iglesias      | DEF | 44   | 52    | 1.39     | 3     | 0.08     | 129         |
+| Nicolas de Roussel de Prév | MID | 36   | 67    | 2.24     | 0     | 0.00     | 103         |
+| Eden Hazard                | FWD | 45   | 26    | 0.66     | 0     | 0.00     | 129         |
+| Lionel Andrés Messi Cuccit | FWD | 603  | 417   | 0.77     | 27    | 0.05     | 1747        |
+| Carlos Alberto Vela Garrid | FWD | 50   | 68    | 1.58     | 1     | 0.02     | 133         |
+| Daniel Ceballos Fernández  | MID | 39   | 51    | 1.53     | 4     | 0.12     | 102         |
+| Emmanuel Agyemang-Badu     | MID | 34   | 30    | 1.02     | 0     | 0.00     | 90          |
+| Juan Guillermo Cuadrado Be | DEF | 43   | 41    | 1.09     | 1     | 0.03     | 113         |
+| Domenico Berardi           | FWD | 35   | 52    | 1.69     | 7     | 0.23     | 92          |
+| Andrea Belotti             | FWD | 45   | 72    | 1.83     | 0     | 0.00     | 117         |
+| Federico Dionisi           | FWD | 34   | 62    | 2.03     | 3     | 0.10     | 90          |
+| Gilles Sunu                | FWD | 32   | 33    | 1.24     | 0     | 0.00     | 78          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Jordi Alba Ramos           | DEF | 284  | 234   | 0.87     | 28    | 0.10     | 200         |
+| Lionel Andrés Messi Cuccit | FWD | 603  | 417   | 0.77     | 27    | 0.05     | 1747        |
+| Gerard Piqué Bernabéu      | DEF | 358  | 285   | 0.85     | 24    | 0.07     | 187         |
+| Víctor Valdés Arribas      | GK  | 256  | 5     | 0.02     | 20    | 0.08     | 30          |
+| Luis Alberto Suárez Díaz   | FWD | 204  | 201   | 1.05     | 19    | 0.10     | 349         |
+| Sergio Busquets i Burgos   | DEF | 420  | 586   | 1.54     | 18    | 0.05     | 944         |
+| Neymar da Silva Santos Jun | FWD | 158  | 204   | 1.41     | 15    | 0.10     | 665         |
+| Fabián Ariel Orellana Vale | FWD | 49   | 50    | 1.10     | 13    | 0.29     | 122         |
+| Xavier Hernández Creus     | MID | 266  | 126   | 0.52     | 12    | 0.05     | 406         |
+| Samuel Yves Umtiti         | DEF | 162  | 124   | 0.80     | 11    | 0.07     | 126         |
+| Francesc Fàbregas i Soler  | MID | 121  | 138   | 1.33     | 10    | 0.10     | 191         |
+| Gianluigi Donnarumma       | GK  | 104  | 2     | 0.02     | 9     | 0.09     | 15          |
+| Iago Aspas Juncal          | FWD | 49   | 53    | 1.30     | 9     | 0.22     | 71          |
+| Deyverson Brum Silva Acost | FWD | 40   | 55    | 1.53     | 9     | 0.25     | 82          |
+| Manuel Agudo Durán         | MID | 42   | 62    | 1.56     | 8     | 0.20     | 87          |
+| Jonathas Cristian de Jesus | FWD | 48   | 76    | 1.74     | 8     | 0.18     | 74          |
+| Roberto Trashorras Gayoso  | DEF | 43   | 62    | 1.58     | 8     | 0.20     | 95          |
+| Daniel Alves da Silva      | DEF | 250  | 473   | 2.06     | 8     | 0.03     | 392         |
+| Katie McCabe               | DEF | 79   | 73    | 1.03     | 8     | 0.11     | 104         |
+| Yannick Cahuzac            | FWD | 33   | 60    | 2.23     | 7     | 0.26     | 32          |
+
+| player                     | pos                | apps | red cards |
+| -------------------------- | ------------------ | ---- | --------- |
+| Jordi Alba Ramos           | FULL_BACK          | 284  | 2         |
+| Anderson Luís de Souza     | ATTACKING_MIDFIELD | 57   | 2         |
+| Fabián Ariel Orellana Vale | WINGER             | 49   | 2         |
+| Jonathas Cristian de Jesus | STRIKER            | 48   | 2         |
+| Diego Perotti              | CENTER_BACK        | 34   | 2         |
+| Yannick Cahuzac            | WINGER             | 33   | 2         |
+| Younousse Sankharé         | DEFENSIVE_MIDFIELD | 33   | 2         |
+| Víctor Valdés Arribas      | GOALKEEPER         | 256  | 1         |
+| Javier Alejandro Mascheran | CENTER_BACK        | 221  | 1         |
+| Ousmane Dembélé            | CENTRAL_MIDFIELD   | 125  | 1         |
+| Ella Toone                 | CENTRAL_MIDFIELD   | 76   | 1         |
+| Rosella Ayane              | WINGER             | 73   | 1         |
+| Alex Greenwood             | FULL_BACK          | 66   | 1         |
+| Achraf Hakimi Mouh         | WINGER             | 60   | 1         |
+| Ronaldo de Assis Moreira   | WINGER             | 59   | 1         |
+| Gilly Louise Scarlett Flah | CENTER_BACK        | 55   | 1         |
+| Ibrahim Afellay            | WINGER             | 55   | 1         |
+| Bruno Miguel Borges Fernan | ATTACKING_MIDFIELD | 54   | 1         |
+| Kayleigh Green             | STRIKER            | 53   | 1         |
+| Lauren James               | STRIKER            | 50   | 1         |
+
 | pos | apps  | fouls committed/90 | fouls drawn/90 | cards/90 |
 | --- | ----- | ------------------ | -------------- | -------- |
 | FWD | 40739 | 0.87               | 1.00           | 0.02     |
@@ -367,6 +743,7 @@ mars_table(&["pos","apps","fouls committed/90","fouls drawn/90","cards/90"], &pr
 ### Team discipline: team-total fouls/cards per team-match
 
 ```rust
+
 // team discipline: team-total fouls/cards per team-match
 struct T { tid: i64, f: f64, y: f64, r: f64 }
 let mut tagg: HashMap<i64, T> = HashMap::new();
@@ -390,6 +767,133 @@ let tcard: Vec<Vec<String>> = trows_all.iter().take(20).map(|(tid,fls,cds,_)| ve
 ]).collect();
 mars_table(&["team","cards per team-match","fouls per team-match"], &tcard);
 ```
+
+```text
+players with stats: 11794, total cards: 2855
+```
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Fabián Ariel Orellana Vale | FWD | 49   | 50    | 1.10     | 13    | 0.29     | 122         |
+| Yannick Cahuzac            | FWD | 33   | 60    | 2.23     | 7     | 0.26     | 32          |
+| Deyverson Brum Silva Acost | FWD | 40   | 55    | 1.53     | 9     | 0.25     | 82          |
+| Alexis Ruano Delgado       | DEF | 31   | 24    | 0.80     | 7     | 0.23     | 15          |
+| Domenico Berardi           | FWD | 35   | 52    | 1.69     | 7     | 0.23     | 92          |
+| Iago Aspas Juncal          | FWD | 49   | 53    | 1.30     | 9     | 0.22     | 71          |
+| Roberto Trashorras Gayoso  | DEF | 43   | 62    | 1.58     | 8     | 0.20     | 95          |
+| Manuel Agudo Durán         | MID | 42   | 62    | 1.56     | 8     | 0.20     | 87          |
+| Jonathas Cristian de Jesus | FWD | 48   | 76    | 1.74     | 8     | 0.18     | 74          |
+| Isaac Ajayi Success        | FWD | 32   | 58    | 2.09     | 5     | 0.18     | 97          |
+| Younousse Sankharé         | DEF | 33   | 54    | 1.86     | 5     | 0.17     | 53          |
+| Esteban Félix Granero Moli | MID | 31   | 38    | 1.30     | 5     | 0.17     | 42          |
+| Danilo Soddimo             | MID | 33   | 42    | 1.43     | 5     | 0.17     | 49          |
+| Radja Nainggolan           | MID | 35   | 53    | 1.80     | 5     | 0.17     | 57          |
+| Juan Torres Ruiz           | DEF | 31   | 44    | 1.47     | 5     | 0.17     | 28          |
+| Charles Días Barbosa de Ol | FWD | 44   | 83    | 1.97     | 7     | 0.17     | 58          |
+| Aleksandar Mitrović        | FWD | 45   | 63    | 1.49     | 7     | 0.17     | 76          |
+| María Dolores Gallardo Nuñ | GK  | 37   | 0     | 0.00     | 6     | 0.16     | 1           |
+| Fabrizio Cacciatore        | MID | 35   | 24    | 0.75     | 5     | 0.16     | 16          |
+| Gary Alexis Medel Soto     | MID | 39   | 38    | 1.13     | 5     | 0.15     | 28          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Franco Damián Vázquez      | MID | 46   | 145   | 3.81     | 4     | 0.11     | 223         |
+| Papa Kouly Diop            | DEF | 47   | 151   | 3.79     | 2     | 0.05     | 81          |
+| Hernán Arsenio Pérez Gonzá | FWD | 36   | 104   | 3.51     | 1     | 0.03     | 63          |
+| Pedro Pablo Hernández      | MID | 36   | 100   | 3.37     | 4     | 0.13     | 123         |
+| Lorenzo Lollo              | MID | 31   | 86    | 3.28     | 0     | 0.00     | 46          |
+| Gabriel Fernández Arenas   | DEF | 55   | 156   | 3.24     | 2     | 0.04     | 80          |
+| Gonzalo Escalante          | DEF | 41   | 121   | 3.22     | 3     | 0.08     | 39          |
+| Raúl García Escudero       | FWD | 55   | 150   | 3.08     | 5     | 0.10     | 128         |
+| Cheikh N''Doye             | MID | 35   | 88    | 2.98     | 2     | 0.07     | 53          |
+| Anderson Luís de Souza     | MID | 57   | 149   | 2.95     | 5     | 0.10     | 176         |
+| Ignacio Camacho Barnola    | DEF | 31   | 84    | 2.90     | 3     | 0.10     | 56          |
+| Lassana Diarra             | DEF | 31   | 78    | 2.85     | 0     | 0.00     | 40          |
+| Paul Pogba                 | MID | 48   | 125   | 2.80     | 4     | 0.09     | 99          |
+| Artur Ioniţă               | MID | 31   | 68    | 2.73     | 1     | 0.04     | 36          |
+| Didier Ndong Ibrahim       | DEF | 34   | 80    | 2.70     | 0     | 0.00     | 43          |
+| Karim Bellarabi            | FWD | 33   | 70    | 2.60     | 4     | 0.15     | 69          |
+| Víctor Sánchez Mata        | FWD | 49   | 114   | 2.60     | 3     | 0.07     | 66          |
+| Juraj Kucka                | DEF | 38   | 89    | 2.58     | 2     | 0.06     | 65          |
+| Sofiane Boufal             | MID | 41   | 88    | 2.57     | 1     | 0.03     | 96          |
+| José Luis García del Pozo  | DEF | 44   | 98    | 2.56     | 2     | 0.05     | 59          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Franco Damián Vázquez      | MID | 46   | 145   | 3.81     | 4     | 0.11     | 223         |
+| Neymar da Silva Santos Jun | FWD | 158  | 204   | 1.41     | 15    | 0.10     | 665         |
+| Pedro Pablo Hernández      | MID | 36   | 100   | 3.37     | 4     | 0.13     | 123         |
+| Bryan Dabo                 | DEF | 37   | 64    | 2.05     | 2     | 0.06     | 122         |
+| Ronaldo de Assis Moreira   | FWD | 59   | 75    | 1.41     | 3     | 0.06     | 202         |
+| Wilfried Zaha              | FWD | 34   | 43    | 1.57     | 2     | 0.07     | 102         |
+| Isaac Ajayi Success        | FWD | 32   | 58    | 2.09     | 5     | 0.18     | 97          |
+| Anderson Luís de Souza     | MID | 57   | 149   | 2.95     | 5     | 0.10     | 176         |
+| Borja Valero Iglesias      | DEF | 44   | 52    | 1.39     | 3     | 0.08     | 129         |
+| Nicolas de Roussel de Prév | MID | 36   | 67    | 2.24     | 0     | 0.00     | 103         |
+| Eden Hazard                | FWD | 45   | 26    | 0.66     | 0     | 0.00     | 129         |
+| Lionel Andrés Messi Cuccit | FWD | 603  | 417   | 0.77     | 27    | 0.05     | 1747        |
+| Carlos Alberto Vela Garrid | FWD | 50   | 68    | 1.58     | 1     | 0.02     | 133         |
+| Daniel Ceballos Fernández  | MID | 39   | 51    | 1.53     | 4     | 0.12     | 102         |
+| Emmanuel Agyemang-Badu     | MID | 34   | 30    | 1.02     | 0     | 0.00     | 90          |
+| Juan Guillermo Cuadrado Be | DEF | 43   | 41    | 1.09     | 1     | 0.03     | 113         |
+| Domenico Berardi           | FWD | 35   | 52    | 1.69     | 7     | 0.23     | 92          |
+| Andrea Belotti             | FWD | 45   | 72    | 1.83     | 0     | 0.00     | 117         |
+| Federico Dionisi           | FWD | 34   | 62    | 2.03     | 3     | 0.10     | 90          |
+| Gilles Sunu                | FWD | 32   | 33    | 1.24     | 0     | 0.00     | 78          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Jordi Alba Ramos           | DEF | 284  | 234   | 0.87     | 28    | 0.10     | 200         |
+| Lionel Andrés Messi Cuccit | FWD | 603  | 417   | 0.77     | 27    | 0.05     | 1747        |
+| Gerard Piqué Bernabéu      | DEF | 358  | 285   | 0.85     | 24    | 0.07     | 187         |
+| Víctor Valdés Arribas      | GK  | 256  | 5     | 0.02     | 20    | 0.08     | 30          |
+| Luis Alberto Suárez Díaz   | FWD | 204  | 201   | 1.05     | 19    | 0.10     | 349         |
+| Sergio Busquets i Burgos   | DEF | 420  | 586   | 1.54     | 18    | 0.05     | 944         |
+| Neymar da Silva Santos Jun | FWD | 158  | 204   | 1.41     | 15    | 0.10     | 665         |
+| Fabián Ariel Orellana Vale | FWD | 49   | 50    | 1.10     | 13    | 0.29     | 122         |
+| Xavier Hernández Creus     | MID | 266  | 126   | 0.52     | 12    | 0.05     | 406         |
+| Samuel Yves Umtiti         | DEF | 162  | 124   | 0.80     | 11    | 0.07     | 126         |
+| Francesc Fàbregas i Soler  | MID | 121  | 138   | 1.33     | 10    | 0.10     | 191         |
+| Gianluigi Donnarumma       | GK  | 104  | 2     | 0.02     | 9     | 0.09     | 15          |
+| Deyverson Brum Silva Acost | FWD | 40   | 55    | 1.53     | 9     | 0.25     | 82          |
+| Iago Aspas Juncal          | FWD | 49   | 53    | 1.30     | 9     | 0.22     | 71          |
+| Manuel Agudo Durán         | MID | 42   | 62    | 1.56     | 8     | 0.20     | 87          |
+| Katie McCabe               | DEF | 79   | 73    | 1.03     | 8     | 0.11     | 104         |
+| Daniel Alves da Silva      | DEF | 250  | 473   | 2.06     | 8     | 0.03     | 392         |
+| Roberto Trashorras Gayoso  | DEF | 43   | 62    | 1.58     | 8     | 0.20     | 95          |
+| Jonathas Cristian de Jesus | FWD | 48   | 76    | 1.74     | 8     | 0.18     | 74          |
+| Cristiano Ronaldo dos Sant | FWD | 76   | 63    | 0.93     | 7     | 0.10     | 135         |
+
+| player                     | pos                | apps | red cards |
+| -------------------------- | ------------------ | ---- | --------- |
+| Jordi Alba Ramos           | FULL_BACK          | 284  | 2         |
+| Anderson Luís de Souza     | ATTACKING_MIDFIELD | 57   | 2         |
+| Fabián Ariel Orellana Vale | WINGER             | 49   | 2         |
+| Jonathas Cristian de Jesus | STRIKER            | 48   | 2         |
+| Diego Perotti              | CENTER_BACK        | 34   | 2         |
+| Younousse Sankharé         | DEFENSIVE_MIDFIELD | 33   | 2         |
+| Yannick Cahuzac            | WINGER             | 33   | 2         |
+| Víctor Valdés Arribas      | GOALKEEPER         | 256  | 1         |
+| Javier Alejandro Mascheran | CENTER_BACK        | 221  | 1         |
+| Ousmane Dembélé            | CENTRAL_MIDFIELD   | 125  | 1         |
+| Ella Toone                 | CENTRAL_MIDFIELD   | 76   | 1         |
+| Rosella Ayane              | WINGER             | 73   | 1         |
+| Alex Greenwood             | FULL_BACK          | 66   | 1         |
+| Achraf Hakimi Mouh         | WINGER             | 60   | 1         |
+| Ronaldo de Assis Moreira   | WINGER             | 59   | 1         |
+| Gilly Louise Scarlett Flah | CENTER_BACK        | 55   | 1         |
+| Ibrahim Afellay            | WINGER             | 55   | 1         |
+| Bruno Miguel Borges Fernan | ATTACKING_MIDFIELD | 54   | 1         |
+| Kayleigh Green             | STRIKER            | 53   | 1         |
+| Lauren James               | STRIKER            | 50   | 1         |
+
+| pos | apps  | fouls committed/90 | fouls drawn/90 | cards/90 |
+| --- | ----- | ------------------ | -------------- | -------- |
+| FWD | 40739 | 0.87               | 1.00           | 0.02     |
+| MID | 30688 | 0.93               | 0.99           | 0.02     |
+| DEF | 60475 | 0.92               | 0.69           | 0.02     |
+| GK  | 14262 | 0.01               | 0.09           | 0.02     |
+| UNK | 5969  | 0.00               | 0.00           | 0.00     |
 
 | team                | cards per team-match | fouls per team-match |
 | ------------------- | -------------------- | -------------------- |
@@ -415,6 +919,7 @@ mars_table(&["team","cards per team-match","fouls per team-match"], &tcard);
 | Chievo              | 0.58                 | 18.13                |
 
 ```rust
+
 trows_all.sort_by(|a,b| b.1.partial_cmp(&a.1).unwrap());
 let tfoul: Vec<Vec<String>> = trows_all.iter().take(20).map(|(tid,fls,cds,_)| vec![
     tname.get(tid).cloned().unwrap_or_default().chars().take(28).collect(),
@@ -422,6 +927,156 @@ let tfoul: Vec<Vec<String>> = trows_all.iter().take(20).map(|(tid,fls,cds,_)| ve
 ]).collect();
 mars_table(&["team","fouls per team-match","cards per team-match"], &tfoul);
 ```
+
+```text
+players with stats: 11794, total cards: 2855
+```
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Fabián Ariel Orellana Vale | FWD | 49   | 50    | 1.10     | 13    | 0.29     | 122         |
+| Yannick Cahuzac            | FWD | 33   | 60    | 2.23     | 7     | 0.26     | 32          |
+| Deyverson Brum Silva Acost | FWD | 40   | 55    | 1.53     | 9     | 0.25     | 82          |
+| Alexis Ruano Delgado       | DEF | 31   | 24    | 0.80     | 7     | 0.23     | 15          |
+| Domenico Berardi           | FWD | 35   | 52    | 1.69     | 7     | 0.23     | 92          |
+| Iago Aspas Juncal          | FWD | 49   | 53    | 1.30     | 9     | 0.22     | 71          |
+| Roberto Trashorras Gayoso  | DEF | 43   | 62    | 1.58     | 8     | 0.20     | 95          |
+| Manuel Agudo Durán         | MID | 42   | 62    | 1.56     | 8     | 0.20     | 87          |
+| Jonathas Cristian de Jesus | FWD | 48   | 76    | 1.74     | 8     | 0.18     | 74          |
+| Isaac Ajayi Success        | FWD | 32   | 58    | 2.09     | 5     | 0.18     | 97          |
+| Younousse Sankharé         | DEF | 33   | 54    | 1.86     | 5     | 0.17     | 53          |
+| Esteban Félix Granero Moli | MID | 31   | 38    | 1.30     | 5     | 0.17     | 42          |
+| Danilo Soddimo             | MID | 33   | 42    | 1.43     | 5     | 0.17     | 49          |
+| Radja Nainggolan           | MID | 35   | 53    | 1.80     | 5     | 0.17     | 57          |
+| Juan Torres Ruiz           | DEF | 31   | 44    | 1.47     | 5     | 0.17     | 28          |
+| Charles Días Barbosa de Ol | FWD | 44   | 83    | 1.97     | 7     | 0.17     | 58          |
+| Aleksandar Mitrović        | FWD | 45   | 63    | 1.49     | 7     | 0.17     | 76          |
+| María Dolores Gallardo Nuñ | GK  | 37   | 0     | 0.00     | 6     | 0.16     | 1           |
+| Fabrizio Cacciatore        | MID | 35   | 24    | 0.75     | 5     | 0.16     | 16          |
+| Gary Alexis Medel Soto     | MID | 39   | 38    | 1.13     | 5     | 0.15     | 28          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Franco Damián Vázquez      | MID | 46   | 145   | 3.81     | 4     | 0.11     | 223         |
+| Papa Kouly Diop            | DEF | 47   | 151   | 3.79     | 2     | 0.05     | 81          |
+| Hernán Arsenio Pérez Gonzá | FWD | 36   | 104   | 3.51     | 1     | 0.03     | 63          |
+| Pedro Pablo Hernández      | MID | 36   | 100   | 3.37     | 4     | 0.13     | 123         |
+| Lorenzo Lollo              | MID | 31   | 86    | 3.28     | 0     | 0.00     | 46          |
+| Gabriel Fernández Arenas   | DEF | 55   | 156   | 3.24     | 2     | 0.04     | 80          |
+| Gonzalo Escalante          | DEF | 41   | 121   | 3.22     | 3     | 0.08     | 39          |
+| Raúl García Escudero       | FWD | 55   | 150   | 3.08     | 5     | 0.10     | 128         |
+| Cheikh N''Doye             | MID | 35   | 88    | 2.98     | 2     | 0.07     | 53          |
+| Anderson Luís de Souza     | MID | 57   | 149   | 2.95     | 5     | 0.10     | 176         |
+| Ignacio Camacho Barnola    | DEF | 31   | 84    | 2.90     | 3     | 0.10     | 56          |
+| Lassana Diarra             | DEF | 31   | 78    | 2.85     | 0     | 0.00     | 40          |
+| Paul Pogba                 | MID | 48   | 125   | 2.80     | 4     | 0.09     | 99          |
+| Artur Ioniţă               | MID | 31   | 68    | 2.73     | 1     | 0.04     | 36          |
+| Didier Ndong Ibrahim       | DEF | 34   | 80    | 2.70     | 0     | 0.00     | 43          |
+| Karim Bellarabi            | FWD | 33   | 70    | 2.60     | 4     | 0.15     | 69          |
+| Víctor Sánchez Mata        | FWD | 49   | 114   | 2.60     | 3     | 0.07     | 66          |
+| Juraj Kucka                | DEF | 38   | 89    | 2.58     | 2     | 0.06     | 65          |
+| Sofiane Boufal             | MID | 41   | 88    | 2.57     | 1     | 0.03     | 96          |
+| José Luis García del Pozo  | DEF | 44   | 98    | 2.56     | 2     | 0.05     | 59          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Franco Damián Vázquez      | MID | 46   | 145   | 3.81     | 4     | 0.11     | 223         |
+| Neymar da Silva Santos Jun | FWD | 158  | 204   | 1.41     | 15    | 0.10     | 665         |
+| Pedro Pablo Hernández      | MID | 36   | 100   | 3.37     | 4     | 0.13     | 123         |
+| Bryan Dabo                 | DEF | 37   | 64    | 2.05     | 2     | 0.06     | 122         |
+| Ronaldo de Assis Moreira   | FWD | 59   | 75    | 1.41     | 3     | 0.06     | 202         |
+| Wilfried Zaha              | FWD | 34   | 43    | 1.57     | 2     | 0.07     | 102         |
+| Isaac Ajayi Success        | FWD | 32   | 58    | 2.09     | 5     | 0.18     | 97          |
+| Anderson Luís de Souza     | MID | 57   | 149   | 2.95     | 5     | 0.10     | 176         |
+| Borja Valero Iglesias      | DEF | 44   | 52    | 1.39     | 3     | 0.08     | 129         |
+| Nicolas de Roussel de Prév | MID | 36   | 67    | 2.24     | 0     | 0.00     | 103         |
+| Eden Hazard                | FWD | 45   | 26    | 0.66     | 0     | 0.00     | 129         |
+| Lionel Andrés Messi Cuccit | FWD | 603  | 417   | 0.77     | 27    | 0.05     | 1747        |
+| Carlos Alberto Vela Garrid | FWD | 50   | 68    | 1.58     | 1     | 0.02     | 133         |
+| Daniel Ceballos Fernández  | MID | 39   | 51    | 1.53     | 4     | 0.12     | 102         |
+| Emmanuel Agyemang-Badu     | MID | 34   | 30    | 1.02     | 0     | 0.00     | 90          |
+| Juan Guillermo Cuadrado Be | DEF | 43   | 41    | 1.09     | 1     | 0.03     | 113         |
+| Domenico Berardi           | FWD | 35   | 52    | 1.69     | 7     | 0.23     | 92          |
+| Andrea Belotti             | FWD | 45   | 72    | 1.83     | 0     | 0.00     | 117         |
+| Federico Dionisi           | FWD | 34   | 62    | 2.03     | 3     | 0.10     | 90          |
+| Gilles Sunu                | FWD | 32   | 33    | 1.24     | 0     | 0.00     | 78          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Jordi Alba Ramos           | DEF | 284  | 234   | 0.87     | 28    | 0.10     | 200         |
+| Lionel Andrés Messi Cuccit | FWD | 603  | 417   | 0.77     | 27    | 0.05     | 1747        |
+| Gerard Piqué Bernabéu      | DEF | 358  | 285   | 0.85     | 24    | 0.07     | 187         |
+| Víctor Valdés Arribas      | GK  | 256  | 5     | 0.02     | 20    | 0.08     | 30          |
+| Luis Alberto Suárez Díaz   | FWD | 204  | 201   | 1.05     | 19    | 0.10     | 349         |
+| Sergio Busquets i Burgos   | DEF | 420  | 586   | 1.54     | 18    | 0.05     | 944         |
+| Neymar da Silva Santos Jun | FWD | 158  | 204   | 1.41     | 15    | 0.10     | 665         |
+| Fabián Ariel Orellana Vale | FWD | 49   | 50    | 1.10     | 13    | 0.29     | 122         |
+| Xavier Hernández Creus     | MID | 266  | 126   | 0.52     | 12    | 0.05     | 406         |
+| Samuel Yves Umtiti         | DEF | 162  | 124   | 0.80     | 11    | 0.07     | 126         |
+| Francesc Fàbregas i Soler  | MID | 121  | 138   | 1.33     | 10    | 0.10     | 191         |
+| Deyverson Brum Silva Acost | FWD | 40   | 55    | 1.53     | 9     | 0.25     | 82          |
+| Gianluigi Donnarumma       | GK  | 104  | 2     | 0.02     | 9     | 0.09     | 15          |
+| Iago Aspas Juncal          | FWD | 49   | 53    | 1.30     | 9     | 0.22     | 71          |
+| Daniel Alves da Silva      | DEF | 250  | 473   | 2.06     | 8     | 0.03     | 392         |
+| Roberto Trashorras Gayoso  | DEF | 43   | 62    | 1.58     | 8     | 0.20     | 95          |
+| Jonathas Cristian de Jesus | FWD | 48   | 76    | 1.74     | 8     | 0.18     | 74          |
+| Katie McCabe               | DEF | 79   | 73    | 1.03     | 8     | 0.11     | 104         |
+| Manuel Agudo Durán         | MID | 42   | 62    | 1.56     | 8     | 0.20     | 87          |
+| Samuel Eto''o Fils         | FWD | 80   | 86    | 1.19     | 7     | 0.10     | 146         |
+
+| player                     | pos                | apps | red cards |
+| -------------------------- | ------------------ | ---- | --------- |
+| Jordi Alba Ramos           | FULL_BACK          | 284  | 2         |
+| Anderson Luís de Souza     | ATTACKING_MIDFIELD | 57   | 2         |
+| Fabián Ariel Orellana Vale | WINGER             | 49   | 2         |
+| Jonathas Cristian de Jesus | STRIKER            | 48   | 2         |
+| Diego Perotti              | CENTER_BACK        | 34   | 2         |
+| Yannick Cahuzac            | WINGER             | 33   | 2         |
+| Younousse Sankharé         | DEFENSIVE_MIDFIELD | 33   | 2         |
+| Víctor Valdés Arribas      | GOALKEEPER         | 256  | 1         |
+| Javier Alejandro Mascheran | CENTER_BACK        | 221  | 1         |
+| Ousmane Dembélé            | CENTRAL_MIDFIELD   | 125  | 1         |
+| Ella Toone                 | CENTRAL_MIDFIELD   | 76   | 1         |
+| Rosella Ayane              | WINGER             | 73   | 1         |
+| Alex Greenwood             | FULL_BACK          | 66   | 1         |
+| Achraf Hakimi Mouh         | WINGER             | 60   | 1         |
+| Ronaldo de Assis Moreira   | WINGER             | 59   | 1         |
+| Ibrahim Afellay            | WINGER             | 55   | 1         |
+| Gilly Louise Scarlett Flah | CENTER_BACK        | 55   | 1         |
+| Bruno Miguel Borges Fernan | ATTACKING_MIDFIELD | 54   | 1         |
+| Kayleigh Green             | STRIKER            | 53   | 1         |
+| Lauren James               | STRIKER            | 50   | 1         |
+
+| pos | apps  | fouls committed/90 | fouls drawn/90 | cards/90 |
+| --- | ----- | ------------------ | -------------- | -------- |
+| FWD | 40739 | 0.87               | 1.00           | 0.02     |
+| MID | 30688 | 0.93               | 0.99           | 0.02     |
+| DEF | 60475 | 0.92               | 0.69           | 0.02     |
+| GK  | 14262 | 0.01               | 0.09           | 0.02     |
+| UNK | 5969  | 0.00               | 0.00           | 0.00     |
+
+| team                | cards per team-match | fouls per team-match |
+| ------------------- | -------------------- | -------------------- |
+| Granada             | 1.02                 | 18.64                |
+| Celta Vigo          | 0.91                 | 17.78                |
+| Espanyol            | 0.84                 | 21.21                |
+| Netherlands         | 0.80                 | 17.40                |
+| Levante             | 0.79                 | 16.88                |
+| Nürnberg W          | 0.77                 | 14.05                |
+| FC Levante Badalona | 0.73                 | 12.37                |
+| Atletico Madrid W   | 0.73                 | 10.53                |
+| Argentina           | 0.73                 | 15.64                |
+| Malaga              | 0.72                 | 17.89                |
+| Frosinone           | 0.68                 | 18.05                |
+| Palermo             | 0.66                 | 17.74                |
+| Kerala Blasters     | 0.65                 | 17.43                |
+| Real Betis          | 0.64                 | 17.10                |
+| Sporting Gijón      | 0.64                 | 17.59                |
+| Bayer Leverkusen    | 0.63                 | 13.37                |
+| Getafe              | 0.61                 | 18.07                |
+| RB Leipzig W        | 0.59                 | 13.59                |
+| Lazio               | 0.58                 | 16.97                |
+| Chievo              | 0.58                 | 18.13                |
 
 | team            | fouls per team-match | cards per team-match |
 | --------------- | -------------------- | -------------------- |
@@ -447,6 +1102,7 @@ mars_table(&["team","fouls per team-match","cards per team-match"], &tfoul);
 | Kerala Blasters | 17.43                | 0.65                 |
 
 ```rust
+
 use plotters::prelude::*;
 
 fn chart_num(s: &str) -> f64 {
@@ -496,6 +1152,179 @@ let figure = plotters::evcxr::evcxr_figure((780, 400), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+players with stats: 11794, total cards: 2855
+```
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Fabián Ariel Orellana Vale | FWD | 49   | 50    | 1.10     | 13    | 0.29     | 122         |
+| Yannick Cahuzac            | FWD | 33   | 60    | 2.23     | 7     | 0.26     | 32          |
+| Deyverson Brum Silva Acost | FWD | 40   | 55    | 1.53     | 9     | 0.25     | 82          |
+| Alexis Ruano Delgado       | DEF | 31   | 24    | 0.80     | 7     | 0.23     | 15          |
+| Domenico Berardi           | FWD | 35   | 52    | 1.69     | 7     | 0.23     | 92          |
+| Iago Aspas Juncal          | FWD | 49   | 53    | 1.30     | 9     | 0.22     | 71          |
+| Roberto Trashorras Gayoso  | DEF | 43   | 62    | 1.58     | 8     | 0.20     | 95          |
+| Manuel Agudo Durán         | MID | 42   | 62    | 1.56     | 8     | 0.20     | 87          |
+| Jonathas Cristian de Jesus | FWD | 48   | 76    | 1.74     | 8     | 0.18     | 74          |
+| Isaac Ajayi Success        | FWD | 32   | 58    | 2.09     | 5     | 0.18     | 97          |
+| Younousse Sankharé         | DEF | 33   | 54    | 1.86     | 5     | 0.17     | 53          |
+| Esteban Félix Granero Moli | MID | 31   | 38    | 1.30     | 5     | 0.17     | 42          |
+| Danilo Soddimo             | MID | 33   | 42    | 1.43     | 5     | 0.17     | 49          |
+| Radja Nainggolan           | MID | 35   | 53    | 1.80     | 5     | 0.17     | 57          |
+| Juan Torres Ruiz           | DEF | 31   | 44    | 1.47     | 5     | 0.17     | 28          |
+| Charles Días Barbosa de Ol | FWD | 44   | 83    | 1.97     | 7     | 0.17     | 58          |
+| Aleksandar Mitrović        | FWD | 45   | 63    | 1.49     | 7     | 0.17     | 76          |
+| María Dolores Gallardo Nuñ | GK  | 37   | 0     | 0.00     | 6     | 0.16     | 1           |
+| Fabrizio Cacciatore        | MID | 35   | 24    | 0.75     | 5     | 0.16     | 16          |
+| Gary Alexis Medel Soto     | MID | 39   | 38    | 1.13     | 5     | 0.15     | 28          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Franco Damián Vázquez      | MID | 46   | 145   | 3.81     | 4     | 0.11     | 223         |
+| Papa Kouly Diop            | DEF | 47   | 151   | 3.79     | 2     | 0.05     | 81          |
+| Hernán Arsenio Pérez Gonzá | FWD | 36   | 104   | 3.51     | 1     | 0.03     | 63          |
+| Pedro Pablo Hernández      | MID | 36   | 100   | 3.37     | 4     | 0.13     | 123         |
+| Lorenzo Lollo              | MID | 31   | 86    | 3.28     | 0     | 0.00     | 46          |
+| Gabriel Fernández Arenas   | DEF | 55   | 156   | 3.24     | 2     | 0.04     | 80          |
+| Gonzalo Escalante          | DEF | 41   | 121   | 3.22     | 3     | 0.08     | 39          |
+| Raúl García Escudero       | FWD | 55   | 150   | 3.08     | 5     | 0.10     | 128         |
+| Cheikh N''Doye             | MID | 35   | 88    | 2.98     | 2     | 0.07     | 53          |
+| Anderson Luís de Souza     | MID | 57   | 149   | 2.95     | 5     | 0.10     | 176         |
+| Ignacio Camacho Barnola    | DEF | 31   | 84    | 2.90     | 3     | 0.10     | 56          |
+| Lassana Diarra             | DEF | 31   | 78    | 2.85     | 0     | 0.00     | 40          |
+| Paul Pogba                 | MID | 48   | 125   | 2.80     | 4     | 0.09     | 99          |
+| Artur Ioniţă               | MID | 31   | 68    | 2.73     | 1     | 0.04     | 36          |
+| Didier Ndong Ibrahim       | DEF | 34   | 80    | 2.70     | 0     | 0.00     | 43          |
+| Karim Bellarabi            | FWD | 33   | 70    | 2.60     | 4     | 0.15     | 69          |
+| Víctor Sánchez Mata        | FWD | 49   | 114   | 2.60     | 3     | 0.07     | 66          |
+| Juraj Kucka                | DEF | 38   | 89    | 2.58     | 2     | 0.06     | 65          |
+| Sofiane Boufal             | MID | 41   | 88    | 2.57     | 1     | 0.03     | 96          |
+| José Luis García del Pozo  | DEF | 44   | 98    | 2.56     | 2     | 0.05     | 59          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Franco Damián Vázquez      | MID | 46   | 145   | 3.81     | 4     | 0.11     | 223         |
+| Neymar da Silva Santos Jun | FWD | 158  | 204   | 1.41     | 15    | 0.10     | 665         |
+| Pedro Pablo Hernández      | MID | 36   | 100   | 3.37     | 4     | 0.13     | 123         |
+| Bryan Dabo                 | DEF | 37   | 64    | 2.05     | 2     | 0.06     | 122         |
+| Ronaldo de Assis Moreira   | FWD | 59   | 75    | 1.41     | 3     | 0.06     | 202         |
+| Wilfried Zaha              | FWD | 34   | 43    | 1.57     | 2     | 0.07     | 102         |
+| Isaac Ajayi Success        | FWD | 32   | 58    | 2.09     | 5     | 0.18     | 97          |
+| Anderson Luís de Souza     | MID | 57   | 149   | 2.95     | 5     | 0.10     | 176         |
+| Borja Valero Iglesias      | DEF | 44   | 52    | 1.39     | 3     | 0.08     | 129         |
+| Nicolas de Roussel de Prév | MID | 36   | 67    | 2.24     | 0     | 0.00     | 103         |
+| Eden Hazard                | FWD | 45   | 26    | 0.66     | 0     | 0.00     | 129         |
+| Lionel Andrés Messi Cuccit | FWD | 603  | 417   | 0.77     | 27    | 0.05     | 1747        |
+| Carlos Alberto Vela Garrid | FWD | 50   | 68    | 1.58     | 1     | 0.02     | 133         |
+| Daniel Ceballos Fernández  | MID | 39   | 51    | 1.53     | 4     | 0.12     | 102         |
+| Emmanuel Agyemang-Badu     | MID | 34   | 30    | 1.02     | 0     | 0.00     | 90          |
+| Juan Guillermo Cuadrado Be | DEF | 43   | 41    | 1.09     | 1     | 0.03     | 113         |
+| Domenico Berardi           | FWD | 35   | 52    | 1.69     | 7     | 0.23     | 92          |
+| Andrea Belotti             | FWD | 45   | 72    | 1.83     | 0     | 0.00     | 117         |
+| Federico Dionisi           | FWD | 34   | 62    | 2.03     | 3     | 0.10     | 90          |
+| Gilles Sunu                | FWD | 32   | 33    | 1.24     | 0     | 0.00     | 78          |
+
+| player                     | pos | apps | fouls | fouls/90 | cards | cards/90 | fouls drawn |
+| -------------------------- | --- | ---- | ----- | -------- | ----- | -------- | ----------- |
+| Jordi Alba Ramos           | DEF | 284  | 234   | 0.87     | 28    | 0.10     | 200         |
+| Lionel Andrés Messi Cuccit | FWD | 603  | 417   | 0.77     | 27    | 0.05     | 1747        |
+| Gerard Piqué Bernabéu      | DEF | 358  | 285   | 0.85     | 24    | 0.07     | 187         |
+| Víctor Valdés Arribas      | GK  | 256  | 5     | 0.02     | 20    | 0.08     | 30          |
+| Luis Alberto Suárez Díaz   | FWD | 204  | 201   | 1.05     | 19    | 0.10     | 349         |
+| Sergio Busquets i Burgos   | DEF | 420  | 586   | 1.54     | 18    | 0.05     | 944         |
+| Neymar da Silva Santos Jun | FWD | 158  | 204   | 1.41     | 15    | 0.10     | 665         |
+| Fabián Ariel Orellana Vale | FWD | 49   | 50    | 1.10     | 13    | 0.29     | 122         |
+| Xavier Hernández Creus     | MID | 266  | 126   | 0.52     | 12    | 0.05     | 406         |
+| Samuel Yves Umtiti         | DEF | 162  | 124   | 0.80     | 11    | 0.07     | 126         |
+| Francesc Fàbregas i Soler  | MID | 121  | 138   | 1.33     | 10    | 0.10     | 191         |
+| Deyverson Brum Silva Acost | FWD | 40   | 55    | 1.53     | 9     | 0.25     | 82          |
+| Iago Aspas Juncal          | FWD | 49   | 53    | 1.30     | 9     | 0.22     | 71          |
+| Gianluigi Donnarumma       | GK  | 104  | 2     | 0.02     | 9     | 0.09     | 15          |
+| Daniel Alves da Silva      | DEF | 250  | 473   | 2.06     | 8     | 0.03     | 392         |
+| Jonathas Cristian de Jesus | FWD | 48   | 76    | 1.74     | 8     | 0.18     | 74          |
+| Manuel Agudo Durán         | MID | 42   | 62    | 1.56     | 8     | 0.20     | 87          |
+| Katie McCabe               | DEF | 79   | 73    | 1.03     | 8     | 0.11     | 104         |
+| Roberto Trashorras Gayoso  | DEF | 43   | 62    | 1.58     | 8     | 0.20     | 95          |
+| Cristiano Ronaldo dos Sant | FWD | 76   | 63    | 0.93     | 7     | 0.10     | 135         |
+
+| player                     | pos                | apps | red cards |
+| -------------------------- | ------------------ | ---- | --------- |
+| Jordi Alba Ramos           | FULL_BACK          | 284  | 2         |
+| Anderson Luís de Souza     | ATTACKING_MIDFIELD | 57   | 2         |
+| Fabián Ariel Orellana Vale | WINGER             | 49   | 2         |
+| Jonathas Cristian de Jesus | STRIKER            | 48   | 2         |
+| Diego Perotti              | CENTER_BACK        | 34   | 2         |
+| Yannick Cahuzac            | WINGER             | 33   | 2         |
+| Younousse Sankharé         | DEFENSIVE_MIDFIELD | 33   | 2         |
+| Víctor Valdés Arribas      | GOALKEEPER         | 256  | 1         |
+| Javier Alejandro Mascheran | CENTER_BACK        | 221  | 1         |
+| Ousmane Dembélé            | CENTRAL_MIDFIELD   | 125  | 1         |
+| Ella Toone                 | CENTRAL_MIDFIELD   | 76   | 1         |
+| Rosella Ayane              | WINGER             | 73   | 1         |
+| Alex Greenwood             | FULL_BACK          | 66   | 1         |
+| Achraf Hakimi Mouh         | WINGER             | 60   | 1         |
+| Ronaldo de Assis Moreira   | WINGER             | 59   | 1         |
+| Ibrahim Afellay            | WINGER             | 55   | 1         |
+| Gilly Louise Scarlett Flah | CENTER_BACK        | 55   | 1         |
+| Bruno Miguel Borges Fernan | ATTACKING_MIDFIELD | 54   | 1         |
+| Kayleigh Green             | STRIKER            | 53   | 1         |
+| Lauren James               | STRIKER            | 50   | 1         |
+
+| pos | apps  | fouls committed/90 | fouls drawn/90 | cards/90 |
+| --- | ----- | ------------------ | -------------- | -------- |
+| FWD | 40739 | 0.87               | 1.00           | 0.02     |
+| MID | 30688 | 0.93               | 0.99           | 0.02     |
+| DEF | 60475 | 0.92               | 0.69           | 0.02     |
+| GK  | 14262 | 0.01               | 0.09           | 0.02     |
+| UNK | 5969  | 0.00               | 0.00           | 0.00     |
+
+| team                | cards per team-match | fouls per team-match |
+| ------------------- | -------------------- | -------------------- |
+| Granada             | 1.02                 | 18.64                |
+| Celta Vigo          | 0.91                 | 17.78                |
+| Espanyol            | 0.84                 | 21.21                |
+| Netherlands         | 0.80                 | 17.40                |
+| Levante             | 0.79                 | 16.88                |
+| Nürnberg W          | 0.77                 | 14.05                |
+| FC Levante Badalona | 0.73                 | 12.37                |
+| Atletico Madrid W   | 0.73                 | 10.53                |
+| Argentina           | 0.73                 | 15.64                |
+| Malaga              | 0.72                 | 17.89                |
+| Frosinone           | 0.68                 | 18.05                |
+| Palermo             | 0.66                 | 17.74                |
+| Kerala Blasters     | 0.65                 | 17.43                |
+| Real Betis          | 0.64                 | 17.10                |
+| Sporting Gijón      | 0.64                 | 17.59                |
+| Bayer Leverkusen    | 0.63                 | 13.37                |
+| Getafe              | 0.61                 | 18.07                |
+| RB Leipzig W        | 0.59                 | 13.59                |
+| Chievo              | 0.58                 | 18.13                |
+| Lazio               | 0.58                 | 16.97                |
+
+| team            | fouls per team-match | cards per team-match |
+| --------------- | -------------------- | -------------------- |
+| Espanyol        | 21.21                | 0.84                 |
+| Osasuna         | 19.30                | 0.45                 |
+| Granada         | 18.64                | 1.02                 |
+| Torino          | 18.63                | 0.34                 |
+| Carpi           | 18.58                | 0.34                 |
+| Bengaluru       | 18.50                | 0.25                 |
+| Atlético Madrid | 18.35                | 0.50                 |
+| Atalanta        | 18.21                | 0.39                 |
+| Chievo          | 18.13                | 0.58                 |
+| Getafe          | 18.07                | 0.61                 |
+| Frosinone       | 18.05                | 0.68                 |
+| Genoa           | 18.05                | 0.32                 |
+| Athletic Club   | 17.94                | 0.44                 |
+| Malaga          | 17.89                | 0.72                 |
+| Hellas Verona   | 17.84                | 0.26                 |
+| Celta Vigo      | 17.78                | 0.91                 |
+| Rayo Vallecano  | 17.77                | 0.51                 |
+| Palermo         | 17.74                | 0.66                 |
+| Sporting Gijón  | 17.59                | 0.64                 |
+| Kerala Blasters | 17.43                | 0.65                 |
 
 ![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzgwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDc4MCA0MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3ODAiIGhlaWdodD0iNDAwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzkwIiB5PSIxNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KQ2FyZHMgcGVyIHRlYW0tbWF0Y2gg4oCUIG1vc3QgcHVuaXNoZWQgdGVhbXMKPC90ZXh0Pgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzAiIHkxPSIzNDQiIHgyPSI3MCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI4MiIgeTE9IjM0NCIgeDI9IjgyIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9Ijk0IiB5MT0iMzQ0IiB4Mj0iOTQiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTA2IiB5MT0iMzQ0IiB4Mj0iMTA2IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjExNyIgeTE9IjM0NCIgeDI9IjExNyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMjkiIHkxPSIzNDQiIHgyPSIxMjkiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTQxIiB5MT0iMzQ0IiB4Mj0iMTQxIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE1MyIgeTE9IjM0NCIgeDI9IjE1MyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxNjQiIHkxPSIzNDQiIHgyPSIxNjQiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTc2IiB5MT0iMzQ0IiB4Mj0iMTc2IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE4OCIgeTE9IjM0NCIgeDI9IjE4OCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxOTkiIHkxPSIzNDQiIHgyPSIxOTkiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjExIiB5MT0iMzQ0IiB4Mj0iMjExIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIyMyIgeTE9IjM0NCIgeDI9IjIyMyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMzUiIHkxPSIzNDQiIHgyPSIyMzUiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjQ2IiB5MT0iMzQ0IiB4Mj0iMjQ2IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI1OCIgeTE9IjM0NCIgeDI9IjI1OCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNzAiIHkxPSIzNDQiIHgyPSIyNzAiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjgyIiB5MT0iMzQ0IiB4Mj0iMjgyIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI5MyIgeTE9IjM0NCIgeDI9IjI5MyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMDUiIHkxPSIzNDQiIHgyPSIzMDUiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzE3IiB5MT0iMzQ0IiB4Mj0iMzE3IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMyOSIgeTE9IjM0NCIgeDI9IjMyOSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNDAiIHkxPSIzNDQiIHgyPSIzNDAiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzUyIiB5MT0iMzQ0IiB4Mj0iMzUyIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM2NCIgeTE9IjM0NCIgeDI9IjM2NCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNzUiIHkxPSIzNDQiIHgyPSIzNzUiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzg3IiB5MT0iMzQ0IiB4Mj0iMzg3IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM5OSIgeTE9IjM0NCIgeDI9IjM5OSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MTEiIHkxPSIzNDQiIHgyPSI0MTEiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDIyIiB5MT0iMzQ0IiB4Mj0iNDIyIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQzNCIgeTE9IjM0NCIgeDI9IjQzNCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NDYiIHkxPSIzNDQiIHgyPSI0NDYiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDU4IiB5MT0iMzQ0IiB4Mj0iNDU4IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ2OSIgeTE9IjM0NCIgeDI9IjQ2OSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0ODEiIHkxPSIzNDQiIHgyPSI0ODEiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDkzIiB5MT0iMzQ0IiB4Mj0iNDkzIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUwNSIgeTE9IjM0NCIgeDI9IjUwNSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MTYiIHkxPSIzNDQiIHgyPSI1MTYiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTI4IiB5MT0iMzQ0IiB4Mj0iNTI4IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU0MCIgeTE9IjM0NCIgeDI9IjU0MCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NTEiIHkxPSIzNDQiIHgyPSI1NTEiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTYzIiB5MT0iMzQ0IiB4Mj0iNTYzIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU3NSIgeTE9IjM0NCIgeDI9IjU3NSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1ODciIHkxPSIzNDQiIHgyPSI1ODciIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTk4IiB5MT0iMzQ0IiB4Mj0iNTk4IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjYxMCIgeTE9IjM0NCIgeDI9IjYxMCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjIiIHkxPSIzNDQiIHgyPSI2MjIiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjM0IiB5MT0iMzQ0IiB4Mj0iNjM0IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY0NSIgeTE9IjM0NCIgeDI9IjY0NSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NTciIHkxPSIzNDQiIHgyPSI2NTciIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjY5IiB5MT0iMzQ0IiB4Mj0iNjY5IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY4MSIgeTE9IjM0NCIgeDI9IjY4MSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2OTIiIHkxPSIzNDQiIHgyPSI2OTIiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzA0IiB5MT0iMzQ0IiB4Mj0iNzA0IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcxNiIgeTE9IjM0NCIgeDI9IjcxNiIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MjciIHkxPSIzNDQiIHgyPSI3MjciIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzM5IiB5MT0iMzQ0IiB4Mj0iNzM5IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9Ijc1MSIgeTE9IjM0NCIgeDI9Ijc1MSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3NjMiIHkxPSIzNDQiIHgyPSI3NjMiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzNDQiIHgyPSI3NjkiIHkyPSIzNDQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzM5IiB4Mj0iNzY5IiB5Mj0iMzM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMzNCIgeDI9Ijc2OSIgeTI9IjMzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMjkiIHgyPSI3NjkiIHkyPSIzMjkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzIzIiB4Mj0iNzY5IiB5Mj0iMzIzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMxOCIgeDI9Ijc2OSIgeTI9IjMxOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMTMiIHgyPSI3NjkiIHkyPSIzMTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzA3IiB4Mj0iNzY5IiB5Mj0iMzA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMwMiIgeDI9Ijc2OSIgeTI9IjMwMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyOTciIHgyPSI3NjkiIHkyPSIyOTciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjkyIiB4Mj0iNzY5IiB5Mj0iMjkyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI4NiIgeDI9Ijc2OSIgeTI9IjI4NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyODEiIHgyPSI3NjkiIHkyPSIyODEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjc2IiB4Mj0iNzY5IiB5Mj0iMjc2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI3MSIgeDI9Ijc2OSIgeTI9IjI3MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNjUiIHgyPSI3NjkiIHkyPSIyNjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjYwIiB4Mj0iNzY5IiB5Mj0iMjYwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI1NSIgeDI9Ijc2OSIgeTI9IjI1NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNDkiIHgyPSI3NjkiIHkyPSIyNDkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjQ0IiB4Mj0iNzY5IiB5Mj0iMjQ0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIzOSIgeDI9Ijc2OSIgeTI9IjIzOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMzQiIHgyPSI3NjkiIHkyPSIyMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjI4IiB4Mj0iNzY5IiB5Mj0iMjI4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIyMyIgeDI9Ijc2OSIgeTI9IjIyMyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMTgiIHgyPSI3NjkiIHkyPSIyMTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjEyIiB4Mj0iNzY5IiB5Mj0iMjEyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIwNyIgeDI9Ijc2OSIgeTI9IjIwNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMDIiIHgyPSI3NjkiIHkyPSIyMDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTk3IiB4Mj0iNzY5IiB5Mj0iMTk3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE5MSIgeDI9Ijc2OSIgeTI9IjE5MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxODYiIHgyPSI3NjkiIHkyPSIxODYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTgxIiB4Mj0iNzY5IiB5Mj0iMTgxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE3NSIgeDI9Ijc2OSIgeTI9IjE3NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNzAiIHgyPSI3NjkiIHkyPSIxNzAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTY1IiB4Mj0iNzY5IiB5Mj0iMTY1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE2MCIgeDI9Ijc2OSIgeTI9IjE2MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNTQiIHgyPSI3NjkiIHkyPSIxNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTQ5IiB4Mj0iNzY5IiB5Mj0iMTQ5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE0NCIgeDI9Ijc2OSIgeTI9IjE0NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMzgiIHgyPSI3NjkiIHkyPSIxMzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTMzIiB4Mj0iNzY5IiB5Mj0iMTMzIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjEyOCIgeDI9Ijc2OSIgeTI9IjEyOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMjMiIHgyPSI3NjkiIHkyPSIxMjMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTE3IiB4Mj0iNzY5IiB5Mj0iMTE3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjExMiIgeDI9Ijc2OSIgeTI9IjExMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMDciIHgyPSI3NjkiIHkyPSIxMDciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTAxIiB4Mj0iNzY5IiB5Mj0iMTAxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9Ijk2IiB4Mj0iNzY5IiB5Mj0iOTYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iOTEiIHgyPSI3NjkiIHkyPSI5MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI4NiIgeDI9Ijc2OSIgeTI9Ijg2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjgwIiB4Mj0iNzY5IiB5Mj0iODAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNzUiIHgyPSI3NjkiIHkyPSI3NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI3MCIgeDI9Ijc2OSIgeTI9IjcwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjY0IiB4Mj0iNzY5IiB5Mj0iNjQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNTkiIHgyPSI3NjkiIHkyPSI1OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI1NCIgeDI9Ijc2OSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjQ5IiB4Mj0iNzY5IiB5Mj0iNDkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNDMiIHgyPSI3NjkiIHkyPSI0MyIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iOTQiIHkxPSIzNDQiIHgyPSI5NCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxNTMiIHkxPSIzNDQiIHgyPSIxNTMiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjExIiB5MT0iMzQ0IiB4Mj0iMjExIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI3MCIgeTE9IjM0NCIgeDI9IjI3MCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMjkiIHkxPSIzNDQiIHgyPSIzMjkiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzg3IiB5MT0iMzQ0IiB4Mj0iMzg3IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ0NiIgeTE9IjM0NCIgeDI9IjQ0NiIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDUiIHkxPSIzNDQiIHgyPSI1MDUiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTYzIiB5MT0iMzQ0IiB4Mj0iNTYzIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjYyMiIgeTE9IjM0NCIgeDI9IjYyMiIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2ODEiIHkxPSIzNDQiIHgyPSI2ODEiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzM5IiB5MT0iMzQ0IiB4Mj0iNzM5IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzQ0IiB4Mj0iNzY5IiB5Mj0iMzQ0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI5MiIgeDI9Ijc2OSIgeTI9IjI5MiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMzkiIHgyPSI3NjkiIHkyPSIyMzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTg2IiB4Mj0iNzY5IiB5Mj0iMTg2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjEzMyIgeDI9Ijc2OSIgeTI9IjEzMyIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI4MCIgeDI9Ijc2OSIgeTI9IjgwIi8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NCwzNCA2NCwzNDQgIi8+Cjx0ZXh0IHg9IjU1IiB5PSIzNDQiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjAuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1OSwzNDQgNjQsMzQ0ICIvPgo8dGV4dCB4PSI1NSIgeT0iMjkyIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjIKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTksMjkyIDY0LDI5MiAiLz4KPHRleHQgeD0iNTUiIHk9IjIzOSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC40CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU5LDIzOSA2NCwyMzkgIi8+Cjx0ZXh0IHg9IjU1IiB5PSIxODYiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjAuNgo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1OSwxODYgNjQsMTg2ICIvPgo8dGV4dCB4PSI1NSIgeT0iMTMzIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgowLjgKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTksMTMzIDY0LDEzMyAiLz4KPHRleHQgeD0iNTUiIHk9IjgwIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTksODAgNjQsODAgIi8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NSwzNDUgNzY5LDM0NSAiLz4KPHRleHQgeD0iOTQiIHk9IjM1NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkdyYW5hZGEKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iOTQsMzQ1IDk0LDM1MCAiLz4KPHRleHQgeD0iMTUzIiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpDZWx0YSBWaWdvCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjE1MywzNDUgMTUzLDM1MCAiLz4KPHRleHQgeD0iMjExIiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpFc3BhbnlvbAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIyMTEsMzQ1IDIxMSwzNTAgIi8+Cjx0ZXh0IHg9IjI3MCIgeT0iMzU1IiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KTmV0aGVybGFuZHMKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMjcwLDM0NSAyNzAsMzUwICIvPgo8dGV4dCB4PSIzMjkiIHk9IjM1NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkxldmFudGUKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMzI5LDM0NSAzMjksMzUwICIvPgo8dGV4dCB4PSIzODciIHk9IjM1NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Ck7DvHJuYmVyZyBXCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM4NywzNDUgMzg3LDM1MCAiLz4KPHRleHQgeD0iNDQ2IiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpGQyBMZXZhbnRlIEJhZGFsb24KPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNDQ2LDM0NSA0NDYsMzUwICIvPgo8dGV4dCB4PSI1MDUiIHk9IjM1NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CkF0bGV0aWNvIE1hZHJpZCBXCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjUwNSwzNDUgNTA1LDM1MCAiLz4KPHRleHQgeD0iNTYzIiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpBcmdlbnRpbmEKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTYzLDM0NSA1NjMsMzUwICIvPgo8dGV4dCB4PSI2MjIiIHk9IjM1NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+Ck1hbGFnYQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2MjIsMzQ1IDYyMiwzNTAgIi8+Cjx0ZXh0IHg9IjY4MSIgeT0iMzU1IiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KRnJvc2lub25lCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY4MSwzNDUgNjgxLDM1MCAiLz4KPHRleHQgeD0iNzM5IiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpQYWxlcm1vCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjczOSwzNDUgNzM5LDM1MCAiLz4KPHJlY3QgeD0iNzMiIHk9Ijc1IiB3aWR0aD0iNDEiIGhlaWdodD0iMjY5IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTMyIiB5PSIxMDQiIHdpZHRoPSI0MSIgaGVpZ2h0PSIyNDAiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIxOTEiIHk9IjEyMyIgd2lkdGg9IjQxIiBoZWlnaHQ9IjIyMSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjI0OSIgeT0iMTMzIiB3aWR0aD0iNDEiIGhlaWdodD0iMjExIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMzA4IiB5PSIxMzYiIHdpZHRoPSI0MSIgaGVpZ2h0PSIyMDgiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIzNjciIHk9IjE0MSIgd2lkdGg9IjQxIiBoZWlnaHQ9IjIwMyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQyNSIgeT0iMTUyIiB3aWR0aD0iNDEiIGhlaWdodD0iMTkyIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDg0IiB5PSIxNTIiIHdpZHRoPSI0MSIgaGVpZ2h0PSIxOTIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI1NDMiIHk9IjE1MiIgd2lkdGg9IjQxIiBoZWlnaHQ9IjE5MiIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjYwMSIgeT0iMTU0IiB3aWR0aD0iNDEiIGhlaWdodD0iMTkwIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNjYwIiB5PSIxNjUiIHdpZHRoPSI0MSIgaGVpZ2h0PSIxNzkiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI3MTkiIHk9IjE3MCIgd2lkdGg9IjQxIiBoZWlnaHQ9IjE3NCIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+Cjwvc3ZnPg==)
 

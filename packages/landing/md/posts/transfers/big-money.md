@@ -73,6 +73,7 @@ code cell produces one output — a table, a chart, or a short text summary.
 
 ```rust
 
+
 use polars::prelude::*;
 use std::collections::HashMap;
 
@@ -175,6 +176,7 @@ players with match stats: 11701
 
 ```rust
 
+
 // for each fee>=10m transfer, compute before/after G+A per 90 at the two clubs
 struct Deal { pid: i64, fee: f64, before_ga90: f64, after_ga90: f64, b_apps: i64, a_apps: i64,
               from: i64, to: i64, day: i64 }
@@ -225,6 +227,7 @@ mars_table(&["fee band","deals","med G+A/90 before","after","% improved","Δ med
 ```
 
 ```text
+players with match stats: 11701
 big-money deals with before+after data: 189
 ```
 
@@ -238,6 +241,7 @@ big-money deals with before+after data: 189
 ### Busts and surprise hits
 
 ```rust
+
 // biggest busts and best hits among >=20m deals
 let mut big: Vec<&Deal> = deals.iter().filter(|d| d.fee >= 20_000_000.0).collect();
 big.sort_by(|a,b| (a.after_ga90 - a.before_ga90).partial_cmp(&(b.after_ga90 - b.before_ga90)).unwrap());
@@ -250,6 +254,18 @@ let bust_rows: Vec<Vec<String>> = big.iter().take(15).map(|d| vec![
 ]).collect();
 mars_table(&["player","fee","move","G+A/90 before→after"], &bust_rows);
 ```
+
+```text
+players with match stats: 11701
+big-money deals with before+after data: 189
+```
+
+| fee band | deals | med G+A/90 before | after | % improved | Δ median |
+| -------- | ----- | ----------------- | ----- | ---------- | -------- |
+| €10–25m  | 96    | 0.06              | 0.09  | 34%        | +0.02    |
+| €25–50m  | 53    | 0.11              | 0.00  | 28%        | -0.11    |
+| €50–100m | 29    | 0.31              | 0.18  | 38%        | -0.13    |
+| €100m+   | 11    | 0.48              | 0.20  | 18%        | -0.28    |
 
 | player                   | fee     | move                              | G+A/90 before→after |
 | ------------------------ | ------- | --------------------------------- | ------------------- |
@@ -270,6 +286,7 @@ mars_table(&["player","fee","move","G+A/90 before→after"], &bust_rows);
 | Ousmane Dembélé          | €35.0m  | Stade Rennais → Borussia Dortmund | 0.80 → 0.43         |
 
 ```rust
+
 big.sort_by(|a,b| (b.after_ga90 - b.before_ga90).partial_cmp(&(a.after_ga90 - a.before_ga90)).unwrap());
 let hit_rows: Vec<Vec<String>> = big.iter().take(15).map(|d| vec![
     pname.get(&d.pid).cloned().unwrap_or_default().chars().take(24).collect(),
@@ -280,6 +297,36 @@ let hit_rows: Vec<Vec<String>> = big.iter().take(15).map(|d| vec![
 ]).collect();
 mars_table(&["player","fee","move","G+A/90 before→after"], &hit_rows);
 ```
+
+```text
+players with match stats: 11701
+big-money deals with before+after data: 189
+```
+
+| fee band | deals | med G+A/90 before | after | % improved | Δ median |
+| -------- | ----- | ----------------- | ----- | ---------- | -------- |
+| €10–25m  | 96    | 0.06              | 0.09  | 34%        | +0.02    |
+| €25–50m  | 53    | 0.11              | 0.00  | 28%        | -0.11    |
+| €50–100m | 29    | 0.31              | 0.18  | 38%        | -0.13    |
+| €100m+   | 11    | 0.48              | 0.20  | 18%        | -0.28    |
+
+| player                   | fee     | move                              | G+A/90 before→after |
+| ------------------------ | ------- | --------------------------------- | ------------------- |
+| Gonçalo Matias Ramos     | €65.0m  | Benfica → Paris Saint-Germai      | 0.88 → 0.00         |
+| Romelu Lukaku Menama     | €113.0m | Inter Milan → Chelsea             | 0.81 → 0.00         |
+| Aleksandar Mitrović      | €52.6m  | Fulham → Al Hilal                 | 0.72 → 0.00         |
+| Kevin Gameiro            | €32.0m  | Sevilla → Atlético Madrid         | 0.67 → 0.00         |
+| Harry Kane               | €95.0m  | Tottenham Hotspur → Bayern Munich | 1.12 → 0.47         |
+| Youssef En-Nesyri        | €20.0m  | Leganes → Sevilla                 | 0.55 → 0.00         |
+| Wissam Ben Yedder        | €40.0m  | Sevilla → AS Monaco               | 0.50 → 0.00         |
+| Antoine Griezmann        | €22.0m  | Barcelona → Atlético Madrid       | 0.47 → 0.00         |
+| Robert Lewandowski       | €45.0m  | Bayern Munich → Barcelona         | 1.12 → 0.65         |
+| Michy Batshuayi Tunga    | €39.0m  | Marseille → Chelsea               | 0.69 → 0.25         |
+| Kylian Mbappé Lottin     | €180.0m | AS Monaco → Paris Saint-Germai    | 0.79 → 0.36         |
+| Moisés Isaac Caicedo Cor | €116.0m | Brighton & Hove Al → Chelsea      | 0.40 → 0.00         |
+| Sergej Milinković-Savić  | €40.0m  | Lazio → Al Hilal                  | 0.40 → 0.00         |
+| Paul Pogba               | €105.0m | Juventus → Manchester United      | 0.53 → 0.14         |
+| Ousmane Dembélé          | €35.0m  | Stade Rennais → Borussia Dortmund | 0.80 → 0.43         |
 
 | player                   | fee     | move                                   | G+A/90 before→after |
 | ------------------------ | ------- | -------------------------------------- | ------------------- |
@@ -303,6 +350,7 @@ mars_table(&["player","fee","move","G+A/90 before→after"], &hit_rows);
 
 ```rust
 
+
 // does the fee predict the outcome? bucket all measured deals by fee
 let idx: Vec<usize> = { let mut v: Vec<usize> = (0..deals.len()).collect();
     v.sort_by(|&a,&b| deals[a].fee.partial_cmp(&deals[b].fee).unwrap()); v };
@@ -321,6 +369,54 @@ let quart_rows: Vec<Vec<String>> = (0..4).map(|q| {
 mars_table(&["fee quartile","deals","med fee","med before","med after","% improved","Δ"], &quart_rows);
 ```
 
+```text
+players with match stats: 11701
+big-money deals with before+after data: 189
+```
+
+| fee band | deals | med G+A/90 before | after | % improved | Δ median |
+| -------- | ----- | ----------------- | ----- | ---------- | -------- |
+| €10–25m  | 96    | 0.06              | 0.09  | 34%        | +0.02    |
+| €25–50m  | 53    | 0.11              | 0.00  | 28%        | -0.11    |
+| €50–100m | 29    | 0.31              | 0.18  | 38%        | -0.13    |
+| €100m+   | 11    | 0.48              | 0.20  | 18%        | -0.28    |
+
+| player                   | fee     | move                              | G+A/90 before→after |
+| ------------------------ | ------- | --------------------------------- | ------------------- |
+| Gonçalo Matias Ramos     | €65.0m  | Benfica → Paris Saint-Germai      | 0.88 → 0.00         |
+| Romelu Lukaku Menama     | €113.0m | Inter Milan → Chelsea             | 0.81 → 0.00         |
+| Aleksandar Mitrović      | €52.6m  | Fulham → Al Hilal                 | 0.72 → 0.00         |
+| Kevin Gameiro            | €32.0m  | Sevilla → Atlético Madrid         | 0.67 → 0.00         |
+| Harry Kane               | €95.0m  | Tottenham Hotspur → Bayern Munich | 1.12 → 0.47         |
+| Youssef En-Nesyri        | €20.0m  | Leganes → Sevilla                 | 0.55 → 0.00         |
+| Wissam Ben Yedder        | €40.0m  | Sevilla → AS Monaco               | 0.50 → 0.00         |
+| Antoine Griezmann        | €22.0m  | Barcelona → Atlético Madrid       | 0.47 → 0.00         |
+| Robert Lewandowski       | €45.0m  | Bayern Munich → Barcelona         | 1.12 → 0.65         |
+| Michy Batshuayi Tunga    | €39.0m  | Marseille → Chelsea               | 0.69 → 0.25         |
+| Kylian Mbappé Lottin     | €180.0m | AS Monaco → Paris Saint-Germai    | 0.79 → 0.36         |
+| Moisés Isaac Caicedo Cor | €116.0m | Brighton & Hove Al → Chelsea      | 0.40 → 0.00         |
+| Sergej Milinković-Savić  | €40.0m  | Lazio → Al Hilal                  | 0.40 → 0.00         |
+| Paul Pogba               | €105.0m | Juventus → Manchester United      | 0.53 → 0.14         |
+| Ousmane Dembélé          | €35.0m  | Stade Rennais → Borussia Dortmund | 0.80 → 0.43         |
+
+| player                   | fee     | move                                   | G+A/90 before→after |
+| ------------------------ | ------- | -------------------------------------- | ------------------- |
+| Juan Guillermo Cuadrado  | €20.0m  | Chelsea → Juventus                     | 0.23 → 1.00         |
+| Thorgan Hazard           | €25.5m  | Borussia Mönchengl → Borussia Dortmund | 0.00 → 0.65         |
+| Ángel Fabián Di María He | €75.0m  | Real Madrid → Manchester United        | 0.54 → 1.18         |
+| Álvaro Borja Morata Mart | €35.0m  | Chelsea → Atlético Madrid              | 0.00 → 0.64         |
+| Carlos Arturo Bacca Ahum | €33.3m  | Sevilla → AC Milan                     | 0.00 → 0.60         |
+| Kasper Dolberg           | €20.5m  | Ajax Amsterdam → OGC Nice              | 0.00 → 0.59         |
+| Ángel Fabián Di María He | €63.0m  | Manchester United → Paris Saint-Germai | 0.72 → 1.18         |
+| Ikoma Loïs Openda        | €40.0m  | Lens → RB Leipzig                      | 0.00 → 0.37         |
+| Jude Bellingham          | €127.0m | Borussia Dortmund → Real Madrid        | 0.27 → 0.63         |
+| Cody Mathès Gakpo        | €42.0m  | PSV Eindhoven → Liverpool              | 0.37 → 0.69         |
+| Fabián Ruiz Peña         | €22.5m  | Napoli → Paris Saint-Germai            | 0.00 → 0.30         |
+| John Stones              | €55.6m  | Everton → Manchester City              | 0.00 → 0.30         |
+| Antoine Griezmann        | €54.0m  | Real Sociedad → Atlético Madrid        | 0.55 → 0.84         |
+| Nuno Mendes              | €38.0m  | Sporting CP → Paris Saint-Germai       | 0.00 → 0.27         |
+| Alexis Mac Allister      | €42.0m  | Brighton & Hove Al → Liverpool         | 0.30 → 0.55         |
+
 | fee quartile | deals | med fee | med before | med after | % improved | Δ     |
 | ------------ | ----- | ------- | ---------- | --------- | ---------- | ----- |
 | Q1           | 47    | €13.0m  | 0.00       | 0.00      | 36%        | +0.00 |
@@ -329,6 +425,7 @@ mars_table(&["fee quartile","deals","med fee","med before","med after","% improv
 | Q4           | 48    | €65.0m  | 0.33       | 0.19      | 33%        | -0.14 |
 
 ```rust
+
 use plotters::prelude::*;
 
 fn chart_num(s: &str) -> f64 {
@@ -378,6 +475,61 @@ let figure = plotters::evcxr::evcxr_figure((780, 400), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+players with match stats: 11701
+big-money deals with before+after data: 189
+```
+
+| fee band | deals | med G+A/90 before | after | % improved | Δ median |
+| -------- | ----- | ----------------- | ----- | ---------- | -------- |
+| €10–25m  | 96    | 0.06              | 0.09  | 34%        | +0.02    |
+| €25–50m  | 53    | 0.11              | 0.00  | 28%        | -0.11    |
+| €50–100m | 29    | 0.31              | 0.18  | 38%        | -0.13    |
+| €100m+   | 11    | 0.48              | 0.20  | 18%        | -0.28    |
+
+| player                   | fee     | move                              | G+A/90 before→after |
+| ------------------------ | ------- | --------------------------------- | ------------------- |
+| Gonçalo Matias Ramos     | €65.0m  | Benfica → Paris Saint-Germai      | 0.88 → 0.00         |
+| Romelu Lukaku Menama     | €113.0m | Inter Milan → Chelsea             | 0.81 → 0.00         |
+| Aleksandar Mitrović      | €52.6m  | Fulham → Al Hilal                 | 0.72 → 0.00         |
+| Kevin Gameiro            | €32.0m  | Sevilla → Atlético Madrid         | 0.67 → 0.00         |
+| Harry Kane               | €95.0m  | Tottenham Hotspur → Bayern Munich | 1.12 → 0.47         |
+| Youssef En-Nesyri        | €20.0m  | Leganes → Sevilla                 | 0.55 → 0.00         |
+| Wissam Ben Yedder        | €40.0m  | Sevilla → AS Monaco               | 0.50 → 0.00         |
+| Antoine Griezmann        | €22.0m  | Barcelona → Atlético Madrid       | 0.47 → 0.00         |
+| Robert Lewandowski       | €45.0m  | Bayern Munich → Barcelona         | 1.12 → 0.65         |
+| Michy Batshuayi Tunga    | €39.0m  | Marseille → Chelsea               | 0.69 → 0.25         |
+| Kylian Mbappé Lottin     | €180.0m | AS Monaco → Paris Saint-Germai    | 0.79 → 0.36         |
+| Moisés Isaac Caicedo Cor | €116.0m | Brighton & Hove Al → Chelsea      | 0.40 → 0.00         |
+| Sergej Milinković-Savić  | €40.0m  | Lazio → Al Hilal                  | 0.40 → 0.00         |
+| Paul Pogba               | €105.0m | Juventus → Manchester United      | 0.53 → 0.14         |
+| Ousmane Dembélé          | €35.0m  | Stade Rennais → Borussia Dortmund | 0.80 → 0.43         |
+
+| player                   | fee     | move                                   | G+A/90 before→after |
+| ------------------------ | ------- | -------------------------------------- | ------------------- |
+| Juan Guillermo Cuadrado  | €20.0m  | Chelsea → Juventus                     | 0.23 → 1.00         |
+| Thorgan Hazard           | €25.5m  | Borussia Mönchengl → Borussia Dortmund | 0.00 → 0.65         |
+| Ángel Fabián Di María He | €75.0m  | Real Madrid → Manchester United        | 0.54 → 1.18         |
+| Álvaro Borja Morata Mart | €35.0m  | Chelsea → Atlético Madrid              | 0.00 → 0.64         |
+| Carlos Arturo Bacca Ahum | €33.3m  | Sevilla → AC Milan                     | 0.00 → 0.60         |
+| Kasper Dolberg           | €20.5m  | Ajax Amsterdam → OGC Nice              | 0.00 → 0.59         |
+| Ángel Fabián Di María He | €63.0m  | Manchester United → Paris Saint-Germai | 0.72 → 1.18         |
+| Ikoma Loïs Openda        | €40.0m  | Lens → RB Leipzig                      | 0.00 → 0.37         |
+| Jude Bellingham          | €127.0m | Borussia Dortmund → Real Madrid        | 0.27 → 0.63         |
+| Cody Mathès Gakpo        | €42.0m  | PSV Eindhoven → Liverpool              | 0.37 → 0.69         |
+| Fabián Ruiz Peña         | €22.5m  | Napoli → Paris Saint-Germai            | 0.00 → 0.30         |
+| John Stones              | €55.6m  | Everton → Manchester City              | 0.00 → 0.30         |
+| Antoine Griezmann        | €54.0m  | Real Sociedad → Atlético Madrid        | 0.55 → 0.84         |
+| Nuno Mendes              | €38.0m  | Sporting CP → Paris Saint-Germai       | 0.00 → 0.27         |
+| Alexis Mac Allister      | €42.0m  | Brighton & Hove Al → Liverpool         | 0.30 → 0.55         |
+
+| fee quartile | deals | med fee | med before | med after | % improved | Δ     |
+| ------------ | ----- | ------- | ---------- | --------- | ---------- | ----- |
+| Q1           | 47    | €13.0m  | 0.00       | 0.00      | 36%        | +0.00 |
+| Q2           | 47    | €18.5m  | 0.10       | 0.11      | 32%        | +0.01 |
+| Q3           | 47    | €34.2m  | 0.03       | 0.00      | 28%        | -0.03 |
+| Q4           | 48    | €65.0m  | 0.33       | 0.19      | 33%        | -0.14 |
 
 ![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzgwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDc4MCA0MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3ODAiIGhlaWdodD0iNDAwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzkwIiB5PSIxNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KU2hhcmUgb2YgYmlnLW1vbmV5IGRlYWxzIHRoYXQgaW1wcm92ZWQgb3V0cHV0CjwvdGV4dD4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjgyIiB5MT0iMzQ0IiB4Mj0iODIiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTE3IiB5MT0iMzQ0IiB4Mj0iMTE3IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE1MyIgeTE9IjM0NCIgeDI9IjE1MyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxODgiIHkxPSIzNDQiIHgyPSIxODgiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjIzIiB5MT0iMzQ0IiB4Mj0iMjIzIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI1OCIgeTE9IjM0NCIgeDI9IjI1OCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyOTMiIHkxPSIzNDQiIHgyPSIyOTMiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzI5IiB5MT0iMzQ0IiB4Mj0iMzI5IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM2NCIgeTE9IjM0NCIgeDI9IjM2NCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzOTkiIHkxPSIzNDQiIHgyPSIzOTkiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDM0IiB5MT0iMzQ0IiB4Mj0iNDM0IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ2OSIgeTE9IjM0NCIgeDI9IjQ2OSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDUiIHkxPSIzNDQiIHgyPSI1MDUiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTQwIiB5MT0iMzQ0IiB4Mj0iNTQwIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU3NSIgeTE9IjM0NCIgeDI9IjU3NSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MTAiIHkxPSIzNDQiIHgyPSI2MTAiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjQ1IiB5MT0iMzQ0IiB4Mj0iNjQ1IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY4MSIgeTE9IjM0NCIgeDI9IjY4MSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MTYiIHkxPSIzNDQiIHgyPSI3MTYiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzNDQiIHgyPSI3NjkiIHkyPSIzNDQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzQxIiB4Mj0iNzY5IiB5Mj0iMzQxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMzNyIgeDI9Ijc2OSIgeTI9IjMzNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMzMiIHgyPSI3NjkiIHkyPSIzMzMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzMwIiB4Mj0iNzY5IiB5Mj0iMzMwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMyNiIgeDI9Ijc2OSIgeTI9IjMyNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMjIiIHgyPSI3NjkiIHkyPSIzMjIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzE4IiB4Mj0iNzY5IiB5Mj0iMzE4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMxNSIgeDI9Ijc2OSIgeTI9IjMxNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMTEiIHgyPSI3NjkiIHkyPSIzMTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzA3IiB4Mj0iNzY5IiB5Mj0iMzA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMwMyIgeDI9Ijc2OSIgeTI9IjMwMyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMDAiIHgyPSI3NjkiIHkyPSIzMDAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjk2IiB4Mj0iNzY5IiB5Mj0iMjk2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI5MiIgeDI9Ijc2OSIgeTI9IjI5MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyODgiIHgyPSI3NjkiIHkyPSIyODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjg1IiB4Mj0iNzY5IiB5Mj0iMjg1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI4MSIgeDI9Ijc2OSIgeTI9IjI4MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNzciIHgyPSI3NjkiIHkyPSIyNzciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjczIiB4Mj0iNzY5IiB5Mj0iMjczIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI3MCIgeDI9Ijc2OSIgeTI9IjI3MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNjYiIHgyPSI3NjkiIHkyPSIyNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjYyIiB4Mj0iNzY5IiB5Mj0iMjYyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI1OCIgeDI9Ijc2OSIgeTI9IjI1OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNTUiIHgyPSI3NjkiIHkyPSIyNTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjUxIiB4Mj0iNzY5IiB5Mj0iMjUxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI0NyIgeDI9Ijc2OSIgeTI9IjI0NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNDMiIHgyPSI3NjkiIHkyPSIyNDMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjQwIiB4Mj0iNzY5IiB5Mj0iMjQwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIzNiIgeDI9Ijc2OSIgeTI9IjIzNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMzIiIHgyPSI3NjkiIHkyPSIyMzIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjI4IiB4Mj0iNzY5IiB5Mj0iMjI4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIyNSIgeDI9Ijc2OSIgeTI9IjIyNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMjEiIHgyPSI3NjkiIHkyPSIyMjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjE3IiB4Mj0iNzY5IiB5Mj0iMjE3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIxMyIgeDI9Ijc2OSIgeTI9IjIxMyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMTAiIHgyPSI3NjkiIHkyPSIyMTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjA2IiB4Mj0iNzY5IiB5Mj0iMjA2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIwMiIgeDI9Ijc2OSIgeTI9IjIwMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxOTgiIHgyPSI3NjkiIHkyPSIxOTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTk1IiB4Mj0iNzY5IiB5Mj0iMTk1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE5MSIgeDI9Ijc2OSIgeTI9IjE5MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxODciIHgyPSI3NjkiIHkyPSIxODciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTg0IiB4Mj0iNzY5IiB5Mj0iMTg0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE4MCIgeDI9Ijc2OSIgeTI9IjE4MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNzYiIHgyPSI3NjkiIHkyPSIxNzYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTcyIiB4Mj0iNzY5IiB5Mj0iMTcyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE2OSIgeDI9Ijc2OSIgeTI9IjE2OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNjUiIHgyPSI3NjkiIHkyPSIxNjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTYxIiB4Mj0iNzY5IiB5Mj0iMTYxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE1NyIgeDI9Ijc2OSIgeTI9IjE1NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNTQiIHgyPSI3NjkiIHkyPSIxNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTUwIiB4Mj0iNzY5IiB5Mj0iMTUwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE0NiIgeDI9Ijc2OSIgeTI9IjE0NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNDIiIHgyPSI3NjkiIHkyPSIxNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTM5IiB4Mj0iNzY5IiB5Mj0iMTM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjEzNSIgeDI9Ijc2OSIgeTI9IjEzNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMzEiIHgyPSI3NjkiIHkyPSIxMzEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTI3IiB4Mj0iNzY5IiB5Mj0iMTI3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjEyNCIgeDI9Ijc2OSIgeTI9IjEyNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMjAiIHgyPSI3NjkiIHkyPSIxMjAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTE2IiB4Mj0iNzY5IiB5Mj0iMTE2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjExMiIgeDI9Ijc2OSIgeTI9IjExMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMDkiIHgyPSI3NjkiIHkyPSIxMDkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTA1IiB4Mj0iNzY5IiB5Mj0iMTA1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjEwMSIgeDI9Ijc2OSIgeTI9IjEwMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI5NyIgeDI9Ijc2OSIgeTI9Ijk3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9Ijk0IiB4Mj0iNzY5IiB5Mj0iOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iOTAiIHgyPSI3NjkiIHkyPSI5MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI4NiIgeDI9Ijc2OSIgeTI9Ijg2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjgyIiB4Mj0iNzY5IiB5Mj0iODIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNzkiIHgyPSI3NjkiIHkyPSI3OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI3NSIgeDI9Ijc2OSIgeTI9Ijc1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjcxIiB4Mj0iNzY5IiB5Mj0iNzEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNjciIHgyPSI3NjkiIHkyPSI2NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI2NCIgeDI9Ijc2OSIgeTI9IjY0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjYwIiB4Mj0iNzY5IiB5Mj0iNjAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNTYiIHgyPSI3NjkiIHkyPSI1NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI1MiIgeDI9Ijc2OSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjQ5IiB4Mj0iNzY5IiB5Mj0iNDkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNDUiIHgyPSI3NjkiIHkyPSI0NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI0MSIgeDI9Ijc2OSIgeTI9IjQxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjM3IiB4Mj0iNzY5IiB5Mj0iMzciLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE1MyIgeTE9IjM0NCIgeDI9IjE1MyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMjkiIHkxPSIzNDQiIHgyPSIzMjkiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTA1IiB5MT0iMzQ0IiB4Mj0iNTA1IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY4MSIgeTE9IjM0NCIgeDI9IjY4MSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjM0NCIgeDI9Ijc2OSIgeTI9IjM0NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMDciIHgyPSI3NjkiIHkyPSIzMDciLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjcwIiB4Mj0iNzY5IiB5Mj0iMjcwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIzMiIgeDI9Ijc2OSIgeTI9IjIzMiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxOTUiIHgyPSI3NjkiIHkyPSIxOTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTU3IiB4Mj0iNzY5IiB5Mj0iMTU3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjEyMCIgeDI9Ijc2OSIgeTI9IjEyMCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI4MiIgeDI9Ijc2OSIgeTI9IjgyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjQ1IiB4Mj0iNzY5IiB5Mj0iNDUiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDM0IDY0LDM0NCAiLz4KPHRleHQgeD0iNTUiIHk9IjM0NCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU5LDM0NCA2NCwzNDQgIi8+Cjx0ZXh0IHg9IjU1IiB5PSIzMDciIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjUuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1OSwzMDcgNjQsMzA3ICIvPgo8dGV4dCB4PSI1NSIgeT0iMjcwIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoxMC4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU5LDI3MCA2NCwyNzAgIi8+Cjx0ZXh0IHg9IjU1IiB5PSIyMzIiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjE1LjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTksMjMyIDY0LDIzMiAiLz4KPHRleHQgeD0iNTUiIHk9IjE5NSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMjAuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1OSwxOTUgNjQsMTk1ICIvPgo8dGV4dCB4PSI1NSIgeT0iMTU3IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyNS4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU5LDE1NyA2NCwxNTcgIi8+Cjx0ZXh0IHg9IjU1IiB5PSIxMjAiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjMwLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTksMTIwIDY0LDEyMCAiLz4KPHRleHQgeD0iNTUiIHk9IjgyIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgozNS4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU5LDgyIDY0LDgyICIvPgo8dGV4dCB4PSI1NSIgeT0iNDUiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjQwLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTksNDUgNjQsNDUgIi8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NSwzNDUgNzY5LDM0NSAiLz4KPHRleHQgeD0iMTUzIiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpRMQo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSIxNTMsMzQ1IDE1MywzNTAgIi8+Cjx0ZXh0IHg9IjMyOSIgeT0iMzU1IiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KUTQKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMzI5LDM0NSAzMjksMzUwICIvPgo8dGV4dCB4PSI1MDUiIHk9IjM1NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+ClEyCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjUwNSwzNDUgNTA1LDM1MCAiLz4KPHRleHQgeD0iNjgxIiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgpRMwo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2ODEsMzQ1IDY4MSwzNTAgIi8+CjxyZWN0IHg9IjkxIiB5PSI3NSIgd2lkdGg9IjEyMyIgaGVpZ2h0PSIyNjkiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyNjciIHk9Ijk3IiB3aWR0aD0iMTIzIiBoZWlnaHQ9IjI0NyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjQ0MyIgeT0iMTA1IiB3aWR0aD0iMTIzIiBoZWlnaHQ9IjIzOSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjYxOSIgeT0iMTM1IiB3aWR0aD0iMTIzIiBoZWlnaHQ9IjIwOSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+Cjwvc3ZnPg==)
 

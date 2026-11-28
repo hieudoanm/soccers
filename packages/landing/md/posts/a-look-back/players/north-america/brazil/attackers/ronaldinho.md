@@ -1,5 +1,11 @@
 ---
 title: 'A Look Back: Ronaldinho'
+description:
+  "How good were Brazil's most famous attackers, and what separated a goal
+  machine from a clever finisher?"
+author: hieudoan
+date: '2026-11-28T20:17'
+tags: ['a-look-back', 'striker', 'brazil', 'ronaldinho']
 ---
 
 # A Look Back: Ronaldinho
@@ -294,16 +300,16 @@ let numeric = [
     "shots_on_target", "duels_won", "duels_lost", "tackles", "interceptions",
     "fouls_committed", "fouls_drawn", "yellow_cards", "red_cards",
 ];
-let mut st = stats.lazy();
+let mut st = stats.clone().lazy();
 for c in numeric {
     st = st.with_column(col(c).cast(DataType::Int64));
 }
 st = st.with_column(col("pass_accuracy").cast(DataType::Float64));
 for c in ["player_id", "match_id", "team_id"] {
-    st = st.with_column(col(c).cast(DataType::Utf8));
+    st = st.with_column(col(c).cast(DataType::String));
 }
 st = st
-    .filter(col("player_id").is_in(lit(ids.clone())))
+    .join(DataFrame::new(vec![Series::new("player_id".into(), ids.clone()).into()]).expect("is_in ids frame").lazy(), [col("player_id")], [col("player_id")], JoinArgs::new(JoinType::Inner))
     .select([
         col("player_id"), col("match_id"), col("minutes_played"), col("goals"),
         col("assists"), col("passes"), col("key_passes"), col("shots"),
@@ -316,9 +322,9 @@ st = st
     .expect("filter player stats failed");
 println!("player-match rows for the 2 players: {}", st.height());
 
-let mut mt = matches.lazy();
+let mut mt = matches.clone().lazy();
 for c in ["date", "season", "league", "country", "home", "away", "hid", "aid"] {
-    mt = mt.with_column(col(c).cast(DataType::Utf8));
+    mt = mt.with_column(col(c).cast(DataType::String));
 }
 let mt = mt
     .select([col("id"), col("date"), col("season"), col("league"), col("country")])
@@ -329,12 +335,12 @@ let mt = mt
 let mut app = st
     .lazy()
     .join(
-        mt.lazy(),
+        mt.clone().lazy(),
         vec![col("match_id")],
         vec![col("id")],
         JoinArgs::new(JoinType::Left),
     )
-    .with_column(col("player_id").cast(DataType::Utf8))
+    .with_column(col("player_id").cast(DataType::String))
     .with_column(col("minutes_played").fill_null(lit(0i64)))
     .with_column(col("goals").fill_null(lit(0i64)))
     .with_column(col("assists").fill_null(lit(0i64)))
@@ -837,7 +843,7 @@ figure.evcxr_display();
 
 // ---- Ronaldinho: shots and shots on target per 90 by season ----
 use plotters::prelude::*;
-use std::collections::BTreeMap;
+
 
 let pname = "Ronaldinho";
 let mut by_season: BTreeMap<String, Tot> = BTreeMap::new();
@@ -934,7 +940,7 @@ mars_table(&comp_headers, &comp);
 
 // ---- goals + assists per 90 vs big-five league average, by season ----
 use plotters::prelude::*;
-use std::collections::BTreeMap;
+
 
 let big5: Vec<String> = vec!["Spanish La Liga", "French Ligue 1", "Italian Serie A", "English Premier League", "German Bundesliga"].iter().map(|s| s.to_string()).collect();
 
@@ -967,34 +973,34 @@ let att_ids: Vec<String> = {
         .filter_map(|i| ids.get(i).map(|s| s.to_string()))
         .collect()
 };
-let mut lg = league.lazy();
+let mut lg = league.clone().lazy();
 for c in ["minutes_played", "goals", "assists", "player_id", "match_id"] {
     if c == "player_id" || c == "match_id" {
-        lg = lg.with_column(col(c).cast(DataType::Utf8));
+        lg = lg.with_column(col(c).cast(DataType::String));
     } else {
         lg = lg.with_column(col(c).cast(DataType::Int64));
     }
 }
 let lg = lg
-    .filter(col("player_id").is_in(lit(att_ids.clone())))
+    .join(DataFrame::new(vec![Series::new("player_id".into(), att_ids.clone()).into()]).expect("is_in ids frame").lazy(), [col("player_id")], [col("player_id")], JoinArgs::new(JoinType::Inner))
     .filter(col("minutes_played").gt(lit(0i64)))
     .select([col("player_id"), col("match_id"), col("minutes_played"), col("goals"), col("assists")])
     .collect()
     .expect("league attacker filter failed");
 
-let mut mt = matches.lazy();
+let mut mt = matches.clone().lazy();
 for c in ["id", "season", "league"] {
-    mt = mt.with_column(col(c).cast(DataType::Utf8));
+    mt = mt.with_column(col(c).cast(DataType::String));
 }
 let mt = mt
-    .filter(col("league").is_in(lit(Series::new("big5".into(), big5.clone()))))
+    .join(DataFrame::new(vec![Series::new("league".into(), big5.clone()).into()]).expect("is_in ids frame").lazy(), [col("league")], [col("league")], JoinArgs::new(JoinType::Inner))
     .select([col("id"), col("season")])
     .collect()
     .expect("big-five matches failed");
 
 let joined = lg
     .lazy()
-    .join(mt.lazy(), vec![col("match_id")], vec![col("id")], JoinArgs::new(JoinType::Inner))
+    .join(mt.clone().lazy(), vec![col("match_id")], vec![col("id")], JoinArgs::new(JoinType::Inner))
     .collect()
     .expect("league join failed");
 

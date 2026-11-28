@@ -79,6 +79,7 @@ code cell produces one output — a table, a chart, or a short text summary.
 
 ```rust
 
+
 use polars::prelude::*;
 use std::collections::HashMap;
 
@@ -233,12 +234,37 @@ every covered league is pooled as a robustness check. Only matches where
 count is rare but possible and is kept.
 
 ```rust
+
 // EPL coverage by season
 let mut by_season: std::collections::BTreeMap<String, usize> = std::collections::BTreeMap::new();
 for r in &epl { *by_season.entry(r.season.clone()).or_insert(0) += 1; }
 let rows_s: Vec<Vec<String>> = by_season.iter().map(|(s, n)| vec![s.clone(), n.to_string()]).collect();
 mars_table(&["EPL season", "matches with corners"], &rows_s);
 ```
+
+```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
+```
+
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
 
 | EPL season | matches with corners |
 | ---------- | -------------------- |
@@ -278,6 +304,7 @@ team's corners as a percentage of the match total. Bands are the
 team-perspective share, pooled across both teams per match.
 
 ```rust
+
 // corner-share bands -> W/D/L, pooled team-perspective
 let bands = [0.0, 35.0, 45.0, 55.0, 65.0, 100.0];
 let blabels = ["<35", "35-45", "45-55", "55-65", ">65"];
@@ -307,6 +334,60 @@ let epl_bands = band_table(&epl_refs);
 mars_table(&["corner share %", "n", "win%", "draw%", "loss%"], &epl_bands);
 ```
 
+```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
+```
+
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
+
+| EPL season | matches with corners |
+| ---------- | -------------------- |
+| 2000/01    | 380                  |
+| 2001/02    | 380                  |
+| 2002/03    | 380                  |
+| 2003/04    | 383                  |
+| 2004/05    | 380                  |
+| 2005/06    | 380                  |
+| 2006/07    | 380                  |
+| 2007/08    | 380                  |
+| 2008/09    | 380                  |
+| 2009/10    | 380                  |
+| 2010/11    | 380                  |
+| 2011/12    | 380                  |
+| 2012/13    | 380                  |
+| 2013/14    | 380                  |
+| 2014/15    | 380                  |
+| 2015/16    | 419                  |
+| 2016/17    | 380                  |
+| 2017/18    | 380                  |
+| 2018/19    | 380                  |
+| 2019/20    | 380                  |
+| 2020/21    | 380                  |
+| 2021/22    | 380                  |
+| 2022/23    | 380                  |
+| 2023/24    | 380                  |
+| 2024/25    | 380                  |
+| 2025/26    | 380                  |
+| 2026/27    | 110                  |
+
 | corner share % | n    | win%  | draw% | loss% |
 | -------------- | ---- | ----- | ----- | ----- |
 | <35            | 5281 | 31.5% | 25.0% | 43.5% |
@@ -316,10 +397,73 @@ mars_table(&["corner share %", "n", "win%", "draw%", "loss%"], &epl_bands);
 | >65            | 5289 | 43.5% | 25.0% | 31.5% |
 
 ```rust
+
 let all_refs: Vec<&MRow> = rows.iter().collect();
 let all_bands = band_table(&all_refs);
 mars_table(&["corner share % — all leagues", "n", "win%", "draw%", "loss%"], &all_bands);
 ```
+
+```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
+```
+
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
+
+| EPL season | matches with corners |
+| ---------- | -------------------- |
+| 2000/01    | 380                  |
+| 2001/02    | 380                  |
+| 2002/03    | 380                  |
+| 2003/04    | 383                  |
+| 2004/05    | 380                  |
+| 2005/06    | 380                  |
+| 2006/07    | 380                  |
+| 2007/08    | 380                  |
+| 2008/09    | 380                  |
+| 2009/10    | 380                  |
+| 2010/11    | 380                  |
+| 2011/12    | 380                  |
+| 2012/13    | 380                  |
+| 2013/14    | 380                  |
+| 2014/15    | 380                  |
+| 2015/16    | 419                  |
+| 2016/17    | 380                  |
+| 2017/18    | 380                  |
+| 2018/19    | 380                  |
+| 2019/20    | 380                  |
+| 2020/21    | 380                  |
+| 2021/22    | 380                  |
+| 2022/23    | 380                  |
+| 2023/24    | 380                  |
+| 2024/25    | 380                  |
+| 2025/26    | 380                  |
+| 2026/27    | 110                  |
+
+| corner share % | n    | win%  | draw% | loss% |
+| -------------- | ---- | ----- | ----- | ----- |
+| <35            | 5281 | 31.5% | 25.0% | 43.5% |
+| 35-45          | 3071 | 36.8% | 24.8% | 38.4% |
+| 45-55          | 3351 | 37.8% | 24.5% | 37.7% |
+| 55-65          | 3070 | 38.2% | 24.9% | 36.9% |
+| >65            | 5289 | 43.5% | 25.0% | 31.5% |
 
 | corner share % — all leagues | n     | win%  | draw% | loss% |
 | ---------------------------- | ----- | ----- | ----- | ----- |
@@ -330,6 +474,7 @@ mars_table(&["corner share % — all leagues", "n", "win%", "draw%", "loss%"], &
 | >65                          | 78059 | 38.2% | 26.3% | 35.5% |
 
 ```rust
+
 // raw count bands: does 10+ corners specifically help?
 let cbands = [0.0, 3.0, 5.0, 7.0, 10.0, 100.0];
 let clabels = ["0-2", "3-4", "5-6", "7-9", "10+"];
@@ -353,6 +498,76 @@ let epl_counts = count_table(&epl_refs);
 mars_table(&["corners won (EPL)", "n", "win%", "draw%", "loss%"], &epl_counts);
 ```
 
+```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
+```
+
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
+
+| EPL season | matches with corners |
+| ---------- | -------------------- |
+| 2000/01    | 380                  |
+| 2001/02    | 380                  |
+| 2002/03    | 380                  |
+| 2003/04    | 383                  |
+| 2004/05    | 380                  |
+| 2005/06    | 380                  |
+| 2006/07    | 380                  |
+| 2007/08    | 380                  |
+| 2008/09    | 380                  |
+| 2009/10    | 380                  |
+| 2010/11    | 380                  |
+| 2011/12    | 380                  |
+| 2012/13    | 380                  |
+| 2013/14    | 380                  |
+| 2014/15    | 380                  |
+| 2015/16    | 419                  |
+| 2016/17    | 380                  |
+| 2017/18    | 380                  |
+| 2018/19    | 380                  |
+| 2019/20    | 380                  |
+| 2020/21    | 380                  |
+| 2021/22    | 380                  |
+| 2022/23    | 380                  |
+| 2023/24    | 380                  |
+| 2024/25    | 380                  |
+| 2025/26    | 380                  |
+| 2026/27    | 110                  |
+
+| corner share % | n    | win%  | draw% | loss% |
+| -------------- | ---- | ----- | ----- | ----- |
+| <35            | 5281 | 31.5% | 25.0% | 43.5% |
+| 35-45          | 3071 | 36.8% | 24.8% | 38.4% |
+| 45-55          | 3351 | 37.8% | 24.5% | 37.7% |
+| 55-65          | 3070 | 38.2% | 24.9% | 36.9% |
+| >65            | 5289 | 43.5% | 25.0% | 31.5% |
+
+| corner share % — all leagues | n     | win%  | draw% | loss% |
+| ---------------------------- | ----- | ----- | ----- | ----- |
+| <35                          | 77963 | 35.5% | 26.3% | 38.2% |
+| 35-45                        | 46418 | 36.8% | 26.4% | 36.8% |
+| 45-55                        | 48749 | 37.0% | 26.0% | 37.0% |
+| 55-65                        | 46435 | 36.8% | 26.3% | 36.8% |
+| >65                          | 78059 | 38.2% | 26.3% | 35.5% |
+
 | corners won (EPL) | n    | win%  | draw% | loss% |
 | ----------------- | ---- | ----- | ----- | ----- |
 | 0-2               | 3462 | 32.2% | 24.7% | 43.2% |
@@ -362,9 +577,88 @@ mars_table(&["corners won (EPL)", "n", "win%", "draw%", "loss%"], &epl_counts);
 | 10+               | 1915 | 42.3% | 26.6% | 31.0% |
 
 ```rust
+
 let all_counts = count_table(&all_refs);
 mars_table(&["corners won — all leagues", "n", "win%", "draw%", "loss%"], &all_counts);
 ```
+
+```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
+```
+
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
+
+| EPL season | matches with corners |
+| ---------- | -------------------- |
+| 2000/01    | 380                  |
+| 2001/02    | 380                  |
+| 2002/03    | 380                  |
+| 2003/04    | 383                  |
+| 2004/05    | 380                  |
+| 2005/06    | 380                  |
+| 2006/07    | 380                  |
+| 2007/08    | 380                  |
+| 2008/09    | 380                  |
+| 2009/10    | 380                  |
+| 2010/11    | 380                  |
+| 2011/12    | 380                  |
+| 2012/13    | 380                  |
+| 2013/14    | 380                  |
+| 2014/15    | 380                  |
+| 2015/16    | 419                  |
+| 2016/17    | 380                  |
+| 2017/18    | 380                  |
+| 2018/19    | 380                  |
+| 2019/20    | 380                  |
+| 2020/21    | 380                  |
+| 2021/22    | 380                  |
+| 2022/23    | 380                  |
+| 2023/24    | 380                  |
+| 2024/25    | 380                  |
+| 2025/26    | 380                  |
+| 2026/27    | 110                  |
+
+| corner share % | n    | win%  | draw% | loss% |
+| -------------- | ---- | ----- | ----- | ----- |
+| <35            | 5281 | 31.5% | 25.0% | 43.5% |
+| 35-45          | 3071 | 36.8% | 24.8% | 38.4% |
+| 45-55          | 3351 | 37.8% | 24.5% | 37.7% |
+| 55-65          | 3070 | 38.2% | 24.9% | 36.9% |
+| >65            | 5289 | 43.5% | 25.0% | 31.5% |
+
+| corner share % — all leagues | n     | win%  | draw% | loss% |
+| ---------------------------- | ----- | ----- | ----- | ----- |
+| <35                          | 77963 | 35.5% | 26.3% | 38.2% |
+| 35-45                        | 46418 | 36.8% | 26.4% | 36.8% |
+| 45-55                        | 48749 | 37.0% | 26.0% | 37.0% |
+| 55-65                        | 46435 | 36.8% | 26.3% | 36.8% |
+| >65                          | 78059 | 38.2% | 26.3% | 35.5% |
+
+| corners won (EPL) | n    | win%  | draw% | loss% |
+| ----------------- | ---- | ----- | ----- | ----- |
+| 0-2               | 3462 | 32.2% | 24.7% | 43.2% |
+| 3-4               | 5286 | 36.0% | 24.8% | 39.2% |
+| 5-6               | 4982 | 38.0% | 24.2% | 37.8% |
+| 7-9               | 4419 | 41.1% | 25.1% | 33.7% |
+| 10+               | 1915 | 42.3% | 26.6% | 31.0% |
 
 | corners won — all leagues | n     | win%  | draw% | loss% |
 | ------------------------- | ----- | ----- | ----- | ----- |
@@ -382,6 +676,7 @@ steadily; a plateau or dip at the extreme would mean corner dominance stops
 paying (or turns into sterile possession).
 
 ```rust
+
 // home win% by corner differential (bins of 2)
 let mut bins: Vec<(i64, usize, usize)> = Vec::new();
 for k in -8i64..=8 {
@@ -405,6 +700,92 @@ let d_rows: Vec<Vec<String>> = bins.iter().map(|(k, hw, n)| vec![
 mars_table(&["corner diff (home − away)", "matches", "home win%"], &d_rows);
 ```
 
+```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
+```
+
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
+
+| EPL season | matches with corners |
+| ---------- | -------------------- |
+| 2000/01    | 380                  |
+| 2001/02    | 380                  |
+| 2002/03    | 380                  |
+| 2003/04    | 383                  |
+| 2004/05    | 380                  |
+| 2005/06    | 380                  |
+| 2006/07    | 380                  |
+| 2007/08    | 380                  |
+| 2008/09    | 380                  |
+| 2009/10    | 380                  |
+| 2010/11    | 380                  |
+| 2011/12    | 380                  |
+| 2012/13    | 380                  |
+| 2013/14    | 380                  |
+| 2014/15    | 380                  |
+| 2015/16    | 419                  |
+| 2016/17    | 380                  |
+| 2017/18    | 380                  |
+| 2018/19    | 380                  |
+| 2019/20    | 380                  |
+| 2020/21    | 380                  |
+| 2021/22    | 380                  |
+| 2022/23    | 380                  |
+| 2023/24    | 380                  |
+| 2024/25    | 380                  |
+| 2025/26    | 380                  |
+| 2026/27    | 110                  |
+
+| corner share % | n    | win%  | draw% | loss% |
+| -------------- | ---- | ----- | ----- | ----- |
+| <35            | 5281 | 31.5% | 25.0% | 43.5% |
+| 35-45          | 3071 | 36.8% | 24.8% | 38.4% |
+| 45-55          | 3351 | 37.8% | 24.5% | 37.7% |
+| 55-65          | 3070 | 38.2% | 24.9% | 36.9% |
+| >65            | 5289 | 43.5% | 25.0% | 31.5% |
+
+| corner share % — all leagues | n     | win%  | draw% | loss% |
+| ---------------------------- | ----- | ----- | ----- | ----- |
+| <35                          | 77963 | 35.5% | 26.3% | 38.2% |
+| 35-45                        | 46418 | 36.8% | 26.4% | 36.8% |
+| 45-55                        | 48749 | 37.0% | 26.0% | 37.0% |
+| 55-65                        | 46435 | 36.8% | 26.3% | 36.8% |
+| >65                          | 78059 | 38.2% | 26.3% | 35.5% |
+
+| corners won (EPL) | n    | win%  | draw% | loss% |
+| ----------------- | ---- | ----- | ----- | ----- |
+| 0-2               | 3462 | 32.2% | 24.7% | 43.2% |
+| 3-4               | 5286 | 36.0% | 24.8% | 39.2% |
+| 5-6               | 4982 | 38.0% | 24.2% | 37.8% |
+| 7-9               | 4419 | 41.1% | 25.1% | 33.7% |
+| 10+               | 1915 | 42.3% | 26.6% | 31.0% |
+
+| corners won — all leagues | n     | win%  | draw% | loss% |
+| ------------------------- | ----- | ----- | ----- | ----- |
+| 0-2                       | 88929 | 37.1% | 23.6% | 39.3% |
+| 3-4                       | 84318 | 37.3% | 25.7% | 37.0% |
+| 5-6                       | 76410 | 37.3% | 26.1% | 36.6% |
+| 7-9                       | 60351 | 37.4% | 26.9% | 35.7% |
+| 10+                       | 22048 | 36.1% | 28.5% | 35.4% |
+
 | corner diff (home − away) | matches | home win% |
 | ------------------------- | ------- | --------- |
 | -16 to -14                | 6       | 16.7%     |
@@ -426,6 +807,7 @@ mars_table(&["corner diff (home − away)", "matches", "home win%"], &d_rows);
 | +16 to +18                | 9       | 55.6%     |
 
 ```rust
+
 // same for all leagues, wider bins of 4
 let mut bins2: Vec<(i64, usize, usize)> = Vec::new();
 for k in -5i64..=5 {
@@ -448,6 +830,112 @@ let d_rows2: Vec<Vec<String>> = bins2.iter().map(|(k, hw, n)| vec![
 ]).collect();
 mars_table(&["corner diff — all leagues", "matches", "home win%"], &d_rows2);
 ```
+
+```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
+```
+
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
+
+| EPL season | matches with corners |
+| ---------- | -------------------- |
+| 2000/01    | 380                  |
+| 2001/02    | 380                  |
+| 2002/03    | 380                  |
+| 2003/04    | 383                  |
+| 2004/05    | 380                  |
+| 2005/06    | 380                  |
+| 2006/07    | 380                  |
+| 2007/08    | 380                  |
+| 2008/09    | 380                  |
+| 2009/10    | 380                  |
+| 2010/11    | 380                  |
+| 2011/12    | 380                  |
+| 2012/13    | 380                  |
+| 2013/14    | 380                  |
+| 2014/15    | 380                  |
+| 2015/16    | 419                  |
+| 2016/17    | 380                  |
+| 2017/18    | 380                  |
+| 2018/19    | 380                  |
+| 2019/20    | 380                  |
+| 2020/21    | 380                  |
+| 2021/22    | 380                  |
+| 2022/23    | 380                  |
+| 2023/24    | 380                  |
+| 2024/25    | 380                  |
+| 2025/26    | 380                  |
+| 2026/27    | 110                  |
+
+| corner share % | n    | win%  | draw% | loss% |
+| -------------- | ---- | ----- | ----- | ----- |
+| <35            | 5281 | 31.5% | 25.0% | 43.5% |
+| 35-45          | 3071 | 36.8% | 24.8% | 38.4% |
+| 45-55          | 3351 | 37.8% | 24.5% | 37.7% |
+| 55-65          | 3070 | 38.2% | 24.9% | 36.9% |
+| >65            | 5289 | 43.5% | 25.0% | 31.5% |
+
+| corner share % — all leagues | n     | win%  | draw% | loss% |
+| ---------------------------- | ----- | ----- | ----- | ----- |
+| <35                          | 77963 | 35.5% | 26.3% | 38.2% |
+| 35-45                        | 46418 | 36.8% | 26.4% | 36.8% |
+| 45-55                        | 48749 | 37.0% | 26.0% | 37.0% |
+| 55-65                        | 46435 | 36.8% | 26.3% | 36.8% |
+| >65                          | 78059 | 38.2% | 26.3% | 35.5% |
+
+| corners won (EPL) | n    | win%  | draw% | loss% |
+| ----------------- | ---- | ----- | ----- | ----- |
+| 0-2               | 3462 | 32.2% | 24.7% | 43.2% |
+| 3-4               | 5286 | 36.0% | 24.8% | 39.2% |
+| 5-6               | 4982 | 38.0% | 24.2% | 37.8% |
+| 7-9               | 4419 | 41.1% | 25.1% | 33.7% |
+| 10+               | 1915 | 42.3% | 26.6% | 31.0% |
+
+| corners won — all leagues | n     | win%  | draw% | loss% |
+| ------------------------- | ----- | ----- | ----- | ----- |
+| 0-2                       | 88929 | 37.1% | 23.6% | 39.3% |
+| 3-4                       | 84318 | 37.3% | 25.7% | 37.0% |
+| 5-6                       | 76410 | 37.3% | 26.1% | 36.6% |
+| 7-9                       | 60351 | 37.4% | 26.9% | 35.7% |
+| 10+                       | 22048 | 36.1% | 28.5% | 35.4% |
+
+| corner diff (home − away) | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -16 to -14                | 6       | 16.7%     |
+| -14 to -12                | 22      | 36.4%     |
+| -12 to -10                | 53      | 50.9%     |
+| -10 to -8                 | 159     | 49.7%     |
+| -8 to -6                  | 322     | 37.3%     |
+| -6 to -4                  | 589     | 40.9%     |
+| -4 to -2                  | 1010    | 45.0%     |
+| -2 to +0                  | 1438    | 43.1%     |
+| +0 to +2                  | 1810    | 44.3%     |
+| +2 to +4                  | 1649    | 46.1%     |
+| +4 to +6                  | 1272    | 50.2%     |
+| +6 to +8                  | 862     | 49.3%     |
+| +8 to +10                 | 461     | 49.9%     |
+| +10 to +12                | 211     | 45.5%     |
+| +12 to +14                | 116     | 38.8%     |
+| +14 to +16                | 36      | 52.8%     |
+| +16 to +18                | 9       | 55.6%     |
 
 | corner diff — all leagues | matches | home win% |
 | ------------------------- | ------- | --------- |
@@ -472,6 +960,7 @@ identical matches. Shots-on-target is included as the quality-weighted attacking
 measure.
 
 ```rust
+
 // Pearson correlation between a metric share and home win (1/0)
 fn pearson(xs: &[f64], ys: &[f64]) -> f64 {
     let n = xs.len() as f64;
@@ -543,12 +1032,129 @@ println!("EPL SOG-share subset ({} matches): corr(shots on target share, home wi
 ```
 
 ```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
 EPL (8496 matches): corr(home corner share, home win) = 0.050
 EPL: corr(home shot share,   home win) = 0.259
 EPL: corr(home possession,   home win) = 0.120
 ALL (111164 matches): corr(corner share)=-0.012 corr(shot share)=0.195 corr(possession)=0.016
 EPL SOG-share subset (10032 matches): corr(shots on target share, home win) = 0.400
 ```
+
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
+
+| EPL season | matches with corners |
+| ---------- | -------------------- |
+| 2000/01    | 380                  |
+| 2001/02    | 380                  |
+| 2002/03    | 380                  |
+| 2003/04    | 383                  |
+| 2004/05    | 380                  |
+| 2005/06    | 380                  |
+| 2006/07    | 380                  |
+| 2007/08    | 380                  |
+| 2008/09    | 380                  |
+| 2009/10    | 380                  |
+| 2010/11    | 380                  |
+| 2011/12    | 380                  |
+| 2012/13    | 380                  |
+| 2013/14    | 380                  |
+| 2014/15    | 380                  |
+| 2015/16    | 419                  |
+| 2016/17    | 380                  |
+| 2017/18    | 380                  |
+| 2018/19    | 380                  |
+| 2019/20    | 380                  |
+| 2020/21    | 380                  |
+| 2021/22    | 380                  |
+| 2022/23    | 380                  |
+| 2023/24    | 380                  |
+| 2024/25    | 380                  |
+| 2025/26    | 380                  |
+| 2026/27    | 110                  |
+
+| corner share % | n    | win%  | draw% | loss% |
+| -------------- | ---- | ----- | ----- | ----- |
+| <35            | 5281 | 31.5% | 25.0% | 43.5% |
+| 35-45          | 3071 | 36.8% | 24.8% | 38.4% |
+| 45-55          | 3351 | 37.8% | 24.5% | 37.7% |
+| 55-65          | 3070 | 38.2% | 24.9% | 36.9% |
+| >65            | 5289 | 43.5% | 25.0% | 31.5% |
+
+| corner share % — all leagues | n     | win%  | draw% | loss% |
+| ---------------------------- | ----- | ----- | ----- | ----- |
+| <35                          | 77963 | 35.5% | 26.3% | 38.2% |
+| 35-45                        | 46418 | 36.8% | 26.4% | 36.8% |
+| 45-55                        | 48749 | 37.0% | 26.0% | 37.0% |
+| 55-65                        | 46435 | 36.8% | 26.3% | 36.8% |
+| >65                          | 78059 | 38.2% | 26.3% | 35.5% |
+
+| corners won (EPL) | n    | win%  | draw% | loss% |
+| ----------------- | ---- | ----- | ----- | ----- |
+| 0-2               | 3462 | 32.2% | 24.7% | 43.2% |
+| 3-4               | 5286 | 36.0% | 24.8% | 39.2% |
+| 5-6               | 4982 | 38.0% | 24.2% | 37.8% |
+| 7-9               | 4419 | 41.1% | 25.1% | 33.7% |
+| 10+               | 1915 | 42.3% | 26.6% | 31.0% |
+
+| corners won — all leagues | n     | win%  | draw% | loss% |
+| ------------------------- | ----- | ----- | ----- | ----- |
+| 0-2                       | 88929 | 37.1% | 23.6% | 39.3% |
+| 3-4                       | 84318 | 37.3% | 25.7% | 37.0% |
+| 5-6                       | 76410 | 37.3% | 26.1% | 36.6% |
+| 7-9                       | 60351 | 37.4% | 26.9% | 35.7% |
+| 10+                       | 22048 | 36.1% | 28.5% | 35.4% |
+
+| corner diff (home − away) | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -16 to -14                | 6       | 16.7%     |
+| -14 to -12                | 22      | 36.4%     |
+| -12 to -10                | 53      | 50.9%     |
+| -10 to -8                 | 159     | 49.7%     |
+| -8 to -6                  | 322     | 37.3%     |
+| -6 to -4                  | 589     | 40.9%     |
+| -4 to -2                  | 1010    | 45.0%     |
+| -2 to +0                  | 1438    | 43.1%     |
+| +0 to +2                  | 1810    | 44.3%     |
+| +2 to +4                  | 1649    | 46.1%     |
+| +4 to +6                  | 1272    | 50.2%     |
+| +6 to +8                  | 862     | 49.3%     |
+| +8 to +10                 | 461     | 49.9%     |
+| +10 to +12                | 211     | 45.5%     |
+| +12 to +14                | 116     | 38.8%     |
+| +14 to +16                | 36      | 52.8%     |
+| +16 to +18                | 9       | 55.6%     |
+
+| corner diff — all leagues | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -20 to -16                | 23      | 34.8%     |
+| -16 to -12                | 228     | 44.3%     |
+| -12 to -8                 | 2115    | 46.6%     |
+| -8 to -4                  | 12634   | 45.3%     |
+| -4 to +0                  | 39147   | 45.7%     |
+| +0 to +4                  | 71312   | 45.6%     |
+| +4 to +8                  | 30686   | 43.2%     |
+| +8 to +12                 | 8330    | 40.8%     |
+| +12 to +16                | 1389    | 38.9%     |
+| +16 to +20                | 147     | 44.9%     |
+| +20 to +24                | 13      | 46.2%     |
 
 ### The paradox cases: corner dominance without victory
 
@@ -558,6 +1164,7 @@ dominance were destiny both would be rare. The team tables show who lives in
 each tail.
 
 ```rust
+
 // team-perspective: wins with <35% corner share, losses with >65%
 #[derive(Default)]
 struct Tally { low_w: usize, tot_w: usize, high_l: usize, tot_l: usize }
@@ -614,9 +1221,131 @@ mars_table(&["team (EPL, all seasons)", "wins <35% share", "total wins", "low-sh
 ```
 
 ```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
+EPL (8496 matches): corr(home corner share, home win) = 0.050
+EPL: corr(home shot share,   home win) = 0.259
+EPL: corr(home possession,   home win) = 0.120
+ALL (111164 matches): corr(corner share)=-0.012 corr(shot share)=0.195 corr(possession)=0.016
+EPL SOG-share subset (10032 matches): corr(shots on target share, home win) = 0.400
 EPL team-matches: wins 7536 | wins with <35%% corner share: 1664 (22.1%% of wins)
 EPL losses 7536 | losses with >65%% corner share: 1664 (22.1%% of losses)
 ```
+
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
+
+| EPL season | matches with corners |
+| ---------- | -------------------- |
+| 2000/01    | 380                  |
+| 2001/02    | 380                  |
+| 2002/03    | 380                  |
+| 2003/04    | 383                  |
+| 2004/05    | 380                  |
+| 2005/06    | 380                  |
+| 2006/07    | 380                  |
+| 2007/08    | 380                  |
+| 2008/09    | 380                  |
+| 2009/10    | 380                  |
+| 2010/11    | 380                  |
+| 2011/12    | 380                  |
+| 2012/13    | 380                  |
+| 2013/14    | 380                  |
+| 2014/15    | 380                  |
+| 2015/16    | 419                  |
+| 2016/17    | 380                  |
+| 2017/18    | 380                  |
+| 2018/19    | 380                  |
+| 2019/20    | 380                  |
+| 2020/21    | 380                  |
+| 2021/22    | 380                  |
+| 2022/23    | 380                  |
+| 2023/24    | 380                  |
+| 2024/25    | 380                  |
+| 2025/26    | 380                  |
+| 2026/27    | 110                  |
+
+| corner share % | n    | win%  | draw% | loss% |
+| -------------- | ---- | ----- | ----- | ----- |
+| <35            | 5281 | 31.5% | 25.0% | 43.5% |
+| 35-45          | 3071 | 36.8% | 24.8% | 38.4% |
+| 45-55          | 3351 | 37.8% | 24.5% | 37.7% |
+| 55-65          | 3070 | 38.2% | 24.9% | 36.9% |
+| >65            | 5289 | 43.5% | 25.0% | 31.5% |
+
+| corner share % — all leagues | n     | win%  | draw% | loss% |
+| ---------------------------- | ----- | ----- | ----- | ----- |
+| <35                          | 77963 | 35.5% | 26.3% | 38.2% |
+| 35-45                        | 46418 | 36.8% | 26.4% | 36.8% |
+| 45-55                        | 48749 | 37.0% | 26.0% | 37.0% |
+| 55-65                        | 46435 | 36.8% | 26.3% | 36.8% |
+| >65                          | 78059 | 38.2% | 26.3% | 35.5% |
+
+| corners won (EPL) | n    | win%  | draw% | loss% |
+| ----------------- | ---- | ----- | ----- | ----- |
+| 0-2               | 3462 | 32.2% | 24.7% | 43.2% |
+| 3-4               | 5286 | 36.0% | 24.8% | 39.2% |
+| 5-6               | 4982 | 38.0% | 24.2% | 37.8% |
+| 7-9               | 4419 | 41.1% | 25.1% | 33.7% |
+| 10+               | 1915 | 42.3% | 26.6% | 31.0% |
+
+| corners won — all leagues | n     | win%  | draw% | loss% |
+| ------------------------- | ----- | ----- | ----- | ----- |
+| 0-2                       | 88929 | 37.1% | 23.6% | 39.3% |
+| 3-4                       | 84318 | 37.3% | 25.7% | 37.0% |
+| 5-6                       | 76410 | 37.3% | 26.1% | 36.6% |
+| 7-9                       | 60351 | 37.4% | 26.9% | 35.7% |
+| 10+                       | 22048 | 36.1% | 28.5% | 35.4% |
+
+| corner diff (home − away) | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -16 to -14                | 6       | 16.7%     |
+| -14 to -12                | 22      | 36.4%     |
+| -12 to -10                | 53      | 50.9%     |
+| -10 to -8                 | 159     | 49.7%     |
+| -8 to -6                  | 322     | 37.3%     |
+| -6 to -4                  | 589     | 40.9%     |
+| -4 to -2                  | 1010    | 45.0%     |
+| -2 to +0                  | 1438    | 43.1%     |
+| +0 to +2                  | 1810    | 44.3%     |
+| +2 to +4                  | 1649    | 46.1%     |
+| +4 to +6                  | 1272    | 50.2%     |
+| +6 to +8                  | 862     | 49.3%     |
+| +8 to +10                 | 461     | 49.9%     |
+| +10 to +12                | 211     | 45.5%     |
+| +12 to +14                | 116     | 38.8%     |
+| +14 to +16                | 36      | 52.8%     |
+| +16 to +18                | 9       | 55.6%     |
+
+| corner diff — all leagues | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -20 to -16                | 23      | 34.8%     |
+| -16 to -12                | 228     | 44.3%     |
+| -12 to -8                 | 2115    | 46.6%     |
+| -8 to -4                  | 12634   | 45.3%     |
+| -4 to +0                  | 39147   | 45.7%     |
+| +0 to +4                  | 71312   | 45.6%     |
+| +4 to +8                  | 30686   | 43.2%     |
+| +8 to +12                 | 8330    | 40.8%     |
+| +12 to +16                | 1389    | 38.9%     |
+| +16 to +20                | 147     | 44.9%     |
+| +20 to +24                | 13      | 46.2%     |
 
 | team (EPL, all seasons) | wins <35% share | total wins | low-share win share |
 | ----------------------- | --------------- | ---------- | ------------------- |
@@ -634,6 +1363,7 @@ EPL losses 7536 | losses with >65%% corner share: 1664 (22.1%% of losses)
 | Blackburn               | 45              | 140        | 32%                 |
 
 ```rust
+
 let mut cand_l: Vec<(&String, &(usize, usize, usize, usize))> = team_tot.iter()
     .filter(|(_, t)| t.2 >= 8)
     .collect();
@@ -648,6 +1378,148 @@ let top_l: Vec<Vec<String>> = cand_l.iter().take(12).map(|(tm, t)| vec![
 ]).collect();
 mars_table(&["team (EPL, all seasons)", "losses >65% share", "total losses", "high-share loss share"], &top_l);
 ```
+
+```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
+EPL (8496 matches): corr(home corner share, home win) = 0.050
+EPL: corr(home shot share,   home win) = 0.259
+EPL: corr(home possession,   home win) = 0.120
+ALL (111164 matches): corr(corner share)=-0.012 corr(shot share)=0.195 corr(possession)=0.016
+EPL SOG-share subset (10032 matches): corr(shots on target share, home win) = 0.400
+EPL team-matches: wins 7536 | wins with <35%% corner share: 1664 (22.1%% of wins)
+EPL losses 7536 | losses with >65%% corner share: 1664 (22.1%% of losses)
+```
+
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
+
+| EPL season | matches with corners |
+| ---------- | -------------------- |
+| 2000/01    | 380                  |
+| 2001/02    | 380                  |
+| 2002/03    | 380                  |
+| 2003/04    | 383                  |
+| 2004/05    | 380                  |
+| 2005/06    | 380                  |
+| 2006/07    | 380                  |
+| 2007/08    | 380                  |
+| 2008/09    | 380                  |
+| 2009/10    | 380                  |
+| 2010/11    | 380                  |
+| 2011/12    | 380                  |
+| 2012/13    | 380                  |
+| 2013/14    | 380                  |
+| 2014/15    | 380                  |
+| 2015/16    | 419                  |
+| 2016/17    | 380                  |
+| 2017/18    | 380                  |
+| 2018/19    | 380                  |
+| 2019/20    | 380                  |
+| 2020/21    | 380                  |
+| 2021/22    | 380                  |
+| 2022/23    | 380                  |
+| 2023/24    | 380                  |
+| 2024/25    | 380                  |
+| 2025/26    | 380                  |
+| 2026/27    | 110                  |
+
+| corner share % | n    | win%  | draw% | loss% |
+| -------------- | ---- | ----- | ----- | ----- |
+| <35            | 5281 | 31.5% | 25.0% | 43.5% |
+| 35-45          | 3071 | 36.8% | 24.8% | 38.4% |
+| 45-55          | 3351 | 37.8% | 24.5% | 37.7% |
+| 55-65          | 3070 | 38.2% | 24.9% | 36.9% |
+| >65            | 5289 | 43.5% | 25.0% | 31.5% |
+
+| corner share % — all leagues | n     | win%  | draw% | loss% |
+| ---------------------------- | ----- | ----- | ----- | ----- |
+| <35                          | 77963 | 35.5% | 26.3% | 38.2% |
+| 35-45                        | 46418 | 36.8% | 26.4% | 36.8% |
+| 45-55                        | 48749 | 37.0% | 26.0% | 37.0% |
+| 55-65                        | 46435 | 36.8% | 26.3% | 36.8% |
+| >65                          | 78059 | 38.2% | 26.3% | 35.5% |
+
+| corners won (EPL) | n    | win%  | draw% | loss% |
+| ----------------- | ---- | ----- | ----- | ----- |
+| 0-2               | 3462 | 32.2% | 24.7% | 43.2% |
+| 3-4               | 5286 | 36.0% | 24.8% | 39.2% |
+| 5-6               | 4982 | 38.0% | 24.2% | 37.8% |
+| 7-9               | 4419 | 41.1% | 25.1% | 33.7% |
+| 10+               | 1915 | 42.3% | 26.6% | 31.0% |
+
+| corners won — all leagues | n     | win%  | draw% | loss% |
+| ------------------------- | ----- | ----- | ----- | ----- |
+| 0-2                       | 88929 | 37.1% | 23.6% | 39.3% |
+| 3-4                       | 84318 | 37.3% | 25.7% | 37.0% |
+| 5-6                       | 76410 | 37.3% | 26.1% | 36.6% |
+| 7-9                       | 60351 | 37.4% | 26.9% | 35.7% |
+| 10+                       | 22048 | 36.1% | 28.5% | 35.4% |
+
+| corner diff (home − away) | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -16 to -14                | 6       | 16.7%     |
+| -14 to -12                | 22      | 36.4%     |
+| -12 to -10                | 53      | 50.9%     |
+| -10 to -8                 | 159     | 49.7%     |
+| -8 to -6                  | 322     | 37.3%     |
+| -6 to -4                  | 589     | 40.9%     |
+| -4 to -2                  | 1010    | 45.0%     |
+| -2 to +0                  | 1438    | 43.1%     |
+| +0 to +2                  | 1810    | 44.3%     |
+| +2 to +4                  | 1649    | 46.1%     |
+| +4 to +6                  | 1272    | 50.2%     |
+| +6 to +8                  | 862     | 49.3%     |
+| +8 to +10                 | 461     | 49.9%     |
+| +10 to +12                | 211     | 45.5%     |
+| +12 to +14                | 116     | 38.8%     |
+| +14 to +16                | 36      | 52.8%     |
+| +16 to +18                | 9       | 55.6%     |
+
+| corner diff — all leagues | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -20 to -16                | 23      | 34.8%     |
+| -16 to -12                | 228     | 44.3%     |
+| -12 to -8                 | 2115    | 46.6%     |
+| -8 to -4                  | 12634   | 45.3%     |
+| -4 to +0                  | 39147   | 45.7%     |
+| +0 to +4                  | 71312   | 45.6%     |
+| +4 to +8                  | 30686   | 43.2%     |
+| +8 to +12                 | 8330    | 40.8%     |
+| +12 to +16                | 1389    | 38.9%     |
+| +16 to +20                | 147     | 44.9%     |
+| +20 to +24                | 13      | 46.2%     |
+
+| team (EPL, all seasons) | wins <35% share | total wins | low-share win share |
+| ----------------------- | --------------- | ---------- | ------------------- |
+| QPR                     | 11              | 22         | 50%                 |
+| Burnley                 | 41              | 92         | 45%                 |
+| Derby                   | 8               | 19         | 42%                 |
+| Nott'm Forest           | 21              | 50         | 42%                 |
+| Hull                    | 18              | 44         | 41%                 |
+| Sunderland              | 53              | 143        | 37%                 |
+| Ipswich                 | 13              | 36         | 36%                 |
+| Charlton                | 29              | 85         | 34%                 |
+| Watford                 | 23              | 68         | 34%                 |
+| Stoke                   | 39              | 116        | 34%                 |
+| Sheffield United        | 11              | 34         | 32%                 |
+| Blackburn               | 45              | 140        | 32%                 |
 
 | team (EPL, all seasons) | losses >65% share | total losses | high-share loss share |
 | ----------------------- | ----------------- | ------------ | --------------------- |
@@ -674,6 +1546,7 @@ and by opponent strength (the opponent's final season points, top vs bottom half
 within its league-season).
 
 ```rust
+
 // team-season points for opponent strength (all matches_full matches)
 let mut tp: HashMap<(String, String, i64), i64> = HashMap::new();
 for i in 0..mf.height() {
@@ -720,6 +1593,163 @@ let ctx_rows: Vec<Vec<String>> = (0..5).map(|b| vec![
 mars_table(&["corner share", "n vs weak / strong", "win% vs weak / strong"], &ctx_rows);
 ```
 
+```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
+EPL (8496 matches): corr(home corner share, home win) = 0.050
+EPL: corr(home shot share,   home win) = 0.259
+EPL: corr(home possession,   home win) = 0.120
+ALL (111164 matches): corr(corner share)=-0.012 corr(shot share)=0.195 corr(possession)=0.016
+EPL SOG-share subset (10032 matches): corr(shots on target share, home win) = 0.400
+EPL team-matches: wins 7536 | wins with <35%% corner share: 1664 (22.1%% of wins)
+EPL losses 7536 | losses with >65%% corner share: 1664 (22.1%% of losses)
+```
+
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
+
+| EPL season | matches with corners |
+| ---------- | -------------------- |
+| 2000/01    | 380                  |
+| 2001/02    | 380                  |
+| 2002/03    | 380                  |
+| 2003/04    | 383                  |
+| 2004/05    | 380                  |
+| 2005/06    | 380                  |
+| 2006/07    | 380                  |
+| 2007/08    | 380                  |
+| 2008/09    | 380                  |
+| 2009/10    | 380                  |
+| 2010/11    | 380                  |
+| 2011/12    | 380                  |
+| 2012/13    | 380                  |
+| 2013/14    | 380                  |
+| 2014/15    | 380                  |
+| 2015/16    | 419                  |
+| 2016/17    | 380                  |
+| 2017/18    | 380                  |
+| 2018/19    | 380                  |
+| 2019/20    | 380                  |
+| 2020/21    | 380                  |
+| 2021/22    | 380                  |
+| 2022/23    | 380                  |
+| 2023/24    | 380                  |
+| 2024/25    | 380                  |
+| 2025/26    | 380                  |
+| 2026/27    | 110                  |
+
+| corner share % | n    | win%  | draw% | loss% |
+| -------------- | ---- | ----- | ----- | ----- |
+| <35            | 5281 | 31.5% | 25.0% | 43.5% |
+| 35-45          | 3071 | 36.8% | 24.8% | 38.4% |
+| 45-55          | 3351 | 37.8% | 24.5% | 37.7% |
+| 55-65          | 3070 | 38.2% | 24.9% | 36.9% |
+| >65            | 5289 | 43.5% | 25.0% | 31.5% |
+
+| corner share % — all leagues | n     | win%  | draw% | loss% |
+| ---------------------------- | ----- | ----- | ----- | ----- |
+| <35                          | 77963 | 35.5% | 26.3% | 38.2% |
+| 35-45                        | 46418 | 36.8% | 26.4% | 36.8% |
+| 45-55                        | 48749 | 37.0% | 26.0% | 37.0% |
+| 55-65                        | 46435 | 36.8% | 26.3% | 36.8% |
+| >65                          | 78059 | 38.2% | 26.3% | 35.5% |
+
+| corners won (EPL) | n    | win%  | draw% | loss% |
+| ----------------- | ---- | ----- | ----- | ----- |
+| 0-2               | 3462 | 32.2% | 24.7% | 43.2% |
+| 3-4               | 5286 | 36.0% | 24.8% | 39.2% |
+| 5-6               | 4982 | 38.0% | 24.2% | 37.8% |
+| 7-9               | 4419 | 41.1% | 25.1% | 33.7% |
+| 10+               | 1915 | 42.3% | 26.6% | 31.0% |
+
+| corners won — all leagues | n     | win%  | draw% | loss% |
+| ------------------------- | ----- | ----- | ----- | ----- |
+| 0-2                       | 88929 | 37.1% | 23.6% | 39.3% |
+| 3-4                       | 84318 | 37.3% | 25.7% | 37.0% |
+| 5-6                       | 76410 | 37.3% | 26.1% | 36.6% |
+| 7-9                       | 60351 | 37.4% | 26.9% | 35.7% |
+| 10+                       | 22048 | 36.1% | 28.5% | 35.4% |
+
+| corner diff (home − away) | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -16 to -14                | 6       | 16.7%     |
+| -14 to -12                | 22      | 36.4%     |
+| -12 to -10                | 53      | 50.9%     |
+| -10 to -8                 | 159     | 49.7%     |
+| -8 to -6                  | 322     | 37.3%     |
+| -6 to -4                  | 589     | 40.9%     |
+| -4 to -2                  | 1010    | 45.0%     |
+| -2 to +0                  | 1438    | 43.1%     |
+| +0 to +2                  | 1810    | 44.3%     |
+| +2 to +4                  | 1649    | 46.1%     |
+| +4 to +6                  | 1272    | 50.2%     |
+| +6 to +8                  | 862     | 49.3%     |
+| +8 to +10                 | 461     | 49.9%     |
+| +10 to +12                | 211     | 45.5%     |
+| +12 to +14                | 116     | 38.8%     |
+| +14 to +16                | 36      | 52.8%     |
+| +16 to +18                | 9       | 55.6%     |
+
+| corner diff — all leagues | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -20 to -16                | 23      | 34.8%     |
+| -16 to -12                | 228     | 44.3%     |
+| -12 to -8                 | 2115    | 46.6%     |
+| -8 to -4                  | 12634   | 45.3%     |
+| -4 to +0                  | 39147   | 45.7%     |
+| +0 to +4                  | 71312   | 45.6%     |
+| +4 to +8                  | 30686   | 43.2%     |
+| +8 to +12                 | 8330    | 40.8%     |
+| +12 to +16                | 1389    | 38.9%     |
+| +16 to +20                | 147     | 44.9%     |
+| +20 to +24                | 13      | 46.2%     |
+
+| team (EPL, all seasons) | wins <35% share | total wins | low-share win share |
+| ----------------------- | --------------- | ---------- | ------------------- |
+| QPR                     | 11              | 22         | 50%                 |
+| Burnley                 | 41              | 92         | 45%                 |
+| Derby                   | 8               | 19         | 42%                 |
+| Nott'm Forest           | 21              | 50         | 42%                 |
+| Hull                    | 18              | 44         | 41%                 |
+| Sunderland              | 53              | 143        | 37%                 |
+| Ipswich                 | 13              | 36         | 36%                 |
+| Charlton                | 29              | 85         | 34%                 |
+| Watford                 | 23              | 68         | 34%                 |
+| Stoke                   | 39              | 116        | 34%                 |
+| Sheffield United        | 11              | 34         | 32%                 |
+| Blackburn               | 45              | 140        | 32%                 |
+
+| team (EPL, all seasons) | losses >65% share | total losses | high-share loss share |
+| ----------------------- | ----------------- | ------------ | --------------------- |
+| Liverpool               | 91                | 204          | 45%                   |
+| Man City                | 92                | 240          | 38%                   |
+| Chelsea                 | 78                | 210          | 37%                   |
+| Man United              | 73                | 205          | 36%                   |
+| Reading                 | 19                | 59           | 32%                   |
+| Leeds                   | 40                | 127          | 31%                   |
+| Arsenal                 | 60                | 195          | 31%                   |
+| Tottenham               | 85                | 321          | 26%                   |
+| Ipswich                 | 16                | 62           | 26%                   |
+| Everton                 | 88                | 352          | 25%                   |
+| Aston Villa             | 83                | 335          | 25%                   |
+| Blackburn               | 40                | 168          | 24%                   |
+
 | corner share | n vs weak / strong | win% vs weak / strong |
 | ------------ | ------------------ | --------------------- |
 | <35          | 1917 / 3364        | 46% / 24%             |
@@ -729,6 +1759,7 @@ mars_table(&["corner share", "n vs weak / strong", "win% vs weak / strong"], &ct
 | >65          | 3210 / 2079        | 51% / 33%             |
 
 ```rust
+
 println!("opponent strength = top-half finishers in same league-season (points)");
 
 // home vs away: same bands applied to each side separately
@@ -761,18 +1792,181 @@ mars_table(&["corner share", "home win% / loss%", "away win% / loss%"], &ha_rows
 ```
 
 ```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
+EPL (8496 matches): corr(home corner share, home win) = 0.050
+EPL: corr(home shot share,   home win) = 0.259
+EPL: corr(home possession,   home win) = 0.120
+ALL (111164 matches): corr(corner share)=-0.012 corr(shot share)=0.195 corr(possession)=0.016
+EPL SOG-share subset (10032 matches): corr(shots on target share, home win) = 0.400
+EPL team-matches: wins 7536 | wins with <35%% corner share: 1664 (22.1%% of wins)
+EPL losses 7536 | losses with >65%% corner share: 1664 (22.1%% of losses)
 opponent strength = top-half finishers in same league-season (points)
 ```
 
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
+
+| EPL season | matches with corners |
+| ---------- | -------------------- |
+| 2000/01    | 380                  |
+| 2001/02    | 380                  |
+| 2002/03    | 380                  |
+| 2003/04    | 383                  |
+| 2004/05    | 380                  |
+| 2005/06    | 380                  |
+| 2006/07    | 380                  |
+| 2007/08    | 380                  |
+| 2008/09    | 380                  |
+| 2009/10    | 380                  |
+| 2010/11    | 380                  |
+| 2011/12    | 380                  |
+| 2012/13    | 380                  |
+| 2013/14    | 380                  |
+| 2014/15    | 380                  |
+| 2015/16    | 419                  |
+| 2016/17    | 380                  |
+| 2017/18    | 380                  |
+| 2018/19    | 380                  |
+| 2019/20    | 380                  |
+| 2020/21    | 380                  |
+| 2021/22    | 380                  |
+| 2022/23    | 380                  |
+| 2023/24    | 380                  |
+| 2024/25    | 380                  |
+| 2025/26    | 380                  |
+| 2026/27    | 110                  |
+
+| corner share % | n    | win%  | draw% | loss% |
+| -------------- | ---- | ----- | ----- | ----- |
+| <35            | 5281 | 31.5% | 25.0% | 43.5% |
+| 35-45          | 3071 | 36.8% | 24.8% | 38.4% |
+| 45-55          | 3351 | 37.8% | 24.5% | 37.7% |
+| 55-65          | 3070 | 38.2% | 24.9% | 36.9% |
+| >65            | 5289 | 43.5% | 25.0% | 31.5% |
+
+| corner share % — all leagues | n     | win%  | draw% | loss% |
+| ---------------------------- | ----- | ----- | ----- | ----- |
+| <35                          | 77963 | 35.5% | 26.3% | 38.2% |
+| 35-45                        | 46418 | 36.8% | 26.4% | 36.8% |
+| 45-55                        | 48749 | 37.0% | 26.0% | 37.0% |
+| 55-65                        | 46435 | 36.8% | 26.3% | 36.8% |
+| >65                          | 78059 | 38.2% | 26.3% | 35.5% |
+
+| corners won (EPL) | n    | win%  | draw% | loss% |
+| ----------------- | ---- | ----- | ----- | ----- |
+| 0-2               | 3462 | 32.2% | 24.7% | 43.2% |
+| 3-4               | 5286 | 36.0% | 24.8% | 39.2% |
+| 5-6               | 4982 | 38.0% | 24.2% | 37.8% |
+| 7-9               | 4419 | 41.1% | 25.1% | 33.7% |
+| 10+               | 1915 | 42.3% | 26.6% | 31.0% |
+
+| corners won — all leagues | n     | win%  | draw% | loss% |
+| ------------------------- | ----- | ----- | ----- | ----- |
+| 0-2                       | 88929 | 37.1% | 23.6% | 39.3% |
+| 3-4                       | 84318 | 37.3% | 25.7% | 37.0% |
+| 5-6                       | 76410 | 37.3% | 26.1% | 36.6% |
+| 7-9                       | 60351 | 37.4% | 26.9% | 35.7% |
+| 10+                       | 22048 | 36.1% | 28.5% | 35.4% |
+
+| corner diff (home − away) | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -16 to -14                | 6       | 16.7%     |
+| -14 to -12                | 22      | 36.4%     |
+| -12 to -10                | 53      | 50.9%     |
+| -10 to -8                 | 159     | 49.7%     |
+| -8 to -6                  | 322     | 37.3%     |
+| -6 to -4                  | 589     | 40.9%     |
+| -4 to -2                  | 1010    | 45.0%     |
+| -2 to +0                  | 1438    | 43.1%     |
+| +0 to +2                  | 1810    | 44.3%     |
+| +2 to +4                  | 1649    | 46.1%     |
+| +4 to +6                  | 1272    | 50.2%     |
+| +6 to +8                  | 862     | 49.3%     |
+| +8 to +10                 | 461     | 49.9%     |
+| +10 to +12                | 211     | 45.5%     |
+| +12 to +14                | 116     | 38.8%     |
+| +14 to +16                | 36      | 52.8%     |
+| +16 to +18                | 9       | 55.6%     |
+
+| corner diff — all leagues | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -20 to -16                | 23      | 34.8%     |
+| -16 to -12                | 228     | 44.3%     |
+| -12 to -8                 | 2115    | 46.6%     |
+| -8 to -4                  | 12634   | 45.3%     |
+| -4 to +0                  | 39147   | 45.7%     |
+| +0 to +4                  | 71312   | 45.6%     |
+| +4 to +8                  | 30686   | 43.2%     |
+| +8 to +12                 | 8330    | 40.8%     |
+| +12 to +16                | 1389    | 38.9%     |
+| +16 to +20                | 147     | 44.9%     |
+| +20 to +24                | 13      | 46.2%     |
+
+| team (EPL, all seasons) | wins <35% share | total wins | low-share win share |
+| ----------------------- | --------------- | ---------- | ------------------- |
+| QPR                     | 11              | 22         | 50%                 |
+| Burnley                 | 41              | 92         | 45%                 |
+| Derby                   | 8               | 19         | 42%                 |
+| Nott'm Forest           | 21              | 50         | 42%                 |
+| Hull                    | 18              | 44         | 41%                 |
+| Sunderland              | 53              | 143        | 37%                 |
+| Ipswich                 | 13              | 36         | 36%                 |
+| Charlton                | 29              | 85         | 34%                 |
+| Watford                 | 23              | 68         | 34%                 |
+| Stoke                   | 39              | 116        | 34%                 |
+| Sheffield United        | 11              | 34         | 32%                 |
+| Blackburn               | 45              | 140        | 32%                 |
+
+| team (EPL, all seasons) | losses >65% share | total losses | high-share loss share |
+| ----------------------- | ----------------- | ------------ | --------------------- |
+| Liverpool               | 91                | 204          | 45%                   |
+| Man City                | 92                | 240          | 38%                   |
+| Chelsea                 | 78                | 210          | 37%                   |
+| Man United              | 73                | 205          | 36%                   |
+| Reading                 | 19                | 59           | 32%                   |
+| Leeds                   | 40                | 127          | 31%                   |
+| Arsenal                 | 60                | 195          | 31%                   |
+| Tottenham               | 85                | 321          | 26%                   |
+| Ipswich                 | 16                | 62           | 26%                   |
+| Everton                 | 88                | 352          | 25%                   |
+| Aston Villa             | 83                | 335          | 25%                   |
+| Blackburn               | 40                | 168          | 24%                   |
+
+| corner share | n vs weak / strong | win% vs weak / strong |
+| ------------ | ------------------ | --------------------- |
+| <35          | 1919 / 3362        | 45% / 24%             |
+| 35-45        | 1390 / 1681        | 49% / 27%             |
+| 45-55        | 1674 / 1677        | 49% / 27%             |
+| 55-65        | 1629 / 1441        | 48% / 27%             |
+| >65          | 3206 / 2083        | 51% / 32%             |
+
 | corner share | home win% / loss% | away win% / loss% |
 | ------------ | ----------------- | ----------------- |
-| <35          | 42.1%             | 33.1%             |
-| 35-45        | 44.5%             | 30.9%             |
-| 45-55        | 44.7%             | 30.8%             |
-| 55-65        | 43.7%             | 31.2%             |
-| >65          | 49.6%             | 25.4%             |
+| <35          | 42.1%             | 33.1%             | 25.4% | 49.5% |
+| 35-45        | 44.5%             | 30.9%             | 31.1% | 43.9% |
+| 45-55        | 44.7%             | 30.8%             | 31.0% | 44.5% |
+| 55-65        | 43.7%             | 31.2%             | 30.9% | 44.5% |
+| >65          | 49.6%             | 25.4%             | 33.1% | 42.1% |
 
 ```rust
+
 // average home corner share per EPL season — venue baseline
 let mut hshare_by_season: HashMap<String, (f64, usize)> = HashMap::new();
 for r in &epl {
@@ -787,6 +1981,180 @@ let mut hs_rows: Vec<Vec<String>> = hshare_by_season.iter().map(|(s, (sum, n))| 
 hs_rows.sort();
 mars_table(&["EPL season", "avg home corner share", "matches"], &hs_rows);
 ```
+
+```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
+EPL (8496 matches): corr(home corner share, home win) = 0.050
+EPL: corr(home shot share,   home win) = 0.259
+EPL: corr(home possession,   home win) = 0.120
+ALL (111164 matches): corr(corner share)=-0.012 corr(shot share)=0.195 corr(possession)=0.016
+EPL SOG-share subset (10032 matches): corr(shots on target share, home win) = 0.400
+EPL team-matches: wins 7536 | wins with <35%% corner share: 1664 (22.1%% of wins)
+EPL losses 7536 | losses with >65%% corner share: 1664 (22.1%% of losses)
+opponent strength = top-half finishers in same league-season (points)
+```
+
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
+
+| EPL season | matches with corners |
+| ---------- | -------------------- |
+| 2000/01    | 380                  |
+| 2001/02    | 380                  |
+| 2002/03    | 380                  |
+| 2003/04    | 383                  |
+| 2004/05    | 380                  |
+| 2005/06    | 380                  |
+| 2006/07    | 380                  |
+| 2007/08    | 380                  |
+| 2008/09    | 380                  |
+| 2009/10    | 380                  |
+| 2010/11    | 380                  |
+| 2011/12    | 380                  |
+| 2012/13    | 380                  |
+| 2013/14    | 380                  |
+| 2014/15    | 380                  |
+| 2015/16    | 419                  |
+| 2016/17    | 380                  |
+| 2017/18    | 380                  |
+| 2018/19    | 380                  |
+| 2019/20    | 380                  |
+| 2020/21    | 380                  |
+| 2021/22    | 380                  |
+| 2022/23    | 380                  |
+| 2023/24    | 380                  |
+| 2024/25    | 380                  |
+| 2025/26    | 380                  |
+| 2026/27    | 110                  |
+
+| corner share % | n    | win%  | draw% | loss% |
+| -------------- | ---- | ----- | ----- | ----- |
+| <35            | 5281 | 31.5% | 25.0% | 43.5% |
+| 35-45          | 3071 | 36.8% | 24.8% | 38.4% |
+| 45-55          | 3351 | 37.8% | 24.5% | 37.7% |
+| 55-65          | 3070 | 38.2% | 24.9% | 36.9% |
+| >65            | 5289 | 43.5% | 25.0% | 31.5% |
+
+| corner share % — all leagues | n     | win%  | draw% | loss% |
+| ---------------------------- | ----- | ----- | ----- | ----- |
+| <35                          | 77963 | 35.5% | 26.3% | 38.2% |
+| 35-45                        | 46418 | 36.8% | 26.4% | 36.8% |
+| 45-55                        | 48749 | 37.0% | 26.0% | 37.0% |
+| 55-65                        | 46435 | 36.8% | 26.3% | 36.8% |
+| >65                          | 78059 | 38.2% | 26.3% | 35.5% |
+
+| corners won (EPL) | n    | win%  | draw% | loss% |
+| ----------------- | ---- | ----- | ----- | ----- |
+| 0-2               | 3462 | 32.2% | 24.7% | 43.2% |
+| 3-4               | 5286 | 36.0% | 24.8% | 39.2% |
+| 5-6               | 4982 | 38.0% | 24.2% | 37.8% |
+| 7-9               | 4419 | 41.1% | 25.1% | 33.7% |
+| 10+               | 1915 | 42.3% | 26.6% | 31.0% |
+
+| corners won — all leagues | n     | win%  | draw% | loss% |
+| ------------------------- | ----- | ----- | ----- | ----- |
+| 0-2                       | 88929 | 37.1% | 23.6% | 39.3% |
+| 3-4                       | 84318 | 37.3% | 25.7% | 37.0% |
+| 5-6                       | 76410 | 37.3% | 26.1% | 36.6% |
+| 7-9                       | 60351 | 37.4% | 26.9% | 35.7% |
+| 10+                       | 22048 | 36.1% | 28.5% | 35.4% |
+
+| corner diff (home − away) | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -16 to -14                | 6       | 16.7%     |
+| -14 to -12                | 22      | 36.4%     |
+| -12 to -10                | 53      | 50.9%     |
+| -10 to -8                 | 159     | 49.7%     |
+| -8 to -6                  | 322     | 37.3%     |
+| -6 to -4                  | 589     | 40.9%     |
+| -4 to -2                  | 1010    | 45.0%     |
+| -2 to +0                  | 1438    | 43.1%     |
+| +0 to +2                  | 1810    | 44.3%     |
+| +2 to +4                  | 1649    | 46.1%     |
+| +4 to +6                  | 1272    | 50.2%     |
+| +6 to +8                  | 862     | 49.3%     |
+| +8 to +10                 | 461     | 49.9%     |
+| +10 to +12                | 211     | 45.5%     |
+| +12 to +14                | 116     | 38.8%     |
+| +14 to +16                | 36      | 52.8%     |
+| +16 to +18                | 9       | 55.6%     |
+
+| corner diff — all leagues | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -20 to -16                | 23      | 34.8%     |
+| -16 to -12                | 228     | 44.3%     |
+| -12 to -8                 | 2115    | 46.6%     |
+| -8 to -4                  | 12634   | 45.3%     |
+| -4 to +0                  | 39147   | 45.7%     |
+| +0 to +4                  | 71312   | 45.6%     |
+| +4 to +8                  | 30686   | 43.2%     |
+| +8 to +12                 | 8330    | 40.8%     |
+| +12 to +16                | 1389    | 38.9%     |
+| +16 to +20                | 147     | 44.9%     |
+| +20 to +24                | 13      | 46.2%     |
+
+| team (EPL, all seasons) | wins <35% share | total wins | low-share win share |
+| ----------------------- | --------------- | ---------- | ------------------- |
+| QPR                     | 11              | 22         | 50%                 |
+| Burnley                 | 41              | 92         | 45%                 |
+| Derby                   | 8               | 19         | 42%                 |
+| Nott'm Forest           | 21              | 50         | 42%                 |
+| Hull                    | 18              | 44         | 41%                 |
+| Sunderland              | 53              | 143        | 37%                 |
+| Ipswich                 | 13              | 36         | 36%                 |
+| Charlton                | 29              | 85         | 34%                 |
+| Watford                 | 23              | 68         | 34%                 |
+| Stoke                   | 39              | 116        | 34%                 |
+| Sheffield United        | 11              | 34         | 32%                 |
+| Blackburn               | 45              | 140        | 32%                 |
+
+| team (EPL, all seasons) | losses >65% share | total losses | high-share loss share |
+| ----------------------- | ----------------- | ------------ | --------------------- |
+| Liverpool               | 91                | 204          | 45%                   |
+| Man City                | 92                | 240          | 38%                   |
+| Chelsea                 | 78                | 210          | 37%                   |
+| Man United              | 73                | 205          | 36%                   |
+| Reading                 | 19                | 59           | 32%                   |
+| Leeds                   | 40                | 127          | 31%                   |
+| Arsenal                 | 60                | 195          | 31%                   |
+| Tottenham               | 85                | 321          | 26%                   |
+| Ipswich                 | 16                | 62           | 26%                   |
+| Everton                 | 88                | 352          | 25%                   |
+| Aston Villa             | 83                | 335          | 25%                   |
+| Blackburn               | 40                | 168          | 24%                   |
+
+| corner share | n vs weak / strong | win% vs weak / strong |
+| ------------ | ------------------ | --------------------- |
+| <35          | 1917 / 3364        | 45% / 24%             |
+| 35-45        | 1385 / 1686        | 49% / 27%             |
+| 45-55        | 1680 / 1671        | 49% / 27%             |
+| 55-65        | 1623 / 1447        | 48% / 27%             |
+| >65          | 3213 / 2076        | 51% / 32%             |
+
+| corner share | home win% / loss% | away win% / loss% |
+| ------------ | ----------------- | ----------------- |
+| <35          | 42.1%             | 33.1%             | 25.4% | 49.5% |
+| 35-45        | 44.5%             | 30.9%             | 31.1% | 43.9% |
+| 45-55        | 44.7%             | 30.8%             | 31.0% | 44.5% |
+| 55-65        | 43.7%             | 31.2%             | 30.9% | 44.5% |
+| >65          | 49.6%             | 25.4%             | 33.1% | 42.1% |
 
 | EPL season | avg home corner share | matches |
 | ---------- | --------------------- | ------- |
@@ -827,6 +2195,7 @@ correlation between corner differential and home wins; (3) track the average
 early 2000s?
 
 ```rust
+
 // (1) EPL team-season: avg corner share vs points
 let mut ts: HashMap<(String, i64), (f64, usize)> = HashMap::new();
 for r in &epl {
@@ -876,8 +2245,209 @@ mars_table(&["EPL season", "corr(corner diff, home win)", "matches", "avg corner
 ```
 
 ```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
+EPL (8496 matches): corr(home corner share, home win) = 0.050
+EPL: corr(home shot share,   home win) = 0.259
+EPL: corr(home possession,   home win) = 0.120
+ALL (111164 matches): corr(corner share)=-0.012 corr(shot share)=0.195 corr(possession)=0.016
+EPL SOG-share subset (10032 matches): corr(shots on target share, home win) = 0.400
+EPL team-matches: wins 7536 | wins with <35%% corner share: 1664 (22.1%% of wins)
+EPL losses 7536 | losses with >65%% corner share: 1664 (22.1%% of losses)
+opponent strength = top-half finishers in same league-season (points)
 EPL team-seasons: 521 | corr(avg corner share, season points) = 0.744
 ```
+
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
+
+| EPL season | matches with corners |
+| ---------- | -------------------- |
+| 2000/01    | 380                  |
+| 2001/02    | 380                  |
+| 2002/03    | 380                  |
+| 2003/04    | 383                  |
+| 2004/05    | 380                  |
+| 2005/06    | 380                  |
+| 2006/07    | 380                  |
+| 2007/08    | 380                  |
+| 2008/09    | 380                  |
+| 2009/10    | 380                  |
+| 2010/11    | 380                  |
+| 2011/12    | 380                  |
+| 2012/13    | 380                  |
+| 2013/14    | 380                  |
+| 2014/15    | 380                  |
+| 2015/16    | 419                  |
+| 2016/17    | 380                  |
+| 2017/18    | 380                  |
+| 2018/19    | 380                  |
+| 2019/20    | 380                  |
+| 2020/21    | 380                  |
+| 2021/22    | 380                  |
+| 2022/23    | 380                  |
+| 2023/24    | 380                  |
+| 2024/25    | 380                  |
+| 2025/26    | 380                  |
+| 2026/27    | 110                  |
+
+| corner share % | n    | win%  | draw% | loss% |
+| -------------- | ---- | ----- | ----- | ----- |
+| <35            | 5281 | 31.5% | 25.0% | 43.5% |
+| 35-45          | 3071 | 36.8% | 24.8% | 38.4% |
+| 45-55          | 3351 | 37.8% | 24.5% | 37.7% |
+| 55-65          | 3070 | 38.2% | 24.9% | 36.9% |
+| >65            | 5289 | 43.5% | 25.0% | 31.5% |
+
+| corner share % — all leagues | n     | win%  | draw% | loss% |
+| ---------------------------- | ----- | ----- | ----- | ----- |
+| <35                          | 77963 | 35.5% | 26.3% | 38.2% |
+| 35-45                        | 46418 | 36.8% | 26.4% | 36.8% |
+| 45-55                        | 48749 | 37.0% | 26.0% | 37.0% |
+| 55-65                        | 46435 | 36.8% | 26.3% | 36.8% |
+| >65                          | 78059 | 38.2% | 26.3% | 35.5% |
+
+| corners won (EPL) | n    | win%  | draw% | loss% |
+| ----------------- | ---- | ----- | ----- | ----- |
+| 0-2               | 3462 | 32.2% | 24.7% | 43.2% |
+| 3-4               | 5286 | 36.0% | 24.8% | 39.2% |
+| 5-6               | 4982 | 38.0% | 24.2% | 37.8% |
+| 7-9               | 4419 | 41.1% | 25.1% | 33.7% |
+| 10+               | 1915 | 42.3% | 26.6% | 31.0% |
+
+| corners won — all leagues | n     | win%  | draw% | loss% |
+| ------------------------- | ----- | ----- | ----- | ----- |
+| 0-2                       | 88929 | 37.1% | 23.6% | 39.3% |
+| 3-4                       | 84318 | 37.3% | 25.7% | 37.0% |
+| 5-6                       | 76410 | 37.3% | 26.1% | 36.6% |
+| 7-9                       | 60351 | 37.4% | 26.9% | 35.7% |
+| 10+                       | 22048 | 36.1% | 28.5% | 35.4% |
+
+| corner diff (home − away) | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -16 to -14                | 6       | 16.7%     |
+| -14 to -12                | 22      | 36.4%     |
+| -12 to -10                | 53      | 50.9%     |
+| -10 to -8                 | 159     | 49.7%     |
+| -8 to -6                  | 322     | 37.3%     |
+| -6 to -4                  | 589     | 40.9%     |
+| -4 to -2                  | 1010    | 45.0%     |
+| -2 to +0                  | 1438    | 43.1%     |
+| +0 to +2                  | 1810    | 44.3%     |
+| +2 to +4                  | 1649    | 46.1%     |
+| +4 to +6                  | 1272    | 50.2%     |
+| +6 to +8                  | 862     | 49.3%     |
+| +8 to +10                 | 461     | 49.9%     |
+| +10 to +12                | 211     | 45.5%     |
+| +12 to +14                | 116     | 38.8%     |
+| +14 to +16                | 36      | 52.8%     |
+| +16 to +18                | 9       | 55.6%     |
+
+| corner diff — all leagues | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -20 to -16                | 23      | 34.8%     |
+| -16 to -12                | 228     | 44.3%     |
+| -12 to -8                 | 2115    | 46.6%     |
+| -8 to -4                  | 12634   | 45.3%     |
+| -4 to +0                  | 39147   | 45.7%     |
+| +0 to +4                  | 71312   | 45.6%     |
+| +4 to +8                  | 30686   | 43.2%     |
+| +8 to +12                 | 8330    | 40.8%     |
+| +12 to +16                | 1389    | 38.9%     |
+| +16 to +20                | 147     | 44.9%     |
+| +20 to +24                | 13      | 46.2%     |
+
+| team (EPL, all seasons) | wins <35% share | total wins | low-share win share |
+| ----------------------- | --------------- | ---------- | ------------------- |
+| QPR                     | 11              | 22         | 50%                 |
+| Burnley                 | 41              | 92         | 45%                 |
+| Derby                   | 8               | 19         | 42%                 |
+| Nott'm Forest           | 21              | 50         | 42%                 |
+| Hull                    | 18              | 44         | 41%                 |
+| Sunderland              | 53              | 143        | 37%                 |
+| Ipswich                 | 13              | 36         | 36%                 |
+| Charlton                | 29              | 85         | 34%                 |
+| Watford                 | 23              | 68         | 34%                 |
+| Stoke                   | 39              | 116        | 34%                 |
+| Sheffield United        | 11              | 34         | 32%                 |
+| Blackburn               | 45              | 140        | 32%                 |
+
+| team (EPL, all seasons) | losses >65% share | total losses | high-share loss share |
+| ----------------------- | ----------------- | ------------ | --------------------- |
+| Liverpool               | 91                | 204          | 45%                   |
+| Man City                | 92                | 240          | 38%                   |
+| Chelsea                 | 78                | 210          | 37%                   |
+| Man United              | 73                | 205          | 36%                   |
+| Reading                 | 19                | 59           | 32%                   |
+| Leeds                   | 40                | 127          | 31%                   |
+| Arsenal                 | 60                | 195          | 31%                   |
+| Tottenham               | 85                | 321          | 26%                   |
+| Ipswich                 | 16                | 62           | 26%                   |
+| Everton                 | 88                | 352          | 25%                   |
+| Aston Villa             | 83                | 335          | 25%                   |
+| Blackburn               | 40                | 168          | 24%                   |
+
+| corner share | n vs weak / strong | win% vs weak / strong |
+| ------------ | ------------------ | --------------------- |
+| <35          | 1910 / 3371        | 45% / 24%             |
+| 35-45        | 1381 / 1690        | 49% / 27%             |
+| 45-55        | 1677 / 1674        | 49% / 27%             |
+| 55-65        | 1630 / 1440        | 48% / 27%             |
+| >65          | 3220 / 2069        | 51% / 32%             |
+
+| corner share | home win% / loss% | away win% / loss% |
+| ------------ | ----------------- | ----------------- |
+| <35          | 42.1%             | 33.1%             | 25.4% | 49.5% |
+| 35-45        | 44.5%             | 30.9%             | 31.1% | 43.9% |
+| 45-55        | 44.7%             | 30.8%             | 31.0% | 44.5% |
+| 55-65        | 43.7%             | 31.2%             | 30.9% | 44.5% |
+| >65          | 49.6%             | 25.4%             | 33.1% | 42.1% |
+
+| EPL season | avg home corner share | matches |
+| ---------- | --------------------- | ------- |
+| 2000/01    | 57.6%                 | 380     |
+| 2001/02    | 29.4%                 | 380     |
+| 2002/03    | 57.2%                 | 380     |
+| 2003/04    | 56.1%                 | 383     |
+| 2004/05    | 56.2%                 | 380     |
+| 2005/06    | 56.2%                 | 380     |
+| 2006/07    | 56.8%                 | 380     |
+| 2007/08    | 56.8%                 | 380     |
+| 2008/09    | 56.1%                 | 380     |
+| 2009/10    | 55.2%                 | 380     |
+| 2010/11    | 54.5%                 | 379     |
+| 2011/12    | 57.1%                 | 380     |
+| 2012/13    | 56.3%                 | 380     |
+| 2013/14    | 56.7%                 | 380     |
+| 2014/15    | 55.3%                 | 380     |
+| 2015/16    | 53.4%                 | 419     |
+| 2016/17    | 54.2%                 | 380     |
+| 2017/18    | 55.9%                 | 380     |
+| 2018/19    | 55.7%                 | 380     |
+| 2019/20    | 53.4%                 | 380     |
+| 2020/21    | 53.7%                 | 380     |
+| 2021/22    | 53.3%                 | 380     |
+| 2022/23    | 55.2%                 | 380     |
+| 2023/24    | 56.3%                 | 380     |
+| 2024/25    | 52.6%                 | 380     |
+| 2025/26    | 54.0%                 | 380     |
+| 2026/27    | 52.8%                 | 110     |
 
 | EPL season | corr(corner diff, home win) | matches | avg corners/team |
 | ---------- | --------------------------- | ------- | ---------------- |
@@ -910,6 +2480,7 @@ EPL team-seasons: 521 | corr(avg corner share, season points) = 0.744
 | 2026/27    | 0.061                       | 110     | 4.8              |
 
 ```rust
+
 use plotters::prelude::*;
 
 fn chart_num(s: &str) -> f64 {
@@ -959,6 +2530,241 @@ let figure = plotters::evcxr::evcxr_figure((780, 400), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+stat rows indexed: 374660
+matches with corner data (both teams): 166028
+EPL matches with corners: 10032 | all leagues: 166028
+EPL (8496 matches): corr(home corner share, home win) = 0.050
+EPL: corr(home shot share,   home win) = 0.259
+EPL: corr(home possession,   home win) = 0.120
+ALL (111164 matches): corr(corner share)=-0.012 corr(shot share)=0.195 corr(possession)=0.016
+EPL SOG-share subset (10032 matches): corr(shots on target share, home win) = 0.400
+EPL team-matches: wins 7536 | wins with <35%% corner share: 1664 (22.1%% of wins)
+EPL losses 7536 | losses with >65%% corner share: 1664 (22.1%% of losses)
+opponent strength = top-half finishers in same league-season (points)
+EPL team-seasons: 521 | corr(avg corner share, season points) = 0.744
+```
+
+| league                 | matches | season span       |
+| ---------------------- | ------- | ----------------- |
+| English Championship   | 14543   | 2000/01 → 2026/27 |
+| English League Two     | 14424   | 2000/01 → 2026/27 |
+| English League One     | 14374   | 2000/01 → 2026/27 |
+| English Premier League | 10032   | 2000/01 → 2026/27 |
+| Spanish La Liga        | 8438    | 2004/05 → 2026/27 |
+| Italian Serie A        | 8086    | 2005/06 → 2026/27 |
+| French Ligue 1         | 7790    | 2005/06 → 2026/27 |
+| German Bundesliga      | 7750    | 2000/01 → 2026/27 |
+| Spanish La Liga 2      | 6527    | 2008/09 → 2026/27 |
+| MLS                    | 6264    | 2012 → 2026       |
+| Scottish Premiership   | 5958    | 2000/01 → 2026/27 |
+| French Ligue 2         | 5347    | 2008/09 → 2026/27 |
+| Italian Serie B        | 5214    | 2008/09 → 2026/27 |
+| Dutch Eredivisie       | 4798    | 2008/09 → 2026/27 |
+| German 2. Bundesliga   | 4661    | 2000/01 → 2026/27 |
+
+| EPL season | matches with corners |
+| ---------- | -------------------- |
+| 2000/01    | 380                  |
+| 2001/02    | 380                  |
+| 2002/03    | 380                  |
+| 2003/04    | 383                  |
+| 2004/05    | 380                  |
+| 2005/06    | 380                  |
+| 2006/07    | 380                  |
+| 2007/08    | 380                  |
+| 2008/09    | 380                  |
+| 2009/10    | 380                  |
+| 2010/11    | 380                  |
+| 2011/12    | 380                  |
+| 2012/13    | 380                  |
+| 2013/14    | 380                  |
+| 2014/15    | 380                  |
+| 2015/16    | 419                  |
+| 2016/17    | 380                  |
+| 2017/18    | 380                  |
+| 2018/19    | 380                  |
+| 2019/20    | 380                  |
+| 2020/21    | 380                  |
+| 2021/22    | 380                  |
+| 2022/23    | 380                  |
+| 2023/24    | 380                  |
+| 2024/25    | 380                  |
+| 2025/26    | 380                  |
+| 2026/27    | 110                  |
+
+| corner share % | n    | win%  | draw% | loss% |
+| -------------- | ---- | ----- | ----- | ----- |
+| <35            | 5281 | 31.5% | 25.0% | 43.5% |
+| 35-45          | 3071 | 36.8% | 24.8% | 38.4% |
+| 45-55          | 3351 | 37.8% | 24.5% | 37.7% |
+| 55-65          | 3070 | 38.2% | 24.9% | 36.9% |
+| >65            | 5289 | 43.5% | 25.0% | 31.5% |
+
+| corner share % — all leagues | n     | win%  | draw% | loss% |
+| ---------------------------- | ----- | ----- | ----- | ----- |
+| <35                          | 77963 | 35.5% | 26.3% | 38.2% |
+| 35-45                        | 46418 | 36.8% | 26.4% | 36.8% |
+| 45-55                        | 48749 | 37.0% | 26.0% | 37.0% |
+| 55-65                        | 46435 | 36.8% | 26.3% | 36.8% |
+| >65                          | 78059 | 38.2% | 26.3% | 35.5% |
+
+| corners won (EPL) | n    | win%  | draw% | loss% |
+| ----------------- | ---- | ----- | ----- | ----- |
+| 0-2               | 3462 | 32.2% | 24.7% | 43.2% |
+| 3-4               | 5286 | 36.0% | 24.8% | 39.2% |
+| 5-6               | 4982 | 38.0% | 24.2% | 37.8% |
+| 7-9               | 4419 | 41.1% | 25.1% | 33.7% |
+| 10+               | 1915 | 42.3% | 26.6% | 31.0% |
+
+| corners won — all leagues | n     | win%  | draw% | loss% |
+| ------------------------- | ----- | ----- | ----- | ----- |
+| 0-2                       | 88929 | 37.1% | 23.6% | 39.3% |
+| 3-4                       | 84318 | 37.3% | 25.7% | 37.0% |
+| 5-6                       | 76410 | 37.3% | 26.1% | 36.6% |
+| 7-9                       | 60351 | 37.4% | 26.9% | 35.7% |
+| 10+                       | 22048 | 36.1% | 28.5% | 35.4% |
+
+| corner diff (home − away) | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -16 to -14                | 6       | 16.7%     |
+| -14 to -12                | 22      | 36.4%     |
+| -12 to -10                | 53      | 50.9%     |
+| -10 to -8                 | 159     | 49.7%     |
+| -8 to -6                  | 322     | 37.3%     |
+| -6 to -4                  | 589     | 40.9%     |
+| -4 to -2                  | 1010    | 45.0%     |
+| -2 to +0                  | 1438    | 43.1%     |
+| +0 to +2                  | 1810    | 44.3%     |
+| +2 to +4                  | 1649    | 46.1%     |
+| +4 to +6                  | 1272    | 50.2%     |
+| +6 to +8                  | 862     | 49.3%     |
+| +8 to +10                 | 461     | 49.9%     |
+| +10 to +12                | 211     | 45.5%     |
+| +12 to +14                | 116     | 38.8%     |
+| +14 to +16                | 36      | 52.8%     |
+| +16 to +18                | 9       | 55.6%     |
+
+| corner diff — all leagues | matches | home win% |
+| ------------------------- | ------- | --------- |
+| -20 to -16                | 23      | 34.8%     |
+| -16 to -12                | 228     | 44.3%     |
+| -12 to -8                 | 2115    | 46.6%     |
+| -8 to -4                  | 12634   | 45.3%     |
+| -4 to +0                  | 39147   | 45.7%     |
+| +0 to +4                  | 71312   | 45.6%     |
+| +4 to +8                  | 30686   | 43.2%     |
+| +8 to +12                 | 8330    | 40.8%     |
+| +12 to +16                | 1389    | 38.9%     |
+| +16 to +20                | 147     | 44.9%     |
+| +20 to +24                | 13      | 46.2%     |
+
+| team (EPL, all seasons) | wins <35% share | total wins | low-share win share |
+| ----------------------- | --------------- | ---------- | ------------------- |
+| QPR                     | 11              | 22         | 50%                 |
+| Burnley                 | 41              | 92         | 45%                 |
+| Derby                   | 8               | 19         | 42%                 |
+| Nott'm Forest           | 21              | 50         | 42%                 |
+| Hull                    | 18              | 44         | 41%                 |
+| Sunderland              | 53              | 143        | 37%                 |
+| Ipswich                 | 13              | 36         | 36%                 |
+| Charlton                | 29              | 85         | 34%                 |
+| Watford                 | 23              | 68         | 34%                 |
+| Stoke                   | 39              | 116        | 34%                 |
+| Sheffield United        | 11              | 34         | 32%                 |
+| Blackburn               | 45              | 140        | 32%                 |
+
+| team (EPL, all seasons) | losses >65% share | total losses | high-share loss share |
+| ----------------------- | ----------------- | ------------ | --------------------- |
+| Liverpool               | 91                | 204          | 45%                   |
+| Man City                | 92                | 240          | 38%                   |
+| Chelsea                 | 78                | 210          | 37%                   |
+| Man United              | 73                | 205          | 36%                   |
+| Reading                 | 19                | 59           | 32%                   |
+| Leeds                   | 40                | 127          | 31%                   |
+| Arsenal                 | 60                | 195          | 31%                   |
+| Tottenham               | 85                | 321          | 26%                   |
+| Ipswich                 | 16                | 62           | 26%                   |
+| Everton                 | 88                | 352          | 25%                   |
+| Aston Villa             | 83                | 335          | 25%                   |
+| Blackburn               | 40                | 168          | 24%                   |
+
+| corner share | n vs weak / strong | win% vs weak / strong |
+| ------------ | ------------------ | --------------------- |
+| <35          | 1906 / 3375        | 45% / 24%             |
+| 35-45        | 1395 / 1676        | 49% / 26%             |
+| 45-55        | 1678 / 1673        | 49% / 27%             |
+| 55-65        | 1630 / 1440        | 48% / 27%             |
+| >65          | 3209 / 2080        | 51% / 33%             |
+
+| corner share | home win% / loss% | away win% / loss% |
+| ------------ | ----------------- | ----------------- |
+| <35          | 42.1%             | 33.1%             | 25.4% | 49.5% |
+| 35-45        | 44.5%             | 30.9%             | 31.1% | 43.9% |
+| 45-55        | 44.7%             | 30.8%             | 31.0% | 44.5% |
+| 55-65        | 43.7%             | 31.2%             | 30.9% | 44.5% |
+| >65          | 49.6%             | 25.4%             | 33.1% | 42.1% |
+
+| EPL season | avg home corner share | matches |
+| ---------- | --------------------- | ------- |
+| 2000/01    | 57.6%                 | 380     |
+| 2001/02    | 29.4%                 | 380     |
+| 2002/03    | 57.2%                 | 380     |
+| 2003/04    | 56.1%                 | 383     |
+| 2004/05    | 56.2%                 | 380     |
+| 2005/06    | 56.2%                 | 380     |
+| 2006/07    | 56.8%                 | 380     |
+| 2007/08    | 56.8%                 | 380     |
+| 2008/09    | 56.1%                 | 380     |
+| 2009/10    | 55.2%                 | 380     |
+| 2010/11    | 54.5%                 | 379     |
+| 2011/12    | 57.1%                 | 380     |
+| 2012/13    | 56.3%                 | 380     |
+| 2013/14    | 56.7%                 | 380     |
+| 2014/15    | 55.3%                 | 380     |
+| 2015/16    | 53.4%                 | 419     |
+| 2016/17    | 54.2%                 | 380     |
+| 2017/18    | 55.9%                 | 380     |
+| 2018/19    | 55.7%                 | 380     |
+| 2019/20    | 53.4%                 | 380     |
+| 2020/21    | 53.7%                 | 380     |
+| 2021/22    | 53.3%                 | 380     |
+| 2022/23    | 55.2%                 | 380     |
+| 2023/24    | 56.3%                 | 380     |
+| 2024/25    | 52.6%                 | 380     |
+| 2025/26    | 54.0%                 | 380     |
+| 2026/27    | 52.8%                 | 110     |
+
+| EPL season | corr(corner diff, home win) | matches | avg corners/team |
+| ---------- | --------------------------- | ------- | ---------------- |
+| 2000/01    | 0.024                       | 380     | 5.5              |
+| 2001/02    | -0.057                      | 380     | 4.3              |
+| 2002/03    | -0.023                      | 380     | 5.8              |
+| 2003/04    | -0.071                      | 383     | 5.6              |
+| 2004/05    | 0.073                       | 380     | 5.4              |
+| 2005/06    | -0.041                      | 380     | 5.3              |
+| 2006/07    | -0.086                      | 380     | 5.6              |
+| 2007/08    | 0.085                       | 380     | 5.5              |
+| 2008/09    | 0.038                       | 380     | 5.6              |
+| 2009/10    | 0.141                       | 380     | 5.6              |
+| 2010/11    | -0.017                      | 380     | 5.5              |
+| 2011/12    | 0.088                       | 380     | 5.7              |
+| 2012/13    | 0.153                       | 380     | 5.6              |
+| 2013/14    | 0.086                       | 380     | 5.4              |
+| 2014/15    | -0.056                      | 380     | 5.3              |
+| 2015/16    | -0.050                      | 419     | 5.4              |
+| 2016/17    | 0.073                       | 380     | 5.2              |
+| 2017/18    | 0.053                       | 380     | 5.1              |
+| 2018/19    | 0.085                       | 380     | 5.1              |
+| 2019/20    | 0.079                       | 380     | 5.4              |
+| 2020/21    | 0.004                       | 380     | 5.1              |
+| 2021/22    | 0.142                       | 380     | 5.2              |
+| 2022/23    | 0.095                       | 380     | 5.1              |
+| 2023/24    | 0.138                       | 380     | 5.4              |
+| 2024/25    | 0.113                       | 380     | 5.1              |
+| 2025/26    | -0.082                      | 380     | 5.0              |
+| 2026/27    | 0.061                       | 110     | 4.8              |
 
 ![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzgwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDc4MCA0MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3ODAiIGhlaWdodD0iNDAwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzkwIiB5PSIxNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KQXZlcmFnZSBob21lIGNvcm5lciBzaGFyZSBieSBFUEwgc2Vhc29uCjwvdGV4dD4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwIiB5MT0iMzQ0IiB4Mj0iNzAiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iODIiIHkxPSIzNDQiIHgyPSI4MiIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI5NCIgeTE9IjM0NCIgeDI9Ijk0IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjEwNiIgeTE9IjM0NCIgeDI9IjEwNiIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxMTciIHkxPSIzNDQiIHgyPSIxMTciIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTI5IiB5MT0iMzQ0IiB4Mj0iMTI5IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE0MSIgeTE9IjM0NCIgeDI9IjE0MSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxNTMiIHkxPSIzNDQiIHgyPSIxNTMiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTY0IiB5MT0iMzQ0IiB4Mj0iMTY0IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE3NiIgeTE9IjM0NCIgeDI9IjE3NiIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxODgiIHkxPSIzNDQiIHgyPSIxODgiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTk5IiB5MT0iMzQ0IiB4Mj0iMTk5IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIxMSIgeTE9IjM0NCIgeDI9IjIxMSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyMjMiIHkxPSIzNDQiIHgyPSIyMjMiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjM1IiB5MT0iMzQ0IiB4Mj0iMjM1IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI0NiIgeTE9IjM0NCIgeDI9IjI0NiIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNTgiIHkxPSIzNDQiIHgyPSIyNTgiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjcwIiB5MT0iMzQ0IiB4Mj0iMjcwIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI4MiIgeTE9IjM0NCIgeDI9IjI4MiIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyOTMiIHkxPSIzNDQiIHgyPSIyOTMiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzA1IiB5MT0iMzQ0IiB4Mj0iMzA1IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjMxNyIgeTE9IjM0NCIgeDI9IjMxNyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMjkiIHkxPSIzNDQiIHgyPSIzMjkiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzQwIiB5MT0iMzQ0IiB4Mj0iMzQwIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM1MiIgeTE9IjM0NCIgeDI9IjM1MiIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzNjQiIHkxPSIzNDQiIHgyPSIzNjQiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzc1IiB5MT0iMzQ0IiB4Mj0iMzc1IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM4NyIgeTE9IjM0NCIgeDI9IjM4NyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzOTkiIHkxPSIzNDQiIHgyPSIzOTkiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDExIiB5MT0iMzQ0IiB4Mj0iNDExIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQyMiIgeTE9IjM0NCIgeDI9IjQyMiIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0MzQiIHkxPSIzNDQiIHgyPSI0MzQiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDQ2IiB5MT0iMzQ0IiB4Mj0iNDQ2IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ1OCIgeTE9IjM0NCIgeDI9IjQ1OCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NjkiIHkxPSIzNDQiIHgyPSI0NjkiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDgxIiB5MT0iMzQ0IiB4Mj0iNDgxIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ5MyIgeTE9IjM0NCIgeDI9IjQ5MyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDUiIHkxPSIzNDQiIHgyPSI1MDUiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTE2IiB5MT0iMzQ0IiB4Mj0iNTE2IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjUyOCIgeTE9IjM0NCIgeDI9IjUyOCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NDAiIHkxPSIzNDQiIHgyPSI1NDAiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTUxIiB5MT0iMzQ0IiB4Mj0iNTUxIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU2MyIgeTE9IjM0NCIgeDI9IjU2MyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1NzUiIHkxPSIzNDQiIHgyPSI1NzUiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTg3IiB5MT0iMzQ0IiB4Mj0iNTg3IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU5OCIgeTE9IjM0NCIgeDI9IjU5OCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MTAiIHkxPSIzNDQiIHgyPSI2MTAiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjIyIiB5MT0iMzQ0IiB4Mj0iNjIyIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjYzNCIgeTE9IjM0NCIgeDI9IjYzNCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NDUiIHkxPSIzNDQiIHgyPSI2NDUiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjU3IiB5MT0iMzQ0IiB4Mj0iNjU3IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY2OSIgeTE9IjM0NCIgeDI9IjY2OSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2ODEiIHkxPSIzNDQiIHgyPSI2ODEiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjkyIiB5MT0iMzQ0IiB4Mj0iNjkyIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjcwNCIgeTE9IjM0NCIgeDI9IjcwNCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MTYiIHkxPSIzNDQiIHgyPSI3MTYiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzI3IiB5MT0iMzQ0IiB4Mj0iNzI3IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjczOSIgeTE9IjM0NCIgeDI9IjczOSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3NTEiIHkxPSIzNDQiIHgyPSI3NTEiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNzYzIiB5MT0iMzQ0IiB4Mj0iNzYzIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzQ0IiB4Mj0iNzY5IiB5Mj0iMzQ0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjM0MCIgeDI9Ijc2OSIgeTI9IjM0MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMzUiIHgyPSI3NjkiIHkyPSIzMzUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzMwIiB4Mj0iNzY5IiB5Mj0iMzMwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMyNiIgeDI9Ijc2OSIgeTI9IjMyNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMjEiIHgyPSI3NjkiIHkyPSIzMjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzE2IiB4Mj0iNzY5IiB5Mj0iMzE2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMxMiIgeDI9Ijc2OSIgeTI9IjMxMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMDciIHgyPSI3NjkiIHkyPSIzMDciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzAyIiB4Mj0iNzY5IiB5Mj0iMzAyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI5OCIgeDI9Ijc2OSIgeTI9IjI5OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyOTMiIHgyPSI3NjkiIHkyPSIyOTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjg4IiB4Mj0iNzY5IiB5Mj0iMjg4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI4NCIgeDI9Ijc2OSIgeTI9IjI4NCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNzkiIHgyPSI3NjkiIHkyPSIyNzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjc0IiB4Mj0iNzY5IiB5Mj0iMjc0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI3MCIgeDI9Ijc2OSIgeTI9IjI3MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNjUiIHgyPSI3NjkiIHkyPSIyNjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjYwIiB4Mj0iNzY5IiB5Mj0iMjYwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI1NiIgeDI9Ijc2OSIgeTI9IjI1NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNTEiIHgyPSI3NjkiIHkyPSIyNTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjQ2IiB4Mj0iNzY5IiB5Mj0iMjQ2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI0MiIgeDI9Ijc2OSIgeTI9IjI0MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMzciIHgyPSI3NjkiIHkyPSIyMzciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjMyIiB4Mj0iNzY5IiB5Mj0iMjMyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIyOCIgeDI9Ijc2OSIgeTI9IjIyOCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMjMiIHgyPSI3NjkiIHkyPSIyMjMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjE4IiB4Mj0iNzY5IiB5Mj0iMjE4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIxMyIgeDI9Ijc2OSIgeTI9IjIxMyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMDkiIHgyPSI3NjkiIHkyPSIyMDkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjA0IiB4Mj0iNzY5IiB5Mj0iMjA0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE5OSIgeDI9Ijc2OSIgeTI9IjE5OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxOTUiIHgyPSI3NjkiIHkyPSIxOTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTkwIiB4Mj0iNzY5IiB5Mj0iMTkwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE4NSIgeDI9Ijc2OSIgeTI9IjE4NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxODEiIHgyPSI3NjkiIHkyPSIxODEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTc2IiB4Mj0iNzY5IiB5Mj0iMTc2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE3MSIgeDI9Ijc2OSIgeTI9IjE3MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNjciIHgyPSI3NjkiIHkyPSIxNjciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTYyIiB4Mj0iNzY5IiB5Mj0iMTYyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE1NyIgeDI9Ijc2OSIgeTI9IjE1NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNTMiIHgyPSI3NjkiIHkyPSIxNTMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTQ4IiB4Mj0iNzY5IiB5Mj0iMTQ4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE0MyIgeDI9Ijc2OSIgeTI9IjE0MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMzkiIHgyPSI3NjkiIHkyPSIxMzkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTM0IiB4Mj0iNzY5IiB5Mj0iMTM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjEyOSIgeDI9Ijc2OSIgeTI9IjEyOSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMjUiIHgyPSI3NjkiIHkyPSIxMjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTIwIiB4Mj0iNzY5IiB5Mj0iMTIwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjExNSIgeDI9Ijc2OSIgeTI9IjExNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMTEiIHgyPSI3NjkiIHkyPSIxMTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTA2IiB4Mj0iNzY5IiB5Mj0iMTA2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjEwMSIgeDI9Ijc2OSIgeTI9IjEwMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI5NiIgeDI9Ijc2OSIgeTI9Ijk2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjkyIiB4Mj0iNzY5IiB5Mj0iOTIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iODciIHgyPSI3NjkiIHkyPSI4NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI4MiIgeDI9Ijc2OSIgeTI9IjgyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9Ijc4IiB4Mj0iNzY5IiB5Mj0iNzgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNzMiIHgyPSI3NjkiIHkyPSI3MyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI2OCIgeDI9Ijc2OSIgeTI9IjY4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjY0IiB4Mj0iNzY5IiB5Mj0iNjQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNTkiIHgyPSI3NjkiIHkyPSI1OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI1NCIgeDI9Ijc2OSIgeTI9IjU0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjUwIiB4Mj0iNzY5IiB5Mj0iNTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNDUiIHgyPSI3NjkiIHkyPSI0NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI0MCIgeDI9Ijc2OSIgeTI9IjQwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjM2IiB4Mj0iNzY5IiB5Mj0iMzYiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9Ijk0IiB5MT0iMzQ0IiB4Mj0iOTQiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTUzIiB5MT0iMzQ0IiB4Mj0iMTUzIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjIxMSIgeTE9IjM0NCIgeDI9IjIxMSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyNzAiIHkxPSIzNDQiIHgyPSIyNzAiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzI5IiB5MT0iMzQ0IiB4Mj0iMzI5IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM4NyIgeTE9IjM0NCIgeDI9IjM4NyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI0NDYiIHkxPSIzNDQiIHgyPSI0NDYiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTA1IiB5MT0iMzQ0IiB4Mj0iNTA1IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU2MyIgeTE9IjM0NCIgeDI9IjU2MyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MjIiIHkxPSIzNDQiIHgyPSI2MjIiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjgxIiB5MT0iMzQ0IiB4Mj0iNjgxIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjczOSIgeTE9IjM0NCIgeDI9IjczOSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjM0NCIgeDI9Ijc2OSIgeTI9IjM0NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyOTgiIHgyPSI3NjkiIHkyPSIyOTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjUxIiB4Mj0iNzY5IiB5Mj0iMjUxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIwNCIgeDI9Ijc2OSIgeTI9IjIwNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNTciIHgyPSI3NjkiIHkyPSIxNTciLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTExIiB4Mj0iNzY5IiB5Mj0iMTExIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjY0IiB4Mj0iNzY5IiB5Mj0iNjQiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDM0IDY0LDM0NCAiLz4KPHRleHQgeD0iNTUiIHk9IjM0NCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU5LDM0NCA2NCwzNDQgIi8+Cjx0ZXh0IHg9IjU1IiB5PSIyOTgiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEwLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTksMjk4IDY0LDI5OCAiLz4KPHRleHQgeD0iNTUiIHk9IjI1MSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMjAuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1OSwyNTEgNjQsMjUxICIvPgo8dGV4dCB4PSI1NSIgeT0iMjA0IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgozMC4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU5LDIwNCA2NCwyMDQgIi8+Cjx0ZXh0IHg9IjU1IiB5PSIxNTciIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjQwLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTksMTU3IDY0LDE1NyAiLz4KPHRleHQgeD0iNTUiIHk9IjExMSIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KNTAuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1OSwxMTEgNjQsMTExICIvPgo8dGV4dCB4PSI1NSIgeT0iNjQiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjYwLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTksNjQgNjQsNjQgIi8+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2NSwzNDUgNzY5LDM0NSAiLz4KPHRleHQgeD0iOTQiIHk9IjM1NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjIwMDAvMDEKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iOTQsMzQ1IDk0LDM1MCAiLz4KPHRleHQgeD0iMTUzIiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDAyLzAzCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjE1MywzNDUgMTUzLDM1MCAiLz4KPHRleHQgeD0iMjExIiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDExLzEyCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjIxMSwzNDUgMjExLDM1MCAiLz4KPHRleHQgeD0iMjcwIiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDA2LzA3CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjI3MCwzNDUgMjcwLDM1MCAiLz4KPHRleHQgeD0iMzI5IiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDA3LzA4CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjMyOSwzNDUgMzI5LDM1MCAiLz4KPHRleHQgeD0iMzg3IiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDEzLzE0CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjM4NywzNDUgMzg3LDM1MCAiLz4KPHRleHQgeD0iNDQ2IiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDEyLzEzCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjQ0NiwzNDUgNDQ2LDM1MCAiLz4KPHRleHQgeD0iNTA1IiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDIzLzI0CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjUwNSwzNDUgNTA1LDM1MCAiLz4KPHRleHQgeD0iNTYzIiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDA0LzA1CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU2MywzNDUgNTYzLDM1MCAiLz4KPHRleHQgeD0iNjIyIiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDA1LzA2CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjYyMiwzNDUgNjIyLDM1MCAiLz4KPHRleHQgeD0iNjgxIiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDAzLzA0CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY4MSwzNDUgNjgxLDM1MCAiLz4KPHRleHQgeD0iNzM5IiB5PSIzNTUiIGR5PSIwLjc2ZW0iIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgoyMDA4LzA5CjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjczOSwzNDUgNzM5LDM1MCAiLz4KPHJlY3QgeD0iNzMiIHk9Ijc1IiB3aWR0aD0iNDEiIGhlaWdodD0iMjY5IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMTMyIiB5PSI3NyIgd2lkdGg9IjQxIiBoZWlnaHQ9IjI2NyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjE5MSIgeT0iNzciIHdpZHRoPSI0MSIgaGVpZ2h0PSIyNjciIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyNDkiIHk9Ijc5IiB3aWR0aD0iNDEiIGhlaWdodD0iMjY1IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMzA4IiB5PSI3OSIgd2lkdGg9IjQxIiBoZWlnaHQ9IjI2NSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjM2NyIgeT0iNzkiIHdpZHRoPSI0MSIgaGVpZ2h0PSIyNjUiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI0MjUiIHk9IjgxIiB3aWR0aD0iNDEiIGhlaWdodD0iMjYzIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNDg0IiB5PSI4MSIgd2lkdGg9IjQxIiBoZWlnaHQ9IjI2MyIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjU0MyIgeT0iODEiIHdpZHRoPSI0MSIgaGVpZ2h0PSIyNjMiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MDEiIHk9IjgxIiB3aWR0aD0iNDEiIGhlaWdodD0iMjYzIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMEZGIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iNjYwIiB5PSI4MiIgd2lkdGg9IjQxIiBoZWlnaHQ9IjI2MiIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjcxOSIgeT0iODIiIHdpZHRoPSI0MSIgaGVpZ2h0PSIyNjIiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8L3N2Zz4=)
 

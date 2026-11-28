@@ -1,5 +1,11 @@
 ---
 title: 'A Look Back: Gianluigi Buffon'
+description:
+  This study profiles **Gianluigi Buffon**, using the per-match player
+  statistics held in the Soccers football database.
+author: hieudoan
+date: '2026-11-28T20:17'
+tags: ['a-look-back', 'goalkeeper', 'gianluigi-buffon']
 ---
 
 # A Look Back: Gianluigi Buffon

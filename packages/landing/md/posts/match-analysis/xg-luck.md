@@ -67,6 +67,7 @@ code cell produces one output — a table, a chart, or a short text summary.
 
 ```rust
 
+
 use polars::prelude::*;
 use std::collections::HashMap;
 
@@ -180,6 +181,7 @@ team-match xg rows: 7902
 ### (continued) build display rows from sorted teams vec
 
 ```rust
+
 // (continued) build display rows from sorted teams vec
 let hdr = ["team","apps","goals","xG","G−xG/match",""].iter().map(|s|s.to_string()).collect::<Vec<_>>();
 let mk = |slice: &Vec<usize>| -> Vec<Vec<String>> { slice.iter().map(|&i| {
@@ -199,6 +201,7 @@ mars_table(&hdr, &mk(&top));
 ```
 
 ```text
+team-match xg rows: 7902
 == luckiest (scored above xG) ==
 ```
 
@@ -221,13 +224,34 @@ mars_table(&hdr, &mk(&top));
 | Odisha              | 20   | 31.0   | 22.9   | +0.41      |     |
 
 ```rust
+
 println!("== unluckiest (scored below xG) ==");
 mars_table(&hdr, &mk(&bot));
 ```
 
 ```text
+team-match xg rows: 7902
+== luckiest (scored above xG) ==
 == unluckiest (scored below xG) ==
 ```
+
+| team                | apps | goals  | xG     | G−xG/match |     |
+| ------------------- | ---- | ------ | ------ | ---------- | --- |
+| Barcelona WFC       | 30   | 137.0  | 105.8  | +1.04      |     |
+| SC Delhi            | 23   | 47.0   | 32.4   | +0.64      |     |
+| Barcelona           | 525  | 1390.0 | 1057.0 | +0.63      |     |
+| Juventus W          | 27   | 65.0   | 48.9   | +0.60      |     |
+| Roma                | 38   | 83.0   | 61.9   | +0.55      |     |
+| Netherlands Women's | 19   | 36.0   | 26.3   | +0.51      |     |
+| Arsenal WFC         | 79   | 226.0  | 187.0  | +0.49      |     |
+| Paris Saint-Germain | 95   | 241.0  | 196.5  | +0.47      |     |
+| Real Madrid CF W    | 30   | 74.0   | 60.9   | +0.44      |     |
+| AS Roma W           | 26   | 74.0   | 62.8   | +0.43      |     |
+| Manchester City WFC | 80   | 218.0  | 184.1  | +0.42      |     |
+| Real Madrid         | 71   | 162.0  | 132.0  | +0.42      |     |
+| Napoli              | 42   | 90.0   | 72.3   | +0.42      |     |
+| Jamshedpur          | 22   | 43.0   | 34.0   | +0.41      |     |
+| Odisha              | 20   | 31.0   | 22.9   | +0.41      |     |
 
 | team              | apps | goals | xG   | G−xG/match |     |
 | ----------------- | ---- | ----- | ---- | ---------- | --- |
@@ -250,6 +274,7 @@ mars_table(&hdr, &mk(&bot));
 ### Biggest single-match over/under performers
 
 ```rust
+
 // biggest single-match over/under performers
 let mut diffs: Vec<(f64,i64,i64,String)> = rows.iter()
     .map(|r| (r.goals - r.xg, r.tid, r.mid, r.league.clone())).collect();
@@ -266,6 +291,48 @@ let over_rows: Vec<Vec<String>> = diffs.iter().take(15).map(|(d,tid,mid,ln)| {
     ]}).collect();
 mars_table(&["team","league","score","G−xG"], &over_rows);
 ```
+
+```text
+team-match xg rows: 7902
+== luckiest (scored above xG) ==
+== unluckiest (scored below xG) ==
+```
+
+| team                | apps | goals  | xG     | G−xG/match |     |
+| ------------------- | ---- | ------ | ------ | ---------- | --- |
+| Barcelona WFC       | 30   | 137.0  | 105.8  | +1.04      |     |
+| SC Delhi            | 23   | 47.0   | 32.4   | +0.64      |     |
+| Barcelona           | 525  | 1390.0 | 1057.0 | +0.63      |     |
+| Juventus W          | 27   | 65.0   | 48.9   | +0.60      |     |
+| Roma                | 38   | 83.0   | 61.9   | +0.55      |     |
+| Netherlands Women's | 19   | 36.0   | 26.3   | +0.51      |     |
+| Arsenal WFC         | 79   | 226.0  | 187.0  | +0.49      |     |
+| Paris Saint-Germain | 95   | 241.0  | 196.5  | +0.47      |     |
+| Real Madrid CF W    | 30   | 74.0   | 60.9   | +0.44      |     |
+| AS Roma W           | 26   | 74.0   | 62.8   | +0.43      |     |
+| Manchester City WFC | 80   | 218.0  | 184.1  | +0.42      |     |
+| Real Madrid         | 71   | 162.0  | 132.0  | +0.42      |     |
+| Napoli              | 42   | 90.0   | 72.3   | +0.42      |     |
+| Jamshedpur          | 22   | 43.0   | 34.0   | +0.41      |     |
+| Odisha              | 20   | 31.0   | 22.9   | +0.41      |     |
+
+| team              | apps | goals | xG   | G−xG/match |     |
+| ----------------- | ---- | ----- | ---- | ---------- | --- |
+| Croatia           | 21   | 32.0  | 43.4 | -0.54      |     |
+| France Women's    | 19   | 44.0  | 53.7 | -0.51      |     |
+| Argentina         | 22   | 38.0  | 48.5 | -0.48      |     |
+| Brazil            | 25   | 52.0  | 63.4 | -0.46      |     |
+| Uruguay           | 15   | 21.0  | 26.4 | -0.36      |     |
+| Spain             | 21   | 44.0  | 51.5 | -0.36      |     |
+| Washington Spirit | 31   | 29.0  | 39.7 | -0.35      |     |
+| Sweden Women's    | 23   | 45.0  | 52.8 | -0.34      |     |
+| Switzerland       | 18   | 26.0  | 32.0 | -0.33      |     |
+| Denmark           | 17   | 18.0  | 23.6 | -0.33      |     |
+| Orlando Pride     | 30   | 37.0  | 46.6 | -0.32      |     |
+| Germany           | 18   | 29.0  | 34.1 | -0.28      |     |
+| Udinese           | 38   | 35.0  | 45.7 | -0.28      |     |
+| Houston Dash      | 27   | 23.0  | 30.3 | -0.27      |     |
+| Portugal          | 18   | 30.0  | 34.7 | -0.26      |     |
 
 | team                  | league               | score | G−xG  |
 | --------------------- | -------------------- | ----- | ----- |
@@ -286,6 +353,7 @@ mars_table(&["team","league","score","G−xG"], &over_rows);
 | Spain                 | FIFA World Cup       | 7–0   | +4.24 |
 
 ```rust
+
 diffs.sort_by(|a,b| a.0.partial_cmp(&b.0).unwrap());
 let under_rows: Vec<Vec<String>> = diffs.iter().take(15).map(|(d,tid,mid,ln)| {
     let (h,a,hs,as_,_) = match_ctx[mid];
@@ -298,6 +366,66 @@ let under_rows: Vec<Vec<String>> = diffs.iter().take(15).map(|(d,tid,mid,ln)| {
     ]}).collect();
 mars_table(&["team","league","score","G−xG"], &under_rows);
 ```
+
+```text
+team-match xg rows: 7902
+== luckiest (scored above xG) ==
+== unluckiest (scored below xG) ==
+```
+
+| team                | apps | goals  | xG     | G−xG/match |     |
+| ------------------- | ---- | ------ | ------ | ---------- | --- |
+| Barcelona WFC       | 30   | 137.0  | 105.8  | +1.04      |     |
+| SC Delhi            | 23   | 47.0   | 32.4   | +0.64      |     |
+| Barcelona           | 525  | 1390.0 | 1057.0 | +0.63      |     |
+| Juventus W          | 27   | 65.0   | 48.9   | +0.60      |     |
+| Roma                | 38   | 83.0   | 61.9   | +0.55      |     |
+| Netherlands Women's | 19   | 36.0   | 26.3   | +0.51      |     |
+| Arsenal WFC         | 79   | 226.0  | 187.0  | +0.49      |     |
+| Paris Saint-Germain | 95   | 241.0  | 196.5  | +0.47      |     |
+| Real Madrid CF W    | 30   | 74.0   | 60.9   | +0.44      |     |
+| AS Roma W           | 26   | 74.0   | 62.8   | +0.43      |     |
+| Manchester City WFC | 80   | 218.0  | 184.1  | +0.42      |     |
+| Real Madrid         | 71   | 162.0  | 132.0  | +0.42      |     |
+| Napoli              | 42   | 90.0   | 72.3   | +0.42      |     |
+| Jamshedpur          | 22   | 43.0   | 34.0   | +0.41      |     |
+| Odisha              | 20   | 31.0   | 22.9   | +0.41      |     |
+
+| team              | apps | goals | xG   | G−xG/match |     |
+| ----------------- | ---- | ----- | ---- | ---------- | --- |
+| Croatia           | 21   | 32.0  | 43.4 | -0.54      |     |
+| France Women's    | 19   | 44.0  | 53.7 | -0.51      |     |
+| Argentina         | 22   | 38.0  | 48.5 | -0.48      |     |
+| Brazil            | 25   | 52.0  | 63.4 | -0.46      |     |
+| Uruguay           | 15   | 21.0  | 26.4 | -0.36      |     |
+| Spain             | 21   | 44.0  | 51.5 | -0.36      |     |
+| Washington Spirit | 31   | 29.0  | 39.7 | -0.35      |     |
+| Sweden Women's    | 23   | 45.0  | 52.8 | -0.34      |     |
+| Switzerland       | 18   | 26.0  | 32.0 | -0.33      |     |
+| Denmark           | 17   | 18.0  | 23.6 | -0.33      |     |
+| Orlando Pride     | 30   | 37.0  | 46.6 | -0.32      |     |
+| Germany           | 18   | 29.0  | 34.1 | -0.28      |     |
+| Udinese           | 38   | 35.0  | 45.7 | -0.28      |     |
+| Houston Dash      | 27   | 23.0  | 30.3 | -0.27      |     |
+| Portugal          | 18   | 30.0  | 34.7 | -0.26      |     |
+
+| team                  | league               | score | G−xG  |
+| --------------------- | -------------------- | ----- | ----- |
+| United States Women's | Women's World Cup    | 13–0  | +7.05 |
+| Hoffenheim W          | Frauen Bundesliga    | 9–0   | +5.84 |
+| Arsenal WFC           | FA Women's Super Lea | 11–1  | +5.24 |
+| Real Madrid           | Spanish La Liga      | 7–1   | +5.08 |
+| Barcelona WFC         | Liga F               | 8–0   | +4.95 |
+| Real Madrid           | Spanish La Liga      | 10–2  | +4.86 |
+| Real Madrid CF W      | Liga F               | 7–1   | +4.54 |
+| Odisha                | Indian Super league  | 6–4   | +4.47 |
+| Levante UD Femenino   | Liga F               | 7–0   | +4.43 |
+| Barcelona             | Spanish La Liga      | 8–0   | +4.38 |
+| Arsenal WFC           | FA Women's Super Lea | 7–0   | +4.32 |
+| Barcelona WFC         | Liga F               | 8–0   | +4.27 |
+| Manchester City WFC   | FA Women's Super Lea | 8–1   | +4.25 |
+| Costa Adeje Tenerife  | Liga F               | 5–0   | +4.25 |
+| Spain                 | FIFA World Cup       | 7–0   | +4.24 |
 
 | team                  | league               | score | G−xG  |
 | --------------------- | -------------------- | ----- | ----- |
@@ -320,6 +448,7 @@ mars_table(&["team","league","score","G−xG"], &under_rows);
 ### Distribution of per-team luck (G−xG per match)
 
 ```rust
+
 // distribution of per-team luck (G−xG per match)
 let labels = ["< −0.20","−0.20..0","0..+0.20","> +0.20"];
 let mut buckets = [0usize;4];
@@ -333,6 +462,84 @@ let dist: Vec<Vec<String>> = buckets.iter().enumerate()
 mars_table(&["G−xG per match","teams (≥15 apps)"], &dist);
 ```
 
+```text
+team-match xg rows: 7902
+== luckiest (scored above xG) ==
+== unluckiest (scored below xG) ==
+```
+
+| team                | apps | goals  | xG     | G−xG/match |     |
+| ------------------- | ---- | ------ | ------ | ---------- | --- |
+| Barcelona WFC       | 30   | 137.0  | 105.8  | +1.04      |     |
+| SC Delhi            | 23   | 47.0   | 32.4   | +0.64      |     |
+| Barcelona           | 525  | 1390.0 | 1057.0 | +0.63      |     |
+| Juventus W          | 27   | 65.0   | 48.9   | +0.60      |     |
+| Roma                | 38   | 83.0   | 61.9   | +0.55      |     |
+| Netherlands Women's | 19   | 36.0   | 26.3   | +0.51      |     |
+| Arsenal WFC         | 79   | 226.0  | 187.0  | +0.49      |     |
+| Paris Saint-Germain | 95   | 241.0  | 196.5  | +0.47      |     |
+| Real Madrid CF W    | 30   | 74.0   | 60.9   | +0.44      |     |
+| AS Roma W           | 26   | 74.0   | 62.8   | +0.43      |     |
+| Manchester City WFC | 80   | 218.0  | 184.1  | +0.42      |     |
+| Real Madrid         | 71   | 162.0  | 132.0  | +0.42      |     |
+| Napoli              | 42   | 90.0   | 72.3   | +0.42      |     |
+| Jamshedpur          | 22   | 43.0   | 34.0   | +0.41      |     |
+| Odisha              | 20   | 31.0   | 22.9   | +0.41      |     |
+
+| team              | apps | goals | xG   | G−xG/match |     |
+| ----------------- | ---- | ----- | ---- | ---------- | --- |
+| Croatia           | 21   | 32.0  | 43.4 | -0.54      |     |
+| France Women's    | 19   | 44.0  | 53.7 | -0.51      |     |
+| Argentina         | 22   | 38.0  | 48.5 | -0.48      |     |
+| Brazil            | 25   | 52.0  | 63.4 | -0.46      |     |
+| Uruguay           | 15   | 21.0  | 26.4 | -0.36      |     |
+| Spain             | 21   | 44.0  | 51.5 | -0.36      |     |
+| Washington Spirit | 31   | 29.0  | 39.7 | -0.35      |     |
+| Sweden Women's    | 23   | 45.0  | 52.8 | -0.34      |     |
+| Switzerland       | 18   | 26.0  | 32.0 | -0.33      |     |
+| Denmark           | 17   | 18.0  | 23.6 | -0.33      |     |
+| Orlando Pride     | 30   | 37.0  | 46.6 | -0.32      |     |
+| Germany           | 18   | 29.0  | 34.1 | -0.28      |     |
+| Udinese           | 38   | 35.0  | 45.7 | -0.28      |     |
+| Houston Dash      | 27   | 23.0  | 30.3 | -0.27      |     |
+| Portugal          | 18   | 30.0  | 34.7 | -0.26      |     |
+
+| team                  | league               | score | G−xG  |
+| --------------------- | -------------------- | ----- | ----- |
+| United States Women's | Women's World Cup    | 13–0  | +7.05 |
+| Hoffenheim W          | Frauen Bundesliga    | 9–0   | +5.84 |
+| Arsenal WFC           | FA Women's Super Lea | 11–1  | +5.24 |
+| Real Madrid           | Spanish La Liga      | 7–1   | +5.08 |
+| Barcelona WFC         | Liga F               | 8–0   | +4.95 |
+| Real Madrid           | Spanish La Liga      | 10–2  | +4.86 |
+| Real Madrid CF W      | Liga F               | 7–1   | +4.54 |
+| Odisha                | Indian Super league  | 6–4   | +4.47 |
+| Levante UD Femenino   | Liga F               | 7–0   | +4.43 |
+| Barcelona             | Spanish La Liga      | 8–0   | +4.38 |
+| Arsenal WFC           | FA Women's Super Lea | 7–0   | +4.32 |
+| Barcelona WFC         | Liga F               | 8–0   | +4.27 |
+| Manchester City WFC   | FA Women's Super Lea | 8–1   | +4.25 |
+| Costa Adeje Tenerife  | Liga F               | 5–0   | +4.25 |
+| Spain                 | FIFA World Cup       | 7–0   | +4.24 |
+
+| team                  | league               | score | G−xG  |
+| --------------------- | -------------------- | ----- | ----- |
+| Australia Women's     | Women's World Cup    | 0–0   | -9.78 |
+| France Women's        | Women's World Cup    | 0–0   | -9.50 |
+| Congo DR              | African Cup of Natio | 1–1   | -7.63 |
+| Egypt                 | African Cup of Natio | 1–1   | -7.42 |
+| Congo DR              | African Cup of Natio | 0–0   | -7.17 |
+| United States Women's | Women's World Cup    | 0–0   | -6.82 |
+| France Women's        | UEFA Women's Euro    | 1–1   | -6.41 |
+| Bayern Munich         | Champions League     | 1–1   | -6.40 |
+| Sweden Women's        | Women's World Cup    | 0–0   | -5.99 |
+| Spain                 | UEFA Euro            | 1–1   | -5.93 |
+| South Africa          | African Cup of Natio | 0–0   | -5.75 |
+| Germany Women's       | UEFA Women's Euro    | 1–1   | -5.63 |
+| Real Madrid           | Champions League     | 1–1   | -5.50 |
+| Cape Verde Islands    | African Cup of Natio | 0–0   | -5.43 |
+| England Women's       | UEFA Women's Euro    | 2–2   | -5.40 |
+
 | G−xG per match | teams (≥15 apps) |
 | -------------- | ---------------- |
 | < −0.20        | 19               |
@@ -341,6 +548,7 @@ mars_table(&["G−xG per match","teams (≥15 apps)"], &dist);
 | > +0.20        | 37               |
 
 ```rust
+
 use plotters::prelude::*;
 
 fn chart_num(s: &str) -> f64 {
@@ -390,6 +598,91 @@ let figure = plotters::evcxr::evcxr_figure((780, 400), |root| {
 });
 figure.evcxr_display();
 ```
+
+```text
+team-match xg rows: 7902
+== luckiest (scored above xG) ==
+== unluckiest (scored below xG) ==
+```
+
+| team                | apps | goals  | xG     | G−xG/match |     |
+| ------------------- | ---- | ------ | ------ | ---------- | --- |
+| Barcelona WFC       | 30   | 137.0  | 105.8  | +1.04      |     |
+| SC Delhi            | 23   | 47.0   | 32.4   | +0.64      |     |
+| Barcelona           | 525  | 1390.0 | 1057.0 | +0.63      |     |
+| Juventus W          | 27   | 65.0   | 48.9   | +0.60      |     |
+| Roma                | 38   | 83.0   | 61.9   | +0.55      |     |
+| Netherlands Women's | 19   | 36.0   | 26.3   | +0.51      |     |
+| Arsenal WFC         | 79   | 226.0  | 187.0  | +0.49      |     |
+| Paris Saint-Germain | 95   | 241.0  | 196.5  | +0.47      |     |
+| Real Madrid CF W    | 30   | 74.0   | 60.9   | +0.44      |     |
+| AS Roma W           | 26   | 74.0   | 62.8   | +0.43      |     |
+| Manchester City WFC | 80   | 218.0  | 184.1  | +0.42      |     |
+| Real Madrid         | 71   | 162.0  | 132.0  | +0.42      |     |
+| Napoli              | 42   | 90.0   | 72.3   | +0.42      |     |
+| Jamshedpur          | 22   | 43.0   | 34.0   | +0.41      |     |
+| Odisha              | 20   | 31.0   | 22.9   | +0.41      |     |
+
+| team              | apps | goals | xG   | G−xG/match |     |
+| ----------------- | ---- | ----- | ---- | ---------- | --- |
+| Croatia           | 21   | 32.0  | 43.4 | -0.54      |     |
+| France Women's    | 19   | 44.0  | 53.7 | -0.51      |     |
+| Argentina         | 22   | 38.0  | 48.5 | -0.48      |     |
+| Brazil            | 25   | 52.0  | 63.4 | -0.46      |     |
+| Uruguay           | 15   | 21.0  | 26.4 | -0.36      |     |
+| Spain             | 21   | 44.0  | 51.5 | -0.36      |     |
+| Washington Spirit | 31   | 29.0  | 39.7 | -0.35      |     |
+| Sweden Women's    | 23   | 45.0  | 52.8 | -0.34      |     |
+| Switzerland       | 18   | 26.0  | 32.0 | -0.33      |     |
+| Denmark           | 17   | 18.0  | 23.6 | -0.33      |     |
+| Orlando Pride     | 30   | 37.0  | 46.6 | -0.32      |     |
+| Germany           | 18   | 29.0  | 34.1 | -0.28      |     |
+| Udinese           | 38   | 35.0  | 45.7 | -0.28      |     |
+| Houston Dash      | 27   | 23.0  | 30.3 | -0.27      |     |
+| Portugal          | 18   | 30.0  | 34.7 | -0.26      |     |
+
+| team                  | league               | score | G−xG  |
+| --------------------- | -------------------- | ----- | ----- |
+| United States Women's | Women's World Cup    | 13–0  | +7.05 |
+| Hoffenheim W          | Frauen Bundesliga    | 9–0   | +5.84 |
+| Arsenal WFC           | FA Women's Super Lea | 11–1  | +5.24 |
+| Real Madrid           | Spanish La Liga      | 7–1   | +5.08 |
+| Barcelona WFC         | Liga F               | 8–0   | +4.95 |
+| Real Madrid           | Spanish La Liga      | 10–2  | +4.86 |
+| Real Madrid CF W      | Liga F               | 7–1   | +4.54 |
+| Odisha                | Indian Super league  | 6–4   | +4.47 |
+| Levante UD Femenino   | Liga F               | 7–0   | +4.43 |
+| Barcelona             | Spanish La Liga      | 8–0   | +4.38 |
+| Arsenal WFC           | FA Women's Super Lea | 7–0   | +4.32 |
+| Barcelona WFC         | Liga F               | 8–0   | +4.27 |
+| Manchester City WFC   | FA Women's Super Lea | 8–1   | +4.25 |
+| Costa Adeje Tenerife  | Liga F               | 5–0   | +4.25 |
+| Spain                 | FIFA World Cup       | 7–0   | +4.24 |
+
+| team                  | league               | score | G−xG  |
+| --------------------- | -------------------- | ----- | ----- |
+| Australia Women's     | Women's World Cup    | 0–0   | -9.78 |
+| France Women's        | Women's World Cup    | 0–0   | -9.50 |
+| Congo DR              | African Cup of Natio | 1–1   | -7.63 |
+| Egypt                 | African Cup of Natio | 1–1   | -7.42 |
+| Congo DR              | African Cup of Natio | 0–0   | -7.17 |
+| United States Women's | Women's World Cup    | 0–0   | -6.82 |
+| France Women's        | UEFA Women's Euro    | 1–1   | -6.41 |
+| Bayern Munich         | Champions League     | 1–1   | -6.40 |
+| Sweden Women's        | Women's World Cup    | 0–0   | -5.99 |
+| Spain                 | UEFA Euro            | 1–1   | -5.93 |
+| South Africa          | African Cup of Natio | 0–0   | -5.75 |
+| Germany Women's       | UEFA Women's Euro    | 1–1   | -5.63 |
+| Real Madrid           | Champions League     | 1–1   | -5.50 |
+| Cape Verde Islands    | African Cup of Natio | 0–0   | -5.43 |
+| England Women's       | UEFA Women's Euro    | 2–2   | -5.40 |
+
+| G−xG per match | teams (≥15 apps) |
+| -------------- | ---------------- |
+| < −0.20        | 19               |
+| −0.20..0       | 47               |
+| 0..+0.20       | 72               |
+| > +0.20        | 37               |
 
 ![Notebook output](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzgwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDc4MCA0MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI3ODAiIGhlaWdodD0iNDAwIiBvcGFjaXR5PSIxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9Im5vbmUiLz4KPHRleHQgeD0iMzkwIiB5PSIxNSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNTE2MTI5MDMyMjU4MDY0IiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KVGVhbXMgYnkgR+KIknhHIHBlciBtYXRjaCBiYW5kCjwvdGV4dD4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjgyIiB5MT0iMzQ0IiB4Mj0iODIiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMTE3IiB5MT0iMzQ0IiB4Mj0iMTE3IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE1MyIgeTE9IjM0NCIgeDI9IjE1MyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIxODgiIHkxPSIzNDQiIHgyPSIxODgiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMjIzIiB5MT0iMzQ0IiB4Mj0iMjIzIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjI1OCIgeTE9IjM0NCIgeDI9IjI1OCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIyOTMiIHkxPSIzNDQiIHgyPSIyOTMiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iMzI5IiB5MT0iMzQ0IiB4Mj0iMzI5IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjM2NCIgeTE9IjM0NCIgeDI9IjM2NCIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzOTkiIHkxPSIzNDQiIHgyPSIzOTkiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNDM0IiB5MT0iMzQ0IiB4Mj0iNDM0IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjQ2OSIgeTE9IjM0NCIgeDI9IjQ2OSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI1MDUiIHkxPSIzNDQiIHgyPSI1MDUiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTQwIiB5MT0iMzQ0IiB4Mj0iNTQwIiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjU3NSIgeTE9IjM0NCIgeDI9IjU3NSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2MTAiIHkxPSIzNDQiIHgyPSI2MTAiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjQ1IiB5MT0iMzQ0IiB4Mj0iNjQ1IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY4MSIgeTE9IjM0NCIgeDI9IjY4MSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI3MTYiIHkxPSIzNDQiIHgyPSI3MTYiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzNDQiIHgyPSI3NjkiIHkyPSIzNDQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzQxIiB4Mj0iNzY5IiB5Mj0iMzQxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMzNyIgeDI9Ijc2OSIgeTI9IjMzNyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMzMiIHgyPSI3NjkiIHkyPSIzMzMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzMwIiB4Mj0iNzY5IiB5Mj0iMzMwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMyNiIgeDI9Ijc2OSIgeTI9IjMyNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMjIiIHgyPSI3NjkiIHkyPSIzMjIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzE4IiB4Mj0iNzY5IiB5Mj0iMzE4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMxNSIgeDI9Ijc2OSIgeTI9IjMxNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMTEiIHgyPSI3NjkiIHkyPSIzMTEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMzA3IiB4Mj0iNzY5IiB5Mj0iMzA3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjMwMyIgeDI9Ijc2OSIgeTI9IjMwMyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMDAiIHgyPSI3NjkiIHkyPSIzMDAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjk2IiB4Mj0iNzY5IiB5Mj0iMjk2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI5MiIgeDI9Ijc2OSIgeTI9IjI5MiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyODgiIHgyPSI3NjkiIHkyPSIyODgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjg1IiB4Mj0iNzY5IiB5Mj0iMjg1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI4MSIgeDI9Ijc2OSIgeTI9IjI4MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNzciIHgyPSI3NjkiIHkyPSIyNzciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjczIiB4Mj0iNzY5IiB5Mj0iMjczIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI3MCIgeDI9Ijc2OSIgeTI9IjI3MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNjYiIHgyPSI3NjkiIHkyPSIyNjYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjYyIiB4Mj0iNzY5IiB5Mj0iMjYyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI1OCIgeDI9Ijc2OSIgeTI9IjI1OCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNTUiIHgyPSI3NjkiIHkyPSIyNTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjUxIiB4Mj0iNzY5IiB5Mj0iMjUxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjI0NyIgeDI9Ijc2OSIgeTI9IjI0NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyNDMiIHgyPSI3NjkiIHkyPSIyNDMiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjQwIiB4Mj0iNzY5IiB5Mj0iMjQwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIzNiIgeDI9Ijc2OSIgeTI9IjIzNiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMzIiIHgyPSI3NjkiIHkyPSIyMzIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjI4IiB4Mj0iNzY5IiB5Mj0iMjI4Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIyNSIgeDI9Ijc2OSIgeTI9IjIyNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMjEiIHgyPSI3NjkiIHkyPSIyMjEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjE3IiB4Mj0iNzY5IiB5Mj0iMjE3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIxMyIgeDI9Ijc2OSIgeTI9IjIxMyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIyMTAiIHgyPSI3NjkiIHkyPSIyMTAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjA2IiB4Mj0iNzY5IiB5Mj0iMjA2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIwMiIgeDI9Ijc2OSIgeTI9IjIwMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxOTgiIHgyPSI3NjkiIHkyPSIxOTgiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTk1IiB4Mj0iNzY5IiB5Mj0iMTk1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE5MSIgeDI9Ijc2OSIgeTI9IjE5MSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxODciIHgyPSI3NjkiIHkyPSIxODciLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTg0IiB4Mj0iNzY5IiB5Mj0iMTg0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE4MCIgeDI9Ijc2OSIgeTI9IjE4MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNzYiIHgyPSI3NjkiIHkyPSIxNzYiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTcyIiB4Mj0iNzY5IiB5Mj0iMTcyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE2OSIgeDI9Ijc2OSIgeTI9IjE2OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNjUiIHgyPSI3NjkiIHkyPSIxNjUiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTYxIiB4Mj0iNzY5IiB5Mj0iMTYxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE1NyIgeDI9Ijc2OSIgeTI9IjE1NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNTQiIHgyPSI3NjkiIHkyPSIxNTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTUwIiB4Mj0iNzY5IiB5Mj0iMTUwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjE0NiIgeDI9Ijc2OSIgeTI9IjE0NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxNDIiIHgyPSI3NjkiIHkyPSIxNDIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTM5IiB4Mj0iNzY5IiB5Mj0iMTM5Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjEzNSIgeDI9Ijc2OSIgeTI9IjEzNSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMzEiIHgyPSI3NjkiIHkyPSIxMzEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTI3IiB4Mj0iNzY5IiB5Mj0iMTI3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjEyNCIgeDI9Ijc2OSIgeTI9IjEyNCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMjAiIHgyPSI3NjkiIHkyPSIxMjAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTE2IiB4Mj0iNzY5IiB5Mj0iMTE2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjExMiIgeDI9Ijc2OSIgeTI9IjExMiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxMDkiIHgyPSI3NjkiIHkyPSIxMDkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTA1IiB4Mj0iNzY5IiB5Mj0iMTA1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjEwMSIgeDI9Ijc2OSIgeTI9IjEwMSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI5NyIgeDI9Ijc2OSIgeTI9Ijk3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9Ijk0IiB4Mj0iNzY5IiB5Mj0iOTQiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iOTAiIHgyPSI3NjkiIHkyPSI5MCIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI4NiIgeDI9Ijc2OSIgeTI9Ijg2Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjgyIiB4Mj0iNzY5IiB5Mj0iODIiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNzkiIHgyPSI3NjkiIHkyPSI3OSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI3NSIgeDI9Ijc2OSIgeTI9Ijc1Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjcxIiB4Mj0iNzY5IiB5Mj0iNzEiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNjciIHgyPSI3NjkiIHkyPSI2NyIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI2NCIgeDI9Ijc2OSIgeTI9IjY0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjYwIiB4Mj0iNzY5IiB5Mj0iNjAiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNTYiIHgyPSI3NjkiIHkyPSI1NiIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI1MiIgeDI9Ijc2OSIgeTI9IjUyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjQ5IiB4Mj0iNzY5IiB5Mj0iNDkiLz4KPGxpbmUgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iNDUiIHgyPSI3NjkiIHkyPSI0NSIvPgo8bGluZSBvcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI0MSIgeDI9Ijc2OSIgeTI9IjQxIi8+CjxsaW5lIG9wYWNpdHk9IjAuMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjM3IiB4Mj0iNzY5IiB5Mj0iMzciLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjE1MyIgeTE9IjM0NCIgeDI9IjE1MyIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSIzMjkiIHkxPSIzNDQiIHgyPSIzMjkiIHkyPSIzNCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNTA1IiB5MT0iMzQ0IiB4Mj0iNTA1IiB5Mj0iMzQiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY4MSIgeTE9IjM0NCIgeDI9IjY4MSIgeTI9IjM0Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjM0NCIgeDI9Ijc2OSIgeTI9IjM0NCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIzMDciIHgyPSI3NjkiIHkyPSIzMDciLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMjcwIiB4Mj0iNzY5IiB5Mj0iMjcwIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjIzMiIgeDI9Ijc2OSIgeTI9IjIzMiIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSIxOTUiIHgyPSI3NjkiIHkyPSIxOTUiLz4KPGxpbmUgb3BhY2l0eT0iMC4yIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgeDE9IjY1IiB5MT0iMTU3IiB4Mj0iNzY5IiB5Mj0iMTU3Ii8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjEyMCIgeDI9Ijc2OSIgeTI9IjEyMCIvPgo8bGluZSBvcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiB4MT0iNjUiIHkxPSI4MiIgeDI9Ijc2OSIgeTI9IjgyIi8+CjxsaW5lIG9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHgxPSI2NSIgeTE9IjQ1IiB4Mj0iNzY5IiB5Mj0iNDUiLz4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjY0LDM0IDY0LDM0NCAiLz4KPHRleHQgeD0iNTUiIHk9IjM0NCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU5LDM0NCA2NCwzNDQgIi8+Cjx0ZXh0IHg9IjU1IiB5PSIzMDciIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjEwLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTksMzA3IDY0LDMwNyAiLz4KPHRleHQgeD0iNTUiIHk9IjI3MCIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMjAuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1OSwyNzAgNjQsMjcwICIvPgo8dGV4dCB4PSI1NSIgeT0iMjMyIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgozMC4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU5LDIzMiA2NCwyMzIgIi8+Cjx0ZXh0IHg9IjU1IiB5PSIxOTUiIGR5PSIwLjVleCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CjQwLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTksMTk1IDY0LDE5NSAiLz4KPHRleHQgeD0iNTUiIHk9IjE1NyIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KNTAuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1OSwxNTcgNjQsMTU3ICIvPgo8dGV4dCB4PSI1NSIgeT0iMTIwIiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgo2MC4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU5LDEyMCA2NCwxMjAgIi8+Cjx0ZXh0IHg9IjU1IiB5PSI4MiIgZHk9IjAuNWV4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KNzAuMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1OSw4MiA2NCw4MiAiLz4KPHRleHQgeD0iNTUiIHk9IjQ1IiBkeT0iMC41ZXgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjkuNjc3NDE5MzU0ODM4NzEiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwMDAiPgo4MC4wCjwvdGV4dD4KPHBvbHlsaW5lIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjEiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxIiBwb2ludHM9IjU5LDQ1IDY0LDQ1ICIvPgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNjUsMzQ1IDc2OSwzNDUgIi8+Cjx0ZXh0IHg9IjE1MyIgeT0iMzU1IiBkeT0iMC43NmVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5LjY3NzQxOTM1NDgzODcxIiBvcGFjaXR5PSIxIiBmaWxsPSIjMDAwMDAwIj4KMC4uKzAuMjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMTUzLDM0NSAxNTMsMzUwICIvPgo8dGV4dCB4PSIzMjkiIHk9IjM1NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CuKIkjAuMjAuLjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMzI5LDM0NSAzMjksMzUwICIvPgo8dGV4dCB4PSI1MDUiIHk9IjM1NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CiZndDsgKzAuMjAKPC90ZXh0Pgo8cG9seWxpbmUgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iNTA1LDM0NSA1MDUsMzUwICIvPgo8dGV4dCB4PSI2ODEiIHk9IjM1NSIgZHk9IjAuNzZlbSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS42Nzc0MTkzNTQ4Mzg3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDAwMCI+CiZsdDsg4oiSMC4yMAo8L3RleHQ+Cjxwb2x5bGluZSBmaWxsPSJub25lIiBvcGFjaXR5PSIxIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI2ODEsMzQ1IDY4MSwzNTAgIi8+CjxyZWN0IHg9IjkxIiB5PSI3NSIgd2lkdGg9IjEyMyIgaGVpZ2h0PSIyNjkiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSIyNjciIHk9IjE2OSIgd2lkdGg9IjEyMyIgaGVpZ2h0PSIxNzUiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI0NDMiIHk9IjIwNiIgd2lkdGg9IjEyMyIgaGVpZ2h0PSIxMzgiIG9wYWNpdHk9IjEiIGZpbGw9IiMwMDAwRkYiIHN0cm9rZT0ibm9uZSIvPgo8cmVjdCB4PSI2MTkiIHk9IjI3MyIgd2lkdGg9IjEyMyIgaGVpZ2h0PSI3MSIgb3BhY2l0eT0iMSIgZmlsbD0iIzAwMDBGRiIgc3Ryb2tlPSJub25lIi8+Cjwvc3ZnPg==)
 
