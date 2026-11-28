@@ -39,10 +39,10 @@ describe('getSeries', () => {
       'awards',
       'best-xi',
     ]);
-    expect(series[2].posts.length).toBe(20);
+    expect(series[2].posts.length).toBe(43);
     expect(series[0].posts.length).toBe(24);
     expect(series[3].posts.length).toBe(5);
-    expect(series[4].posts.length).toBe(28);
+    expect(series[4].posts.length).toBe(154);
     expect(series[5].posts.length).toBe(11);
     expect(series.every((s) => s.posts.length > 0)).toBe(true);
   });

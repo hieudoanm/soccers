@@ -1,4 +1,7 @@
 ---
+description:
+  "How good were the era's most celebrated retired attackers, and what separated
+  a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
 date: '2026-11-28T20:56'
 tags: [football, analysis, player, attacker, mars, sqlite]

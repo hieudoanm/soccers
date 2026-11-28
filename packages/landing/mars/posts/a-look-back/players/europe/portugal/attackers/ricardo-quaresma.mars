@@ -20,35 +20,36 @@
         "mars",
         "sqlite"
       ],
-      "title": "A Look Back: Ricardo Quaresma"
+      "title": "A Look Back: Ricardo Quaresma",
+      "description": "How good were the era's most celebrated retired attackers, and what separated a goalscorer from a creator, a stopper from a distributor?"
     }
   },
   "cells": [
     {
       "id": "ee4bdd4b-c6aa-4805-a581-b0ba8f009b85",
       "cell_type": "markdown",
-      "source": "## Abstract\n\nHow good were the era's most celebrated retired attackers, and what separated a goalscorer from a creator, a stopper from a distributor? This study answers it for **Ricardo Quaresma** — winger, the Portuguese artist — using per-match player statistics drawn from the Soccers football database. Every rate is expressed per 90 minutes so that longevity and cameos are not confused with quality, and each player is benchmarked against the average attacker in the same league and season he played. All computation runs in Rust inside a `.mars` notebook (polars + plotters — charts as inline SVG), and every table and figure is generated from the extracted CSVs.\n\n## Keywords\n\n**Keywords:** football, analysis, player, attacker, ricardo-quaresma, mars, sqlite\n\n## Table of contents\n\n- [Abstract](#abstract)\n- [Keywords](#keywords)\n- [Introduction](#introduction)\n- [Methods](#methods)\n- [Results](#results)\n  - [Coverage](#coverage)\n  - [Data loading and match context](#data-loading-and-match-context)\n  - [Career overview](#career-overview)\n  - [Ricardo Quaresma: season-by-season](#ricardo-quaresma-season-by-season)\n  - [Ricardo Quaresma: competitions](#ricardo-quaresma-competitions)\n  - [Ricardo Quaresma: clubs](#ricardo-quaresma-clubs)\n  - [Ricardo Quaresma: goals and assists by season](#ricardo-quaresma-goals-and-assists-by-season)\n  - [Head-to-head: the retired attackers](#head-to-head-the-retired-attackers)\n  - [Attacking output vs the striker average](#attacking-output-vs-the-striker-average)\n  - [Benchmark comparison](#benchmark-comparison)\n- [Discussion](#discussion)\n- [Conclusion](#conclusion)\n\n## Introduction\n\nThis edition of the \"A Look Back (Player Edition)\" series profiles 22 retired attackers — Miroslav Klose, Dennis Bergkamp, Francesco Totti, Thierry Henry, David Villa, Raúl, Zlatan Ibrahimović, Alexis Sánchez, Gareth Bale, Samuel Eto'o, Didier Drogba, Ricardo Quaresma, David Beckham, Karim Benzema, Cristiano Ronaldo, Ángel Di María, Carlos Tevez, Kun Agüero, Lionel Messi, Ronaldo, Daniel Sturridge, Arjen Robben — whose careers defined European football across three decades.\n\nThis edition turns to **Ricardo Quaresma** (winger, the Portuguese artist) — Sporting CP, Barcelona, Chelsea, Porto, Besiktas, Al-Ahli and Portugal's mercurial winger, a trickster whose elusiveness, stepovers and left foot defined a nomadic career that ended in 2024. He is profiled alongside Miroslav Klose, Dennis Bergkamp, Francesco Totti, Thierry Henry, David Villa, Raúl, Zlatan Ibrahimović, Alexis Sánchez, Gareth Bale, Samuel Eto'o, Didier Drogba, David Beckham, Karim Benzema, Cristiano Ronaldo, Ángel Di María, Carlos Tevez, Kun Agüero, Lionel Messi, Ronaldo, Daniel Sturridge and Arjen Robben.\n\nWhere a striker's record is measured in goals and a midfielder's in chances created, every career is measured in what the numbers can and cannot prove. This notebook focuses on the statistics that define the position and benchmarks each player against the average attacker from the same league and season — the fairest comparison available when the careers span different leagues and eras.\n\nThe guiding question:\n\n> **Across the matches the database covers, how did Ricardo Quaresma's per-90 output compare with the other retired attackers and with the typical attacker of his league and season — and did the numbers match the way he is remembered?**\n\n",
+      "source": "## Abstract\n\nHow good were the era's most celebrated retired attackers, and what separated a goalscorer from a creator, a stopper from a distributor? This study answers it for **Ricardo Quaresma** \u2014 winger, the Portuguese artist \u2014 using per-match player statistics drawn from the Soccers football database. Every rate is expressed per 90 minutes so that longevity and cameos are not confused with quality, and each player is benchmarked against the average attacker in the same league and season he played. All computation runs in Rust inside a `.mars` notebook (polars + plotters \u2014 charts as inline SVG), and every table and figure is generated from the extracted CSVs.\n\n## Keywords\n\n**Keywords:** football, analysis, player, attacker, ricardo-quaresma, mars, sqlite\n\n## Table of contents\n\n- [Abstract](#abstract)\n- [Keywords](#keywords)\n- [Introduction](#introduction)\n- [Methods](#methods)\n- [Results](#results)\n  - [Coverage](#coverage)\n  - [Data loading and match context](#data-loading-and-match-context)\n  - [Career overview](#career-overview)\n  - [Ricardo Quaresma: season-by-season](#ricardo-quaresma-season-by-season)\n  - [Ricardo Quaresma: competitions](#ricardo-quaresma-competitions)\n  - [Ricardo Quaresma: clubs](#ricardo-quaresma-clubs)\n  - [Ricardo Quaresma: goals and assists by season](#ricardo-quaresma-goals-and-assists-by-season)\n  - [Head-to-head: the retired attackers](#head-to-head-the-retired-attackers)\n  - [Attacking output vs the striker average](#attacking-output-vs-the-striker-average)\n  - [Benchmark comparison](#benchmark-comparison)\n- [Discussion](#discussion)\n- [Conclusion](#conclusion)\n\n## Introduction\n\nThis edition of the \"A Look Back (Player Edition)\" series profiles 22 retired attackers \u2014 Miroslav Klose, Dennis Bergkamp, Francesco Totti, Thierry Henry, David Villa, Ra\u00fal, Zlatan Ibrahimovi\u0107, Alexis S\u00e1nchez, Gareth Bale, Samuel Eto'o, Didier Drogba, Ricardo Quaresma, David Beckham, Karim Benzema, Cristiano Ronaldo, \u00c1ngel Di Mar\u00eda, Carlos Tevez, Kun Ag\u00fcero, Lionel Messi, Ronaldo, Daniel Sturridge, Arjen Robben \u2014 whose careers defined European football across three decades.\n\nThis edition turns to **Ricardo Quaresma** (winger, the Portuguese artist) \u2014 Sporting CP, Barcelona, Chelsea, Porto, Besiktas, Al-Ahli and Portugal's mercurial winger, a trickster whose elusiveness, stepovers and left foot defined a nomadic career that ended in 2024. He is profiled alongside Miroslav Klose, Dennis Bergkamp, Francesco Totti, Thierry Henry, David Villa, Ra\u00fal, Zlatan Ibrahimovi\u0107, Alexis S\u00e1nchez, Gareth Bale, Samuel Eto'o, Didier Drogba, David Beckham, Karim Benzema, Cristiano Ronaldo, \u00c1ngel Di Mar\u00eda, Carlos Tevez, Kun Ag\u00fcero, Lionel Messi, Ronaldo, Daniel Sturridge and Arjen Robben.\n\nWhere a striker's record is measured in goals and a midfielder's in chances created, every career is measured in what the numbers can and cannot prove. This notebook focuses on the statistics that define the position and benchmarks each player against the average attacker from the same league and season \u2014 the fairest comparison available when the careers span different leagues and eras.\n\nThe guiding question:\n\n> **Across the matches the database covers, how did Ricardo Quaresma's per-90 output compare with the other retired attackers and with the typical attacker of his league and season \u2014 and did the numbers match the way he is remembered?**\n\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "b07ba770-6943-4699-bd0f-3f7b82ea501f",
       "cell_type": "markdown",
-      "source": "## Methods\n\nData were extracted from the Soccers football database (`packages/data`) as CSV snapshots: `player` (identities and positions), `player_match_stat` (one row per player per match), `matches` (fixture context: date, season, league, home/away, score, team ids) and `team` (club names).\n\nThe analysis runs entirely in Rust inside the notebook: **polars** loads the CSVs and filters the 22 players' rows; plain Rust joins match context by fixture id, derives results and clean sheets, and aggregates per player, season, competition and club; **plotters** renders figures as inline SVG; `mars_table` renders result tables.\n\n**Sample.** The unit of analysis is one *appearance* — a `player_match_stat` row with `minutes_played > 0` for one of the named players. Squad-listing rows with zero minutes are excluded. An appearance contributes its counting statistics plus the match context needed to derive the team result.\n\n**Variables and formulas.**\n\n- *Minutes* `M` = Σ `minutes_played`; *appearances* `A` = number of rows.\n- Every rate is per 90 minutes: `rate(x) = Σx × 90 / M`, so careers of different lengths compare on equal terms.\n- *Pass accuracy* is weighted by pass volume: `Σ(pass_accuracy × passes) / Σ passes`.\n- *Striker benchmark*: for each (league, season) pool, every player whose `position` matches the attacker profile contributes goals + assists (or defensive actions) and minutes; each player's benchmark is the minutes-weighted average of the pools in which he played — so a La Liga career is compared with La Liga players, a Serie A career with Serie A players.\n\n**Coverage caveats.** The `tackles`, `rating` and `goals_conceded` columns of `player_match_stat` are unpopulated in this extract and are not used. Player-level coverage is densest for recent seasons; the earlier years in which these attackers played most of their football are patchy, and international matches are largely absent.\n\nEach code cell produces one output — a table, a chart, or a short text summary — so results can be read top to bottom.\n\n",
+      "source": "## Methods\n\nData were extracted from the Soccers football database (`packages/data`) as CSV snapshots: `player` (identities and positions), `player_match_stat` (one row per player per match), `matches` (fixture context: date, season, league, home/away, score, team ids) and `team` (club names).\n\nThe analysis runs entirely in Rust inside the notebook: **polars** loads the CSVs and filters the 22 players' rows; plain Rust joins match context by fixture id, derives results and clean sheets, and aggregates per player, season, competition and club; **plotters** renders figures as inline SVG; `mars_table` renders result tables.\n\n**Sample.** The unit of analysis is one *appearance* \u2014 a `player_match_stat` row with `minutes_played > 0` for one of the named players. Squad-listing rows with zero minutes are excluded. An appearance contributes its counting statistics plus the match context needed to derive the team result.\n\n**Variables and formulas.**\n\n- *Minutes* `M` = \u03a3 `minutes_played`; *appearances* `A` = number of rows.\n- Every rate is per 90 minutes: `rate(x) = \u03a3x \u00d7 90 / M`, so careers of different lengths compare on equal terms.\n- *Pass accuracy* is weighted by pass volume: `\u03a3(pass_accuracy \u00d7 passes) / \u03a3 passes`.\n- *Striker benchmark*: for each (league, season) pool, every player whose `position` matches the attacker profile contributes goals + assists (or defensive actions) and minutes; each player's benchmark is the minutes-weighted average of the pools in which he played \u2014 so a La Liga career is compared with La Liga players, a Serie A career with Serie A players.\n\n**Coverage caveats.** The `tackles`, `rating` and `goals_conceded` columns of `player_match_stat` are unpopulated in this extract and are not used. Player-level coverage is densest for recent seasons; the earlier years in which these attackers played most of their football are patchy, and international matches are largely absent.\n\nEach code cell produces one output \u2014 a table, a chart, or a short text summary \u2014 so results can be read top to bottom.\n\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "689f11e8-41d5-497e-ad42-730dad16333e",
       "cell_type": "markdown",
-      "source": "## Results\n\nAll figures and tables below are computed directly from the extracted data. Each code cell produces one output — a table, a chart, or a short text summary.\n\n",
+      "source": "## Results\n\nAll figures and tables below are computed directly from the extracted data. Each code cell produces one output \u2014 a table, a chart, or a short text summary.\n\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "b9ca0833-362d-4b82-8f77-b83efa818ebe",
       "cell_type": "markdown",
-      "source": "### Coverage\n\nBefore any comparison, it is worth stating what the data actually contain. Player-level match statistics in the Soccers database come mainly from StatsBomb-sourced coverage, which is densest for recent seasons and much patchier for the earlier years in which these attackers played most of their football — and the international matches that made them famous are largely absent. The coverage cell below reports, for each player, the appearances and minutes actually recorded, so that every later table can be read against the sample it describes. For Ricardo Quaresma in particular the recorded sample may be only a handful of matches; treat thin samples as illustrations of the recorded games, not career measures.\n\n",
+      "source": "### Coverage\n\nBefore any comparison, it is worth stating what the data actually contain. Player-level match statistics in the Soccers database come mainly from StatsBomb-sourced coverage, which is densest for recent seasons and much patchier for the earlier years in which these attackers played most of their football \u2014 and the international matches that made them famous are largely absent. The coverage cell below reports, for each player, the appearances and minutes actually recorded, so that every later table can be read against the sample it describes. For Ricardo Quaresma in particular the recorded sample may be only a handful of matches; treat thin samples as illustrations of the recorded games, not career measures.\n\n",
       "metadata": {},
       "outputs": []
     },
@@ -62,13 +63,13 @@
     {
       "id": "d1545edc-e3e2-447a-a569-b7ae1d942460",
       "cell_type": "code",
-      "source": "use polars::prelude::*;\nuse std::collections::BTreeMap;\n\n// ---- player identities from the player master table ----\nlet players = LazyCsvReader::new(\"data/player.csv\")\n    .finish()\n    .expect(\"failed to open data/player.csv\")\n    .with_column(col(\"id\").cast(DataType::String))\n    .collect()\n    .expect(\"collect player.csv failed\");\nlet wanted = [\"Miroslav Klose\", \"Dennis Bergkamp\", \"Francesco Totti\", \"Thierry Henry\", \"David Villa Sánchez\", \"Raúl González Blanco\", \"Zlatan Ibrahimović\", \"Alexis Alejandro Sánchez Sánchez\", \"Gareth Frank Bale\", \"Samuel Eto''o Fils\", \"Didier Yves Drogba Tébily\", \"Ricardo Andrade Quaresma Bernardo\", \"David Beckham\", \"Karim Benzema\", \"Cristiano Ronaldo dos Santos Aveiro\", \"Ángel Fabián Di María Hernández\", \"Carlos Alberto Tevez\", \"Sergio Leonel Agüero del Castillo\", \"Lionel Andrés Messi Cuccittini\", \"Ronaldo Luíz Nazário de Lima\", \"Daniel Andre Sturridge\", \"Arjen Robben\"];\nlet short = [\"Miroslav Klose\", \"Dennis Bergkamp\", \"Francesco Totti\", \"Thierry Henry\", \"David Villa\", \"Raúl\", \"Zlatan Ibrahimović\", \"Alexis Sánchez\", \"Gareth Bale\", \"Samuel Eto'o\", \"Didier Drogba\", \"Ricardo Quaresma\", \"David Beckham\", \"Karim Benzema\", \"Cristiano Ronaldo\", \"Ángel Di María\", \"Carlos Tevez\", \"Kun Agüero\", \"Lionel Messi\", \"Ronaldo\", \"Daniel Sturridge\", \"Arjen Robben\"];\nlet pid_of = |name: &str| -> Option<String> {\n    let names = players.column(\"name\").unwrap().str().unwrap();\n    let ids = players.column(\"id\").unwrap().str().unwrap();\n    (0..players.height()).find_map(|i| {\n        let n = names.get(i)?;\n        (n == name).then(|| ids.get(i).unwrap_or_default().to_string())\n    })\n};\nlet ids: Vec<String> = wanted.iter().map(|n| pid_of(n).unwrap_or_default()).collect();\nfor (n, id) in wanted.iter().zip(ids.iter()) {\n    println!(\"{} -> player_id {}\", n, if id.is_empty() { \"NOT FOUND\" } else { id });\n}\n\n// ---- per-match player statistics joined to match context ----\nlet stats = LazyCsvReader::new(\"data/player_match_stat.csv\")\n    .finish()\n    .expect(\"failed to open data/player_match_stat.csv\")\n    .collect()\n    .expect(\"collect player_match_stat.csv failed\");\nlet matches = LazyCsvReader::new(\"data/matches.csv\")\n    .finish()\n    .expect(\"failed to open data/matches.csv\")\n    .collect()\n    .expect(\"collect matches.csv failed\");\n\nlet numeric = [\n    \"goals\", \"assists\", \"minutes_played\", \"passes\", \"key_passes\", \"shots\",\n    \"shots_on_target\", \"duels_won\", \"duels_lost\", \"tackles\", \"interceptions\",\n    \"fouls_committed\", \"fouls_drawn\", \"yellow_cards\", \"red_cards\",\n];\nlet mut st = stats.lazy();\nfor c in numeric {\n    st = st.with_column(col(c).cast(DataType::Int64));\n}\nst = st.with_column(col(\"pass_accuracy\").cast(DataType::Float64));\nfor c in [\"player_id\", \"match_id\", \"team_id\"] {\n    st = st.with_column(col(c).cast(DataType::String));\n}\nlet wanted_lf = DataFrame::new(vec![Series::new(\"player_id\".into(), ids.clone()).into()])\n    .expect(\"wanted ids frame\")\n    .lazy();\nlet st = st\n    .join(wanted_lf, [col(\"player_id\")], [col(\"player_id\")], JoinArgs::new(JoinType::Inner))\n    .select([\n        col(\"player_id\"), col(\"match_id\"), col(\"minutes_played\"), col(\"goals\"),\n        col(\"assists\"), col(\"passes\"), col(\"key_passes\"), col(\"shots\"),\n        col(\"shots_on_target\"), col(\"pass_accuracy\"), col(\"duels_won\"),\n        col(\"duels_lost\"), col(\"tackles\"), col(\"interceptions\"),\n        col(\"fouls_committed\"), col(\"fouls_drawn\"), col(\"yellow_cards\"),\n        col(\"red_cards\"), col(\"team_id\"),\n    ])\n    .collect()\n    .expect(\"filter player stats failed\");\nprintln!(\"player-match rows for the three players: {}\", st.height());\n\nlet mut mt = matches.clone().lazy();\nfor c in [\"id\", \"date\", \"season\", \"league\", \"country\", \"home\", \"away\", \"hid\", \"aid\"] {\n    mt = mt.with_column(col(c).cast(DataType::String));\n}\nlet mt = mt\n    .select([col(\"id\"), col(\"date\"), col(\"season\"), col(\"league\"), col(\"country\")])\n    .collect()\n    .expect(\"select matches failed\");\n\n// ---- one row per (player, match) with season and league attached ----\nlet mut app = st\n    .lazy()\n    .join(\n        mt.lazy(),\n        vec![col(\"match_id\")],\n        vec![col(\"id\")],\n        JoinArgs::new(JoinType::Left),\n    )\n    .with_column(col(\"player_id\").cast(DataType::String))\n    .with_column(col(\"minutes_played\").fill_null(lit(0i64)))\n    .with_column(col(\"goals\").fill_null(lit(0i64)))\n    .with_column(col(\"assists\").fill_null(lit(0i64)))\n    .with_column(col(\"passes\").fill_null(lit(0i64)))\n    .with_column(col(\"key_passes\").fill_null(lit(0i64)))\n    .with_column(col(\"shots\").fill_null(lit(0i64)))\n    .with_column(col(\"shots_on_target\").fill_null(lit(0i64)))\n    .with_column(col(\"pass_accuracy\").fill_null(lit(0.0f64)))\n    .with_column(col(\"duels_won\").fill_null(lit(0i64)))\n    .with_column(col(\"duels_lost\").fill_null(lit(0i64)))\n    .with_column(col(\"tackles\").fill_null(lit(0i64)))\n    .with_column(col(\"interceptions\").fill_null(lit(0i64)))\n    .with_column(col(\"fouls_committed\").fill_null(lit(0i64)))\n    .with_column(col(\"fouls_drawn\").fill_null(lit(0i64)))\n    .with_column(col(\"yellow_cards\").fill_null(lit(0i64)))\n    .with_column(col(\"red_cards\").fill_null(lit(0i64)))\n    .filter(col(\"minutes_played\").gt(lit(0i64)))\n    .collect()\n    .expect(\"join failed\");\n\n// season label -> (start_year, end_year) parsed from \"YYYY/YY\"\nfn season_range(s: &str) -> Option<(i32, i32)> {\n    let s = s.trim();\n    if let Some((a, b)) = s.split_once('/') {\n        let start: i32 = a.trim().parse().ok()?;\n        let end: i32 = format!(\"20{}\", b.trim()).parse().ok()?;\n        return Some((start, end));\n    }\n    if let Some((a, b)) = s.split_once('-') {\n        let start: i32 = a.trim().parse().ok()?;\n        let end: i32 = b.trim().parse().ok()?;\n        return Some((start, end));\n    }\n    let y: i32 = s.parse().ok()?;\n    Some((y, y + 1))\n}\n\n// team name for each appearance: the side the player turned out for\nlet teams = LazyCsvReader::new(\"data/team.csv\")\n    .finish()\n    .expect(\"failed to open data/team.csv\")\n    .with_column(col(\"id\").cast(DataType::String))\n    .collect()\n    .expect(\"collect team.csv failed\");\nlet tname = |tid: &str| -> String {\n    let ids = teams.column(\"id\").unwrap().str().unwrap();\n    let names = teams.column(\"name\").unwrap().str().unwrap();\n    (0..teams.height())\n        .find_map(|i| {\n            let id = ids.get(i)?;\n            (id == tid).then(|| names.get(i).unwrap_or_default().to_string())\n        })\n        .unwrap_or_else(|| tid.to_string())\n};\nlet tid_col = app.column(\"team_id\").unwrap().str().unwrap();\nlet mut team_v: Vec<String> = Vec::with_capacity(app.height());\nfor i in 0..app.height() {\n    let tid = tid_col.get(i).unwrap_or_default();\n    team_v.push(if tid.is_empty() { String::new() } else { tname(tid) });\n}\napp.with_column(Series::new(\"team\".into(), team_v)).expect(\"add team column\");\n\n// ---- flatten to plain Rust rows for transparent aggregation ----\n#[derive(Clone)]\nstruct AppRow {\n    player: String,\n    team: String,\n    season: String,\n    league: String,\n    minutes: i64,\n    goals: i64,\n    assists: i64,\n    passes: i64,\n    key_passes: i64,\n    shots: i64,\n    shots_on_target: i64,\n    pass_accuracy: f64,\n    duels_won: i64,\n    duels_lost: i64,\n    tackles: i64,\n    interceptions: i64,\n    fouls_committed: i64,\n    fouls_drawn: i64,\n    yellow: i64,\n    red: i64,\n}\n\nlet pcol = app.column(\"player_id\").unwrap().str().unwrap();\nlet tcol = app.column(\"team\").unwrap().str().unwrap();\nlet scol = app.column(\"season\").unwrap().str().unwrap();\nlet lcol = app.column(\"league\").unwrap().str().unwrap();\nlet icol = |name: &str| -> Vec<i64> {\n    let c = app.column(name).unwrap().clone();\n    c.i64().unwrap().iter().map(|o| o.unwrap_or(0)).collect()\n};\nlet fcol = |name: &str| -> Vec<f64> {\n    let c = app.column(name).unwrap().clone();\n    c.f64().unwrap().iter().map(|o| o.unwrap_or(0.0)).collect()\n};\nlet v = |name: &str| -> Vec<i64> { icol(name) };\nlet minutes = v(\"minutes_played\");\nlet goals = v(\"goals\");\nlet assists = v(\"assists\");\nlet passes = v(\"passes\");\nlet key_passes = v(\"key_passes\");\nlet shots = v(\"shots\");\nlet shots_on_target = v(\"shots_on_target\");\nlet pass_accuracy = fcol(\"pass_accuracy\");\nlet duels_won = v(\"duels_won\");\nlet duels_lost = v(\"duels_lost\");\nlet tackles = v(\"tackles\");\nlet interceptions = v(\"interceptions\");\nlet fouls_committed = v(\"fouls_committed\");\nlet fouls_drawn = v(\"fouls_drawn\");\nlet yellow = v(\"yellow_cards\");\nlet red = v(\"red_cards\");\n\nlet name_of = |pid: &str| -> String {\n    ids.iter()\n        .position(|id| id == pid)\n        .map(|i| short[i].to_string())\n        .unwrap_or_else(|| pid.to_string())\n};\n\nlet mut rows: Vec<AppRow> = Vec::with_capacity(app.height());\nfor i in 0..app.height() {\n    rows.push(AppRow {\n        player: name_of(pcol.get(i).unwrap_or_default()),\n        team: tcol.get(i).unwrap_or_default().to_string(),\n        season: scol.get(i).unwrap_or_default().to_string(),\n        league: lcol.get(i).unwrap_or_default().to_string(),\n        minutes: minutes[i],\n        goals: goals[i],\n        assists: assists[i],\n        passes: passes[i],\n        key_passes: key_passes[i],\n        shots: shots[i],\n        shots_on_target: shots_on_target[i],\n        pass_accuracy: pass_accuracy[i],\n        duels_won: duels_won[i],\n        duels_lost: duels_lost[i],\n        tackles: tackles[i],\n        interceptions: interceptions[i],\n        fouls_committed: fouls_committed[i],\n        fouls_drawn: fouls_drawn[i],\n        yellow: yellow[i],\n        red: red[i],\n    });\n}\nprintln!(\"appearance rows: {}\", rows.len());\n\n// season ordering helper: earlier seasons first\nfn season_key(s: &str) -> (i32, i32) {\n    season_range(s).unwrap_or((0, 0))\n}\n\n// league grouping used throughout: English leagues only are kept for the\n// \"domestic\" view, everything else is labelled \"Other\".\nfn league_group(l: &str) -> &'static str {\n    match l {\n        \"English Premier League\" => \"Premier League\",\n        \"English Championship\" => \"Championship\",\n        \"English League One\" => \"League One\",\n        \"English League Two\" => \"League Two\",\n        \"Italian Serie A\" => \"Serie A\",\n        \"Spanish La Liga\" => \"La Liga\",\n        \"French Ligue 1\" => \"Ligue 1\",\n        \"Champions League\" => \"Champions League\",\n        \"UEFA Europa League\" => \"Europa League\",\n        _ => \"Other\",\n    }\n}\n",
+      "source": "use polars::prelude::*;\nuse std::collections::BTreeMap;\n\n// ---- player identities from the player master table ----\nlet players = LazyCsvReader::new(\"data/player.csv\")\n    .finish()\n    .expect(\"failed to open data/player.csv\")\n    .with_column(col(\"id\").cast(DataType::String))\n    .collect()\n    .expect(\"collect player.csv failed\");\nlet wanted = [\"Miroslav Klose\", \"Dennis Bergkamp\", \"Francesco Totti\", \"Thierry Henry\", \"David Villa S\u00e1nchez\", \"Ra\u00fal Gonz\u00e1lez Blanco\", \"Zlatan Ibrahimovi\u0107\", \"Alexis Alejandro S\u00e1nchez S\u00e1nchez\", \"Gareth Frank Bale\", \"Samuel Eto''o Fils\", \"Didier Yves Drogba T\u00e9bily\", \"Ricardo Andrade Quaresma Bernardo\", \"David Beckham\", \"Karim Benzema\", \"Cristiano Ronaldo dos Santos Aveiro\", \"\u00c1ngel Fabi\u00e1n Di Mar\u00eda Hern\u00e1ndez\", \"Carlos Alberto Tevez\", \"Sergio Leonel Ag\u00fcero del Castillo\", \"Lionel Andr\u00e9s Messi Cuccittini\", \"Ronaldo Lu\u00edz Naz\u00e1rio de Lima\", \"Daniel Andre Sturridge\", \"Arjen Robben\"];\nlet short = [\"Miroslav Klose\", \"Dennis Bergkamp\", \"Francesco Totti\", \"Thierry Henry\", \"David Villa\", \"Ra\u00fal\", \"Zlatan Ibrahimovi\u0107\", \"Alexis S\u00e1nchez\", \"Gareth Bale\", \"Samuel Eto'o\", \"Didier Drogba\", \"Ricardo Quaresma\", \"David Beckham\", \"Karim Benzema\", \"Cristiano Ronaldo\", \"\u00c1ngel Di Mar\u00eda\", \"Carlos Tevez\", \"Kun Ag\u00fcero\", \"Lionel Messi\", \"Ronaldo\", \"Daniel Sturridge\", \"Arjen Robben\"];\nlet pid_of = |name: &str| -> Option<String> {\n    let names = players.column(\"name\").unwrap().str().unwrap();\n    let ids = players.column(\"id\").unwrap().str().unwrap();\n    (0..players.height()).find_map(|i| {\n        let n = names.get(i)?;\n        (n == name).then(|| ids.get(i).unwrap_or_default().to_string())\n    })\n};\nlet ids: Vec<String> = wanted.iter().map(|n| pid_of(n).unwrap_or_default()).collect();\nfor (n, id) in wanted.iter().zip(ids.iter()) {\n    println!(\"{} -> player_id {}\", n, if id.is_empty() { \"NOT FOUND\" } else { id });\n}\n\n// ---- per-match player statistics joined to match context ----\nlet stats = LazyCsvReader::new(\"data/player_match_stat.csv\")\n    .finish()\n    .expect(\"failed to open data/player_match_stat.csv\")\n    .collect()\n    .expect(\"collect player_match_stat.csv failed\");\nlet matches = LazyCsvReader::new(\"data/matches.csv\")\n    .finish()\n    .expect(\"failed to open data/matches.csv\")\n    .collect()\n    .expect(\"collect matches.csv failed\");\n\nlet numeric = [\n    \"goals\", \"assists\", \"minutes_played\", \"passes\", \"key_passes\", \"shots\",\n    \"shots_on_target\", \"duels_won\", \"duels_lost\", \"tackles\", \"interceptions\",\n    \"fouls_committed\", \"fouls_drawn\", \"yellow_cards\", \"red_cards\",\n];\nlet mut st = stats.lazy();\nfor c in numeric {\n    st = st.with_column(col(c).cast(DataType::Int64));\n}\nst = st.with_column(col(\"pass_accuracy\").cast(DataType::Float64));\nfor c in [\"player_id\", \"match_id\", \"team_id\"] {\n    st = st.with_column(col(c).cast(DataType::String));\n}\nlet wanted_lf = DataFrame::new(vec![Series::new(\"player_id\".into(), ids.clone()).into()])\n    .expect(\"wanted ids frame\")\n    .lazy();\nlet st = st\n    .join(wanted_lf, [col(\"player_id\")], [col(\"player_id\")], JoinArgs::new(JoinType::Inner))\n    .select([\n        col(\"player_id\"), col(\"match_id\"), col(\"minutes_played\"), col(\"goals\"),\n        col(\"assists\"), col(\"passes\"), col(\"key_passes\"), col(\"shots\"),\n        col(\"shots_on_target\"), col(\"pass_accuracy\"), col(\"duels_won\"),\n        col(\"duels_lost\"), col(\"tackles\"), col(\"interceptions\"),\n        col(\"fouls_committed\"), col(\"fouls_drawn\"), col(\"yellow_cards\"),\n        col(\"red_cards\"), col(\"team_id\"),\n    ])\n    .collect()\n    .expect(\"filter player stats failed\");\nprintln!(\"player-match rows for the three players: {}\", st.height());\n\nlet mut mt = matches.clone().lazy();\nfor c in [\"id\", \"date\", \"season\", \"league\", \"country\", \"home\", \"away\", \"hid\", \"aid\"] {\n    mt = mt.with_column(col(c).cast(DataType::String));\n}\nlet mt = mt\n    .select([col(\"id\"), col(\"date\"), col(\"season\"), col(\"league\"), col(\"country\")])\n    .collect()\n    .expect(\"select matches failed\");\n\n// ---- one row per (player, match) with season and league attached ----\nlet mut app = st\n    .lazy()\n    .join(\n        mt.lazy(),\n        vec![col(\"match_id\")],\n        vec![col(\"id\")],\n        JoinArgs::new(JoinType::Left),\n    )\n    .with_column(col(\"player_id\").cast(DataType::String))\n    .with_column(col(\"minutes_played\").fill_null(lit(0i64)))\n    .with_column(col(\"goals\").fill_null(lit(0i64)))\n    .with_column(col(\"assists\").fill_null(lit(0i64)))\n    .with_column(col(\"passes\").fill_null(lit(0i64)))\n    .with_column(col(\"key_passes\").fill_null(lit(0i64)))\n    .with_column(col(\"shots\").fill_null(lit(0i64)))\n    .with_column(col(\"shots_on_target\").fill_null(lit(0i64)))\n    .with_column(col(\"pass_accuracy\").fill_null(lit(0.0f64)))\n    .with_column(col(\"duels_won\").fill_null(lit(0i64)))\n    .with_column(col(\"duels_lost\").fill_null(lit(0i64)))\n    .with_column(col(\"tackles\").fill_null(lit(0i64)))\n    .with_column(col(\"interceptions\").fill_null(lit(0i64)))\n    .with_column(col(\"fouls_committed\").fill_null(lit(0i64)))\n    .with_column(col(\"fouls_drawn\").fill_null(lit(0i64)))\n    .with_column(col(\"yellow_cards\").fill_null(lit(0i64)))\n    .with_column(col(\"red_cards\").fill_null(lit(0i64)))\n    .filter(col(\"minutes_played\").gt(lit(0i64)))\n    .collect()\n    .expect(\"join failed\");\n\n// season label -> (start_year, end_year) parsed from \"YYYY/YY\"\nfn season_range(s: &str) -> Option<(i32, i32)> {\n    let s = s.trim();\n    if let Some((a, b)) = s.split_once('/') {\n        let start: i32 = a.trim().parse().ok()?;\n        let end: i32 = format!(\"20{}\", b.trim()).parse().ok()?;\n        return Some((start, end));\n    }\n    if let Some((a, b)) = s.split_once('-') {\n        let start: i32 = a.trim().parse().ok()?;\n        let end: i32 = b.trim().parse().ok()?;\n        return Some((start, end));\n    }\n    let y: i32 = s.parse().ok()?;\n    Some((y, y + 1))\n}\n\n// team name for each appearance: the side the player turned out for\nlet teams = LazyCsvReader::new(\"data/team.csv\")\n    .finish()\n    .expect(\"failed to open data/team.csv\")\n    .with_column(col(\"id\").cast(DataType::String))\n    .collect()\n    .expect(\"collect team.csv failed\");\nlet tname = |tid: &str| -> String {\n    let ids = teams.column(\"id\").unwrap().str().unwrap();\n    let names = teams.column(\"name\").unwrap().str().unwrap();\n    (0..teams.height())\n        .find_map(|i| {\n            let id = ids.get(i)?;\n            (id == tid).then(|| names.get(i).unwrap_or_default().to_string())\n        })\n        .unwrap_or_else(|| tid.to_string())\n};\nlet tid_col = app.column(\"team_id\").unwrap().str().unwrap();\nlet mut team_v: Vec<String> = Vec::with_capacity(app.height());\nfor i in 0..app.height() {\n    let tid = tid_col.get(i).unwrap_or_default();\n    team_v.push(if tid.is_empty() { String::new() } else { tname(tid) });\n}\napp.with_column(Series::new(\"team\".into(), team_v)).expect(\"add team column\");\n\n// ---- flatten to plain Rust rows for transparent aggregation ----\n#[derive(Clone)]\nstruct AppRow {\n    player: String,\n    team: String,\n    season: String,\n    league: String,\n    minutes: i64,\n    goals: i64,\n    assists: i64,\n    passes: i64,\n    key_passes: i64,\n    shots: i64,\n    shots_on_target: i64,\n    pass_accuracy: f64,\n    duels_won: i64,\n    duels_lost: i64,\n    tackles: i64,\n    interceptions: i64,\n    fouls_committed: i64,\n    fouls_drawn: i64,\n    yellow: i64,\n    red: i64,\n}\n\nlet pcol = app.column(\"player_id\").unwrap().str().unwrap();\nlet tcol = app.column(\"team\").unwrap().str().unwrap();\nlet scol = app.column(\"season\").unwrap().str().unwrap();\nlet lcol = app.column(\"league\").unwrap().str().unwrap();\nlet icol = |name: &str| -> Vec<i64> {\n    let c = app.column(name).unwrap().clone();\n    c.i64().unwrap().iter().map(|o| o.unwrap_or(0)).collect()\n};\nlet fcol = |name: &str| -> Vec<f64> {\n    let c = app.column(name).unwrap().clone();\n    c.f64().unwrap().iter().map(|o| o.unwrap_or(0.0)).collect()\n};\nlet v = |name: &str| -> Vec<i64> { icol(name) };\nlet minutes = v(\"minutes_played\");\nlet goals = v(\"goals\");\nlet assists = v(\"assists\");\nlet passes = v(\"passes\");\nlet key_passes = v(\"key_passes\");\nlet shots = v(\"shots\");\nlet shots_on_target = v(\"shots_on_target\");\nlet pass_accuracy = fcol(\"pass_accuracy\");\nlet duels_won = v(\"duels_won\");\nlet duels_lost = v(\"duels_lost\");\nlet tackles = v(\"tackles\");\nlet interceptions = v(\"interceptions\");\nlet fouls_committed = v(\"fouls_committed\");\nlet fouls_drawn = v(\"fouls_drawn\");\nlet yellow = v(\"yellow_cards\");\nlet red = v(\"red_cards\");\n\nlet name_of = |pid: &str| -> String {\n    ids.iter()\n        .position(|id| id == pid)\n        .map(|i| short[i].to_string())\n        .unwrap_or_else(|| pid.to_string())\n};\n\nlet mut rows: Vec<AppRow> = Vec::with_capacity(app.height());\nfor i in 0..app.height() {\n    rows.push(AppRow {\n        player: name_of(pcol.get(i).unwrap_or_default()),\n        team: tcol.get(i).unwrap_or_default().to_string(),\n        season: scol.get(i).unwrap_or_default().to_string(),\n        league: lcol.get(i).unwrap_or_default().to_string(),\n        minutes: minutes[i],\n        goals: goals[i],\n        assists: assists[i],\n        passes: passes[i],\n        key_passes: key_passes[i],\n        shots: shots[i],\n        shots_on_target: shots_on_target[i],\n        pass_accuracy: pass_accuracy[i],\n        duels_won: duels_won[i],\n        duels_lost: duels_lost[i],\n        tackles: tackles[i],\n        interceptions: interceptions[i],\n        fouls_committed: fouls_committed[i],\n        fouls_drawn: fouls_drawn[i],\n        yellow: yellow[i],\n        red: red[i],\n    });\n}\nprintln!(\"appearance rows: {}\", rows.len());\n\n// season ordering helper: earlier seasons first\nfn season_key(s: &str) -> (i32, i32) {\n    season_range(s).unwrap_or((0, 0))\n}\n\n// league grouping used throughout: English leagues only are kept for the\n// \"domestic\" view, everything else is labelled \"Other\".\nfn league_group(l: &str) -> &'static str {\n    match l {\n        \"English Premier League\" => \"Premier League\",\n        \"English Championship\" => \"Championship\",\n        \"English League One\" => \"League One\",\n        \"English League Two\" => \"League Two\",\n        \"Italian Serie A\" => \"Serie A\",\n        \"Spanish La Liga\" => \"La Liga\",\n        \"French Ligue 1\" => \"Ligue 1\",\n        \"Champions League\" => \"Champions League\",\n        \"UEFA Europa League\" => \"Europa League\",\n        _ => \"Other\",\n    }\n}\n",
       "metadata": {},
       "execution_count": 1,
       "outputs": [
         {
           "type": "text",
-          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa Sánchez -> player_id 12724\nRaúl González Blanco -> player_id 12591\nZlatan Ibrahimović -> player_id 12417\nAlexis Alejandro Sánchez Sánchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba Tébily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\nÁngel Fabián Di María Hernández -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Agüero del Castillo -> player_id 12622\nLionel Andrés Messi Cuccittini -> player_id 11814\nRonaldo Luíz Nazário de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
+          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa S\u00e1nchez -> player_id 12724\nRa\u00fal Gonz\u00e1lez Blanco -> player_id 12591\nZlatan Ibrahimovi\u0107 -> player_id 12417\nAlexis Alejandro S\u00e1nchez S\u00e1nchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba T\u00e9bily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\n\u00c1ngel Fabi\u00e1n Di Mar\u00eda Hern\u00e1ndez -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Ag\u00fcero del Castillo -> player_id 12622\nLionel Andr\u00e9s Messi Cuccittini -> player_id 11814\nRonaldo Lu\u00edz Naz\u00e1rio de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
         }
       ]
     },
@@ -88,7 +89,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa Sánchez -> player_id 12724\nRaúl González Blanco -> player_id 12591\nZlatan Ibrahimović -> player_id 12417\nAlexis Alejandro Sánchez Sánchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba Tébily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\nÁngel Fabián Di María Hernández -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Agüero del Castillo -> player_id 12622\nLionel Andrés Messi Cuccittini -> player_id 11814\nRonaldo Luíz Nazário de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
+          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa S\u00e1nchez -> player_id 12724\nRa\u00fal Gonz\u00e1lez Blanco -> player_id 12591\nZlatan Ibrahimovi\u0107 -> player_id 12417\nAlexis Alejandro S\u00e1nchez S\u00e1nchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba T\u00e9bily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\n\u00c1ngel Fabi\u00e1n Di Mar\u00eda Hern\u00e1ndez -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Ag\u00fcero del Castillo -> player_id 12622\nLionel Andr\u00e9s Messi Cuccittini -> player_id 11814\nRonaldo Lu\u00edz Naz\u00e1rio de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
         },
         {
           "type": "table",
@@ -160,7 +161,7 @@
               "9"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2005",
@@ -171,7 +172,7 @@
               "0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "2009",
@@ -182,7 +183,7 @@
               "20"
             ],
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "2011",
@@ -270,7 +271,7 @@
               "14"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "2010",
@@ -292,7 +293,7 @@
               "0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "2007",
@@ -366,7 +367,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa Sánchez -> player_id 12724\nRaúl González Blanco -> player_id 12591\nZlatan Ibrahimović -> player_id 12417\nAlexis Alejandro Sánchez Sánchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba Tébily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\nÁngel Fabián Di María Hernández -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Agüero del Castillo -> player_id 12622\nLionel Andrés Messi Cuccittini -> player_id 11814\nRonaldo Luíz Nazário de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
+          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa S\u00e1nchez -> player_id 12724\nRa\u00fal Gonz\u00e1lez Blanco -> player_id 12591\nZlatan Ibrahimovi\u0107 -> player_id 12417\nAlexis Alejandro S\u00e1nchez S\u00e1nchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba T\u00e9bily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\n\u00c1ngel Fabi\u00e1n Di Mar\u00eda Hern\u00e1ndez -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Ag\u00fcero del Castillo -> player_id 12622\nLionel Andr\u00e9s Messi Cuccittini -> player_id 11814\nRonaldo Lu\u00edz Naz\u00e1rio de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
         },
         {
           "type": "table",
@@ -438,7 +439,7 @@
               "9"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2005",
@@ -449,7 +450,7 @@
               "0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "2009",
@@ -460,7 +461,7 @@
               "20"
             ],
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "2011",
@@ -548,7 +549,7 @@
               "14"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "2010",
@@ -570,7 +571,7 @@
               "0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "2007",
@@ -649,7 +650,7 @@
           ],
           "rows": [
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "40",
@@ -877,7 +878,7 @@
               "0.0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "31",
@@ -934,7 +935,7 @@
               "0.0"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2",
@@ -1029,7 +1030,7 @@
               "1.0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "48",
@@ -1048,7 +1049,7 @@
               "0.0"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "16",
@@ -1086,7 +1087,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa Sánchez -> player_id 12724\nRaúl González Blanco -> player_id 12591\nZlatan Ibrahimović -> player_id 12417\nAlexis Alejandro Sánchez Sánchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba Tébily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\nÁngel Fabián Di María Hernández -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Agüero del Castillo -> player_id 12622\nLionel Andrés Messi Cuccittini -> player_id 11814\nRonaldo Luíz Nazário de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
+          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa S\u00e1nchez -> player_id 12724\nRa\u00fal Gonz\u00e1lez Blanco -> player_id 12591\nZlatan Ibrahimovi\u0107 -> player_id 12417\nAlexis Alejandro S\u00e1nchez S\u00e1nchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba T\u00e9bily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\n\u00c1ngel Fabi\u00e1n Di Mar\u00eda Hern\u00e1ndez -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Ag\u00fcero del Castillo -> player_id 12622\nLionel Andr\u00e9s Messi Cuccittini -> player_id 11814\nRonaldo Lu\u00edz Naz\u00e1rio de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
         },
         {
           "type": "table",
@@ -1158,7 +1159,7 @@
               "9"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2005",
@@ -1169,7 +1170,7 @@
               "0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "2009",
@@ -1180,7 +1181,7 @@
               "20"
             ],
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "2011",
@@ -1268,7 +1269,7 @@
               "14"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "2010",
@@ -1290,7 +1291,7 @@
               "0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "2007",
@@ -1369,7 +1370,7 @@
           ],
           "rows": [
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "40",
@@ -1597,7 +1598,7 @@
               "0.0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "31",
@@ -1654,7 +1655,7 @@
               "0.0"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2",
@@ -1749,7 +1750,7 @@
               "1.0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "48",
@@ -1768,7 +1769,7 @@
               "0.0"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "16",
@@ -1839,7 +1840,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa Sánchez -> player_id 12724\nRaúl González Blanco -> player_id 12591\nZlatan Ibrahimović -> player_id 12417\nAlexis Alejandro Sánchez Sánchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba Tébily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\nÁngel Fabián Di María Hernández -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Agüero del Castillo -> player_id 12622\nLionel Andrés Messi Cuccittini -> player_id 11814\nRonaldo Luíz Nazário de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
+          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa S\u00e1nchez -> player_id 12724\nRa\u00fal Gonz\u00e1lez Blanco -> player_id 12591\nZlatan Ibrahimovi\u0107 -> player_id 12417\nAlexis Alejandro S\u00e1nchez S\u00e1nchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba T\u00e9bily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\n\u00c1ngel Fabi\u00e1n Di Mar\u00eda Hern\u00e1ndez -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Ag\u00fcero del Castillo -> player_id 12622\nLionel Andr\u00e9s Messi Cuccittini -> player_id 11814\nRonaldo Lu\u00edz Naz\u00e1rio de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
         },
         {
           "type": "table",
@@ -1911,7 +1912,7 @@
               "9"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2005",
@@ -1922,7 +1923,7 @@
               "0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "2009",
@@ -1933,7 +1934,7 @@
               "20"
             ],
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "2011",
@@ -2021,7 +2022,7 @@
               "14"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "2010",
@@ -2043,7 +2044,7 @@
               "0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "2007",
@@ -2122,7 +2123,7 @@
           ],
           "rows": [
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "40",
@@ -2350,7 +2351,7 @@
               "0.0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "31",
@@ -2407,7 +2408,7 @@
               "0.0"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2",
@@ -2502,7 +2503,7 @@
               "1.0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "48",
@@ -2521,7 +2522,7 @@
               "0.0"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "16",
@@ -2621,7 +2622,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa Sánchez -> player_id 12724\nRaúl González Blanco -> player_id 12591\nZlatan Ibrahimović -> player_id 12417\nAlexis Alejandro Sánchez Sánchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba Tébily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\nÁngel Fabián Di María Hernández -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Agüero del Castillo -> player_id 12622\nLionel Andrés Messi Cuccittini -> player_id 11814\nRonaldo Luíz Nazário de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
+          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa S\u00e1nchez -> player_id 12724\nRa\u00fal Gonz\u00e1lez Blanco -> player_id 12591\nZlatan Ibrahimovi\u0107 -> player_id 12417\nAlexis Alejandro S\u00e1nchez S\u00e1nchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba T\u00e9bily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\n\u00c1ngel Fabi\u00e1n Di Mar\u00eda Hern\u00e1ndez -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Ag\u00fcero del Castillo -> player_id 12622\nLionel Andr\u00e9s Messi Cuccittini -> player_id 11814\nRonaldo Lu\u00edz Naz\u00e1rio de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
         },
         {
           "type": "table",
@@ -2693,7 +2694,7 @@
               "9"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2005",
@@ -2704,7 +2705,7 @@
               "0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "2009",
@@ -2715,7 +2716,7 @@
               "20"
             ],
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "2011",
@@ -2803,7 +2804,7 @@
               "14"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "2010",
@@ -2825,7 +2826,7 @@
               "0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "2007",
@@ -2904,7 +2905,7 @@
           ],
           "rows": [
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "40",
@@ -3132,7 +3133,7 @@
               "0.0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "31",
@@ -3189,7 +3190,7 @@
               "0.0"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2",
@@ -3284,7 +3285,7 @@
               "1.0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "48",
@@ -3303,7 +3304,7 @@
               "0.0"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "16",
@@ -3434,7 +3435,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa Sánchez -> player_id 12724\nRaúl González Blanco -> player_id 12591\nZlatan Ibrahimović -> player_id 12417\nAlexis Alejandro Sánchez Sánchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba Tébily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\nÁngel Fabián Di María Hernández -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Agüero del Castillo -> player_id 12622\nLionel Andrés Messi Cuccittini -> player_id 11814\nRonaldo Luíz Nazário de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
+          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa S\u00e1nchez -> player_id 12724\nRa\u00fal Gonz\u00e1lez Blanco -> player_id 12591\nZlatan Ibrahimovi\u0107 -> player_id 12417\nAlexis Alejandro S\u00e1nchez S\u00e1nchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba T\u00e9bily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\n\u00c1ngel Fabi\u00e1n Di Mar\u00eda Hern\u00e1ndez -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Ag\u00fcero del Castillo -> player_id 12622\nLionel Andr\u00e9s Messi Cuccittini -> player_id 11814\nRonaldo Lu\u00edz Naz\u00e1rio de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
         },
         {
           "type": "table",
@@ -3506,7 +3507,7 @@
               "9"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2005",
@@ -3517,7 +3518,7 @@
               "0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "2009",
@@ -3528,7 +3529,7 @@
               "20"
             ],
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "2011",
@@ -3616,7 +3617,7 @@
               "14"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "2010",
@@ -3638,7 +3639,7 @@
               "0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "2007",
@@ -3717,7 +3718,7 @@
           ],
           "rows": [
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "40",
@@ -3945,7 +3946,7 @@
               "0.0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "31",
@@ -4002,7 +4003,7 @@
               "0.0"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2",
@@ -4097,7 +4098,7 @@
               "1.0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "48",
@@ -4116,7 +4117,7 @@
               "0.0"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "16",
@@ -4255,7 +4256,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa Sánchez -> player_id 12724\nRaúl González Blanco -> player_id 12591\nZlatan Ibrahimović -> player_id 12417\nAlexis Alejandro Sánchez Sánchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba Tébily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\nÁngel Fabián Di María Hernández -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Agüero del Castillo -> player_id 12622\nLionel Andrés Messi Cuccittini -> player_id 11814\nRonaldo Luíz Nazário de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
+          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa S\u00e1nchez -> player_id 12724\nRa\u00fal Gonz\u00e1lez Blanco -> player_id 12591\nZlatan Ibrahimovi\u0107 -> player_id 12417\nAlexis Alejandro S\u00e1nchez S\u00e1nchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba T\u00e9bily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\n\u00c1ngel Fabi\u00e1n Di Mar\u00eda Hern\u00e1ndez -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Ag\u00fcero del Castillo -> player_id 12622\nLionel Andr\u00e9s Messi Cuccittini -> player_id 11814\nRonaldo Lu\u00edz Naz\u00e1rio de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
         },
         {
           "type": "table",
@@ -4327,7 +4328,7 @@
               "9"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2005",
@@ -4338,7 +4339,7 @@
               "0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "2009",
@@ -4349,7 +4350,7 @@
               "20"
             ],
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "2011",
@@ -4437,7 +4438,7 @@
               "14"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "2010",
@@ -4459,7 +4460,7 @@
               "0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "2007",
@@ -4538,7 +4539,7 @@
           ],
           "rows": [
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "40",
@@ -4766,7 +4767,7 @@
               "0.0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "31",
@@ -4823,7 +4824,7 @@
               "0.0"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2",
@@ -4918,7 +4919,7 @@
               "1.0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "48",
@@ -4937,7 +4938,7 @@
               "0.0"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "16",
@@ -5084,7 +5085,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa Sánchez -> player_id 12724\nRaúl González Blanco -> player_id 12591\nZlatan Ibrahimović -> player_id 12417\nAlexis Alejandro Sánchez Sánchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba Tébily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\nÁngel Fabián Di María Hernández -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Agüero del Castillo -> player_id 12622\nLionel Andrés Messi Cuccittini -> player_id 11814\nRonaldo Luíz Nazário de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
+          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa S\u00e1nchez -> player_id 12724\nRa\u00fal Gonz\u00e1lez Blanco -> player_id 12591\nZlatan Ibrahimovi\u0107 -> player_id 12417\nAlexis Alejandro S\u00e1nchez S\u00e1nchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba T\u00e9bily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\n\u00c1ngel Fabi\u00e1n Di Mar\u00eda Hern\u00e1ndez -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Ag\u00fcero del Castillo -> player_id 12622\nLionel Andr\u00e9s Messi Cuccittini -> player_id 11814\nRonaldo Lu\u00edz Naz\u00e1rio de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\n"
         },
         {
           "type": "table",
@@ -5156,7 +5157,7 @@
               "9"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2005",
@@ -5167,7 +5168,7 @@
               "0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "2009",
@@ -5178,7 +5179,7 @@
               "20"
             ],
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "2011",
@@ -5266,7 +5267,7 @@
               "14"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "2010",
@@ -5288,7 +5289,7 @@
               "0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "2007",
@@ -5367,7 +5368,7 @@
           ],
           "rows": [
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "40",
@@ -5595,7 +5596,7 @@
               "0.0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "31",
@@ -5652,7 +5653,7 @@
               "0.0"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2",
@@ -5747,7 +5748,7 @@
               "1.0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "48",
@@ -5766,7 +5767,7 @@
               "0.0"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "16",
@@ -5898,7 +5899,7 @@
           ],
           "rows": [
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "0.46",
               "0.20",
@@ -6078,7 +6079,7 @@
               "0.83"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "0.90",
               "0.09",
@@ -6123,7 +6124,7 @@
               "1.37"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "0.33",
               "0.00",
@@ -6198,7 +6199,7 @@
               "1.37"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "1.02",
               "0.43",
@@ -6213,7 +6214,7 @@
               "1.45"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "0.28",
               "0.44",
@@ -6263,7 +6264,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa Sánchez -> player_id 12724\nRaúl González Blanco -> player_id 12591\nZlatan Ibrahimović -> player_id 12417\nAlexis Alejandro Sánchez Sánchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba Tébily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\nÁngel Fabián Di María Hernández -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Agüero del Castillo -> player_id 12622\nLionel Andrés Messi Cuccittini -> player_id 11814\nRonaldo Luíz Nazário de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\nstriker pool: 1408 players\nleague-season pools: 80\n"
+          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa S\u00e1nchez -> player_id 12724\nRa\u00fal Gonz\u00e1lez Blanco -> player_id 12591\nZlatan Ibrahimovi\u0107 -> player_id 12417\nAlexis Alejandro S\u00e1nchez S\u00e1nchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba T\u00e9bily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\n\u00c1ngel Fabi\u00e1n Di Mar\u00eda Hern\u00e1ndez -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Ag\u00fcero del Castillo -> player_id 12622\nLionel Andr\u00e9s Messi Cuccittini -> player_id 11814\nRonaldo Lu\u00edz Naz\u00e1rio de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\nstriker pool: 1408 players\nleague-season pools: 80\n"
         },
         {
           "type": "table",
@@ -6335,7 +6336,7 @@
               "9"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2005",
@@ -6346,7 +6347,7 @@
               "0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "2009",
@@ -6357,7 +6358,7 @@
               "20"
             ],
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "2011",
@@ -6445,7 +6446,7 @@
               "14"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "2010",
@@ -6467,7 +6468,7 @@
               "0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "2007",
@@ -6546,7 +6547,7 @@
           ],
           "rows": [
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "40",
@@ -6774,7 +6775,7 @@
               "0.0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "31",
@@ -6831,7 +6832,7 @@
               "0.0"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2",
@@ -6926,7 +6927,7 @@
               "1.0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "48",
@@ -6945,7 +6946,7 @@
               "0.0"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "16",
@@ -7077,7 +7078,7 @@
           ],
           "rows": [
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "0.46",
               "0.20",
@@ -7257,7 +7258,7 @@
               "0.83"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "0.90",
               "0.09",
@@ -7302,7 +7303,7 @@
               "1.37"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "0.33",
               "0.00",
@@ -7377,7 +7378,7 @@
               "1.37"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "1.02",
               "0.43",
@@ -7392,7 +7393,7 @@
               "1.45"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "0.28",
               "0.44",
@@ -7419,7 +7420,7 @@
           ],
           "rows": [
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "0.66",
               "0.75",
@@ -7503,7 +7504,7 @@
               "+0.33"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "0.99",
               "0.51",
@@ -7524,7 +7525,7 @@
               "+0.24"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "0.33",
               "0.61",
@@ -7559,14 +7560,14 @@
               "+0.33"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "1.45",
               "0.56",
               "+0.89"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "0.73",
               "0.47",
@@ -7608,7 +7609,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa Sánchez -> player_id 12724\nRaúl González Blanco -> player_id 12591\nZlatan Ibrahimović -> player_id 12417\nAlexis Alejandro Sánchez Sánchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba Tébily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\nÁngel Fabián Di María Hernández -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Agüero del Castillo -> player_id 12622\nLionel Andrés Messi Cuccittini -> player_id 11814\nRonaldo Luíz Nazário de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\nstriker pool: 1408 players\nleague-season pools: 80\n"
+          "text": "Miroslav Klose -> player_id 14557\nDennis Bergkamp -> player_id 17630\nFrancesco Totti -> player_id 14415\nThierry Henry -> player_id 12440\nDavid Villa S\u00e1nchez -> player_id 12724\nRa\u00fal Gonz\u00e1lez Blanco -> player_id 12591\nZlatan Ibrahimovi\u0107 -> player_id 12417\nAlexis Alejandro S\u00e1nchez S\u00e1nchez -> player_id 12865\nGareth Frank Bale -> player_id 11861\nSamuel Eto''o Fils -> player_id 13382\nDidier Yves Drogba T\u00e9bily -> player_id 16455\nRicardo Andrade Quaresma Bernardo -> player_id 19920\nDavid Beckham -> player_id 13552\nKarim Benzema -> player_id 11851\nCristiano Ronaldo dos Santos Aveiro -> player_id 11860\n\u00c1ngel Fabi\u00e1n Di Mar\u00eda Hern\u00e1ndez -> player_id 12760\nCarlos Alberto Tevez -> player_id 16499\nSergio Leonel Ag\u00fcero del Castillo -> player_id 12622\nLionel Andr\u00e9s Messi Cuccittini -> player_id 11814\nRonaldo Lu\u00edz Naz\u00e1rio de Lima -> player_id 13556\nDaniel Andre Sturridge -> player_id 16469\nArjen Robben -> player_id 13860\nplayer-match rows for the three players: 1459\nappearance rows: 1337\nstriker pool: 1408 players\nleague-season pools: 80\n"
         },
         {
           "type": "table",
@@ -7680,7 +7681,7 @@
               "9"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2005",
@@ -7691,7 +7692,7 @@
               "0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "2009",
@@ -7702,7 +7703,7 @@
               "20"
             ],
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "2011",
@@ -7790,7 +7791,7 @@
               "14"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "2010",
@@ -7812,7 +7813,7 @@
               "0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "2007",
@@ -7891,7 +7892,7 @@
           ],
           "rows": [
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "86",
               "40",
@@ -8119,7 +8120,7 @@
               "0.0"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "34",
               "31",
@@ -8176,7 +8177,7 @@
               "0.0"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "6",
               "2",
@@ -8271,7 +8272,7 @@
               "1.0"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "47",
               "48",
@@ -8290,7 +8291,7 @@
               "0.0"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "56",
               "16",
@@ -8422,7 +8423,7 @@
           ],
           "rows": [
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "0.46",
               "0.20",
@@ -8602,7 +8603,7 @@
               "0.83"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "0.90",
               "0.09",
@@ -8647,7 +8648,7 @@
               "1.37"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "0.33",
               "0.00",
@@ -8722,7 +8723,7 @@
               "1.37"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "1.02",
               "0.43",
@@ -8737,7 +8738,7 @@
               "1.45"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "0.28",
               "0.44",
@@ -8764,7 +8765,7 @@
           ],
           "rows": [
             [
-              "Alexis Sánchez",
+              "Alexis S\u00e1nchez",
               "101",
               "0.66",
               "0.75",
@@ -8848,7 +8849,7 @@
               "+0.33"
             ],
             [
-              "Kun Agüero",
+              "Kun Ag\u00fcero",
               "41",
               "0.99",
               "0.51",
@@ -8869,7 +8870,7 @@
               "+0.24"
             ],
             [
-              "Raúl",
+              "Ra\u00fal",
               "7",
               "0.33",
               "0.61",
@@ -8904,14 +8905,14 @@
               "+0.33"
             ],
             [
-              "Zlatan Ibrahimović",
+              "Zlatan Ibrahimovi\u0107",
               "52",
               "1.45",
               "0.56",
               "+0.89"
             ],
             [
-              "Ángel Di María",
+              "\u00c1ngel Di Mar\u00eda",
               "67",
               "0.73",
               "0.47",
@@ -8938,7 +8939,7 @@
         {
           "type": "mime_bundle",
           "data": {
-            "image/svg+xml": "<svg width=\"720\" height=\"380\" viewBox=\"0 0 720 380\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"0\" y=\"0\" width=\"720\" height=\"380\" opacity=\"1\" fill=\"#FFFFFF\" stroke=\"none\"/>\n<text x=\"360\" y=\"35\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12.903225806451614\" opacity=\"1\" fill=\"#000000\">\nGoals + assists per 90: player vs same league-season striker average\n</text>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"72\" y1=\"319\" x2=\"72\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"78\" y1=\"319\" x2=\"78\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"84\" y1=\"319\" x2=\"84\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"89\" y1=\"319\" x2=\"89\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"95\" y1=\"319\" x2=\"95\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"100\" y1=\"319\" x2=\"100\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"106\" y1=\"319\" x2=\"106\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"112\" y1=\"319\" x2=\"112\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"117\" y1=\"319\" x2=\"117\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"123\" y1=\"319\" x2=\"123\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"129\" y1=\"319\" x2=\"129\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"134\" y1=\"319\" x2=\"134\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"140\" y1=\"319\" x2=\"140\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"145\" y1=\"319\" x2=\"145\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"151\" y1=\"319\" x2=\"151\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"157\" y1=\"319\" x2=\"157\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"162\" y1=\"319\" x2=\"162\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"168\" y1=\"319\" x2=\"168\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"174\" y1=\"319\" x2=\"174\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"179\" y1=\"319\" x2=\"179\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"185\" y1=\"319\" x2=\"185\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"190\" y1=\"319\" x2=\"190\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"196\" y1=\"319\" x2=\"196\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"202\" y1=\"319\" x2=\"202\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"207\" y1=\"319\" x2=\"207\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"213\" y1=\"319\" x2=\"213\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"219\" y1=\"319\" x2=\"219\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"224\" y1=\"319\" x2=\"224\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"230\" y1=\"319\" x2=\"230\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"236\" y1=\"319\" x2=\"236\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"241\" y1=\"319\" x2=\"241\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"247\" y1=\"319\" x2=\"247\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"252\" y1=\"319\" x2=\"252\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"258\" y1=\"319\" x2=\"258\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"264\" y1=\"319\" x2=\"264\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"269\" y1=\"319\" x2=\"269\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"275\" y1=\"319\" x2=\"275\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"281\" y1=\"319\" x2=\"281\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"286\" y1=\"319\" x2=\"286\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"292\" y1=\"319\" x2=\"292\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"297\" y1=\"319\" x2=\"297\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"303\" y1=\"319\" x2=\"303\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"309\" y1=\"319\" x2=\"309\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"314\" y1=\"319\" x2=\"314\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"320\" y1=\"319\" x2=\"320\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"326\" y1=\"319\" x2=\"326\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"331\" y1=\"319\" x2=\"331\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"337\" y1=\"319\" x2=\"337\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"342\" y1=\"319\" x2=\"342\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"348\" y1=\"319\" x2=\"348\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"354\" y1=\"319\" x2=\"354\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"359\" y1=\"319\" x2=\"359\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"365\" y1=\"319\" x2=\"365\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"371\" y1=\"319\" x2=\"371\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"376\" y1=\"319\" x2=\"376\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"382\" y1=\"319\" x2=\"382\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"387\" y1=\"319\" x2=\"387\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"393\" y1=\"319\" x2=\"393\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"399\" y1=\"319\" x2=\"399\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"404\" y1=\"319\" x2=\"404\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"410\" y1=\"319\" x2=\"410\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"416\" y1=\"319\" x2=\"416\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"421\" y1=\"319\" x2=\"421\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"427\" y1=\"319\" x2=\"427\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"432\" y1=\"319\" x2=\"432\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"438\" y1=\"319\" x2=\"438\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"444\" y1=\"319\" x2=\"444\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"449\" y1=\"319\" x2=\"449\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"455\" y1=\"319\" x2=\"455\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"461\" y1=\"319\" x2=\"461\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"466\" y1=\"319\" x2=\"466\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"472\" y1=\"319\" x2=\"472\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"477\" y1=\"319\" x2=\"477\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"483\" y1=\"319\" x2=\"483\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"489\" y1=\"319\" x2=\"489\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"494\" y1=\"319\" x2=\"494\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"500\" y1=\"319\" x2=\"500\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"506\" y1=\"319\" x2=\"506\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"511\" y1=\"319\" x2=\"511\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"517\" y1=\"319\" x2=\"517\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"522\" y1=\"319\" x2=\"522\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"528\" y1=\"319\" x2=\"528\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"534\" y1=\"319\" x2=\"534\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"539\" y1=\"319\" x2=\"539\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"545\" y1=\"319\" x2=\"545\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"551\" y1=\"319\" x2=\"551\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"556\" y1=\"319\" x2=\"556\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"562\" y1=\"319\" x2=\"562\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"568\" y1=\"319\" x2=\"568\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"573\" y1=\"319\" x2=\"573\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"579\" y1=\"319\" x2=\"579\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"584\" y1=\"319\" x2=\"584\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"590\" y1=\"319\" x2=\"590\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"596\" y1=\"319\" x2=\"596\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"601\" y1=\"319\" x2=\"601\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"607\" y1=\"319\" x2=\"607\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"613\" y1=\"319\" x2=\"613\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"618\" y1=\"319\" x2=\"618\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"624\" y1=\"319\" x2=\"624\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"629\" y1=\"319\" x2=\"629\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"635\" y1=\"319\" x2=\"635\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"641\" y1=\"319\" x2=\"641\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"646\" y1=\"319\" x2=\"646\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"652\" y1=\"319\" x2=\"652\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"658\" y1=\"319\" x2=\"658\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"663\" y1=\"319\" x2=\"663\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"669\" y1=\"319\" x2=\"669\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"674\" y1=\"319\" x2=\"674\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"680\" y1=\"319\" x2=\"680\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"686\" y1=\"319\" x2=\"686\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"319\" x2=\"689\" y2=\"319\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"314\" x2=\"689\" y2=\"314\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"308\" x2=\"689\" y2=\"308\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"302\" x2=\"689\" y2=\"302\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"296\" x2=\"689\" y2=\"296\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"290\" x2=\"689\" y2=\"290\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"285\" x2=\"689\" y2=\"285\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"279\" x2=\"689\" y2=\"279\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"273\" x2=\"689\" y2=\"273\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"267\" x2=\"689\" y2=\"267\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"261\" x2=\"689\" y2=\"261\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"256\" x2=\"689\" y2=\"256\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"250\" x2=\"689\" y2=\"250\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"244\" x2=\"689\" y2=\"244\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"238\" x2=\"689\" y2=\"238\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"232\" x2=\"689\" y2=\"232\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"227\" x2=\"689\" y2=\"227\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"221\" x2=\"689\" y2=\"221\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"215\" x2=\"689\" y2=\"215\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"209\" x2=\"689\" y2=\"209\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"203\" x2=\"689\" y2=\"203\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"198\" x2=\"689\" y2=\"198\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"192\" x2=\"689\" y2=\"192\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"186\" x2=\"689\" y2=\"186\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"180\" x2=\"689\" y2=\"180\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"174\" x2=\"689\" y2=\"174\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"169\" x2=\"689\" y2=\"169\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"163\" x2=\"689\" y2=\"163\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"157\" x2=\"689\" y2=\"157\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"151\" x2=\"689\" y2=\"151\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"145\" x2=\"689\" y2=\"145\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"140\" x2=\"689\" y2=\"140\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"134\" x2=\"689\" y2=\"134\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"128\" x2=\"689\" y2=\"128\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"122\" x2=\"689\" y2=\"122\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"116\" x2=\"689\" y2=\"116\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"111\" x2=\"689\" y2=\"111\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"105\" x2=\"689\" y2=\"105\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"99\" x2=\"689\" y2=\"99\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"93\" x2=\"689\" y2=\"93\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"87\" x2=\"689\" y2=\"87\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"82\" x2=\"689\" y2=\"82\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"76\" x2=\"689\" y2=\"76\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"70\" x2=\"689\" y2=\"70\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"64\" x2=\"689\" y2=\"64\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"58\" x2=\"689\" y2=\"58\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"52\" x2=\"689\" y2=\"52\"/>\n<text x=\"30\" y=\"186\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\" transform=\"rotate(270, 30, 186)\">\nG+A per 90\n</text>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"84\" y1=\"319\" x2=\"84\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"112\" y1=\"319\" x2=\"112\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"140\" y1=\"319\" x2=\"140\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"168\" y1=\"319\" x2=\"168\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"196\" y1=\"319\" x2=\"196\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"224\" y1=\"319\" x2=\"224\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"252\" y1=\"319\" x2=\"252\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"281\" y1=\"319\" x2=\"281\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"309\" y1=\"319\" x2=\"309\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"337\" y1=\"319\" x2=\"337\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"365\" y1=\"319\" x2=\"365\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"393\" y1=\"319\" x2=\"393\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"421\" y1=\"319\" x2=\"421\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"449\" y1=\"319\" x2=\"449\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"477\" y1=\"319\" x2=\"477\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"506\" y1=\"319\" x2=\"506\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"534\" y1=\"319\" x2=\"534\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"562\" y1=\"319\" x2=\"562\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"590\" y1=\"319\" x2=\"590\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"618\" y1=\"319\" x2=\"618\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"646\" y1=\"319\" x2=\"646\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"674\" y1=\"319\" x2=\"674\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"319\" x2=\"689\" y2=\"319\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"261\" x2=\"689\" y2=\"261\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"203\" x2=\"689\" y2=\"203\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"145\" x2=\"689\" y2=\"145\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"87\" x2=\"689\" y2=\"87\"/>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"69,52 69,319 \"/>\n<text x=\"60\" y=\"319\" dy=\"0.5ex\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\n0.0\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"64,319 69,319 \"/>\n<text x=\"60\" y=\"261\" dy=\"0.5ex\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\n0.5\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"64,261 69,261 \"/>\n<text x=\"60\" y=\"203\" dy=\"0.5ex\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\n1.0\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"64,203 69,203 \"/>\n<text x=\"60\" y=\"145\" dy=\"0.5ex\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\n1.5\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"64,145 69,145 \"/>\n<text x=\"60\" y=\"87\" dy=\"0.5ex\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\n2.0\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"64,87 69,87 \"/>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"70,320 689,320 \"/>\n<text x=\"84\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nAlexis Sánchez\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"84,320 84,325 \"/>\n<text x=\"112\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nArjen Robben\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"112,320 112,325 \"/>\n<text x=\"140\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nCarlos Tevez\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"140,320 140,325 \"/>\n<text x=\"168\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nCristiano Ronaldo\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"168,320 168,325 \"/>\n<text x=\"196\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nDaniel Sturridge\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"196,320 196,325 \"/>\n<text x=\"224\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nDavid Beckham\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"224,320 224,325 \"/>\n<text x=\"252\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nDavid Villa\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"252,320 252,325 \"/>\n<text x=\"281\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nDennis Bergkamp\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"281,320 281,325 \"/>\n<text x=\"309\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nDidier Drogba\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"309,320 309,325 \"/>\n<text x=\"337\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nFrancesco Totti\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"337,320 337,325 \"/>\n<text x=\"365\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nGareth Bale\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"365,320 365,325 \"/>\n<text x=\"393\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nKarim Benzema\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"393,320 393,325 \"/>\n<text x=\"421\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nKun Agüero\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"421,320 421,325 \"/>\n<text x=\"449\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nLionel Messi\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"449,320 449,325 \"/>\n<text x=\"477\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nMiroslav Klose\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"477,320 477,325 \"/>\n<text x=\"506\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nRaúl\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"506,320 506,325 \"/>\n<text x=\"534\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nRicardo Quaresma\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"534,320 534,325 \"/>\n<text x=\"562\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nRonaldo\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"562,320 562,325 \"/>\n<text x=\"590\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nSamuel Eto&apos;o\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"590,320 590,325 \"/>\n<text x=\"618\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nThierry Henry\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"618,320 618,325 \"/>\n<text x=\"646\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nZlatan Ibrahimović\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"646,320 646,325 \"/>\n<text x=\"674\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nÁngel Di María\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"674,320 674,325 \"/>\n<rect x=\"75\" y=\"243\" width=\"8\" height=\"76\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"84\" y=\"233\" width=\"8\" height=\"86\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"103\" y=\"243\" width=\"8\" height=\"76\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"112\" y=\"244\" width=\"8\" height=\"75\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"131\" y=\"319\" width=\"8\" height=\"0\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"140\" y=\"284\" width=\"8\" height=\"35\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"160\" y=\"193\" width=\"7\" height=\"126\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"169\" y=\"258\" width=\"7\" height=\"61\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"188\" y=\"227\" width=\"8\" height=\"92\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"197\" y=\"265\" width=\"8\" height=\"54\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"216\" y=\"319\" width=\"8\" height=\"0\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"225\" y=\"241\" width=\"8\" height=\"78\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"244\" y=\"236\" width=\"8\" height=\"83\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"253\" y=\"221\" width=\"8\" height=\"98\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"272\" y=\"263\" width=\"8\" height=\"56\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"281\" y=\"262\" width=\"8\" height=\"57\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"300\" y=\"87\" width=\"8\" height=\"232\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"309\" y=\"162\" width=\"8\" height=\"157\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"328\" y=\"217\" width=\"8\" height=\"102\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"337\" y=\"276\" width=\"8\" height=\"43\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"356\" y=\"186\" width=\"8\" height=\"133\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"365\" y=\"256\" width=\"8\" height=\"63\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"385\" y=\"210\" width=\"8\" height=\"109\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"394\" y=\"248\" width=\"8\" height=\"71\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"413\" y=\"205\" width=\"8\" height=\"114\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"422\" y=\"260\" width=\"8\" height=\"59\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"441\" y=\"157\" width=\"8\" height=\"162\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"450\" y=\"236\" width=\"8\" height=\"83\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"469\" y=\"246\" width=\"8\" height=\"73\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"478\" y=\"275\" width=\"8\" height=\"44\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"497\" y=\"281\" width=\"8\" height=\"38\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"506\" y=\"248\" width=\"8\" height=\"71\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"525\" y=\"245\" width=\"8\" height=\"74\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"534\" y=\"282\" width=\"8\" height=\"37\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"553\" y=\"319\" width=\"8\" height=\"0\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"562\" y=\"281\" width=\"8\" height=\"38\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"582\" y=\"183\" width=\"7\" height=\"136\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"591\" y=\"257\" width=\"7\" height=\"62\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"610\" y=\"210\" width=\"8\" height=\"109\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"619\" y=\"248\" width=\"8\" height=\"71\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"638\" y=\"151\" width=\"8\" height=\"168\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"647\" y=\"254\" width=\"8\" height=\"65\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"666\" y=\"235\" width=\"8\" height=\"84\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"675\" y=\"265\" width=\"8\" height=\"54\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n</svg>",
+            "image/svg+xml": "<svg width=\"720\" height=\"380\" viewBox=\"0 0 720 380\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"0\" y=\"0\" width=\"720\" height=\"380\" opacity=\"1\" fill=\"#FFFFFF\" stroke=\"none\"/>\n<text x=\"360\" y=\"35\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12.903225806451614\" opacity=\"1\" fill=\"#000000\">\nGoals + assists per 90: player vs same league-season striker average\n</text>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"72\" y1=\"319\" x2=\"72\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"78\" y1=\"319\" x2=\"78\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"84\" y1=\"319\" x2=\"84\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"89\" y1=\"319\" x2=\"89\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"95\" y1=\"319\" x2=\"95\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"100\" y1=\"319\" x2=\"100\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"106\" y1=\"319\" x2=\"106\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"112\" y1=\"319\" x2=\"112\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"117\" y1=\"319\" x2=\"117\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"123\" y1=\"319\" x2=\"123\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"129\" y1=\"319\" x2=\"129\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"134\" y1=\"319\" x2=\"134\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"140\" y1=\"319\" x2=\"140\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"145\" y1=\"319\" x2=\"145\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"151\" y1=\"319\" x2=\"151\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"157\" y1=\"319\" x2=\"157\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"162\" y1=\"319\" x2=\"162\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"168\" y1=\"319\" x2=\"168\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"174\" y1=\"319\" x2=\"174\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"179\" y1=\"319\" x2=\"179\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"185\" y1=\"319\" x2=\"185\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"190\" y1=\"319\" x2=\"190\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"196\" y1=\"319\" x2=\"196\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"202\" y1=\"319\" x2=\"202\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"207\" y1=\"319\" x2=\"207\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"213\" y1=\"319\" x2=\"213\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"219\" y1=\"319\" x2=\"219\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"224\" y1=\"319\" x2=\"224\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"230\" y1=\"319\" x2=\"230\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"236\" y1=\"319\" x2=\"236\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"241\" y1=\"319\" x2=\"241\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"247\" y1=\"319\" x2=\"247\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"252\" y1=\"319\" x2=\"252\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"258\" y1=\"319\" x2=\"258\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"264\" y1=\"319\" x2=\"264\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"269\" y1=\"319\" x2=\"269\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"275\" y1=\"319\" x2=\"275\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"281\" y1=\"319\" x2=\"281\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"286\" y1=\"319\" x2=\"286\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"292\" y1=\"319\" x2=\"292\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"297\" y1=\"319\" x2=\"297\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"303\" y1=\"319\" x2=\"303\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"309\" y1=\"319\" x2=\"309\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"314\" y1=\"319\" x2=\"314\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"320\" y1=\"319\" x2=\"320\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"326\" y1=\"319\" x2=\"326\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"331\" y1=\"319\" x2=\"331\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"337\" y1=\"319\" x2=\"337\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"342\" y1=\"319\" x2=\"342\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"348\" y1=\"319\" x2=\"348\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"354\" y1=\"319\" x2=\"354\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"359\" y1=\"319\" x2=\"359\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"365\" y1=\"319\" x2=\"365\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"371\" y1=\"319\" x2=\"371\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"376\" y1=\"319\" x2=\"376\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"382\" y1=\"319\" x2=\"382\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"387\" y1=\"319\" x2=\"387\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"393\" y1=\"319\" x2=\"393\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"399\" y1=\"319\" x2=\"399\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"404\" y1=\"319\" x2=\"404\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"410\" y1=\"319\" x2=\"410\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"416\" y1=\"319\" x2=\"416\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"421\" y1=\"319\" x2=\"421\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"427\" y1=\"319\" x2=\"427\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"432\" y1=\"319\" x2=\"432\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"438\" y1=\"319\" x2=\"438\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"444\" y1=\"319\" x2=\"444\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"449\" y1=\"319\" x2=\"449\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"455\" y1=\"319\" x2=\"455\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"461\" y1=\"319\" x2=\"461\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"466\" y1=\"319\" x2=\"466\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"472\" y1=\"319\" x2=\"472\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"477\" y1=\"319\" x2=\"477\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"483\" y1=\"319\" x2=\"483\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"489\" y1=\"319\" x2=\"489\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"494\" y1=\"319\" x2=\"494\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"500\" y1=\"319\" x2=\"500\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"506\" y1=\"319\" x2=\"506\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"511\" y1=\"319\" x2=\"511\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"517\" y1=\"319\" x2=\"517\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"522\" y1=\"319\" x2=\"522\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"528\" y1=\"319\" x2=\"528\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"534\" y1=\"319\" x2=\"534\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"539\" y1=\"319\" x2=\"539\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"545\" y1=\"319\" x2=\"545\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"551\" y1=\"319\" x2=\"551\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"556\" y1=\"319\" x2=\"556\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"562\" y1=\"319\" x2=\"562\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"568\" y1=\"319\" x2=\"568\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"573\" y1=\"319\" x2=\"573\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"579\" y1=\"319\" x2=\"579\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"584\" y1=\"319\" x2=\"584\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"590\" y1=\"319\" x2=\"590\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"596\" y1=\"319\" x2=\"596\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"601\" y1=\"319\" x2=\"601\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"607\" y1=\"319\" x2=\"607\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"613\" y1=\"319\" x2=\"613\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"618\" y1=\"319\" x2=\"618\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"624\" y1=\"319\" x2=\"624\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"629\" y1=\"319\" x2=\"629\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"635\" y1=\"319\" x2=\"635\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"641\" y1=\"319\" x2=\"641\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"646\" y1=\"319\" x2=\"646\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"652\" y1=\"319\" x2=\"652\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"658\" y1=\"319\" x2=\"658\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"663\" y1=\"319\" x2=\"663\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"669\" y1=\"319\" x2=\"669\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"674\" y1=\"319\" x2=\"674\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"680\" y1=\"319\" x2=\"680\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"686\" y1=\"319\" x2=\"686\" y2=\"52\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"319\" x2=\"689\" y2=\"319\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"314\" x2=\"689\" y2=\"314\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"308\" x2=\"689\" y2=\"308\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"302\" x2=\"689\" y2=\"302\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"296\" x2=\"689\" y2=\"296\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"290\" x2=\"689\" y2=\"290\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"285\" x2=\"689\" y2=\"285\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"279\" x2=\"689\" y2=\"279\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"273\" x2=\"689\" y2=\"273\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"267\" x2=\"689\" y2=\"267\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"261\" x2=\"689\" y2=\"261\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"256\" x2=\"689\" y2=\"256\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"250\" x2=\"689\" y2=\"250\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"244\" x2=\"689\" y2=\"244\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"238\" x2=\"689\" y2=\"238\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"232\" x2=\"689\" y2=\"232\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"227\" x2=\"689\" y2=\"227\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"221\" x2=\"689\" y2=\"221\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"215\" x2=\"689\" y2=\"215\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"209\" x2=\"689\" y2=\"209\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"203\" x2=\"689\" y2=\"203\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"198\" x2=\"689\" y2=\"198\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"192\" x2=\"689\" y2=\"192\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"186\" x2=\"689\" y2=\"186\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"180\" x2=\"689\" y2=\"180\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"174\" x2=\"689\" y2=\"174\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"169\" x2=\"689\" y2=\"169\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"163\" x2=\"689\" y2=\"163\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"157\" x2=\"689\" y2=\"157\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"151\" x2=\"689\" y2=\"151\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"145\" x2=\"689\" y2=\"145\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"140\" x2=\"689\" y2=\"140\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"134\" x2=\"689\" y2=\"134\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"128\" x2=\"689\" y2=\"128\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"122\" x2=\"689\" y2=\"122\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"116\" x2=\"689\" y2=\"116\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"111\" x2=\"689\" y2=\"111\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"105\" x2=\"689\" y2=\"105\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"99\" x2=\"689\" y2=\"99\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"93\" x2=\"689\" y2=\"93\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"87\" x2=\"689\" y2=\"87\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"82\" x2=\"689\" y2=\"82\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"76\" x2=\"689\" y2=\"76\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"70\" x2=\"689\" y2=\"70\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"64\" x2=\"689\" y2=\"64\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"58\" x2=\"689\" y2=\"58\"/>\n<line opacity=\"0.1\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"52\" x2=\"689\" y2=\"52\"/>\n<text x=\"30\" y=\"186\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\" transform=\"rotate(270, 30, 186)\">\nG+A per 90\n</text>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"84\" y1=\"319\" x2=\"84\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"112\" y1=\"319\" x2=\"112\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"140\" y1=\"319\" x2=\"140\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"168\" y1=\"319\" x2=\"168\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"196\" y1=\"319\" x2=\"196\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"224\" y1=\"319\" x2=\"224\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"252\" y1=\"319\" x2=\"252\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"281\" y1=\"319\" x2=\"281\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"309\" y1=\"319\" x2=\"309\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"337\" y1=\"319\" x2=\"337\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"365\" y1=\"319\" x2=\"365\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"393\" y1=\"319\" x2=\"393\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"421\" y1=\"319\" x2=\"421\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"449\" y1=\"319\" x2=\"449\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"477\" y1=\"319\" x2=\"477\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"506\" y1=\"319\" x2=\"506\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"534\" y1=\"319\" x2=\"534\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"562\" y1=\"319\" x2=\"562\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"590\" y1=\"319\" x2=\"590\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"618\" y1=\"319\" x2=\"618\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"646\" y1=\"319\" x2=\"646\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"674\" y1=\"319\" x2=\"674\" y2=\"52\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"319\" x2=\"689\" y2=\"319\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"261\" x2=\"689\" y2=\"261\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"203\" x2=\"689\" y2=\"203\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"145\" x2=\"689\" y2=\"145\"/>\n<line opacity=\"0.2\" stroke=\"#000000\" stroke-width=\"1\" x1=\"70\" y1=\"87\" x2=\"689\" y2=\"87\"/>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"69,52 69,319 \"/>\n<text x=\"60\" y=\"319\" dy=\"0.5ex\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\n0.0\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"64,319 69,319 \"/>\n<text x=\"60\" y=\"261\" dy=\"0.5ex\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\n0.5\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"64,261 69,261 \"/>\n<text x=\"60\" y=\"203\" dy=\"0.5ex\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\n1.0\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"64,203 69,203 \"/>\n<text x=\"60\" y=\"145\" dy=\"0.5ex\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\n1.5\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"64,145 69,145 \"/>\n<text x=\"60\" y=\"87\" dy=\"0.5ex\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\n2.0\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"64,87 69,87 \"/>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"70,320 689,320 \"/>\n<text x=\"84\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nAlexis S\u00e1nchez\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"84,320 84,325 \"/>\n<text x=\"112\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nArjen Robben\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"112,320 112,325 \"/>\n<text x=\"140\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nCarlos Tevez\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"140,320 140,325 \"/>\n<text x=\"168\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nCristiano Ronaldo\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"168,320 168,325 \"/>\n<text x=\"196\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nDaniel Sturridge\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"196,320 196,325 \"/>\n<text x=\"224\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nDavid Beckham\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"224,320 224,325 \"/>\n<text x=\"252\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nDavid Villa\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"252,320 252,325 \"/>\n<text x=\"281\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nDennis Bergkamp\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"281,320 281,325 \"/>\n<text x=\"309\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nDidier Drogba\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"309,320 309,325 \"/>\n<text x=\"337\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nFrancesco Totti\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"337,320 337,325 \"/>\n<text x=\"365\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nGareth Bale\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"365,320 365,325 \"/>\n<text x=\"393\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nKarim Benzema\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"393,320 393,325 \"/>\n<text x=\"421\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nKun Ag\u00fcero\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"421,320 421,325 \"/>\n<text x=\"449\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nLionel Messi\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"449,320 449,325 \"/>\n<text x=\"477\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nMiroslav Klose\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"477,320 477,325 \"/>\n<text x=\"506\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nRa\u00fal\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"506,320 506,325 \"/>\n<text x=\"534\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nRicardo Quaresma\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"534,320 534,325 \"/>\n<text x=\"562\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nRonaldo\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"562,320 562,325 \"/>\n<text x=\"590\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nSamuel Eto&apos;o\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"590,320 590,325 \"/>\n<text x=\"618\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nThierry Henry\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"618,320 618,325 \"/>\n<text x=\"646\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\nZlatan Ibrahimovi\u0107\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"646,320 646,325 \"/>\n<text x=\"674\" y=\"330\" dy=\"0.76em\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.67741935483871\" opacity=\"1\" fill=\"#000000\">\n\u00c1ngel Di Mar\u00eda\n</text>\n<polyline fill=\"none\" opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" points=\"674,320 674,325 \"/>\n<rect x=\"75\" y=\"243\" width=\"8\" height=\"76\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"84\" y=\"233\" width=\"8\" height=\"86\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"103\" y=\"243\" width=\"8\" height=\"76\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"112\" y=\"244\" width=\"8\" height=\"75\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"131\" y=\"319\" width=\"8\" height=\"0\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"140\" y=\"284\" width=\"8\" height=\"35\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"160\" y=\"193\" width=\"7\" height=\"126\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"169\" y=\"258\" width=\"7\" height=\"61\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"188\" y=\"227\" width=\"8\" height=\"92\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"197\" y=\"265\" width=\"8\" height=\"54\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"216\" y=\"319\" width=\"8\" height=\"0\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"225\" y=\"241\" width=\"8\" height=\"78\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"244\" y=\"236\" width=\"8\" height=\"83\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"253\" y=\"221\" width=\"8\" height=\"98\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"272\" y=\"263\" width=\"8\" height=\"56\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"281\" y=\"262\" width=\"8\" height=\"57\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"300\" y=\"87\" width=\"8\" height=\"232\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"309\" y=\"162\" width=\"8\" height=\"157\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"328\" y=\"217\" width=\"8\" height=\"102\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"337\" y=\"276\" width=\"8\" height=\"43\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"356\" y=\"186\" width=\"8\" height=\"133\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"365\" y=\"256\" width=\"8\" height=\"63\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"385\" y=\"210\" width=\"8\" height=\"109\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"394\" y=\"248\" width=\"8\" height=\"71\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"413\" y=\"205\" width=\"8\" height=\"114\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"422\" y=\"260\" width=\"8\" height=\"59\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"441\" y=\"157\" width=\"8\" height=\"162\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"450\" y=\"236\" width=\"8\" height=\"83\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"469\" y=\"246\" width=\"8\" height=\"73\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"478\" y=\"275\" width=\"8\" height=\"44\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"497\" y=\"281\" width=\"8\" height=\"38\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"506\" y=\"248\" width=\"8\" height=\"71\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"525\" y=\"245\" width=\"8\" height=\"74\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"534\" y=\"282\" width=\"8\" height=\"37\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"553\" y=\"319\" width=\"8\" height=\"0\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"562\" y=\"281\" width=\"8\" height=\"38\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"582\" y=\"183\" width=\"7\" height=\"136\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"591\" y=\"257\" width=\"7\" height=\"62\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"610\" y=\"210\" width=\"8\" height=\"109\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"619\" y=\"248\" width=\"8\" height=\"71\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"638\" y=\"151\" width=\"8\" height=\"168\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"647\" y=\"254\" width=\"8\" height=\"65\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n<rect x=\"666\" y=\"235\" width=\"8\" height=\"84\" opacity=\"1\" fill=\"#0000FF\" stroke=\"none\"/>\n<rect x=\"675\" y=\"265\" width=\"8\" height=\"54\" opacity=\"1\" fill=\"#000000\" stroke=\"none\"/>\n</svg>",
             "text/plain": "Figure (SVG)"
           },
           "metadata": {}
@@ -8948,14 +8949,14 @@
     {
       "id": "b114f392-8339-4093-a8a5-8619b970b8ac",
       "cell_type": "markdown",
-      "source": "## Discussion\n\nThe results are read against the hypotheses stated in the Introduction.\n\n### 1. Sustained quality vs the same league-season average\n\nThe benchmark table compares each player's per-90 output with the minutes-weighted average of the striker pool in the exact leagues and seasons he played. A positive diff means the player performed above the typical attacker of his own competitions — the fairest test available when careers span different leagues and eras. Players whose coverage is thin should be read with extra caution: a handful of appearances can swing a per-90 rate sharply.\n\n### 2. Signature trait\n\nThe head-to-head table isolates each player's defining column — defensive actions for defenders, goal involvement and chance creation for midfielders, shooting and conversion for attackers. If the popular memory is accurate, each player's signature trait should rank him first or near-first on that measure even where his overall profile is unremarkable.\n\n### 3. Dependability and context\n\nMinutes played separate the ever-present professionals from the match-winning cameos, and the season-by-season, competition and club tables show where each recorded sample sits. Because the benchmark pools are computed within the same league and season, the comparison stays honest across very different samples — but it also means a player with only one covered season is benchmarked against that season alone.\n\n### Limitations\n\nPer-match player statistics in the Soccers database are densest for recent seasons; earlier seasons may be underrepresented, so season-by-season charts can show gaps that reflect coverage rather than inactivity. For players whose recorded sample is only a few matches, per-90 rates are unstable and should not be read as career figures. International football, where many of these attackers earned most of their fame, is largely absent from the extract. All figures are archive records computed from the matches present in the database, not official career marks.\n\n",
+      "source": "## Discussion\n\nThe results are read against the hypotheses stated in the Introduction.\n\n### 1. Sustained quality vs the same league-season average\n\nThe benchmark table compares each player's per-90 output with the minutes-weighted average of the striker pool in the exact leagues and seasons he played. A positive diff means the player performed above the typical attacker of his own competitions \u2014 the fairest test available when careers span different leagues and eras. Players whose coverage is thin should be read with extra caution: a handful of appearances can swing a per-90 rate sharply.\n\n### 2. Signature trait\n\nThe head-to-head table isolates each player's defining column \u2014 defensive actions for defenders, goal involvement and chance creation for midfielders, shooting and conversion for attackers. If the popular memory is accurate, each player's signature trait should rank him first or near-first on that measure even where his overall profile is unremarkable.\n\n### 3. Dependability and context\n\nMinutes played separate the ever-present professionals from the match-winning cameos, and the season-by-season, competition and club tables show where each recorded sample sits. Because the benchmark pools are computed within the same league and season, the comparison stays honest across very different samples \u2014 but it also means a player with only one covered season is benchmarked against that season alone.\n\n### Limitations\n\nPer-match player statistics in the Soccers database are densest for recent seasons; earlier seasons may be underrepresented, so season-by-season charts can show gaps that reflect coverage rather than inactivity. For players whose recorded sample is only a few matches, per-90 rates are unstable and should not be read as career figures. International football, where many of these attackers earned most of their fame, is largely absent from the extract. All figures are archive records computed from the matches present in the database, not official career marks.\n\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "dfb0dd97-e412-4c3d-b38b-a50d5312d6ed",
       "cell_type": "markdown",
-      "source": "## Conclusion\n\nThis study asked how Ricardo Quaresma's per-90 output compared with the other retired attackers and with the average striker of the same league and season — and whether the numbers matched his reputation. The per-90 rates, head-to-head table, benchmark ranking and season charts in the Results section answer that question directly, within the limits of the coverage the database provides.\n\nThe analysis is fully reproducible: every table and figure is generated from the extracted CSVs by the Rust cells in this notebook, and the same pipeline can be applied unchanged to any other player in the \"A Look Back (Player Edition)\" series.\n\n",
+      "source": "## Conclusion\n\nThis study asked how Ricardo Quaresma's per-90 output compared with the other retired attackers and with the average striker of the same league and season \u2014 and whether the numbers matched his reputation. The per-90 rates, head-to-head table, benchmark ranking and season charts in the Results section answer that question directly, within the limits of the coverage the database provides.\n\nThe analysis is fully reproducible: every table and figure is generated from the extracted CSVs by the Rust cells in this notebook, and the same pipeline can be applied unchanged to any other player in the \"A Look Back (Player Edition)\" series.\n\n",
       "metadata": {},
       "outputs": []
     }
