@@ -1,0 +1,16 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "title": "A Look Back: Clubs",
+    "language": "rust"
+  },
+  "cells": [
+    {
+      "id": "2f8fd447-b4b5-4e49-a0bd-a9990b51685e",
+      "cell_type": "markdown",
+      "source": "The **Club Edition** of *A Look Back* revisits famous seasons through the Soccers match database — every record, split and points progression is recomputed from `matches.csv`. This hub lists every season profile, grouped by country. For the player counterpart, see [A Look Back: Players](/blog/players).\n\n## England\n\n- [Manchester United 1998–99](/blog/1998-1999-manchester-united)\n- [Arsenal 2003–04](/blog/2003-2004-arsenal)\n- [Manchester City 2017–18](/blog/2017-2018-manchester-city)\n- [Manchester City 2022–23](/blog/2022-2023-manchester-city)\n\n## France\n\n- [Paris Saint-Germain 2024–25](/blog/2024-2025-psg)\n\n## Germany\n\n- [Bayern Munich 2012–13](/blog/2012-2013-bayern-munich)\n- [Bayern Munich 2019–20](/blog/2019-2020-bayern-munich)\n- [Bayer Leverkusen 2023–24](/blog/2023-2024-bayer-leverkusen)\n\n## Italy\n\n- [Inter Milan 2009–10](/blog/2009-2010-inter-milan)\n\n## Portugal\n\n- [FC Porto 2003–04](/blog/2003-2004-porto)\n\n## Spain\n\n- [FC Barcelona 2008–09](/blog/2008-2009-barcelona)\n- [FC Barcelona 2014–15](/blog/2014-2015-barcelona)\n",
+      "metadata": {},
+      "outputs": []
+    }
+  ]
+}

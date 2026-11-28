@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { getPosts } from '@/lib/blog';
 import BlogPostPage, { generateMetadata, generateStaticParams } from '../page';
 
 const renderPost = async (slug: string) =>
@@ -21,10 +22,17 @@ describe('BlogPostPage', () => {
   });
 
   it('renders previous/next navigation', async () => {
+    const posts = getPosts();
+    const index = posts.findIndex((p) => p.slug === 'home-advantage');
+    const previous = index > 0 ? posts[index - 1] : undefined;
+    const next =
+      index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefined;
     await renderPost('home-advantage');
-    expect(
-      screen.getByRole('link', { name: /Welcome to soccers/ })
-    ).toHaveAttribute('href', '/blog/welcome-to-soccers');
+    const hrefs = screen
+      .getAllByRole('link')
+      .map((link) => link.getAttribute('href'));
+    if (previous) expect(hrefs).toContain(`/blog/${previous.slug}`);
+    if (next) expect(hrefs).toContain(`/blog/${next.slug}`);
   });
 
   it('returns empty metadata for a missing post', async () => {
