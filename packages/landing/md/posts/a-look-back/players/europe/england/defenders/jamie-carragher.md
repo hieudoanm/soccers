@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Jamie Carragher'
+title: 'A Look Back (Player): Jamie Carragher'
 description:
   "How good were England's greatest defenders, and what separated a dominant
   stopper from a ball-playing one?"
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, defender, england, carragher]
 ---
 
-# A Look Back: Jamie Carragher
+# A Look Back (Player): Jamie Carragher
 
 ## Abstract
 

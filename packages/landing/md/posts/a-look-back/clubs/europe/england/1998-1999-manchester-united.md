@@ -1,5 +1,5 @@
 ---
-title: Manchester United 1998–99
+title: 'A Look Back (Club): Manchester United 1998–99'
 description:
   "This notebook looks back at **Manchester United**'s 1998–99 season through
   the lens of the Soccers match database."
@@ -9,7 +9,7 @@ tags:
   [a-look-back, clubs, Manchester United, season review, match data, Soccers]
 ---
 
-# Manchester United 1998–99
+# A Look Back (Club): Manchester United 1998–99
 
 ## Abstract
 

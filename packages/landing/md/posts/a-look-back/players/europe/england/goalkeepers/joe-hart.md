@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Joe Hart'
+title: 'A Look Back (Player): Joe Hart'
 description:
   This study profiles **Joe Hart**, the goalkeeper who spent the most successful
   years of his career between the posts for Manchester City and Tottenham
@@ -10,7 +10,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, goalkeeper, england, joe-hart]
 ---
 
-# A Look Back: Joe Hart
+# A Look Back (Player): Joe Hart
 
 ## Abstract
 

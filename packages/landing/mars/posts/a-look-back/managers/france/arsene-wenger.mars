@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "metadata": {
-    "title": "A Look Back: Arsène Wenger",
+    "title": "A Look Back (Manager): Ars\u00e8ne Wenger",
     "language": "rust",
     "dependencies": {
       "ndarray": "0.16",
@@ -21,35 +21,35 @@
         "mars",
         "sqlite"
       ],
-      "title": "A Look Back: Arsène Wenger"
+      "title": "A Look Back (Manager): Ars\u00e8ne Wenger"
     }
   },
   "cells": [
     {
       "id": "26fc822a-46f2-476e-8945-fe3ec3be79da",
       "cell_type": "markdown",
-      "source": "## Abstract\n\nHow successful were the modern era's most decorated managers, and what separated a title machine from a nearly man? This study answers it for **Arsène Wenger** — head coach, the purist — using the match results recorded in the Soccers football database. Because the database holds no per-match manager statistics, each career is reconstructed from the fixtures his clubs played during his documented tenure, and every rate is expressed per game so that long reigns and short spells compare fairly. League position and titles are taken from the standings records, and all eight managers are benchmarked against each other. All computation runs in Rust inside a `.mars` notebook (polars + plotters — charts as inline SVG), and every table and figure is generated from the extracted CSVs.\n\n## Keywords\n\n**Keywords:** football, analysis, manager, france, arsène-wenger, mars, sqlite\n\n## Table of contents\n\n- [Abstract](#abstract)\n- [Keywords](#keywords)\n- [Introduction](#introduction)\n- [Methods](#methods)\n- [Results](#results)\n  - [Coverage](#coverage)\n  - [Data loading and match attribution](#data-loading-and-match-attribution)\n  - [Career overview](#career-overview)\n  - [Arsène Wenger: season-by-season](#arsène-wenger-season-by-season)\n  - [Arsène Wenger: by club](#arsène-wenger-by-club)\n  - [Arsène Wenger: by competition](#arsène-wenger-by-competition)\n  - [Arsène Wenger: European record by season](#arsène-wenger-european-record-by-season)\n  - [Head-to-head: the eight managers](#head-to-head-the-eight-managers)\n  - [Domestic league points-per-game by season](#domestic-league-points-per-game-by-season)\n- [Discussion](#discussion)\n- [Conclusion](#conclusion)\n\n## Introduction\n\nThis edition of \"A Look Back (Player Edition)\" turns from players to the men in the technical area, profiling eight of the most successful managers of the modern game: **Arsène Wenger** (head coach, the purist), alongside Jürgen Klopp, Pep Guardiola, Alex Ferguson, Fabio Capello, Louis van Gaal, Vicente del Bosque and Guus Hiddink. Arsenal's longest-serving and most transformative manager, a Frenchman who spent 22 years rebuilding the club around young foreign talent, free-flowing football and financial discipline, winning three Premier League titles and seven FA Cups. He is measured against the other seven on the same terms.\n\nReputation in management is even harder to quantify than in playing, because a manager's record is the record of his clubs. This study therefore asks a narrower, checkable question:\n\n> **Across the matches the database covers, how did Arsène Wenger's teams perform — results, scoring rates, league positions and titles — during his documented tenure, and how does that compare with the other seven managers?**\n\nThe guiding comparisons:\n\n1. **Results efficiency** — win, draw and loss rates plus points per game across all recorded competitions.\n2. **Scoring profile** — goals for and against per game, and clean sheets, as a proxy for control and defensive organisation.\n3. **Peak and longevity** — league positions and titles by season, and the domestic league points-per-game trajectory across the whole era.\n\nThe metrics below are chosen to test these comparisons: per-game rates for results and goals, season-by-season and club-by-club breakdowns, a European-competition record, and a head-to-head table against the other seven managers.\n\n",
+      "source": "## Abstract\n\nHow successful were the modern era's most decorated managers, and what separated a title machine from a nearly man? This study answers it for **Ars\u00e8ne Wenger** \u2014 head coach, the purist \u2014 using the match results recorded in the Soccers football database. Because the database holds no per-match manager statistics, each career is reconstructed from the fixtures his clubs played during his documented tenure, and every rate is expressed per game so that long reigns and short spells compare fairly. League position and titles are taken from the standings records, and all eight managers are benchmarked against each other. All computation runs in Rust inside a `.mars` notebook (polars + plotters \u2014 charts as inline SVG), and every table and figure is generated from the extracted CSVs.\n\n## Keywords\n\n**Keywords:** football, analysis, manager, france, ars\u00e8ne-wenger, mars, sqlite\n\n## Table of contents\n\n- [Abstract](#abstract)\n- [Keywords](#keywords)\n- [Introduction](#introduction)\n- [Methods](#methods)\n- [Results](#results)\n  - [Coverage](#coverage)\n  - [Data loading and match attribution](#data-loading-and-match-attribution)\n  - [Career overview](#career-overview)\n  - [Ars\u00e8ne Wenger: season-by-season](#ars\u00e8ne-wenger-season-by-season)\n  - [Ars\u00e8ne Wenger: by club](#ars\u00e8ne-wenger-by-club)\n  - [Ars\u00e8ne Wenger: by competition](#ars\u00e8ne-wenger-by-competition)\n  - [Ars\u00e8ne Wenger: European record by season](#ars\u00e8ne-wenger-european-record-by-season)\n  - [Head-to-head: the eight managers](#head-to-head-the-eight-managers)\n  - [Domestic league points-per-game by season](#domestic-league-points-per-game-by-season)\n- [Discussion](#discussion)\n- [Conclusion](#conclusion)\n\n## Introduction\n\nThis edition of \"A Look Back (Player Edition)\" turns from players to the men in the technical area, profiling eight of the most successful managers of the modern game: **Ars\u00e8ne Wenger** (head coach, the purist), alongside J\u00fcrgen Klopp, Pep Guardiola, Alex Ferguson, Fabio Capello, Louis van Gaal, Vicente del Bosque and Guus Hiddink. Arsenal's longest-serving and most transformative manager, a Frenchman who spent 22 years rebuilding the club around young foreign talent, free-flowing football and financial discipline, winning three Premier League titles and seven FA Cups. He is measured against the other seven on the same terms.\n\nReputation in management is even harder to quantify than in playing, because a manager's record is the record of his clubs. This study therefore asks a narrower, checkable question:\n\n> **Across the matches the database covers, how did Ars\u00e8ne Wenger's teams perform \u2014 results, scoring rates, league positions and titles \u2014 during his documented tenure, and how does that compare with the other seven managers?**\n\nThe guiding comparisons:\n\n1. **Results efficiency** \u2014 win, draw and loss rates plus points per game across all recorded competitions.\n2. **Scoring profile** \u2014 goals for and against per game, and clean sheets, as a proxy for control and defensive organisation.\n3. **Peak and longevity** \u2014 league positions and titles by season, and the domestic league points-per-game trajectory across the whole era.\n\nThe metrics below are chosen to test these comparisons: per-game rates for results and goals, season-by-season and club-by-club breakdowns, a European-competition record, and a head-to-head table against the other seven managers.\n\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "e0548110-0e16-48ef-b0f1-b38e04a9c287",
       "cell_type": "markdown",
-      "source": "## Methods\n\nData were extracted from the Soccers football database (`packages/data`) as CSV snapshots: `matches` (fixture results: date, season, league, teams, score), `season` and `league` (season/year mapping), `standing` (final league tables: position and points per team per season) and `team`/`manager` (club and manager identities).\n\nThe analysis runs entirely in Rust inside the notebook. Because the database holds no manager attribution for matches, each manager's tenure is encoded as data — a list of club spells with start and end dates taken from the historical record — and every fixture in `matches.csv` involving those clubs inside those windows is attributed to him. A fixture counts for a manager if either side is one of his clubs; when two profiled managers' clubs meet, the match counts for both, each from his own team's perspective.\n\n**Sample.** The unit of analysis is one *match* — a `matches.csv` row in which a profiled club appears during a tenure window. Duplicate fixtures introduced by the two team-id namespaces in the extract are collapsed by keeping the first row per (spell, date).\n\n**Variables and formulas.**\n\n- *Result* from the manager's club perspective: win = 3 points, draw = 1, loss = 0; *PPG* = total points / matches.\n- *Goals for/against per game* = Σ goals / matches; *clean sheets* = matches with 0 goals conceded.\n- *League position and points* come from `standing.csv` (already deduplicated), joined by league, season year and team — not recomputed from `matches.csv`, whose duplicated fixtures would distort tables.\n- *Domestic league* = the club's top-flight league (Premier League, Bundesliga or La Liga); *European club competition* = Champions League, Europa League or Conference League; everything else is classed as other.\n\n**Coverage caveats.** League coverage in `matches.csv` begins around 1993 for England and Germany and 1973 for Spain, so Alex Ferguson's 1986–93 seasons at Manchester United are absent from the record. Domestic cup competitions (FA Cup, League Cup, DFB-Pokal, Copa del Rey) are largely missing from the extract, so the record reflects league and UEFA club football rather than every fixture a manager oversaw. Tenure dates are historical fact encoded in the notebook, not derived from the database; `team_manager.csv` was checked and found too sparse to use. Where a cup was decided by extra time or penalties, the recorded score is used as-is.\n\nEach code cell produces one output — a table, a chart, or a short text summary — so results can be read top to bottom.\n\n",
+      "source": "## Methods\n\nData were extracted from the Soccers football database (`packages/data`) as CSV snapshots: `matches` (fixture results: date, season, league, teams, score), `season` and `league` (season/year mapping), `standing` (final league tables: position and points per team per season) and `team`/`manager` (club and manager identities).\n\nThe analysis runs entirely in Rust inside the notebook. Because the database holds no manager attribution for matches, each manager's tenure is encoded as data \u2014 a list of club spells with start and end dates taken from the historical record \u2014 and every fixture in `matches.csv` involving those clubs inside those windows is attributed to him. A fixture counts for a manager if either side is one of his clubs; when two profiled managers' clubs meet, the match counts for both, each from his own team's perspective.\n\n**Sample.** The unit of analysis is one *match* \u2014 a `matches.csv` row in which a profiled club appears during a tenure window. Duplicate fixtures introduced by the two team-id namespaces in the extract are collapsed by keeping the first row per (spell, date).\n\n**Variables and formulas.**\n\n- *Result* from the manager's club perspective: win = 3 points, draw = 1, loss = 0; *PPG* = total points / matches.\n- *Goals for/against per game* = \u03a3 goals / matches; *clean sheets* = matches with 0 goals conceded.\n- *League position and points* come from `standing.csv` (already deduplicated), joined by league, season year and team \u2014 not recomputed from `matches.csv`, whose duplicated fixtures would distort tables.\n- *Domestic league* = the club's top-flight league (Premier League, Bundesliga or La Liga); *European club competition* = Champions League, Europa League or Conference League; everything else is classed as other.\n\n**Coverage caveats.** League coverage in `matches.csv` begins around 1993 for England and Germany and 1973 for Spain, so Alex Ferguson's 1986\u201393 seasons at Manchester United are absent from the record. Domestic cup competitions (FA Cup, League Cup, DFB-Pokal, Copa del Rey) are largely missing from the extract, so the record reflects league and UEFA club football rather than every fixture a manager oversaw. Tenure dates are historical fact encoded in the notebook, not derived from the database; `team_manager.csv` was checked and found too sparse to use. Where a cup was decided by extra time or penalties, the recorded score is used as-is.\n\nEach code cell produces one output \u2014 a table, a chart, or a short text summary \u2014 so results can be read top to bottom.\n\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "ef31b191-1da9-44a0-82b9-559122821acf",
       "cell_type": "markdown",
-      "source": "## Results\n\nAll figures and tables below are computed directly from the extracted data. Each code cell produces one output — a table, a chart, or a short text summary.\n\n",
+      "source": "## Results\n\nAll figures and tables below are computed directly from the extracted data. Each code cell produces one output \u2014 a table, a chart, or a short text summary.\n\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "b88f075c-0526-4021-a923-fd5117cb3575",
       "cell_type": "markdown",
-      "source": "### Coverage\n\nBefore any comparison, it is worth stating what the data actually contain. The match extract covers league football and the main UEFA club competitions from roughly 1993 onwards for England and Germany (La Liga reaches back further), but domestic cups are largely absent and early-1990s English football is only partially covered. For Wenger his entire 1996–2018 Arsenal tenure falls inside the coverage window, one of the most complete records in the edition. The coverage cell below reports, for each manager, the matches actually attributed inside his tenure windows, so that every later table can be read against the sample it describes.\n\n",
+      "source": "### Coverage\n\nBefore any comparison, it is worth stating what the data actually contain. The match extract covers league football and the main UEFA club competitions from roughly 1993 onwards for England and Germany (La Liga reaches back further), but domestic cups are largely absent and early-1990s English football is only partially covered. For Wenger his entire 1996\u20132018 Arsenal tenure falls inside the coverage window, one of the most complete records in the edition. The coverage cell below reports, for each manager, the matches actually attributed inside his tenure windows, so that every later table can be read against the sample it describes.\n\n",
       "metadata": {},
       "outputs": []
     },
@@ -63,13 +63,13 @@
     {
       "id": "f9ddd746-fb78-42ea-9258-8590c0a89670",
       "cell_type": "code",
-      "source": "use polars::prelude::*;\nuse std::collections::{BTreeMap, HashMap, HashSet};\n\n// ---- the eight managers and their club spells ----\nconst MANAGERS: [(&str, &str); 8] = [\n    (\"Jürgen Klopp\", \"Klopp\"),\n    (\"Pep Guardiola\", \"Guardiola\"),\n    (\"Alex Ferguson\", \"Ferguson\"),\n    (\"Arsène Wenger\", \"Wenger\"),\n    (\"Fabio Capello\", \"Capello\"),\n    (\"Louis van Gaal\", \"van Gaal\"),\n    (\"Vicente del Bosque\", \"del Bosque\"),\n    (\"Guus Hiddink\", \"Hiddink\"),\n];\n\n#[derive(Clone)]\nstruct Spell {\n    mgr: usize,\n    club: &'static str,\n    lid: i64, // domestic league id (league.csv) for standings lookups\n    tid: i64, // team id (team.csv) for standings lookups\n    names: &'static [(&'static str, &'static str)], // (matches.csv name, team id)\n    start: &'static str,\n    end: &'static str,\n}\n\nconst SPELLS: &[Spell] = &[\n    Spell { mgr: 0, club: \"Borussia Dortmund\", lid: 9, tid: 192,\n        names: &[(\"Dortmund\", \"192\"), (\"Borussia Dortmund\", \"1649\")],\n        start: \"2008-07-01\", end: \"2015-05-23\" },\n    Spell { mgr: 0, club: \"Liverpool\", lid: 1, tid: 7,\n        names: &[(\"Liverpool\", \"7\")],\n        start: \"2015-10-08\", end: \"2024-05-19\" },\n    Spell { mgr: 1, club: \"Barcelona\", lid: 13, tid: 368,\n        names: &[(\"Barcelona\", \"141\"), (\"Barcelona\", \"368\")],\n        start: \"2008-07-01\", end: \"2012-06-30\" },\n    Spell { mgr: 1, club: \"Bayern Munich\", lid: 9, tid: 190,\n        names: &[(\"Bayern Munich\", \"190\")],\n        start: \"2013-07-01\", end: \"2016-06-30\" },\n    Spell { mgr: 1, club: \"Manchester City\", lid: 1, tid: 9,\n        names: &[(\"Man City\", \"9\"), (\"Manchester City\", \"1664\")],\n        start: \"2016-07-01\", end: \"2100-01-01\" },\n    Spell { mgr: 2, club: \"Manchester United\", lid: 1, tid: 22,\n        names: &[(\"Man United\", \"22\"), (\"Manchester United\", \"1648\")],\n        start: \"1986-11-06\", end: \"2013-05-19\" },\n    Spell { mgr: 3, club: \"Arsenal\", lid: 1, tid: 1,\n        names: &[(\"Arsenal\", \"1\")],\n        start: \"1996-09-22\", end: \"2018-05-13\" },\n    // Fabio Capello: Milan 1987-91 (pre-coverage), Real Madrid 1996-97,\n    // Milan return 1997, Roma 1999-2004, Milan 2007\n    Spell { mgr: 4, club: \"AC Milan\", lid: 11, tid: 286,\n        names: &[(\"Milan\", \"286\"), (\"AC Milan\", \"1884\")],\n        start: \"1987-07-01\", end: \"1991-06-30\" },\n    Spell { mgr: 4, club: \"Real Madrid\", lid: 13, tid: 373,\n        names: &[(\"Real Madrid\", \"146\"), (\"Real Madrid\", \"373\"), (\"Real Madrid\", \"627\")],\n        start: \"1996-07-01\", end: \"1997-01-14\" },\n    Spell { mgr: 4, club: \"AC Milan\", lid: 11, tid: 286,\n        names: &[(\"Milan\", \"286\"), (\"AC Milan\", \"1884\")],\n        start: \"1997-01-14\", end: \"1997-06-30\" },\n    Spell { mgr: 4, club: \"AS Roma\", lid: 11, tid: 278,\n        names: &[(\"Roma\", \"278\"), (\"AS Roma\", \"1852\")],\n        start: \"1999-07-01\", end: \"2004-06-30\" },\n    Spell { mgr: 4, club: \"AC Milan\", lid: 11, tid: 286,\n        names: &[(\"Milan\", \"286\"), (\"AC Milan\", \"1884\")],\n        start: \"2007-01-01\", end: \"2007-06-30\" },\n    // Louis van Gaal: Ajax 1991-97 (coverage from 1993), Barcelona 1997-2000,\n    // Bayern 2009-2013, Manchester United 2014-2016\n    Spell { mgr: 5, club: \"Ajax\", lid: 17, tid: 551,\n        names: &[(\"Ajax\", \"551\"), (\"Ajax Amsterdam\", \"1851\")],\n        start: \"1991-07-01\", end: \"1997-06-30\" },\n    Spell { mgr: 5, club: \"Barcelona\", lid: 13, tid: 368,\n        names: &[(\"Barcelona\", \"141\"), (\"Barcelona\", \"368\")],\n        start: \"1997-07-01\", end: \"2000-06-30\" },\n    Spell { mgr: 5, club: \"Bayern Munich\", lid: 9, tid: 190,\n        names: &[(\"Bayern Munich\", \"190\")],\n        start: \"2009-07-01\", end: \"2013-06-30\" },\n    Spell { mgr: 5, club: \"Manchester United\", lid: 1, tid: 22,\n        names: &[(\"Man United\", \"22\"), (\"Manchester United\", \"1648\")],\n        start: \"2014-07-01\", end: \"2016-06-30\" },\n    // Vicente del Bosque: Real Madrid 1996-2003\n    Spell { mgr: 6, club: \"Real Madrid\", lid: 13, tid: 373,\n        names: &[(\"Real Madrid\", \"146\"), (\"Real Madrid\", \"373\"), (\"Real Madrid\", \"627\")],\n        start: \"1996-07-01\", end: \"2003-06-30\" },\n    // Guus Hiddink: PSV 1988-90 (pre-coverage), PSV 2002-06, PSV 2009-10,\n    // Chelsea 2009-11, Anzhi 2012-13 (not covered), Chelsea 2015\n    Spell { mgr: 7, club: \"PSV Eindhoven\", lid: 17, tid: 556,\n        names: &[(\"PSV Eindhoven\", \"556\")],\n        start: \"1988-07-01\", end: \"1990-06-30\" },\n    Spell { mgr: 7, club: \"PSV Eindhoven\", lid: 17, tid: 556,\n        names: &[(\"PSV Eindhoven\", \"556\")],\n        start: \"2002-07-01\", end: \"2006-06-30\" },\n    Spell { mgr: 7, club: \"PSV Eindhoven\", lid: 17, tid: 556,\n        names: &[(\"PSV Eindhoven\", \"556\")],\n        start: \"2009-07-01\", end: \"2010-06-30\" },\n    Spell { mgr: 7, club: \"Chelsea\", lid: 1, tid: 5,\n        names: &[(\"Chelsea\", \"5\")],\n        start: \"2009-07-01\", end: \"2011-06-30\" },\n    Spell { mgr: 7, club: \"Chelsea\", lid: 1, tid: 5,\n        names: &[(\"Chelsea\", \"5\")],\n        start: \"2015-07-01\", end: \"2015-12-24\" },\n];\n\n#[derive(Clone)]\nstruct MRow {\n    mgr: usize,\n    club: String,\n    team: String,\n    season: String,\n    league: String,\n    gf: i64,\n    ga: i64,\n    comp: u8, // 0 domestic league, 1 European club comp, 2 other\n    slid: i64, // spell league id (0 unless comp == 0)\n    stid: i64, // spell team id (0 unless comp == 0)\n    date: String,\n}\n\nfn comp_of(league: &str) -> u8 {\n    if [\"English Premier League\", \"German Bundesliga\", \"Spanish La Liga\", \"Scottish Premiership\"]\n        .contains(&league)\n    {\n        0\n    } else if [\"Champions League\", \"UEFA Europa League\", \"UEFA Conference League\"]\n        .contains(&league)\n    {\n        1\n    } else {\n        2\n    }\n}\n\nfn result(gf: i64, ga: i64) -> i64 {\n    if gf > ga { 3 } else if gf == ga { 1 } else { 0 }\n}\n\n// ---- matches.csv: attribute every fixture to a manager spell ----\nlet m = LazyCsvReader::new(\"data/matches.csv\")\n    .finish()\n    .expect(\"failed to open data/matches.csv\")\n    .select([\n        col(\"date\"), col(\"season\"), col(\"league\"), col(\"home\"), col(\"away\"),\n        col(\"hg\"), col(\"ag\"), col(\"hid\"), col(\"aid\"),\n    ])\n    .with_columns([\n        col(\"date\").cast(DataType::String),\n        col(\"season\").cast(DataType::String),\n        col(\"league\").cast(DataType::String),\n        col(\"home\").cast(DataType::String),\n        col(\"away\").cast(DataType::String),\n        col(\"hg\").cast(DataType::String),\n        col(\"ag\").cast(DataType::String),\n        col(\"hid\").cast(DataType::String),\n        col(\"aid\").cast(DataType::String),\n    ])\n    .collect()\n    .expect(\"collect matches.csv failed\");\n\nlet dcol = m.column(\"date\").unwrap().str().unwrap();\nlet scol = m.column(\"season\").unwrap().str().unwrap();\nlet lcol = m.column(\"league\").unwrap().str().unwrap();\nlet hcol = m.column(\"home\").unwrap().str().unwrap();\nlet acol = m.column(\"away\").unwrap().str().unwrap();\nlet hgcol = m.column(\"hg\").unwrap().str().unwrap();\nlet agcol = m.column(\"ag\").unwrap().str().unwrap();\nlet hidcol = m.column(\"hid\").unwrap().str().unwrap();\nlet aidcol = m.column(\"aid\").unwrap().str().unwrap();\n\nlet mut rows: Vec<MRow> = Vec::new();\nlet mut seen: HashSet<(usize, String)> = HashSet::new();\nfor i in 0..m.height() {\n    let date = dcol.get(i).unwrap_or(\"\");\n    let hg: i64 = hgcol.get(i).and_then(|s| s.trim().parse().ok()).unwrap_or(-1);\n    let ag: i64 = agcol.get(i).and_then(|s| s.trim().parse().ok()).unwrap_or(-1);\n    if hg < 0 || ag < 0 {\n        continue;\n    }\n    let home = hcol.get(i).unwrap_or(\"\");\n    let away = acol.get(i).unwrap_or(\"\");\n    let hid = hidcol.get(i).unwrap_or(\"\");\n    let aid = aidcol.get(i).unwrap_or(\"\");\n    for (si, sp) in SPELLS.iter().enumerate() {\n        if date < sp.start || date > sp.end {\n            continue;\n        }\n        let home_hit = sp.names.iter().any(|(n, id)| *n == home && *id == hid);\n        let away_hit = sp.names.iter().any(|(n, id)| *n == away && *id == aid);\n        if !home_hit && !away_hit {\n            continue;\n        }\n        // the same fixture can appear twice under the two team-id namespaces;\n        // a club plays at most once per day, so (spell, date) identifies it\n        if !seen.insert((si, date.to_string())) {\n            continue;\n        }\n        let comp = comp_of(lcol.get(i).unwrap_or(\"\"));\n        rows.push(MRow {\n            mgr: sp.mgr,\n            club: sp.club.to_string(),\n            team: (if home_hit { home } else { away }).to_string(),\n            season: scol.get(i).unwrap_or(\"\").to_string(),\n            league: lcol.get(i).unwrap_or(\"\").to_string(),\n            gf: if home_hit { hg } else { ag },\n            ga: if home_hit { ag } else { hg },\n            comp,\n            slid: if comp == 0 { sp.lid } else { 0 },\n            stid: if comp == 0 { sp.tid } else { 0 },\n            date: date.to_string(),\n        });\n    }\n}\nprintln!(\"attributed {} matches across {} spells\", rows.len(), SPELLS.len());\nfor (mi, (full, short)) in MANAGERS.iter().enumerate() {\n    let n = rows.iter().filter(|r| r.mgr == mi).count();\n    println!(\"{} ({}): {} matches\", full, short, n);\n}\n\n// ---- league positions and points from standing.csv ----\n// key: (league_id, season_year, team_id) -> (position, points)\nlet seas = LazyCsvReader::new(\"data/season.csv\")\n    .finish()\n    .expect(\"failed to open data/season.csv\")\n    .select([col(\"league_id\"), col(\"year\"), col(\"id\")])\n    .with_columns([\n        col(\"league_id\").cast(DataType::Int64),\n        col(\"year\").cast(DataType::Int64),\n        col(\"id\").cast(DataType::Int64),\n    ])\n    .collect()\n    .expect(\"collect season.csv failed\");\nlet st = LazyCsvReader::new(\"data/standing.csv\")\n    .finish()\n    .expect(\"failed to open data/standing.csv\")\n    .select([col(\"league_id\"), col(\"season_id\"), col(\"team_id\"), col(\"position\"), col(\"points\")])\n    .with_columns([\n        col(\"league_id\").cast(DataType::Int64),\n        col(\"season_id\").cast(DataType::Int64),\n        col(\"team_id\").cast(DataType::Int64),\n        col(\"position\").cast(DataType::Int64),\n        col(\"points\").cast(DataType::Int64),\n    ])\n    .collect()\n    .expect(\"collect standing.csv failed\");\n\nlet i64col = |df: &DataFrame, name: &str| -> Vec<Option<i64>> {\n    df.column(name)\n        .unwrap()\n        .clone()\n        .i64()\n        .unwrap()\n        .iter()\n        .collect()\n};\n\nlet sl = i64col(&seas, \"league_id\");\nlet sy = i64col(&seas, \"year\");\nlet sid = i64col(&seas, \"id\");\nlet mut sid2ly: HashMap<i64, (i64, i64)> = HashMap::new();\nfor i in 0..seas.height() {\n    if let (Some(s), Some(l), Some(y)) = (sid[i], sl[i], sy[i]) {\n        sid2ly.insert(s, (l, y));\n    }\n}\n\nlet tl = i64col(&st, \"league_id\");\nlet ts = i64col(&st, \"season_id\");\nlet tt = i64col(&st, \"team_id\");\nlet tp = i64col(&st, \"position\");\nlet tpts = i64col(&st, \"points\");\nlet mut positions: HashMap<(i64, i64, i64), (i64, i64)> = HashMap::new();\nfor i in 0..st.height() {\n    if let (Some(l), Some(s), Some(t), Some(p), Some(pts)) =\n        (tl[i], ts[i], tt[i], tp[i], tpts[i])\n    {\n        if let Some(&(l2, y)) = sid2ly.get(&s) {\n            positions.insert((l2, y, t), (p, pts));\n        }\n    }\n}\nprintln!(\"league positions loaded: {}\", positions.len());\n",
+      "source": "use polars::prelude::*;\nuse std::collections::{BTreeMap, HashMap, HashSet};\n\n// ---- the eight managers and their club spells ----\nconst MANAGERS: [(&str, &str); 8] = [\n    (\"J\u00fcrgen Klopp\", \"Klopp\"),\n    (\"Pep Guardiola\", \"Guardiola\"),\n    (\"Alex Ferguson\", \"Ferguson\"),\n    (\"Ars\u00e8ne Wenger\", \"Wenger\"),\n    (\"Fabio Capello\", \"Capello\"),\n    (\"Louis van Gaal\", \"van Gaal\"),\n    (\"Vicente del Bosque\", \"del Bosque\"),\n    (\"Guus Hiddink\", \"Hiddink\"),\n];\n\n#[derive(Clone)]\nstruct Spell {\n    mgr: usize,\n    club: &'static str,\n    lid: i64, // domestic league id (league.csv) for standings lookups\n    tid: i64, // team id (team.csv) for standings lookups\n    names: &'static [(&'static str, &'static str)], // (matches.csv name, team id)\n    start: &'static str,\n    end: &'static str,\n}\n\nconst SPELLS: &[Spell] = &[\n    Spell { mgr: 0, club: \"Borussia Dortmund\", lid: 9, tid: 192,\n        names: &[(\"Dortmund\", \"192\"), (\"Borussia Dortmund\", \"1649\")],\n        start: \"2008-07-01\", end: \"2015-05-23\" },\n    Spell { mgr: 0, club: \"Liverpool\", lid: 1, tid: 7,\n        names: &[(\"Liverpool\", \"7\")],\n        start: \"2015-10-08\", end: \"2024-05-19\" },\n    Spell { mgr: 1, club: \"Barcelona\", lid: 13, tid: 368,\n        names: &[(\"Barcelona\", \"141\"), (\"Barcelona\", \"368\")],\n        start: \"2008-07-01\", end: \"2012-06-30\" },\n    Spell { mgr: 1, club: \"Bayern Munich\", lid: 9, tid: 190,\n        names: &[(\"Bayern Munich\", \"190\")],\n        start: \"2013-07-01\", end: \"2016-06-30\" },\n    Spell { mgr: 1, club: \"Manchester City\", lid: 1, tid: 9,\n        names: &[(\"Man City\", \"9\"), (\"Manchester City\", \"1664\")],\n        start: \"2016-07-01\", end: \"2100-01-01\" },\n    Spell { mgr: 2, club: \"Manchester United\", lid: 1, tid: 22,\n        names: &[(\"Man United\", \"22\"), (\"Manchester United\", \"1648\")],\n        start: \"1986-11-06\", end: \"2013-05-19\" },\n    Spell { mgr: 3, club: \"Arsenal\", lid: 1, tid: 1,\n        names: &[(\"Arsenal\", \"1\")],\n        start: \"1996-09-22\", end: \"2018-05-13\" },\n    // Fabio Capello: Milan 1987-91 (pre-coverage), Real Madrid 1996-97,\n    // Milan return 1997, Roma 1999-2004, Milan 2007\n    Spell { mgr: 4, club: \"AC Milan\", lid: 11, tid: 286,\n        names: &[(\"Milan\", \"286\"), (\"AC Milan\", \"1884\")],\n        start: \"1987-07-01\", end: \"1991-06-30\" },\n    Spell { mgr: 4, club: \"Real Madrid\", lid: 13, tid: 373,\n        names: &[(\"Real Madrid\", \"146\"), (\"Real Madrid\", \"373\"), (\"Real Madrid\", \"627\")],\n        start: \"1996-07-01\", end: \"1997-01-14\" },\n    Spell { mgr: 4, club: \"AC Milan\", lid: 11, tid: 286,\n        names: &[(\"Milan\", \"286\"), (\"AC Milan\", \"1884\")],\n        start: \"1997-01-14\", end: \"1997-06-30\" },\n    Spell { mgr: 4, club: \"AS Roma\", lid: 11, tid: 278,\n        names: &[(\"Roma\", \"278\"), (\"AS Roma\", \"1852\")],\n        start: \"1999-07-01\", end: \"2004-06-30\" },\n    Spell { mgr: 4, club: \"AC Milan\", lid: 11, tid: 286,\n        names: &[(\"Milan\", \"286\"), (\"AC Milan\", \"1884\")],\n        start: \"2007-01-01\", end: \"2007-06-30\" },\n    // Louis van Gaal: Ajax 1991-97 (coverage from 1993), Barcelona 1997-2000,\n    // Bayern 2009-2013, Manchester United 2014-2016\n    Spell { mgr: 5, club: \"Ajax\", lid: 17, tid: 551,\n        names: &[(\"Ajax\", \"551\"), (\"Ajax Amsterdam\", \"1851\")],\n        start: \"1991-07-01\", end: \"1997-06-30\" },\n    Spell { mgr: 5, club: \"Barcelona\", lid: 13, tid: 368,\n        names: &[(\"Barcelona\", \"141\"), (\"Barcelona\", \"368\")],\n        start: \"1997-07-01\", end: \"2000-06-30\" },\n    Spell { mgr: 5, club: \"Bayern Munich\", lid: 9, tid: 190,\n        names: &[(\"Bayern Munich\", \"190\")],\n        start: \"2009-07-01\", end: \"2013-06-30\" },\n    Spell { mgr: 5, club: \"Manchester United\", lid: 1, tid: 22,\n        names: &[(\"Man United\", \"22\"), (\"Manchester United\", \"1648\")],\n        start: \"2014-07-01\", end: \"2016-06-30\" },\n    // Vicente del Bosque: Real Madrid 1996-2003\n    Spell { mgr: 6, club: \"Real Madrid\", lid: 13, tid: 373,\n        names: &[(\"Real Madrid\", \"146\"), (\"Real Madrid\", \"373\"), (\"Real Madrid\", \"627\")],\n        start: \"1996-07-01\", end: \"2003-06-30\" },\n    // Guus Hiddink: PSV 1988-90 (pre-coverage), PSV 2002-06, PSV 2009-10,\n    // Chelsea 2009-11, Anzhi 2012-13 (not covered), Chelsea 2015\n    Spell { mgr: 7, club: \"PSV Eindhoven\", lid: 17, tid: 556,\n        names: &[(\"PSV Eindhoven\", \"556\")],\n        start: \"1988-07-01\", end: \"1990-06-30\" },\n    Spell { mgr: 7, club: \"PSV Eindhoven\", lid: 17, tid: 556,\n        names: &[(\"PSV Eindhoven\", \"556\")],\n        start: \"2002-07-01\", end: \"2006-06-30\" },\n    Spell { mgr: 7, club: \"PSV Eindhoven\", lid: 17, tid: 556,\n        names: &[(\"PSV Eindhoven\", \"556\")],\n        start: \"2009-07-01\", end: \"2010-06-30\" },\n    Spell { mgr: 7, club: \"Chelsea\", lid: 1, tid: 5,\n        names: &[(\"Chelsea\", \"5\")],\n        start: \"2009-07-01\", end: \"2011-06-30\" },\n    Spell { mgr: 7, club: \"Chelsea\", lid: 1, tid: 5,\n        names: &[(\"Chelsea\", \"5\")],\n        start: \"2015-07-01\", end: \"2015-12-24\" },\n];\n\n#[derive(Clone)]\nstruct MRow {\n    mgr: usize,\n    club: String,\n    team: String,\n    season: String,\n    league: String,\n    gf: i64,\n    ga: i64,\n    comp: u8, // 0 domestic league, 1 European club comp, 2 other\n    slid: i64, // spell league id (0 unless comp == 0)\n    stid: i64, // spell team id (0 unless comp == 0)\n    date: String,\n}\n\nfn comp_of(league: &str) -> u8 {\n    if [\"English Premier League\", \"German Bundesliga\", \"Spanish La Liga\", \"Scottish Premiership\"]\n        .contains(&league)\n    {\n        0\n    } else if [\"Champions League\", \"UEFA Europa League\", \"UEFA Conference League\"]\n        .contains(&league)\n    {\n        1\n    } else {\n        2\n    }\n}\n\nfn result(gf: i64, ga: i64) -> i64 {\n    if gf > ga { 3 } else if gf == ga { 1 } else { 0 }\n}\n\n// ---- matches.csv: attribute every fixture to a manager spell ----\nlet m = LazyCsvReader::new(\"data/matches.csv\")\n    .finish()\n    .expect(\"failed to open data/matches.csv\")\n    .select([\n        col(\"date\"), col(\"season\"), col(\"league\"), col(\"home\"), col(\"away\"),\n        col(\"hg\"), col(\"ag\"), col(\"hid\"), col(\"aid\"),\n    ])\n    .with_columns([\n        col(\"date\").cast(DataType::String),\n        col(\"season\").cast(DataType::String),\n        col(\"league\").cast(DataType::String),\n        col(\"home\").cast(DataType::String),\n        col(\"away\").cast(DataType::String),\n        col(\"hg\").cast(DataType::String),\n        col(\"ag\").cast(DataType::String),\n        col(\"hid\").cast(DataType::String),\n        col(\"aid\").cast(DataType::String),\n    ])\n    .collect()\n    .expect(\"collect matches.csv failed\");\n\nlet dcol = m.column(\"date\").unwrap().str().unwrap();\nlet scol = m.column(\"season\").unwrap().str().unwrap();\nlet lcol = m.column(\"league\").unwrap().str().unwrap();\nlet hcol = m.column(\"home\").unwrap().str().unwrap();\nlet acol = m.column(\"away\").unwrap().str().unwrap();\nlet hgcol = m.column(\"hg\").unwrap().str().unwrap();\nlet agcol = m.column(\"ag\").unwrap().str().unwrap();\nlet hidcol = m.column(\"hid\").unwrap().str().unwrap();\nlet aidcol = m.column(\"aid\").unwrap().str().unwrap();\n\nlet mut rows: Vec<MRow> = Vec::new();\nlet mut seen: HashSet<(usize, String)> = HashSet::new();\nfor i in 0..m.height() {\n    let date = dcol.get(i).unwrap_or(\"\");\n    let hg: i64 = hgcol.get(i).and_then(|s| s.trim().parse().ok()).unwrap_or(-1);\n    let ag: i64 = agcol.get(i).and_then(|s| s.trim().parse().ok()).unwrap_or(-1);\n    if hg < 0 || ag < 0 {\n        continue;\n    }\n    let home = hcol.get(i).unwrap_or(\"\");\n    let away = acol.get(i).unwrap_or(\"\");\n    let hid = hidcol.get(i).unwrap_or(\"\");\n    let aid = aidcol.get(i).unwrap_or(\"\");\n    for (si, sp) in SPELLS.iter().enumerate() {\n        if date < sp.start || date > sp.end {\n            continue;\n        }\n        let home_hit = sp.names.iter().any(|(n, id)| *n == home && *id == hid);\n        let away_hit = sp.names.iter().any(|(n, id)| *n == away && *id == aid);\n        if !home_hit && !away_hit {\n            continue;\n        }\n        // the same fixture can appear twice under the two team-id namespaces;\n        // a club plays at most once per day, so (spell, date) identifies it\n        if !seen.insert((si, date.to_string())) {\n            continue;\n        }\n        let comp = comp_of(lcol.get(i).unwrap_or(\"\"));\n        rows.push(MRow {\n            mgr: sp.mgr,\n            club: sp.club.to_string(),\n            team: (if home_hit { home } else { away }).to_string(),\n            season: scol.get(i).unwrap_or(\"\").to_string(),\n            league: lcol.get(i).unwrap_or(\"\").to_string(),\n            gf: if home_hit { hg } else { ag },\n            ga: if home_hit { ag } else { hg },\n            comp,\n            slid: if comp == 0 { sp.lid } else { 0 },\n            stid: if comp == 0 { sp.tid } else { 0 },\n            date: date.to_string(),\n        });\n    }\n}\nprintln!(\"attributed {} matches across {} spells\", rows.len(), SPELLS.len());\nfor (mi, (full, short)) in MANAGERS.iter().enumerate() {\n    let n = rows.iter().filter(|r| r.mgr == mi).count();\n    println!(\"{} ({}): {} matches\", full, short, n);\n}\n\n// ---- league positions and points from standing.csv ----\n// key: (league_id, season_year, team_id) -> (position, points)\nlet seas = LazyCsvReader::new(\"data/season.csv\")\n    .finish()\n    .expect(\"failed to open data/season.csv\")\n    .select([col(\"league_id\"), col(\"year\"), col(\"id\")])\n    .with_columns([\n        col(\"league_id\").cast(DataType::Int64),\n        col(\"year\").cast(DataType::Int64),\n        col(\"id\").cast(DataType::Int64),\n    ])\n    .collect()\n    .expect(\"collect season.csv failed\");\nlet st = LazyCsvReader::new(\"data/standing.csv\")\n    .finish()\n    .expect(\"failed to open data/standing.csv\")\n    .select([col(\"league_id\"), col(\"season_id\"), col(\"team_id\"), col(\"position\"), col(\"points\")])\n    .with_columns([\n        col(\"league_id\").cast(DataType::Int64),\n        col(\"season_id\").cast(DataType::Int64),\n        col(\"team_id\").cast(DataType::Int64),\n        col(\"position\").cast(DataType::Int64),\n        col(\"points\").cast(DataType::Int64),\n    ])\n    .collect()\n    .expect(\"collect standing.csv failed\");\n\nlet i64col = |df: &DataFrame, name: &str| -> Vec<Option<i64>> {\n    df.column(name)\n        .unwrap()\n        .clone()\n        .i64()\n        .unwrap()\n        .iter()\n        .collect()\n};\n\nlet sl = i64col(&seas, \"league_id\");\nlet sy = i64col(&seas, \"year\");\nlet sid = i64col(&seas, \"id\");\nlet mut sid2ly: HashMap<i64, (i64, i64)> = HashMap::new();\nfor i in 0..seas.height() {\n    if let (Some(s), Some(l), Some(y)) = (sid[i], sl[i], sy[i]) {\n        sid2ly.insert(s, (l, y));\n    }\n}\n\nlet tl = i64col(&st, \"league_id\");\nlet ts = i64col(&st, \"season_id\");\nlet tt = i64col(&st, \"team_id\");\nlet tp = i64col(&st, \"position\");\nlet tpts = i64col(&st, \"points\");\nlet mut positions: HashMap<(i64, i64, i64), (i64, i64)> = HashMap::new();\nfor i in 0..st.height() {\n    if let (Some(l), Some(s), Some(t), Some(p), Some(pts)) =\n        (tl[i], ts[i], tt[i], tp[i], tpts[i])\n    {\n        if let Some(&(l2, y)) = sid2ly.get(&s) {\n            positions.insert((l2, y, t), (p, pts));\n        }\n    }\n}\nprintln!(\"league positions loaded: {}\", positions.len());\n",
       "metadata": {},
       "execution_count": 1,
       "outputs": [
         {
           "type": "text",
-          "text": "attributed 4873 matches across 22 spells\nJürgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArsène Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\n"
+          "text": "attributed 4873 matches across 22 spells\nJ\u00fcrgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArs\u00e8ne Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\n"
         }
       ]
     },
@@ -89,7 +89,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "attributed 4873 matches across 22 spells\nJürgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArsène Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\nPoints use 3/1/0 for every recorded match, cups included.\n"
+          "text": "attributed 4873 matches across 22 spells\nJ\u00fcrgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArs\u00e8ne Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\nPoints use 3/1/0 for every recorded match, cups included.\n"
         },
         {
           "type": "table",
@@ -109,7 +109,7 @@
           ],
           "rows": [
             [
-              "Jürgen Klopp",
+              "J\u00fcrgen Klopp",
               "Borussia Dortmund, Liverpool",
               "16",
               "700",
@@ -151,7 +151,7 @@
               "12"
             ],
             [
-              "Arsène Wenger",
+              "Ars\u00e8ne Wenger",
               "Arsenal",
               "22",
               "1005",
@@ -227,20 +227,20 @@
     {
       "id": "7137a835-b030-4c95-a1db-2c00478325ff",
       "cell_type": "markdown",
-      "source": "### Arsène Wenger: season-by-season\n",
+      "source": "### Ars\u00e8ne Wenger: season-by-season\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "9729026b-b9a5-4fb7-b979-1a0a4216624f",
       "cell_type": "code",
-      "source": "// ---- Arsène Wenger: season-by-season ----\nlet pname = \"Arsène Wenger\";\nlet mi = MANAGERS.iter().position(|(f, _)| *f == pname).unwrap();\n\n#[derive(Default)]\nstruct SAgg {\n    apps: i64, w: i64, d: i64, l: i64, gf: i64, ga: i64,\n}\n\nlet mut by_season: BTreeMap<String, SAgg> = BTreeMap::new();\nlet mut season_clubs: BTreeMap<String, Vec<String>> = BTreeMap::new();\nlet mut season_league: BTreeMap<String, (i64, i64)> = BTreeMap::new(); // (slid,stid)\nfor r in rows.iter().filter(|r| r.mgr == mi) {\n    let e = by_season.entry(r.season.clone()).or_default();\n    e.apps += 1; e.gf += r.gf; e.ga += r.ga;\n    if r.gf > r.ga { e.w += 1; } else if r.gf == r.ga { e.d += 1; } else { e.l += 1; }\n    let clubs = season_clubs.entry(r.season.clone()).or_default();\n    if !clubs.contains(&r.club) { clubs.push(r.club.clone()); }\n    if r.comp == 0 && !season_league.contains_key(&r.season) {\n        season_league.insert(r.season.clone(), (r.slid, r.stid));\n    }\n}\n\nlet mut table: Vec<Vec<String>> = Vec::new();\nfor (season, a) in by_season.iter() {\n    let pts = a.w * 3 + a.d;\n    let ppg = pts as f64 / a.apps.max(1) as f64;\n    let (pos, lpts) = season_league\n        .get(season)\n        .and_then(|&(slid, stid)| {\n            let yr: i64 = season.parse().unwrap_or(0);\n            positions.get(&(slid, yr, stid)).copied()\n        })\n        .map(|(p, pts)| (p.to_string(), pts.to_string()))\n        .unwrap_or_else(|| (\"-\".to_string(), \"-\".to_string()));\n    let mut clubs = season_clubs.get(season).cloned().unwrap_or_default();\n    clubs.sort();\n    table.push(vec![\n        season.clone(),\n        clubs.join(\" / \"),\n        a.apps.to_string(),\n        format!(\"{}-{}-{}\", a.w, a.d, a.l),\n        format!(\"{}-{}\", a.gf, a.ga),\n        format!(\"{:+}\", a.gf - a.ga),\n        pts.to_string(),\n        format!(\"{:.2}\", ppg),\n        pos,\n        lpts,\n    ]);\n}\nlet headers = [\n    \"season\", \"club\", \"apps\", \"W-D-L\", \"GF-GA\", \"GD\", \"pts\", \"PPG\",\n    \"league pos\", \"league pts\",\n];\nmars_table(&headers, &table);\n",
+      "source": "// ---- Ars\u00e8ne Wenger: season-by-season ----\nlet pname = \"Ars\u00e8ne Wenger\";\nlet mi = MANAGERS.iter().position(|(f, _)| *f == pname).unwrap();\n\n#[derive(Default)]\nstruct SAgg {\n    apps: i64, w: i64, d: i64, l: i64, gf: i64, ga: i64,\n}\n\nlet mut by_season: BTreeMap<String, SAgg> = BTreeMap::new();\nlet mut season_clubs: BTreeMap<String, Vec<String>> = BTreeMap::new();\nlet mut season_league: BTreeMap<String, (i64, i64)> = BTreeMap::new(); // (slid,stid)\nfor r in rows.iter().filter(|r| r.mgr == mi) {\n    let e = by_season.entry(r.season.clone()).or_default();\n    e.apps += 1; e.gf += r.gf; e.ga += r.ga;\n    if r.gf > r.ga { e.w += 1; } else if r.gf == r.ga { e.d += 1; } else { e.l += 1; }\n    let clubs = season_clubs.entry(r.season.clone()).or_default();\n    if !clubs.contains(&r.club) { clubs.push(r.club.clone()); }\n    if r.comp == 0 && !season_league.contains_key(&r.season) {\n        season_league.insert(r.season.clone(), (r.slid, r.stid));\n    }\n}\n\nlet mut table: Vec<Vec<String>> = Vec::new();\nfor (season, a) in by_season.iter() {\n    let pts = a.w * 3 + a.d;\n    let ppg = pts as f64 / a.apps.max(1) as f64;\n    let (pos, lpts) = season_league\n        .get(season)\n        .and_then(|&(slid, stid)| {\n            let yr: i64 = season.parse().unwrap_or(0);\n            positions.get(&(slid, yr, stid)).copied()\n        })\n        .map(|(p, pts)| (p.to_string(), pts.to_string()))\n        .unwrap_or_else(|| (\"-\".to_string(), \"-\".to_string()));\n    let mut clubs = season_clubs.get(season).cloned().unwrap_or_default();\n    clubs.sort();\n    table.push(vec![\n        season.clone(),\n        clubs.join(\" / \"),\n        a.apps.to_string(),\n        format!(\"{}-{}-{}\", a.w, a.d, a.l),\n        format!(\"{}-{}\", a.gf, a.ga),\n        format!(\"{:+}\", a.gf - a.ga),\n        pts.to_string(),\n        format!(\"{:.2}\", ppg),\n        pos,\n        lpts,\n    ]);\n}\nlet headers = [\n    \"season\", \"club\", \"apps\", \"W-D-L\", \"GF-GA\", \"GD\", \"pts\", \"PPG\",\n    \"league pos\", \"league pts\",\n];\nmars_table(&headers, &table);\n",
       "metadata": {},
       "execution_count": 3,
       "outputs": [
         {
           "type": "text",
-          "text": "attributed 4873 matches across 22 spells\nJürgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArsène Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\nPoints use 3/1/0 for every recorded match, cups included.\n"
+          "text": "attributed 4873 matches across 22 spells\nJ\u00fcrgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArs\u00e8ne Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\nPoints use 3/1/0 for every recorded match, cups included.\n"
         },
         {
           "type": "table",
@@ -260,7 +260,7 @@
           ],
           "rows": [
             [
-              "Jürgen Klopp",
+              "J\u00fcrgen Klopp",
               "Borussia Dortmund, Liverpool",
               "16",
               "700",
@@ -302,7 +302,7 @@
               "12"
             ],
             [
-              "Arsène Wenger",
+              "Ars\u00e8ne Wenger",
               "Arsenal",
               "22",
               "1005",
@@ -659,20 +659,20 @@
     {
       "id": "e7e15e9a-68d2-491d-b757-ead39e797589",
       "cell_type": "markdown",
-      "source": "### Arsène Wenger: by club\n",
+      "source": "### Ars\u00e8ne Wenger: by club\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "a6bfa98c-da9a-4979-a014-7e3e1a328709",
       "cell_type": "code",
-      "source": "// ---- Arsène Wenger: by club ----\nlet pname = \"Arsène Wenger\";\nlet mi = MANAGERS.iter().position(|(f, _)| *f == pname).unwrap();\n\n#[derive(Default)]\nstruct A2 { apps: i64, w: i64, d: i64, l: i64, gf: i64, ga: i64 }\n\nlet mut by_club: BTreeMap<String, A2> = BTreeMap::new();\nlet mut club_first: BTreeMap<String, String> = BTreeMap::new();\nlet mut club_last: BTreeMap<String, String> = BTreeMap::new();\nfor r in rows.iter().filter(|r| r.mgr == mi) {\n    let e = by_club.entry(r.club.clone()).or_default();\n    e.apps += 1; e.gf += r.gf; e.ga += r.ga;\n    if r.gf > r.ga { e.w += 1; } else if r.gf == r.ga { e.d += 1; } else { e.l += 1; }\n    let f = club_first.entry(r.club.clone()).or_insert_with(|| r.date.clone());\n    if r.date < *f { *f = r.date.clone(); }\n    let l = club_last.entry(r.club.clone()).or_insert_with(|| r.date.clone());\n    if r.date > *l { *l = r.date.clone(); }\n}\n\nlet mut table: Vec<Vec<String>> = Vec::new();\nfor (club, a) in by_club.iter() {\n    let pts = a.w * 3 + a.d;\n    table.push(vec![\n        club.clone(),\n        club_first.get(club).cloned().unwrap_or_default(),\n        club_last.get(club).cloned().unwrap_or_default(),\n        a.apps.to_string(),\n        format!(\"{}-{}-{}\", a.w, a.d, a.l),\n        format!(\"{}-{}\", a.gf, a.ga),\n        format!(\"{:+}\", a.gf - a.ga),\n        pts.to_string(),\n        format!(\"{:.2}\", pts as f64 / a.apps.max(1) as f64),\n    ]);\n}\nlet headers = [\n    \"club\", \"first match\", \"last match\", \"apps\", \"W-D-L\", \"GF-GA\",\n    \"GD\", \"pts\", \"PPG\",\n];\nmars_table(&headers, &table);\n",
+      "source": "// ---- Ars\u00e8ne Wenger: by club ----\nlet pname = \"Ars\u00e8ne Wenger\";\nlet mi = MANAGERS.iter().position(|(f, _)| *f == pname).unwrap();\n\n#[derive(Default)]\nstruct A2 { apps: i64, w: i64, d: i64, l: i64, gf: i64, ga: i64 }\n\nlet mut by_club: BTreeMap<String, A2> = BTreeMap::new();\nlet mut club_first: BTreeMap<String, String> = BTreeMap::new();\nlet mut club_last: BTreeMap<String, String> = BTreeMap::new();\nfor r in rows.iter().filter(|r| r.mgr == mi) {\n    let e = by_club.entry(r.club.clone()).or_default();\n    e.apps += 1; e.gf += r.gf; e.ga += r.ga;\n    if r.gf > r.ga { e.w += 1; } else if r.gf == r.ga { e.d += 1; } else { e.l += 1; }\n    let f = club_first.entry(r.club.clone()).or_insert_with(|| r.date.clone());\n    if r.date < *f { *f = r.date.clone(); }\n    let l = club_last.entry(r.club.clone()).or_insert_with(|| r.date.clone());\n    if r.date > *l { *l = r.date.clone(); }\n}\n\nlet mut table: Vec<Vec<String>> = Vec::new();\nfor (club, a) in by_club.iter() {\n    let pts = a.w * 3 + a.d;\n    table.push(vec![\n        club.clone(),\n        club_first.get(club).cloned().unwrap_or_default(),\n        club_last.get(club).cloned().unwrap_or_default(),\n        a.apps.to_string(),\n        format!(\"{}-{}-{}\", a.w, a.d, a.l),\n        format!(\"{}-{}\", a.gf, a.ga),\n        format!(\"{:+}\", a.gf - a.ga),\n        pts.to_string(),\n        format!(\"{:.2}\", pts as f64 / a.apps.max(1) as f64),\n    ]);\n}\nlet headers = [\n    \"club\", \"first match\", \"last match\", \"apps\", \"W-D-L\", \"GF-GA\",\n    \"GD\", \"pts\", \"PPG\",\n];\nmars_table(&headers, &table);\n",
       "metadata": {},
       "execution_count": 4,
       "outputs": [
         {
           "type": "text",
-          "text": "attributed 4873 matches across 22 spells\nJürgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArsène Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\nPoints use 3/1/0 for every recorded match, cups included.\n"
+          "text": "attributed 4873 matches across 22 spells\nJ\u00fcrgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArs\u00e8ne Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\nPoints use 3/1/0 for every recorded match, cups included.\n"
         },
         {
           "type": "table",
@@ -692,7 +692,7 @@
           ],
           "rows": [
             [
-              "Jürgen Klopp",
+              "J\u00fcrgen Klopp",
               "Borussia Dortmund, Liverpool",
               "16",
               "700",
@@ -734,7 +734,7 @@
               "12"
             ],
             [
-              "Arsène Wenger",
+              "Ars\u00e8ne Wenger",
               "Arsenal",
               "22",
               "1005",
@@ -1118,20 +1118,20 @@
     {
       "id": "3bf1076e-7fc2-41f9-a33c-944018a086f8",
       "cell_type": "markdown",
-      "source": "### Arsène Wenger: by competition\n",
+      "source": "### Ars\u00e8ne Wenger: by competition\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "9ab55ea6-b46b-4af6-abe0-a1f82657a3ef",
       "cell_type": "code",
-      "source": "// ---- Arsène Wenger: by competition ----\nlet pname = \"Arsène Wenger\";\nlet mi = MANAGERS.iter().position(|(f, _)| *f == pname).unwrap();\n\n#[derive(Default)]\nstruct A3 { apps: i64, w: i64, d: i64, l: i64, gf: i64, ga: i64 }\n\nlet mut by_league: BTreeMap<String, A3> = BTreeMap::new();\nfor r in rows.iter().filter(|r| r.mgr == mi) {\n    let e = by_league.entry(r.league.clone()).or_default();\n    e.apps += 1; e.gf += r.gf; e.ga += r.ga;\n    if r.gf > r.ga { e.w += 1; } else if r.gf == r.ga { e.d += 1; } else { e.l += 1; }\n}\n\nlet comp_label = |league: &str| -> &'static str {\n    if [\"English Premier League\", \"German Bundesliga\", \"Spanish La Liga\", \"Scottish Premiership\"]\n        .contains(&league) { \"domestic league\" }\n    else if [\"Champions League\", \"UEFA Europa League\", \"UEFA Conference League\"]\n        .contains(&league) { \"European club comp\" }\n    else { \"other\" }\n};\n\nlet mut table: Vec<Vec<String>> = Vec::new();\nfor (league, a) in by_league.iter() {\n    let pts = a.w * 3 + a.d;\n    table.push(vec![\n        league.clone(),\n        comp_label(league).to_string(),\n        a.apps.to_string(),\n        format!(\"{}-{}-{}\", a.w, a.d, a.l),\n        format!(\"{}-{}\", a.gf, a.ga),\n        format!(\"{:+}\", a.gf - a.ga),\n        pts.to_string(),\n        format!(\"{:.2}\", pts as f64 / a.apps.max(1) as f64),\n    ]);\n}\nlet headers = [\n    \"competition\", \"type\", \"apps\", \"W-D-L\", \"GF-GA\", \"GD\", \"pts\", \"PPG\",\n];\nmars_table(&headers, &table);\n",
+      "source": "// ---- Ars\u00e8ne Wenger: by competition ----\nlet pname = \"Ars\u00e8ne Wenger\";\nlet mi = MANAGERS.iter().position(|(f, _)| *f == pname).unwrap();\n\n#[derive(Default)]\nstruct A3 { apps: i64, w: i64, d: i64, l: i64, gf: i64, ga: i64 }\n\nlet mut by_league: BTreeMap<String, A3> = BTreeMap::new();\nfor r in rows.iter().filter(|r| r.mgr == mi) {\n    let e = by_league.entry(r.league.clone()).or_default();\n    e.apps += 1; e.gf += r.gf; e.ga += r.ga;\n    if r.gf > r.ga { e.w += 1; } else if r.gf == r.ga { e.d += 1; } else { e.l += 1; }\n}\n\nlet comp_label = |league: &str| -> &'static str {\n    if [\"English Premier League\", \"German Bundesliga\", \"Spanish La Liga\", \"Scottish Premiership\"]\n        .contains(&league) { \"domestic league\" }\n    else if [\"Champions League\", \"UEFA Europa League\", \"UEFA Conference League\"]\n        .contains(&league) { \"European club comp\" }\n    else { \"other\" }\n};\n\nlet mut table: Vec<Vec<String>> = Vec::new();\nfor (league, a) in by_league.iter() {\n    let pts = a.w * 3 + a.d;\n    table.push(vec![\n        league.clone(),\n        comp_label(league).to_string(),\n        a.apps.to_string(),\n        format!(\"{}-{}-{}\", a.w, a.d, a.l),\n        format!(\"{}-{}\", a.gf, a.ga),\n        format!(\"{:+}\", a.gf - a.ga),\n        pts.to_string(),\n        format!(\"{:.2}\", pts as f64 / a.apps.max(1) as f64),\n    ]);\n}\nlet headers = [\n    \"competition\", \"type\", \"apps\", \"W-D-L\", \"GF-GA\", \"GD\", \"pts\", \"PPG\",\n];\nmars_table(&headers, &table);\n",
       "metadata": {},
       "execution_count": 5,
       "outputs": [
         {
           "type": "text",
-          "text": "attributed 4873 matches across 22 spells\nJürgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArsène Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\nPoints use 3/1/0 for every recorded match, cups included.\n"
+          "text": "attributed 4873 matches across 22 spells\nJ\u00fcrgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArs\u00e8ne Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\nPoints use 3/1/0 for every recorded match, cups included.\n"
         },
         {
           "type": "table",
@@ -1151,7 +1151,7 @@
           ],
           "rows": [
             [
-              "Jürgen Klopp",
+              "J\u00fcrgen Klopp",
               "Borussia Dortmund, Liverpool",
               "16",
               "700",
@@ -1193,7 +1193,7 @@
               "12"
             ],
             [
-              "Arsène Wenger",
+              "Ars\u00e8ne Wenger",
               "Arsenal",
               "22",
               "1005",
@@ -1622,20 +1622,20 @@
     {
       "id": "823dce08-5d8e-4e56-8cbb-c8097357575a",
       "cell_type": "markdown",
-      "source": "### Arsène Wenger: European record by season\n",
+      "source": "### Ars\u00e8ne Wenger: European record by season\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "d7cadee7-57dd-40f2-aac1-4f9a51daf2ba",
       "cell_type": "code",
-      "source": "// ---- Arsène Wenger: European record by season ----\nlet pname = \"Arsène Wenger\";\nlet mi = MANAGERS.iter().position(|(f, _)| *f == pname).unwrap();\n\n#[derive(Default)]\nstruct E1 { apps: i64, w: i64, d: i64, l: i64, gf: i64, ga: i64 }\n\nlet mut by: BTreeMap<(String, String), E1> = BTreeMap::new();\nfor r in rows.iter().filter(|r| r.mgr == mi && r.comp == 1) {\n    let e = by.entry((r.season.clone(), r.league.clone())).or_default();\n    e.apps += 1; e.gf += r.gf; e.ga += r.ga;\n    if r.gf > r.ga { e.w += 1; } else if r.gf == r.ga { e.d += 1; } else { e.l += 1; }\n}\n\nlet mut table: Vec<Vec<String>> = Vec::new();\nfor ((season, league), a) in by.iter() {\n    table.push(vec![\n        season.clone(),\n        league.clone(),\n        a.apps.to_string(),\n        format!(\"{}-{}-{}\", a.w, a.d, a.l),\n        format!(\"{}-{}\", a.gf, a.ga),\n        format!(\"{:+}\", a.gf - a.ga),\n    ]);\n}\nlet headers = [\"season\", \"competition\", \"apps\", \"W-D-L\", \"GF-GA\", \"GD\"];\nmars_table(&headers, &table);\nif table.is_empty() {\n    println!(\"no European club competition matches recorded\");\n}\n",
+      "source": "// ---- Ars\u00e8ne Wenger: European record by season ----\nlet pname = \"Ars\u00e8ne Wenger\";\nlet mi = MANAGERS.iter().position(|(f, _)| *f == pname).unwrap();\n\n#[derive(Default)]\nstruct E1 { apps: i64, w: i64, d: i64, l: i64, gf: i64, ga: i64 }\n\nlet mut by: BTreeMap<(String, String), E1> = BTreeMap::new();\nfor r in rows.iter().filter(|r| r.mgr == mi && r.comp == 1) {\n    let e = by.entry((r.season.clone(), r.league.clone())).or_default();\n    e.apps += 1; e.gf += r.gf; e.ga += r.ga;\n    if r.gf > r.ga { e.w += 1; } else if r.gf == r.ga { e.d += 1; } else { e.l += 1; }\n}\n\nlet mut table: Vec<Vec<String>> = Vec::new();\nfor ((season, league), a) in by.iter() {\n    table.push(vec![\n        season.clone(),\n        league.clone(),\n        a.apps.to_string(),\n        format!(\"{}-{}-{}\", a.w, a.d, a.l),\n        format!(\"{}-{}\", a.gf, a.ga),\n        format!(\"{:+}\", a.gf - a.ga),\n    ]);\n}\nlet headers = [\"season\", \"competition\", \"apps\", \"W-D-L\", \"GF-GA\", \"GD\"];\nmars_table(&headers, &table);\nif table.is_empty() {\n    println!(\"no European club competition matches recorded\");\n}\n",
       "metadata": {},
       "execution_count": 6,
       "outputs": [
         {
           "type": "text",
-          "text": "attributed 4873 matches across 22 spells\nJürgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArsène Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\nPoints use 3/1/0 for every recorded match, cups included.\n()\n"
+          "text": "attributed 4873 matches across 22 spells\nJ\u00fcrgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArs\u00e8ne Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\nPoints use 3/1/0 for every recorded match, cups included.\n()\n"
         },
         {
           "type": "table",
@@ -1655,7 +1655,7 @@
           ],
           "rows": [
             [
-              "Jürgen Klopp",
+              "J\u00fcrgen Klopp",
               "Borussia Dortmund, Liverpool",
               "16",
               "700",
@@ -1697,7 +1697,7 @@
               "12"
             ],
             [
-              "Arsène Wenger",
+              "Ars\u00e8ne Wenger",
               "Arsenal",
               "22",
               "1005",
@@ -2288,7 +2288,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "attributed 4873 matches across 22 spells\nJürgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArsène Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\nPoints use 3/1/0 for every recorded match, cups included.\n"
+          "text": "attributed 4873 matches across 22 spells\nJ\u00fcrgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArs\u00e8ne Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\nPoints use 3/1/0 for every recorded match, cups included.\n"
         },
         {
           "type": "table",
@@ -2308,7 +2308,7 @@
           ],
           "rows": [
             [
-              "Jürgen Klopp",
+              "J\u00fcrgen Klopp",
               "Borussia Dortmund, Liverpool",
               "16",
               "700",
@@ -2350,7 +2350,7 @@
               "12"
             ],
             [
-              "Arsène Wenger",
+              "Ars\u00e8ne Wenger",
               "Arsenal",
               "22",
               "1005",
@@ -2941,7 +2941,7 @@
           ],
           "rows": [
             [
-              "Jürgen Klopp",
+              "J\u00fcrgen Klopp",
               "700",
               "16",
               "2",
@@ -2983,7 +2983,7 @@
               "12"
             ],
             [
-              "Arsène Wenger",
+              "Ars\u00e8ne Wenger",
               "1005",
               "22",
               "1",
@@ -3072,7 +3072,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "attributed 4873 matches across 22 spells\nJürgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArsène Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\nPoints use 3/1/0 for every recorded match, cups included.\n"
+          "text": "attributed 4873 matches across 22 spells\nJ\u00fcrgen Klopp (Klopp): 700 matches\nPep Guardiola (Guardiola): 845 matches\nAlex Ferguson (Ferguson): 906 matches\nArs\u00e8ne Wenger (Wenger): 1005 matches\nFabio Capello (Capello): 258 matches\nLouis van Gaal (van Gaal): 523 matches\nVicente del Bosque (del Bosque): 303 matches\nGuus Hiddink (Hiddink): 333 matches\nleague positions loaded: 17064\nPoints use 3/1/0 for every recorded match, cups included.\n"
         },
         {
           "type": "table",
@@ -3092,7 +3092,7 @@
           ],
           "rows": [
             [
-              "Jürgen Klopp",
+              "J\u00fcrgen Klopp",
               "Borussia Dortmund, Liverpool",
               "16",
               "700",
@@ -3134,7 +3134,7 @@
               "12"
             ],
             [
-              "Arsène Wenger",
+              "Ars\u00e8ne Wenger",
               "Arsenal",
               "22",
               "1005",
@@ -3725,7 +3725,7 @@
           ],
           "rows": [
             [
-              "Jürgen Klopp",
+              "J\u00fcrgen Klopp",
               "700",
               "16",
               "2",
@@ -3767,7 +3767,7 @@
               "12"
             ],
             [
-              "Arsène Wenger",
+              "Ars\u00e8ne Wenger",
               "1005",
               "22",
               "1",
@@ -3851,14 +3851,14 @@
     {
       "id": "4daa224f-18e8-42a7-978b-1d991f3e06bf",
       "cell_type": "markdown",
-      "source": "## Discussion\n\nThe results are read against the comparisons stated in the Introduction.\n\n### 1. Results efficiency\n\nPoints per game and the win/draw/loss split measure how often the team took maximum value from each fixture. Because every manager is measured on the same per-game basis across all recorded competitions, the head-to-head table compares like with like even though the tenures span different eras and leagues — a Bundesliga schedule and a Premier League schedule are both just matches won, drawn and lost.\n\n### 2. Scoring profile\n\nGoals for and against per game, plus clean sheets, describe the style of football each manager produced: high-scoring dominance, controlled containment, or reactive football. These rates are computed only from recorded matches, so they reflect the competitions the extract covers — league and UEFA club football — rather than the full fixture list.\n\n### 3. Peak, longevity and context\n\nThe season-by-season tables and the points-per-game trajectory show how each record was built: sustained excellence across a long reign, or peaks separated by rebuilding years. League positions and titles come from the official standings records, so they are not distorted by the duplicate fixtures present in the match extract.\n\n### Limitations\n\nThis is a results-only reconstruction: the database holds no manager attribution, so tenure windows are encoded from the historical record and any boundary match on an appointment or departure day could be marginally misattributed. Domestic cups are missing from the extract, which flatters or flatters-no-one depending on how cup-heavy a manager's success was. Early coverage gaps (pre-1993 England, patchy European data) mean the record is a lower bound on each manager's true career, and per-game rates over a handful of matches should be read with care. All figures are computed from the matches present in the database, not official career records.\n\n",
+      "source": "## Discussion\n\nThe results are read against the comparisons stated in the Introduction.\n\n### 1. Results efficiency\n\nPoints per game and the win/draw/loss split measure how often the team took maximum value from each fixture. Because every manager is measured on the same per-game basis across all recorded competitions, the head-to-head table compares like with like even though the tenures span different eras and leagues \u2014 a Bundesliga schedule and a Premier League schedule are both just matches won, drawn and lost.\n\n### 2. Scoring profile\n\nGoals for and against per game, plus clean sheets, describe the style of football each manager produced: high-scoring dominance, controlled containment, or reactive football. These rates are computed only from recorded matches, so they reflect the competitions the extract covers \u2014 league and UEFA club football \u2014 rather than the full fixture list.\n\n### 3. Peak, longevity and context\n\nThe season-by-season tables and the points-per-game trajectory show how each record was built: sustained excellence across a long reign, or peaks separated by rebuilding years. League positions and titles come from the official standings records, so they are not distorted by the duplicate fixtures present in the match extract.\n\n### Limitations\n\nThis is a results-only reconstruction: the database holds no manager attribution, so tenure windows are encoded from the historical record and any boundary match on an appointment or departure day could be marginally misattributed. Domestic cups are missing from the extract, which flatters or flatters-no-one depending on how cup-heavy a manager's success was. Early coverage gaps (pre-1993 England, patchy European data) mean the record is a lower bound on each manager's true career, and per-game rates over a handful of matches should be read with care. All figures are computed from the matches present in the database, not official career records.\n\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "7893aa4f-aa81-48b8-ac50-ebeacc34912e",
       "cell_type": "markdown",
-      "source": "## Conclusion\n\nThis study asked how Arsène Wenger's teams performed — results, scoring rates, league positions and titles — during his documented tenure, and how that compares with the other managers in the edition. The per-game rates, season-by-season tables, club and competition breakdowns, European record and head-to-head table in the Results section answer that question directly, within the limits of the coverage the database provides.\n\nThe analysis is fully reproducible: every table and figure is generated from the extracted CSVs by the Rust cells in this notebook, and the same pipeline can be applied to any other manager by adding his club spells to the tenure table.\n\n",
+      "source": "## Conclusion\n\nThis study asked how Ars\u00e8ne Wenger's teams performed \u2014 results, scoring rates, league positions and titles \u2014 during his documented tenure, and how that compares with the other managers in the edition. The per-game rates, season-by-season tables, club and competition breakdowns, European record and head-to-head table in the Results section answer that question directly, within the limits of the coverage the database provides.\n\nThe analysis is fully reproducible: every table and figure is generated from the extracted CSVs by the Rust cells in this notebook, and the same pipeline can be applied to any other manager by adding his club spells to the tenure table.\n\n",
       "metadata": {},
       "outputs": []
     }

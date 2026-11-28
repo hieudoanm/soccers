@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Toni Kroos'
+title: 'A Look Back (Player): Toni Kroos'
 description:
   "How good were the era's most celebrated retired midfielders, and what
   separated a goalscorer from a creator, a stopper from a distributor?"
@@ -8,7 +8,7 @@ date: '2026-11-28T16:06'
 tags: [football, analysis, player, midfielder, mars, sqlite]
 ---
 
-# A Look Back: Toni Kroos
+# A Look Back (Player): Toni Kroos
 
 ## Abstract
 

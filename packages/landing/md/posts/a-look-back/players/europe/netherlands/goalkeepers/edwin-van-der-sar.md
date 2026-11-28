@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Edwin van der Sar'
+title: 'A Look Back (Player): Edwin van der Sar'
 description:
   This study profiles **Edwin van der Sar**, using the per-match player
   statistics held in the Soccers football database.
@@ -8,7 +8,7 @@ date: '2026-11-28T16:06'
 tags: [football, analysis, player, goalkeeper, mars, sqlite]
 ---
 
-# A Look Back: Edwin van der Sar
+# A Look Back (Player): Edwin van der Sar
 
 ## Abstract
 

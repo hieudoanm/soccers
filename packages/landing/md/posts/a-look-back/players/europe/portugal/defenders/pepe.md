@@ -1,14 +1,14 @@
 ---
-description:
-  "How good were the era's most celebrated retired defenders, and what separated
-  a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
 date: '2026-11-28T22:17'
 tags: [football, analysis, player, defender, mars, sqlite]
-title: 'A Look Back: Pepe'
+title: 'A Look Back (Player): Pepe'
+description:
+  "How good were the era's most celebrated retired defenders, and what separated
+  a goalscorer from a creator, a stopper from a distributor?"
 ---
 
-# A Look Back: Pepe
+# A Look Back (Player): Pepe
 
 ## Abstract
 

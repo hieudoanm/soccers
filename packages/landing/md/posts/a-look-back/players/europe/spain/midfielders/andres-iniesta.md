@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Andrés Iniesta'
+title: 'A Look Back (Player): Andrés Iniesta'
 description:
   "How good were the era's most celebrated retired midfielders, and what
   separated a goalscorer from a creator, a stopper from a distributor?"
@@ -8,7 +8,7 @@ date: '2026-11-28T18:24'
 tags: [football, analysis, player, midfielder, mars, sqlite]
 ---
 
-# A Look Back: Andrés Iniesta
+# A Look Back (Player): Andrés Iniesta
 
 ## Abstract
 

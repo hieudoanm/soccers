@@ -5,10 +5,10 @@ description:
   "How successful were the modern era's most decorated managers, and what
   separated a title machine from a nearly man?"
 tags: [football, analysis, manager, a-look-back, mars, sqlite]
-title: 'A Look Back: Vicente del Bosque'
+title: 'A Look Back (Manager): Vicente del Bosque'
 ---
 
-# A Look Back: Vicente del Bosque
+# A Look Back (Manager): Vicente del Bosque
 
 ## Abstract
 

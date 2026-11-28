@@ -1,5 +1,5 @@
 ---
-title: FC Barcelona 2014–15
+title: 'A Look Back (Club): FC Barcelona 2014–15'
 description:
   "This notebook looks back at **FC Barcelona**'s 2014–15 season through the
   lens of the Soccers match database."
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, clubs, FC Barcelona, season review, match data, Soccers]
 ---
 
-# FC Barcelona 2014–15
+# A Look Back (Club): FC Barcelona 2014–15
 
 ## Abstract
 

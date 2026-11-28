@@ -1,5 +1,5 @@
 ---
-title: Leicester 2015–16
+title: 'A Look Back (Club): Leicester 2015–16'
 description:
   "This notebook looks back at **Leicester**'s 2015–16 season through the lens
   of the Soccers match database."
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, clubs, Leicester, season review, match data, Soccers]
 ---
 
-# Leicester 2015–16
+# A Look Back (Club): Leicester 2015–16
 
 ## Abstract
 

@@ -1,5 +1,5 @@
 ---
-title: Bayer Leverkusen 2023–24
+title: 'A Look Back (Club): Bayer Leverkusen 2023–24'
 description:
   "This notebook looks back at **Bayer Leverkusen**'s 2023–24 season through the
   lens of the Soccers match database."
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, clubs, Bayer Leverkusen, season review, match data, Soccers]
 ---
 
-# Bayer Leverkusen 2023–24
+# A Look Back (Club): Bayer Leverkusen 2023–24
 
 ## Abstract
 

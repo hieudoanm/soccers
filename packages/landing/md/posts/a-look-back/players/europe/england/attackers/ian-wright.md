@@ -7,10 +7,10 @@ description:
   goalscorer of the 1990s and one of the division's most lethal strikers before
   most of the modern data era began.."
 tags: [a-look-back, premier-league, hall-of-fame, wright]
-title: Ian Wright — the Lion
+title: 'A Look Back (Player): Ian Wright — the Lion'
 ---
 
-# Ian Wright — the Lion
+# A Look Back (Player): Ian Wright — the Lion
 
 ## Ian Wright — the Lion
 

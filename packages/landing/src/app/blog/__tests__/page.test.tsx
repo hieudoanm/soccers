@@ -15,7 +15,9 @@ describe('BlogPage', () => {
     render(<BlogPage />);
     const [latest] = getPosts();
     expect(
-      screen.getByRole('link', { name: new RegExp(latest.title) })
+      screen.getByRole('link', {
+        name: new RegExp(latest.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+      })
     ).toHaveAttribute('href', `/blog/${latest.slug}`);
   });
 });

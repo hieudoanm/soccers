@@ -1,14 +1,14 @@
 ---
-description:
-  "How good were the era's most celebrated retired attackers, and what separated
-  a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
 date: '2026-11-28T20:52'
 tags: [football, analysis, player, attacker, mars, sqlite]
-title: 'A Look Back: Daniel Sturridge'
+title: 'A Look Back (Player): Daniel Sturridge'
+description:
+  "How good were the era's most celebrated retired attackers, and what separated
+  a goalscorer from a creator, a stopper from a distributor?"
 ---
 
-# A Look Back: Daniel Sturridge
+# A Look Back (Player): Daniel Sturridge
 
 ## Abstract
 

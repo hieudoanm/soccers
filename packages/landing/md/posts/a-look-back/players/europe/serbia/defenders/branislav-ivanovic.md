@@ -1,14 +1,14 @@
 ---
-description:
-  "How good were the era's most celebrated retired defenders, and what separated
-  a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
 date: '2026-11-28T21:17'
 tags: [football, analysis, player, defender, mars, sqlite]
-title: 'A Look Back: Branislav Ivanović'
+title: 'A Look Back (Player): Branislav Ivanović'
+description:
+  "How good were the era's most celebrated retired defenders, and what separated
+  a goalscorer from a creator, a stopper from a distributor?"
 ---
 
-# A Look Back: Branislav Ivanović
+# A Look Back (Player): Branislav Ivanović
 
 ## Abstract
 

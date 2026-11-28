@@ -1,5 +1,5 @@
 ---
-title: FC Barcelona 2008–09
+title: 'A Look Back (Club): FC Barcelona 2008–09'
 description:
   "This notebook looks back at **FC Barcelona**'s 2008–09 season through the
   lens of the Soccers match database."
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, clubs, FC Barcelona, season review, match data, Soccers]
 ---
 
-# FC Barcelona 2008–09
+# A Look Back (Club): FC Barcelona 2008–09
 
 ## Abstract
 

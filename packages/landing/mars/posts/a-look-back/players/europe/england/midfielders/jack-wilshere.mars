@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "metadata": {
-    "title": "A Look Back: Jack Wilshere",
+    "title": "A Look Back (Player): Jack Wilshere",
     "language": "rust",
     "dependencies": {
       "ndarray": "0.16",
@@ -20,7 +20,7 @@
         "mars",
         "sqlite"
       ],
-      "title": "A Look Back: Jack Wilshere",
+      "title": "A Look Back (Player): Jack Wilshere",
       "description": "How good were the era's most celebrated retired midfielders, and what separated a goalscorer from a creator, a stopper from a distributor?"
     }
   },

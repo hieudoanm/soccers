@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Didier Drogba'
+title: 'A Look Back (Player): Didier Drogba'
 description:
   "How good were the era's most celebrated retired attackers, and what separated
   a goalscorer from a creator, a stopper from a distributor?"
@@ -8,7 +8,7 @@ date: '2026-11-28T17:17'
 tags: [football, analysis, player, attacker, mars, sqlite]
 ---
 
-# A Look Back: Didier Drogba
+# A Look Back (Player): Didier Drogba
 
 ## Abstract
 

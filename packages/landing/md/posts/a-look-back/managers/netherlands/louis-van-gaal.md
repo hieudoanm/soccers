@@ -5,10 +5,10 @@ description:
   "How successful were the modern era's most decorated managers, and what
   separated a title machine from a nearly man?"
 tags: [football, analysis, manager, a-look-back, mars, sqlite]
-title: 'A Look Back: Louis van Gaal'
+title: 'A Look Back (Manager): Louis van Gaal'
 ---
 
-# A Look Back: Louis van Gaal
+# A Look Back (Manager): Louis van Gaal
 
 ## Abstract
 

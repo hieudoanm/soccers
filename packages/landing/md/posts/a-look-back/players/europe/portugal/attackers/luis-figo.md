@@ -5,10 +5,10 @@ description:
   "How good was Portugal's most famous winger, and what separated a goal machine
   from a clever finisher?"
 tags: [a-look-back, winger, portugal, figo]
-title: 'A Look Back: Luís Figo'
+title: 'A Look Back (Player): Luís Figo'
 ---
 
-# A Look Back: Luís Figo
+# A Look Back (Player): Luís Figo
 
 ## Abstract
 

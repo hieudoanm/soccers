@@ -5,10 +5,10 @@ description:
   "How good was Brazil's most famous attacking midfielder, and what separated a
   goal machine from a clever finisher?"
 tags: [a-look-back, brazil, kaká]
-title: 'A Look Back: Kaká'
+title: 'A Look Back (Player): Kaká'
 ---
 
-# A Look Back: Kaká
+# A Look Back (Player): Kaká
 
 ## Abstract
 

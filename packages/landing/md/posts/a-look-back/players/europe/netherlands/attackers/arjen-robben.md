@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Arjen Robben'
+title: 'A Look Back (Player): Arjen Robben'
 description:
   "How good were the era's most celebrated retired attackers, and what separated
   a goalscorer from a creator, a stopper from a distributor?"
@@ -8,7 +8,7 @@ date: '2026-11-28T21:02'
 tags: [football, analysis, player, attacker, mars, sqlite]
 ---
 
-# A Look Back: Arjen Robben
+# A Look Back (Player): Arjen Robben
 
 ## Abstract
 

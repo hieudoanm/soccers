@@ -5,10 +5,10 @@ description:
   "How successful were the modern era's most decorated managers, and what
   separated a title machine from a nearly man?"
 tags: [football, analysis, manager, a-look-back, mars, sqlite]
-title: 'A Look Back: Fabio Capello'
+title: 'A Look Back (Manager): Fabio Capello'
 ---
 
-# A Look Back: Fabio Capello
+# A Look Back (Manager): Fabio Capello
 
 ## Abstract
 

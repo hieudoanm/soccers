@@ -1,5 +1,5 @@
 ---
-title: Manchester City 2017–18
+title: 'A Look Back (Club): Manchester City 2017–18'
 description:
   "This notebook looks back at **Manchester City**'s 2017–18 season through the
   lens of the Soccers match database."
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, clubs, Manchester City, season review, match data, Soccers]
 ---
 
-# Manchester City 2017–18
+# A Look Back (Club): Manchester City 2017–18
 
 ## Abstract
 

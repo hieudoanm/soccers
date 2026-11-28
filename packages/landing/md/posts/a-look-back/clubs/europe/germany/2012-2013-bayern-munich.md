@@ -1,5 +1,5 @@
 ---
-title: Bayern Munich 2012–13
+title: 'A Look Back (Club): Bayern Munich 2012–13'
 description:
   "This notebook looks back at **Bayern Munich**'s 2012–13 season through the
   lens of the Soccers match database."
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, clubs, Bayern Munich, season review, match data, Soccers]
 ---
 
-# Bayern Munich 2012–13
+# A Look Back (Club): Bayern Munich 2012–13
 
 ## Abstract
 

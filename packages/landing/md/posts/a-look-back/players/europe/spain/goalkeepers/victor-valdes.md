@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Víctor Valdés'
+title: 'A Look Back (Player): Víctor Valdés'
 description:
   This study profiles **Víctor Valdés**, using the per-match player statistics
   held in the Soccers football database.
@@ -8,7 +8,7 @@ date: '2026-11-28T16:39'
 tags: [football, analysis, player, goalkeeper, mars, sqlite]
 ---
 
-# A Look Back: Víctor Valdés
+# A Look Back (Player): Víctor Valdés
 
 ## Abstract
 

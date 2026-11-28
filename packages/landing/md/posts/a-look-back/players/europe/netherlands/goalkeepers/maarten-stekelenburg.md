@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Maarten Stekelenburg'
+title: 'A Look Back (Player): Maarten Stekelenburg'
 description:
   This study profiles **Maarten Stekelenburg**, using the per-match player
   statistics held in the Soccers football database.
@@ -8,7 +8,7 @@ date: '2026-11-28T16:06'
 tags: [football, analysis, player, goalkeeper, mars, sqlite]
 ---
 
-# A Look Back: Maarten Stekelenburg
+# A Look Back (Player): Maarten Stekelenburg
 
 ## Abstract
 

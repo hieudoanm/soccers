@@ -5,10 +5,10 @@ description:
   "How good were the era's most celebrated retired defenders, and what separated
   a goalscorer from a creator, a stopper from a distributor?"
 tags: [football, analysis, player, defender, mars, sqlite]
-title: 'A Look Back: Leonardo Bonucci'
+title: 'A Look Back (Player): Leonardo Bonucci'
 ---
 
-# A Look Back: Leonardo Bonucci
+# A Look Back (Player): Leonardo Bonucci
 
 ## Abstract
 

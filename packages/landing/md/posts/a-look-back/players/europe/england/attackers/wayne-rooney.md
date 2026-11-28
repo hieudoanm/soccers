@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Wayne Rooney'
+title: 'A Look Back (Player): Wayne Rooney'
 description:
   "How good were England's most famous strikers, and what separated a goal
   machine from a clever finisher?"
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, striker, england, rooney]
 ---
 
-# A Look Back: Wayne Rooney
+# A Look Back (Player): Wayne Rooney
 
 ## Abstract
 

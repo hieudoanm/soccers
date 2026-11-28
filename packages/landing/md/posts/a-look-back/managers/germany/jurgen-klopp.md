@@ -5,10 +5,10 @@ description:
   "How successful were the modern era's most decorated managers, and what
   separated a title machine from a nearly man?"
 tags: [football, analysis, manager, a-look-back, mars, sqlite]
-title: 'A Look Back: Jürgen Klopp'
+title: 'A Look Back (Manager): Jürgen Klopp'
 ---
 
-# A Look Back: Jürgen Klopp
+# A Look Back (Manager): Jürgen Klopp
 
 ## Abstract
 

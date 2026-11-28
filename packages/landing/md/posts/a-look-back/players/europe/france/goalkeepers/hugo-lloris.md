@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Hugo Lloris'
+title: 'A Look Back (Player): Hugo Lloris'
 description:
   This study profiles **Hugo Lloris**, using the per-match player statistics
   held in the Soccers football database.
@@ -8,7 +8,7 @@ date: '2026-11-28T16:06'
 tags: [football, analysis, player, goalkeeper, mars, sqlite]
 ---
 
-# A Look Back: Hugo Lloris
+# A Look Back (Player): Hugo Lloris
 
 ## Abstract
 

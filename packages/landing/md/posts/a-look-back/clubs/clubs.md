@@ -6,10 +6,10 @@ description:
   Soccers match database — every record, split and points progression is
   recomputed from `matches.csv`.
 tags: [clubs, season-review]
-title: 'A Look Back: Clubs'
+title: A Look Back (Club)
 ---
 
-# A Look Back: Clubs
+# A Look Back (Club)
 
 The **Club Edition** of _A Look Back_ revisits famous seasons through the
 Soccers match database — every record, split and points progression is

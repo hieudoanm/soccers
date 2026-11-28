@@ -5,10 +5,10 @@ description:
   "How good were the era's most celebrated retired defenders, and what separated
   a goalscorer from a creator, a stopper from a distributor?"
 tags: [football, analysis, player, defender, mars, sqlite]
-title: 'A Look Back: Andrea Barzagli'
+title: 'A Look Back (Player): Andrea Barzagli'
 ---
 
-# A Look Back: Andrea Barzagli
+# A Look Back (Player): Andrea Barzagli
 
 ## Abstract
 

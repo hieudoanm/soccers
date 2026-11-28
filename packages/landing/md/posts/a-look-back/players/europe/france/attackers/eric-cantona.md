@@ -4,10 +4,10 @@ date: '2026-11-28T22:30'
 description:
   Eric Cantona (born 24 May 1966) is the foreigner who changed English football.
 tags: [a-look-back, premier-league, hall-of-fame, cantona]
-title: Eric Cantona — the King
+title: 'A Look Back (Player): Eric Cantona — the King'
 ---
 
-# Eric Cantona — the King
+# A Look Back (Player): Eric Cantona — the King
 
 ## Eric Cantona — the King
 

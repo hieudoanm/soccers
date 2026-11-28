@@ -1,14 +1,14 @@
 ---
-description:
-  "How good were the era's most celebrated retired midfielders, and what
-  separated a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
 date: '2026-11-28T20:52'
 tags: [football, analysis, player, midfielder, mars, sqlite]
-title: 'A Look Back: Jack Wilshere'
+title: 'A Look Back (Player): Jack Wilshere'
+description:
+  "How good were the era's most celebrated retired midfielders, and what
+  separated a goalscorer from a creator, a stopper from a distributor?"
 ---
 
-# A Look Back: Jack Wilshere
+# A Look Back (Player): Jack Wilshere
 
 ## Abstract
 

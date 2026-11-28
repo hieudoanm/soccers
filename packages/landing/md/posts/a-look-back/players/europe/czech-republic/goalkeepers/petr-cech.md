@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Petr Čech'
+title: 'A Look Back (Player): Petr Čech'
 description:
   This study profiles **Petr Čech**, using the per-match player statistics held
   in the Soccers football database.
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, goalkeeper, petr-cech]
 ---
 
-# A Look Back: Petr Čech
+# A Look Back (Player): Petr Čech
 
 ## Abstract
 

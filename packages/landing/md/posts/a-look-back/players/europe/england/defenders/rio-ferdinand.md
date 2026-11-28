@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Rio Ferdinand'
+title: 'A Look Back (Player): Rio Ferdinand'
 description:
   "How good were England's greatest defenders, and what separated a dominant
   stopper from a ball-playing one?"
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, defender, england, ferdinand]
 ---
 
-# A Look Back: Rio Ferdinand
+# A Look Back (Player): Rio Ferdinand
 
 ## Abstract
 

@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Patrice Evra'
+title: 'A Look Back (Player): Patrice Evra'
 description:
   "How good were the era's most celebrated retired defenders, and what separated
   a goalscorer from a creator, a stopper from a distributor?"
@@ -8,7 +8,7 @@ date: '2026-11-28T16:06'
 tags: [football, analysis, player, defender, mars, sqlite]
 ---
 
-# A Look Back: Patrice Evra
+# A Look Back (Player): Patrice Evra
 
 ## Abstract
 

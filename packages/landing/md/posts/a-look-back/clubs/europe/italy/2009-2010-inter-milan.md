@@ -1,5 +1,5 @@
 ---
-title: Inter Milan 2009–10
+title: 'A Look Back (Club): Inter Milan 2009–10'
 description:
   "This notebook looks back at **Inter Milan**'s 2009–10 season through the lens
   of the Soccers match database."
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, clubs, Inter Milan, season review, match data, Soccers]
 ---
 
-# Inter Milan 2009–10
+# A Look Back (Club): Inter Milan 2009–10
 
 ## Abstract
 

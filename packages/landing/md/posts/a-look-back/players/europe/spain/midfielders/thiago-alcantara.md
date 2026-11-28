@@ -1,14 +1,14 @@
 ---
-description:
-  "How good were the era's most celebrated retired midfielders, and what
-  separated a goalscorer from a creator, a stopper from a distributor?"
 author: hieudoan
 date: '2026-11-28T22:14'
 tags: [football, analysis, player, midfielder, mars, sqlite]
-title: 'A Look Back: Thiago Alcántara'
+title: 'A Look Back (Player): Thiago Alcántara'
+description:
+  "How good were the era's most celebrated retired midfielders, and what
+  separated a goalscorer from a creator, a stopper from a distributor?"
 ---
 
-# A Look Back: Thiago Alcántara
+# A Look Back (Player): Thiago Alcántara
 
 ## Abstract
 

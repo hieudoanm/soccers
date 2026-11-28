@@ -4,10 +4,10 @@ date: '2026-11-28T22:30'
 description:
   Peter Schmeichel (born 18 November 1963) redefined goalkeeping in England.
 tags: [a-look-back, premier-league, hall-of-fame, schmeichel]
-title: Peter Schmeichel — the Great Dane
+title: 'A Look Back (Player): Peter Schmeichel — the Great Dane'
 ---
 
-# Peter Schmeichel — the Great Dane
+# A Look Back (Player): Peter Schmeichel — the Great Dane
 
 ## Peter Schmeichel — the Great Dane
 

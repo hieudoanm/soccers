@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Paul Scholes'
+title: 'A Look Back (Player): Paul Scholes'
 description:
   "How good were England's greatest midfielders, and what separated a
   goalscoring midfielder from a playmaker?"
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, england, scholes]
 ---
 
-# A Look Back: Paul Scholes
+# A Look Back (Player): Paul Scholes
 
 ## Abstract
 

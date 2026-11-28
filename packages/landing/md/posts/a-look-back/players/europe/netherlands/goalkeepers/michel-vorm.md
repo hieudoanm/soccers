@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Michel Vorm'
+title: 'A Look Back (Player): Michel Vorm'
 description:
   This study profiles **Michel Vorm**, using the per-match player statistics
   held in the Soccers football database.
@@ -8,7 +8,7 @@ date: '2026-11-28T16:06'
 tags: [football, analysis, player, goalkeeper, mars, sqlite]
 ---
 
-# A Look Back: Michel Vorm
+# A Look Back (Player): Michel Vorm
 
 ## Abstract
 

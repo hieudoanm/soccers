@@ -6,10 +6,10 @@ description:
   Arsenal, becoming the club's most-capped player, its most decorated modern
   captain, and one of the Premier League's defining centre-backs.."
 tags: [a-look-back, premier-league, hall-of-fame, adams]
-title: Tony Adams — the Captain
+title: 'A Look Back (Player): Tony Adams — the Captain'
 ---
 
-# Tony Adams — the Captain
+# A Look Back (Player): Tony Adams — the Captain
 
 ## Tony Adams — the Captain
 

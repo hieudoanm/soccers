@@ -1,5 +1,5 @@
 ---
-title: Liverpool 2019–20
+title: 'A Look Back (Club): Liverpool 2019–20'
 description:
   "This notebook looks back at **Liverpool**'s 2019–20 season through the lens
   of the Soccers match database."
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, clubs, Liverpool, season review, match data, Soccers]
 ---
 
-# Liverpool 2019–20
+# A Look Back (Club): Liverpool 2019–20
 
 ## Abstract
 

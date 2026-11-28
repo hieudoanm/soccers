@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Steven Gerrard'
+title: 'A Look Back (Player): Steven Gerrard'
 description:
   "How good were England's greatest midfielders, and what separated a
   goalscoring midfielder from a playmaker?"
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, england, gerrard]
 ---
 
-# A Look Back: Steven Gerrard
+# A Look Back (Player): Steven Gerrard
 
 ## Abstract
 

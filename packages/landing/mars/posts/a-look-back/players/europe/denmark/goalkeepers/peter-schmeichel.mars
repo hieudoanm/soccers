@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "metadata": {
-    "title": "Peter Schmeichel — the Great Dane",
+    "title": "A Look Back (Player): Peter Schmeichel \u2014 the Great Dane",
     "language": "rust",
     "frontmatter": {
       "author": "hieudoan",
@@ -13,35 +13,35 @@
         "hall-of-fame",
         "schmeichel"
       ],
-      "title": "Peter Schmeichel — the Great Dane"
+      "title": "A Look Back (Player): Peter Schmeichel \u2014 the Great Dane"
     }
   },
   "cells": [
     {
       "id": "cc859c08-b284-41e0-9225-194f6209e14e",
       "cell_type": "markdown",
-      "source": "## Peter Schmeichel — the Great Dane\n\nPeter Schmeichel (born 18 November 1963) redefined goalkeeping in England. The 'sweeper-keeper' who joined Manchester United in 1999 didn't just stop shots — he commanded his box, played out from the back, and made the position look like an extension of outfield play.\n\n## Keywords\n\n**Keywords:** football, analysis, a-look-back, premier-league, hall-of-fame, peter-schmeichel, mars\n\n## Table of contents\n\n- [Peter Schmeichel — the Great Dane](#peter--schmeichel)\n- [Introduction](#introduction)\n- [Career](#career)\n- [Hall of Fame](#hall-of-fame)\n- [The data gap](#the-data-gap)\n- [Conclusion](#conclusion)\n",
+      "source": "## Peter Schmeichel \u2014 the Great Dane\n\nPeter Schmeichel (born 18 November 1963) redefined goalkeeping in England. The 'sweeper-keeper' who joined Manchester United in 1999 didn't just stop shots \u2014 he commanded his box, played out from the back, and made the position look like an extension of outfield play.\n\n## Keywords\n\n**Keywords:** football, analysis, a-look-back, premier-league, hall-of-fame, peter-schmeichel, mars\n\n## Table of contents\n\n- [Peter Schmeichel \u2014 the Great Dane](#peter--schmeichel)\n- [Introduction](#introduction)\n- [Career](#career)\n- [Hall of Fame](#hall-of-fame)\n- [The data gap](#the-data-gap)\n- [Conclusion](#conclusion)\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "54990927-97ad-4aba-b37c-e4b119411f91",
       "cell_type": "markdown",
-      "source": "## Introduction\n\nPeter Schmeichel (born 18 November 1963) redefined goalkeeping in England. The 'sweeper-keeper' who joined Manchester United in 1999 didn't just stop shots — he commanded his box, played out from the back, and made the position look like an extension of outfield play.\n",
+      "source": "## Introduction\n\nPeter Schmeichel (born 18 November 1963) redefined goalkeeping in England. The 'sweeper-keeper' who joined Manchester United in 1999 didn't just stop shots \u2014 he commanded his box, played out from the back, and made the position look like an extension of outfield play.\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "e4bf6612-a40f-4ca4-9142-d061e511010d",
       "cell_type": "markdown",
-      "source": "## Career\n\nSchmeichel came through Brøndby IF in Denmark, winning three Danish titles and the 1991 European Cup Winners' Cup before Manchester United signed him for £5.5m in 1999. He immediately transformed United's defence and was man of the match in the 1999 Champions League final semi-final against Barcelona — including the famous last-gasp save from Nicolás Anelka — before collecting the treble of Premier League, FA Cup and Champions League.\n\nHe added a second Premier League title in 2000-01, then moved to Manchester City (2002-03), Aston Villa (2003-04) and Sporting CP (2004-05) before retiring. With Denmark he earned 11 caps and was the nation's first-choice goalkeeper through the 1990s.\n",
+      "source": "## Career\n\nSchmeichel came through Br\u00f8ndby IF in Denmark, winning three Danish titles and the 1991 European Cup Winners' Cup before Manchester United signed him for \u00a35.5m in 1999. He immediately transformed United's defence and was man of the match in the 1999 Champions League final semi-final against Barcelona \u2014 including the famous last-gasp save from Nicol\u00e1s Anelka \u2014 before collecting the treble of Premier League, FA Cup and Champions League.\n\nHe added a second Premier League title in 2000-01, then moved to Manchester City (2002-03), Aston Villa (2003-04) and Sporting CP (2004-05) before retiring. With Denmark he earned 11 caps and was the nation's first-choice goalkeeper through the 1990s.\n",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "eabe0631-4e93-4a70-92d4-2930da032e4a",
       "cell_type": "markdown",
-      "source": "## Hall of Fame\n\nSchmeichel was inducted into the Premier League Hall of Fame in 2022 — the first goalkeeper inducted alongside the division's outfield greats, and a recognition that he changed how the position was played in England.\n",
+      "source": "## Hall of Fame\n\nSchmeichel was inducted into the Premier League Hall of Fame in 2022 \u2014 the first goalkeeper inducted alongside the division's outfield greats, and a recognition that he changed how the position was played in England.\n",
       "metadata": {},
       "outputs": []
     },
@@ -55,7 +55,7 @@
     {
       "id": "251eee8a-2cb8-4689-97ea-f9f814ce4fd1",
       "cell_type": "markdown",
-      "source": "## Conclusion\n\nSchmeichel's induction settled an argument English football had been having for a decade: a goalkeeper can be a team's most important player. Every modern sweeper-keeper — from Neuer onwards — works in the tradition he established at Old Trafford.\n",
+      "source": "## Conclusion\n\nSchmeichel's induction settled an argument English football had been having for a decade: a goalkeeper can be a team's most important player. Every modern sweeper-keeper \u2014 from Neuer onwards \u2014 works in the tradition he established at Old Trafford.\n",
       "metadata": {},
       "outputs": []
     }

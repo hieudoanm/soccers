@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Alexis Sánchez'
+title: 'A Look Back (Player): Alexis Sánchez'
 description:
   "How good were the era's most celebrated retired attackers, and what separated
   a goalscorer from a creator, a stopper from a distributor?"
@@ -8,7 +8,7 @@ date: '2026-11-28T16:39'
 tags: [football, analysis, player, attacker, mars, sqlite]
 ---
 
-# A Look Back: Alexis Sánchez
+# A Look Back (Player): Alexis Sánchez
 
 ## Abstract
 

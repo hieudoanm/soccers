@@ -1,7 +1,7 @@
 {
   "format_version": 2,
   "metadata": {
-    "title": "A Look Back: Thiago Alc\u00e1ntara",
+    "title": "A Look Back (Player): Thiago Alc\u00e1ntara",
     "language": "rust",
     "dependencies": {
       "ndarray": "0.16",
@@ -20,7 +20,7 @@
         "mars",
         "sqlite"
       ],
-      "title": "A Look Back: Thiago Alc\u00e1ntara",
+      "title": "A Look Back (Player): Thiago Alc\u00e1ntara",
       "description": "How good were the era's most celebrated retired midfielders, and what separated a goalscorer from a creator, a stopper from a distributor?"
     }
   },

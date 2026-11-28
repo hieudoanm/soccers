@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: Gareth Barry'
+title: 'A Look Back (Player): Gareth Barry'
 description:
   "How good were the era's most celebrated retired midfielders, and what
   separated a goalscorer from a creator, a stopper from a distributor?"
@@ -8,7 +8,7 @@ date: '2026-11-28T17:13'
 tags: [football, analysis, player, midfielder, mars, sqlite]
 ---
 
-# A Look Back: Gareth Barry
+# A Look Back (Player): Gareth Barry
 
 ## Abstract
 

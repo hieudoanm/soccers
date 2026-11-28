@@ -1,5 +1,5 @@
 ---
-title: Manchester City 2022–23
+title: 'A Look Back (Club): Manchester City 2022–23'
 description:
   "This notebook looks back at **Manchester City**'s 2022–23 season through the
   lens of the Soccers match database."
@@ -8,7 +8,7 @@ date: '2026-11-28T20:17'
 tags: [a-look-back, clubs, Manchester City, season review, match data, Soccers]
 ---
 
-# Manchester City 2022–23
+# A Look Back (Club): Manchester City 2022–23
 
 ## Abstract
 

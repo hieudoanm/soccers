@@ -1,5 +1,5 @@
 ---
-title: 'A Look Back: James Milner'
+title: 'A Look Back (Player): James Milner'
 description:
   "How good were the era's most celebrated retired midfielders, and what
   separated a goalscorer from a creator, a stopper from a distributor?"
@@ -8,7 +8,7 @@ date: '2026-11-28T16:39'
 tags: [football, analysis, player, midfielder, mars, sqlite]
 ---
 
-# A Look Back: James Milner
+# A Look Back (Player): James Milner
 
 ## Abstract
 

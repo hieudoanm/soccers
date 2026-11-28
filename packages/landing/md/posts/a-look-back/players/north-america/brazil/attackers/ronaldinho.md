@@ -5,10 +5,10 @@ description:
   "How good were Brazil's most famous attackers, and what separated a goal
   machine from a clever finisher?"
 tags: [a-look-back, striker, brazil, ronaldinho]
-title: 'A Look Back: Ronaldinho'
+title: 'A Look Back (Player): Ronaldinho'
 ---
 
-# A Look Back: Ronaldinho
+# A Look Back (Player): Ronaldinho
 
 ## Abstract
 

@@ -5,10 +5,10 @@ description:
   "How successful were the modern era's most decorated managers, and what
   separated a title machine from a nearly man?"
 tags: [football, analysis, manager, a-look-back, mars, sqlite]
-title: 'A Look Back: Arsène Wenger'
+title: 'A Look Back (Manager): Arsène Wenger'
 ---
 
-# A Look Back: Arsène Wenger
+# A Look Back (Manager): Arsène Wenger
 
 ## Abstract
 
