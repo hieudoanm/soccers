@@ -1,0 +1,63 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "title": "Tony Adams — the Captain",
+    "language": "rust",
+    "frontmatter": {
+      "author": "hieudoan",
+      "date": "2026-11-28T22:30",
+      "description": "Tony Adams (born 19 October 1966) spent his entire career — 16 seasons — at Arsenal, becoming the club's most-capped player, its most decorated modern captain, and one of the Premier League's defining centre-backs..",
+      "tags": [
+        "a-look-back",
+        "premier-league",
+        "hall-of-fame",
+        "adams"
+      ],
+      "title": "Tony Adams — the Captain"
+    }
+  },
+  "cells": [
+    {
+      "id": "756a1c18-6460-47a1-8a4f-a2f865d096e2",
+      "cell_type": "markdown",
+      "source": "## Tony Adams — the Captain\n\nTony Adams (born 19 October 1966) spent his entire career — 16 seasons — at Arsenal, becoming the club's most-capped player, its most decorated modern captain, and one of the Premier League's defining centre-backs.\n\n## Keywords\n\n**Keywords:** football, analysis, a-look-back, premier-league, hall-of-fame, tony-adams, mars\n\n## Table of contents\n\n- [Tony Adams — the Captain](#tony--adams)\n- [Introduction](#introduction)\n- [Career](#career)\n- [Hall of Fame](#hall-of-fame)\n- [The data gap](#the-data-gap)\n- [Conclusion](#conclusion)\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "c1e00005-b671-4a1f-ae12-ea53352321b1",
+      "cell_type": "markdown",
+      "source": "## Introduction\n\nTony Adams (born 19 October 1966) spent his entire career — 16 seasons — at Arsenal, becoming the club's most-capped player, its most decorated modern captain, and one of the Premier League's defining centre-backs.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "c4de2122-aa01-4883-b39d-2a9488f81e75",
+      "cell_type": "markdown",
+      "source": "## Career\n\nAdams came through Arsenal's youth academy, making his first-team debut in 1986 as a left-back before converting to centre-back under George Graham. He won four Premier League titles (1989, 1991, 1998, 2002), three FA Cups (1998, 2002, and the 1993 League Cup as a squad member), and the 1998 League Cup — spending a record 702 league appearances for the club, a mark that stood for two decades.\n\nAfter leaving Arsenal in 2002 he had brief spells at Leicester City, Parma and Portsmouth before retiring in 2006. With England he won the 1984 European Under-21 Championship and earned 66 caps.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "f38c8899-949b-4182-bb73-761d64dda435",
+      "cell_type": "markdown",
+      "source": "## Hall of Fame\n\nAdams was inducted into the Premier League Hall of Fame in 2023, alongside Rio Ferdinand, Petr Čech and — for the first time — two managers, Sir Alex Ferguson and Arsène Wenger. His induction recognised both his longevity (a then-record 640 top-flight appearances) and his role as the on-pitch embodiment of Wenger's Arsenal.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "59412627-1f99-44ca-a9b9-03aabae5e301",
+      "cell_type": "markdown",
+      "source": "## The data gap\n\nAdams was born in 1966 and retired before StatsBomb coverage began; he does not appear in `player.csv`. This notebook is a prose retrospective — the honours listed are the historical record, not dataset output.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "afb9908e-1b98-463b-b657-8d4832ff8290",
+      "cell_type": "markdown",
+      "source": "## Conclusion\n\nAdams' Hall of Fame case is the club-loyalty argument at its purest: sixteen seasons, four league titles, and a record 702 appearances for one club. He remains Arsenal's most-capped player in the modern era and the standard every academy graduate is measured against.\n",
+      "metadata": {},
+      "outputs": []
+    }
+  ]
+}

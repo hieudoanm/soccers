@@ -27,6 +27,11 @@ export const SERIES_META: Record<
     description:
       'Football’s individual honours in data: Ballon d’Or, FIFA awards, Golden Shoe and the players who own the cabinets.',
   },
+  'best-xi': {
+    title: 'Best XI',
+    description:
+      'Editorial XIs drawn from the dataset — best players by birth year, with each pick’s recorded stat slice.',
+  },
 };
 
 export const seriesTitle = (slug: string | undefined): string | undefined =>

@@ -148,16 +148,27 @@ const wordCountOf = (body: string): number =>
 
 const READING_WPM = 200;
 
-const notebookPathFor = (series: string | undefined, slug: string) => {
-  const candidates = series
-    ? [path.join('mars', 'posts', series, `${slug}.mars`)]
-    : [path.join('mars', 'posts', `${slug}.mars`)];
-  for (const rel of candidates) {
-    if (fs.existsSync(path.join(process.cwd(), rel))) {
-      return rel.split(path.sep).join('/');
+const findNotebook = (dir: string, fileName: string): string | undefined => {
+  if (!fs.existsSync(dir)) return undefined;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      const found = findNotebook(fullPath, fileName);
+      if (found) return found;
+    } else if (entry.name === fileName) {
+      return fullPath;
     }
   }
   return undefined;
+};
+
+const notebookPathFor = (series: string | undefined, slug: string) => {
+  const base = series
+    ? path.join(process.cwd(), 'mars', 'posts', series)
+    : path.join(process.cwd(), 'mars', 'posts');
+  const found = findNotebook(base, `${slug}.mars`);
+  if (!found) return undefined;
+  return path.relative(process.cwd(), found).split(path.sep).join('/');
 };
 
 const readPost = (filePath: string): Post => {

@@ -14,6 +14,7 @@ const SERIES_ORDER = [
   'record-books',
   'transfers',
   'awards',
+  'best-xi',
 ];
 
 export const getSeries = (): Series[] => {
