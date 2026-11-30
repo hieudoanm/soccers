@@ -199,6 +199,13 @@ producing `packages/landing/out`, which is deployed to GitHub Pages at
 `https://hieudoanm.github.io/soccers`. Set **Settings → Pages → Source**
 to **GitHub Actions** once; the workflow cannot configure that itself.
 
+## Contributing
+
+`pnpm typecheck`, `pnpm lint`, and `pnpm test` must pass before a change is
+done; keep diffs minimal. Data-platform conventions live in
+[`packages/data/AGENTS.md`](packages/data/AGENTS.md) — see
+[`AGENTS.md`](AGENTS.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## License
 
 MIT — see [LICENSE](./LICENSE).
