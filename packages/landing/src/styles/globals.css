@@ -70,8 +70,8 @@
   --color-secondary-content: #ffffff;
   --color-accent: #f87171;
   --color-accent-content: #1c1917;
-  --color-neutral: #e7e5e4;
-  --color-neutral-content: #1c1917;
+  --color-neutral: oklch(14% 0.005 285.823);
+  --color-neutral-content: oklch(92% 0.004 286.32);
   --color-info: #3b82f6;
   --color-info-content: #ffffff;
   --color-success: #22c55e;
