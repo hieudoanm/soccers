@@ -1,3 +1,18 @@
+# AGENTS.md — packages/landing
+
+Next.js site: marketing home, blog, `/touraments` browser, `/fantasy` squad
+builder. Static export deployed to GitHub Pages.
+
+## Commands
+
+```bash
+pnpm dev
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build   # static export -> out/
+```
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

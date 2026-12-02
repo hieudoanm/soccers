@@ -5,14 +5,6 @@
   to change it.
 - Package-level guidance lives in [`packages/data/AGENTS.md`](./packages/data/AGENTS.md).
 
-## Read this first
-
-- **pnpm workspace + Turborepo monorepo.** Packages live in `packages/*`;
-  `packages/data` holds the football data platform (Prisma 8 + SQLite).
-- **`pnpm typecheck`, `pnpm lint`, and `pnpm test` must pass before a change is
-  done.**
-- **Keep diffs minimal.** Do not reformat files you did not change.
-
 ## Stack
 
 | Area       | Choice                                              |
@@ -45,7 +37,7 @@ pnpm --filter @soccers/data export:csv
 pnpm --filter @soccers/data sizes
 ```
 
-## Workspace layout
+## Structure
 
 | Path                | Contents                                                                            |
 | ------------------- | ----------------------------------------------------------------------------------- |
@@ -56,13 +48,19 @@ pnpm --filter @soccers/data sizes
 
 ## Conventions
 
+- **pnpm workspace + Turborepo monorepo.** Packages live in `packages/*`;
+  `packages/data` holds the football data platform (Prisma 8 + SQLite).
+- **`pnpm typecheck`, `pnpm lint`, and `pnpm test` must pass before a change is
+  done.**
+- **Keep diffs minimal.** Do not reformat files you did not change.
+
 - Scripts in `packages/*/scripts/` are TypeScript (`.ts`) executed directly by
   Node — never add a transpile step.
 - Generated artefacts (`contract.json`, `contract.d.ts`, `schema/schema.*`,
   `export/`, `dev.db`) are produced by scripts; edit sources, not outputs.
 - Commit messages follow conventional commits (enforced by commitlint).
 
-## Definition of done
+## Validation
 
 - [ ] Change is scoped; no unrelated formatting churn
 - [ ] Types are explicit; no `any` introduced
