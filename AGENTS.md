@@ -47,12 +47,12 @@ pnpm --filter @soccers/data sizes
 
 ## Workspace layout
 
-| Path                | Contents                                                              |
-| ------------------- | --------------------------------------------------------------------- |
-| `packages/data`     | Prisma 8 contract, SQLite db, importers, schema diagrams, CSV exports |
-| `packages/landing`  | Reserved for a future frontend                                        |
-| `assets/`           | Static assets (images, branding)                                      |
-| `.github/workflows` | CI (install → typecheck → lint → test → build)                        |
+| Path                | Contents                                                                            |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| `packages/data`     | Prisma 8 contract, SQLite db, importers, schema diagrams, CSV exports               |
+| `packages/landing`  | Next.js site: marketing home, blog, `/touraments` browser, `/fantasy` squad builder |
+| `assets/`           | Static assets (images, branding)                                                    |
+| `.github/workflows` | CI (install → typecheck → lint → test → build)                                      |
 
 ## Conventions
 

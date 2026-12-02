@@ -16,33 +16,35 @@ all stored in SQLite via Prisma 8, and analysed with
 
 ## Features
 
-| Feature                | Route                           | What it does                                                                                          |
-| ---------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| **Blog**               | `/blog/`                        | Football data-analysis posts, each backed by a runnable `.mars` notebook                              |
-| **Series**             | `/blog/series/`                 | Posts grouped into Match Analysis, Management, and Record Books series                                |
-| **Home Advantage**     | `/blog/home-advantage/`         | Home vs away win rates across 301k matches — the modern parity trend                                  |
-| **Win Streaks**        | `/blog/win-streaks/`            | How rare is five-in-a-row? 4,110 streaks ≥5 — Celtic's 25 is the record                               |
-| **Two-Goal Lead**      | `/blog/two-goal-lead/`          | Is 2–0 the most dangerous lead? Goal-by-goal replay of 3,703 matches                                  |
-| **Comebacks**          | `/blog/comebacks/`              | Who erases deficits? 57% trail, 10.5% recover, zero 3+-goal comebacks                                 |
-| **Underdogs**          | `/blog/underdogs/`              | Elo sweep over 301k matches — who beats stronger opponents?                                           |
-| **Dying Minutes**      | `/blog/late-goals/`             | 23% of all goals arrive after minute 76                                                               |
-| **Away Days**          | `/blog/away-day/`               | Home/away win-rate splits — Meppen's +38pt gap is the extreme                                         |
-| **Opening Goal**       | `/blog/opening-goal/`           | Scoring first wins 71.2% — best protectors and recoverers                                             |
-| **Draw Specialists**   | `/blog/draw-specialists/`       | Marseille draws 45% of the time — who are the draw merchants?                                         |
-| **Fixture Congestion** | `/blog/fixture-congestion/`     | Does short rest hurt? The effect is real but marginal                                                 |
-| **New Manager Bounce** | `/blog/manager-change/`         | 43 EPL managerial changes — the bounce is real but oversold                                           |
-| **Best Debut Season**  | `/blog/manager-debut/`          | 80 first seasons ranked vs club expectations — pre-season hires win                                   |
-| **Attack vs Defence**  | `/blog/attack-vs-defence/`      | 33 EPL seasons — attack predicts position better; titles go to balanced teams                         |
-| **Unbeaten Seasons**   | `/blog/unbeaten-seasons/`       | 10 unbeaten team-seasons in 592 league-seasons — a gradient tail, not a special category              |
-| **Possession**         | `/blog/possession/`             | 111k matches with ESPN stats — possession predicts winning at ρ=0.12; shots do it twice as well       |
-| **Corners**            | `/blog/corners/`                | 166k matches — corner share predicts winning at ρ=0.05 in the EPL; a team marker, not a match winner  |
-| **Blown Leads**        | `/blog/blown-leads/`            | 1,004 league-seasons — an 8-point lead blows 36% of the time; 20+ never has                           |
-| **Greatest Escapes**   | `/blog/greatest-escapes/`       | 4,744 bottom-three team-seasons with ≤10 left — 37% escape; 1-game escapes live in 10-team leagues    |
-| **First Half Table**   | `/blog/first-half-table/`       | 897 league-seasons — the mid-season leader wins 57% of titles; halfway table predicts final at ρ=0.84 |
-| **Title Defences**     | `/blog/title-defences/`         | 947 title defences — only 25% retain; Salzburg and Bayern own the record at 11 straight               |
-| **Substitutions**      | `/blog/substitutions/`          | 24.7k sub events — 75% arrive after minute 60; early subs mirror the scoreboard, not the result       |
-| **Clean Sheets**       | `/blog/clean-sheets/`           | 15.7k team-seasons — Olympiakos' 73.5% is the record; −GA/game predicts points better than CS%        |
-| **Record Books**       | `/blog/best-of-premier-league/` | 20 "Best of" competitions — league titles, tournament records, unbeaten sides, top scorers            |
+| Feature                | Route                           | What it does                                                                                                                                                                                                                                                                              |
+| ---------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tournaments**        | `/touraments/`                  | Tournament browser — 11 competitions (World Cup, Euros, Copa América, AFCON, AFC, ASEAN, CONCACAF, Premier League, La Liga, Bundesliga, Champions League) with per-year squads, groups/standings, and interactive knockout brackets at `/touraments/[tournament]/[year]` and `/knock-out` |
+| **Fantasy**            | `/fantasy/`                     | Fantasy squad builder (`SquadManager`) — pick formations and track matches                                                                                                                                                                                                                |
+| **Blog**               | `/blog/`                        | Football data-analysis posts, each backed by a runnable `.mars` notebook                                                                                                                                                                                                                  |
+| **Series**             | `/blog/series/`                 | Posts grouped into Match Analysis, Management, and Record Books series                                                                                                                                                                                                                    |
+| **Home Advantage**     | `/blog/home-advantage/`         | Home vs away win rates across 301k matches — the modern parity trend                                                                                                                                                                                                                      |
+| **Win Streaks**        | `/blog/win-streaks/`            | How rare is five-in-a-row? 4,110 streaks ≥5 — Celtic's 25 is the record                                                                                                                                                                                                                   |
+| **Two-Goal Lead**      | `/blog/two-goal-lead/`          | Is 2–0 the most dangerous lead? Goal-by-goal replay of 3,703 matches                                                                                                                                                                                                                      |
+| **Comebacks**          | `/blog/comebacks/`              | Who erases deficits? 57% trail, 10.5% recover, zero 3+-goal comebacks                                                                                                                                                                                                                     |
+| **Underdogs**          | `/blog/underdogs/`              | Elo sweep over 301k matches — who beats stronger opponents?                                                                                                                                                                                                                               |
+| **Dying Minutes**      | `/blog/late-goals/`             | 23% of all goals arrive after minute 76                                                                                                                                                                                                                                                   |
+| **Away Days**          | `/blog/away-day/`               | Home/away win-rate splits — Meppen's +38pt gap is the extreme                                                                                                                                                                                                                             |
+| **Opening Goal**       | `/blog/opening-goal/`           | Scoring first wins 71.2% — best protectors and recoverers                                                                                                                                                                                                                                 |
+| **Draw Specialists**   | `/blog/draw-specialists/`       | Marseille draws 45% of the time — who are the draw merchants?                                                                                                                                                                                                                             |
+| **Fixture Congestion** | `/blog/fixture-congestion/`     | Does short rest hurt? The effect is real but marginal                                                                                                                                                                                                                                     |
+| **New Manager Bounce** | `/blog/manager-change/`         | 43 EPL managerial changes — the bounce is real but oversold                                                                                                                                                                                                                               |
+| **Best Debut Season**  | `/blog/manager-debut/`          | 80 first seasons ranked vs club expectations — pre-season hires win                                                                                                                                                                                                                       |
+| **Attack vs Defence**  | `/blog/attack-vs-defence/`      | 33 EPL seasons — attack predicts position better; titles go to balanced teams                                                                                                                                                                                                             |
+| **Unbeaten Seasons**   | `/blog/unbeaten-seasons/`       | 10 unbeaten team-seasons in 592 league-seasons — a gradient tail, not a special category                                                                                                                                                                                                  |
+| **Possession**         | `/blog/possession/`             | 111k matches with ESPN stats — possession predicts winning at ρ=0.12; shots do it twice as well                                                                                                                                                                                           |
+| **Corners**            | `/blog/corners/`                | 166k matches — corner share predicts winning at ρ=0.05 in the EPL; a team marker, not a match winner                                                                                                                                                                                      |
+| **Blown Leads**        | `/blog/blown-leads/`            | 1,004 league-seasons — an 8-point lead blows 36% of the time; 20+ never has                                                                                                                                                                                                               |
+| **Greatest Escapes**   | `/blog/greatest-escapes/`       | 4,744 bottom-three team-seasons with ≤10 left — 37% escape; 1-game escapes live in 10-team leagues                                                                                                                                                                                        |
+| **First Half Table**   | `/blog/first-half-table/`       | 897 league-seasons — the mid-season leader wins 57% of titles; halfway table predicts final at ρ=0.84                                                                                                                                                                                     |
+| **Title Defences**     | `/blog/title-defences/`         | 947 title defences — only 25% retain; Salzburg and Bayern own the record at 11 straight                                                                                                                                                                                                   |
+| **Substitutions**      | `/blog/substitutions/`          | 24.7k sub events — 75% arrive after minute 60; early subs mirror the scoreboard, not the result                                                                                                                                                                                           |
+| **Clean Sheets**       | `/blog/clean-sheets/`           | 15.7k team-seasons — Olympiakos' 73.5% is the record; −GA/game predicts points better than CS%                                                                                                                                                                                            |
+| **Record Books**       | `/blog/best-of-premier-league/` | 20 "Best of" competitions — league titles, tournament records, unbeaten sides, top scorers                                                                                                                                                                                                |
 
 ## Monorepo layout
 
@@ -59,12 +61,14 @@ all stored in SQLite via Prisma 8, and analysed with
 │   │   ├── export/              # generated CSV exports
 │   │   ├── import/               # raw source downloads & importer caches (gitignored)
 │   │   └── dev.db              # SQLite database (gitignored, reproducible)
-│   └── landing/                # @soccers/landing — Next.js blog + marketing site
+│   └── landing/                # @soccers/landing — Next.js site (static export)
 │       ├── md/posts/           # blog post sources (Markdown + front matter)
 │       ├── mars/posts/         # .mars notebooks that produce the analyses
 │       │   └── football-analysis/  # data/*.csv exports (gitignored)
-│       ├── src/app/            # App Router: /, /blog, /blog/[slug]
-│       ├── src/components/     # shared molecules + blog components
+│       ├── src/app/            # App Router: /, /blog (+series, search), /fantasy,
+│       │                       # /touraments (+[tournament]/[year]/knock-out)
+│       ├── src/components/     # atoms/molecules/organisms/templates (blog, tournaments)
+│       ├── src/data/touraments/ # per-tournament, per-year data (club + international)
 │       └── out/                # static export for GitHub Pages
 ├── AGENTS.md                   # technical reference for contributors/agents
 └── turbo.json                  # task graph and cache outputs
@@ -119,6 +123,16 @@ md/posts/record-books/best-of-premier-league.md       # blog source
 Posts are organised into **series** by directory — `match-analysis`,
 `management`, and `record-books` — surfaced at `/blog/series` (series
 metadata lives in `src/lib/series-meta.ts`).
+
+Outside the blog, the site ships two interactive sections:
+
+- **Tournaments** (`/touraments/` — note the spelling) — a browser for 11
+  competitions backed by typed per-year datasets in `src/data/touraments/`
+  (`club/` and `international/`). Each `/touraments/[tournament]/[year]` page
+  renders squads and groups/standings; `/knock-out` renders an interactive
+  bracket (`components/templates/touraments/`).
+- **Fantasy** (`/fantasy/`) — the `SquadManager` organism: a fantasy squad
+  builder UI for picking formations and tracking matches.
 
 Workflow: edit cells → `mars notebook run <file>.mars` (~1 min; deps are
 pinned in notebook `cargo_lock`) → `mars notebook export <file>.mars md
