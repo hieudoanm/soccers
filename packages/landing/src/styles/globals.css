@@ -17,11 +17,13 @@
 }
 
 @plugin 'daisyui' {
-  themes: soccers --default;
+  themes:
+    soccers-dark --default,
+    soccers-light;
 }
 
 @plugin 'daisyui/theme' {
-  name: 'soccers';
+  name: 'soccers-light';
   default: true;
   prefersdark: false;
   color-scheme: 'light';
@@ -57,21 +59,21 @@
 
 @plugin 'daisyui/theme' {
   name: 'soccers-dark';
-  default: false;
-  prefersdark: false;
+  default: true;
+  prefersdark: true;
   color-scheme: 'dark';
-  --color-base-100: #0c0a09;
-  --color-base-200: #1c1917;
-  --color-base-300: #292524;
-  --color-base-content: #fafaf9;
+  --color-base-100: #121212;
+  --color-base-200: #181818;
+  --color-base-300: #282828;
+  --color-base-content: #ffffff;
   --color-primary: #dc2626;
   --color-primary-content: #ffffff;
   --color-secondary: #7f1d1d;
   --color-secondary-content: #ffffff;
   --color-accent: #f87171;
   --color-accent-content: #1c1917;
-  --color-neutral: oklch(14% 0.005 285.823);
-  --color-neutral-content: oklch(92% 0.004 286.32);
+  --color-neutral: #535353;
+  --color-neutral-content: #ffffff;
   --color-info: #3b82f6;
   --color-info-content: #ffffff;
   --color-success: #22c55e;
@@ -92,7 +94,7 @@
 
 /* theme toggle icons: moon shows in light mode, sun in dark mode */
 [data-theme='soccers-dark'] .theme-icon-moon,
-[data-theme='soccers'] .theme-icon-sun {
+[data-theme='soccers-light'] .theme-icon-sun {
   display: none;
 }
 

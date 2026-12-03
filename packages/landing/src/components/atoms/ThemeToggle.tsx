@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
 export const THEME_STORAGE_KEY = 'soccers-theme';
-export const LIGHT_THEME = 'soccers';
+export const LIGHT_THEME = 'soccers-light';
 export const DARK_THEME = 'soccers-dark';
 
 const toggleTheme = () => {

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import Navbar from '../Navbar';
 
 const PROPS = {
-  name: 'soccers',
+  name: 'soccers-light',
   logoSrc: '/icons/icon.svg',
   links: [],
   groups: [
@@ -25,7 +25,7 @@ const PROPS = {
 describe('Navbar', () => {
   it('renders the brand and GitHub link', () => {
     render(<Navbar {...PROPS} />);
-    expect(screen.getByText('soccers')).toBeInTheDocument();
+    expect(screen.getByText('soccers-light')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/hieudoanm/soccers'

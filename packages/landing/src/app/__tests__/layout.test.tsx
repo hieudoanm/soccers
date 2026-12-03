@@ -20,12 +20,15 @@ describe('RootLayout', () => {
         <div />
       </RootLayout>
     );
-    expect(document.documentElement).toHaveAttribute('data-theme', 'soccers');
+    expect(document.documentElement).toHaveAttribute(
+      'data-theme',
+      'soccers-light'
+    );
   });
 });
 
 describe('metadata', () => {
   it('has correct title', () => {
-    expect(metadata.title).toBe('soccers');
+    expect(metadata.title).toBe('soccers-light');
   });
 });

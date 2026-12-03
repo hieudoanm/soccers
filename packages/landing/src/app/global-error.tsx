@@ -6,7 +6,7 @@ const GlobalError: FC<{
   error: Error & { digest?: string };
   reset: () => void;
 }> = ({ error, reset }) => (
-  <html lang="en" data-theme="soccers">
+  <html lang="en" data-theme="soccers-dark">
     <body className="bg-base-100 text-base-content">
       <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-5 text-center">
         <h1 className="text-3xl font-bold">Something went wrong</h1>
