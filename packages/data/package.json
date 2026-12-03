@@ -42,7 +42,7 @@
   "type": "module",
   "devDependencies": {
     "@prisma/cli-engine": "0.10.4",
-    "@prisma/orm-sqlite": "8.0.0-rc.25",
+    "@prisma/orm-sqlite": "8.0.0-rc.28",
     "@resvg/resvg-js": "2.6.2",
     "@types/node": "26.6.11",
     "dbml-to-svg": "1.0.0",
