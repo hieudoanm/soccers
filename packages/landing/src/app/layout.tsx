@@ -6,6 +6,8 @@ import Navbar from '@/components/molecules/Navbar';
 import Footer from '@/components/molecules/Footer';
 import { repositoryUrl, siteName, siteUrl } from '@/lib/site';
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 export const metadata: Metadata = {
   title: 'soccers',
   description: 'Every match. Every stat. One database.',
@@ -19,6 +21,12 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm/soccers' }],
   category: 'sports',
+  icons: {
+    icon: [
+      { url: `${BASE}/favicon.ico`, sizes: 'any' },
+      { url: `${BASE}/favicon.svg`, type: 'image/svg+xml' },
+    ],
+  },
   metadataBase: new URL(siteUrl),
   openGraph: {
     type: 'website',
