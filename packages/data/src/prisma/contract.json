@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1",
+  "formatVersion": 1,
   "targetFamily": "sql",
   "target": "sqlite",
-  "profileHash": "260b8608d1aacaf1f690779a6cff39a12947c599597c5ba464ca75b9e775df53",
+  "profileHash": "357fbac0a0cecb0c2788ca86b5b7cbba92d4ecb7ea5d11531a4492675188cd2b",
   "roots": {
     "award": {
       "model": "Award",
@@ -4048,10 +4048,10 @@
               },
               "uniques": [
                 {
-                  "columns": ["name"]
+                  "columns": ["external_id"]
                 },
                 {
-                  "columns": ["external_id"]
+                  "columns": ["name"]
                 }
               ]
             },
@@ -4153,6 +4153,21 @@
                 },
                 {
                   "index": {
+                    "name": "award_winner_manager_id_idx_c3dee277"
+                  },
+                  "source": {
+                    "columns": ["manager_id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "award_winner"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "manager"
+                  }
+                },
+                {
+                  "index": {
                     "name": "award_winner_player_id_idx_9eca16c7"
                   },
                   "source": {
@@ -4179,21 +4194,6 @@
                     "columns": ["id"],
                     "namespaceId": "__unbound__",
                     "tableName": "team"
-                  }
-                },
-                {
-                  "index": {
-                    "name": "award_winner_manager_id_idx_c3dee277"
-                  },
-                  "source": {
-                    "columns": ["manager_id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "award_winner"
-                  },
-                  "target": {
-                    "columns": ["id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "manager"
                   }
                 }
               ],
@@ -4286,10 +4286,10 @@
               },
               "uniques": [
                 {
-                  "columns": ["name"]
+                  "columns": ["code"]
                 },
                 {
-                  "columns": ["code"]
+                  "columns": ["name"]
                 }
               ]
             },
@@ -4372,6 +4372,21 @@
               "foreignKeys": [
                 {
                   "index": {
+                    "name": "goal_assist_id_idx_cef1e8fa"
+                  },
+                  "source": {
+                    "columns": ["assist_id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "goal"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "player"
+                  }
+                },
+                {
+                  "index": {
                     "name": "goal_match_id_idx_105a9a80"
                   },
                   "source": {
@@ -4383,21 +4398,6 @@
                     "columns": ["id"],
                     "namespaceId": "__unbound__",
                     "tableName": "match"
-                  }
-                },
-                {
-                  "index": {
-                    "name": "goal_team_id_idx_d177da93"
-                  },
-                  "source": {
-                    "columns": ["team_id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "goal"
-                  },
-                  "target": {
-                    "columns": ["id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "team"
                   }
                 },
                 {
@@ -4417,17 +4417,17 @@
                 },
                 {
                   "index": {
-                    "name": "goal_assist_id_idx_cef1e8fa"
+                    "name": "goal_team_id_idx_d177da93"
                   },
                   "source": {
-                    "columns": ["assist_id"],
+                    "columns": ["team_id"],
                     "namespaceId": "__unbound__",
                     "tableName": "goal"
                   },
                   "target": {
                     "columns": ["id"],
                     "namespaceId": "__unbound__",
-                    "tableName": "player"
+                    "tableName": "team"
                   }
                 }
               ],
@@ -4891,17 +4891,32 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "match_venue_id_idx_7506cf3f"
+                    "name": "match_away_team_id_idx_4b1cbb44"
                   },
                   "source": {
-                    "columns": ["venue_id"],
+                    "columns": ["away_team_id"],
                     "namespaceId": "__unbound__",
                     "tableName": "match"
                   },
                   "target": {
                     "columns": ["id"],
                     "namespaceId": "__unbound__",
-                    "tableName": "venue"
+                    "tableName": "team"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "match_home_team_id_idx_254cedb3"
+                  },
+                  "source": {
+                    "columns": ["home_team_id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "match"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "team"
                   }
                 },
                 {
@@ -4936,32 +4951,17 @@
                 },
                 {
                   "index": {
-                    "name": "match_home_team_id_idx_254cedb3"
+                    "name": "match_venue_id_idx_7506cf3f"
                   },
                   "source": {
-                    "columns": ["home_team_id"],
+                    "columns": ["venue_id"],
                     "namespaceId": "__unbound__",
                     "tableName": "match"
                   },
                   "target": {
                     "columns": ["id"],
                     "namespaceId": "__unbound__",
-                    "tableName": "team"
-                  }
-                },
-                {
-                  "index": {
-                    "name": "match_away_team_id_idx_4b1cbb44"
-                  },
-                  "source": {
-                    "columns": ["away_team_id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "match"
-                  },
-                  "target": {
-                    "columns": ["id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "team"
+                    "tableName": "venue"
                   }
                 }
               ],
@@ -5108,21 +5108,6 @@
                 },
                 {
                   "index": {
-                    "name": "match_event_team_id_idx_d177da93"
-                  },
-                  "source": {
-                    "columns": ["team_id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "match_event"
-                  },
-                  "target": {
-                    "columns": ["id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "team"
-                  }
-                },
-                {
-                  "index": {
                     "name": "match_event_player_id_idx_9eca16c7"
                   },
                   "source": {
@@ -5149,6 +5134,21 @@
                     "columns": ["id"],
                     "namespaceId": "__unbound__",
                     "tableName": "player"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "match_event_team_id_idx_d177da93"
+                  },
+                  "source": {
+                    "columns": ["team_id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "match_event"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "team"
                   }
                 }
               ],
@@ -5302,21 +5302,6 @@
                 },
                 {
                   "index": {
-                    "name": "match_lineup_team_id_idx_d177da93"
-                  },
-                  "source": {
-                    "columns": ["team_id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "match_lineup"
-                  },
-                  "target": {
-                    "columns": ["id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "team"
-                  }
-                },
-                {
-                  "index": {
                     "name": "match_lineup_player_id_idx_9eca16c7"
                   },
                   "source": {
@@ -5328,6 +5313,21 @@
                     "columns": ["id"],
                     "namespaceId": "__unbound__",
                     "tableName": "player"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "match_lineup_team_id_idx_d177da93"
+                  },
+                  "source": {
+                    "columns": ["team_id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "match_lineup"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "team"
                   }
                 }
               ],
@@ -5628,21 +5628,6 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "player_nationality_id_idx_50fcbab0"
-                  },
-                  "source": {
-                    "columns": ["nationality_id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "player"
-                  },
-                  "target": {
-                    "columns": ["id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "country"
-                  }
-                },
-                {
-                  "index": {
                     "name": "player_current_team_id_idx_644aa24d"
                   },
                   "source": {
@@ -5654,6 +5639,21 @@
                     "columns": ["id"],
                     "namespaceId": "__unbound__",
                     "tableName": "team"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "player_nationality_id_idx_50fcbab0"
+                  },
+                  "source": {
+                    "columns": ["nationality_id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "player"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "country"
                   }
                 }
               ],
@@ -6183,21 +6183,6 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "standing_season_id_idx_b4a5a2c6"
-                  },
-                  "source": {
-                    "columns": ["season_id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "standing"
-                  },
-                  "target": {
-                    "columns": ["id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "season"
-                  }
-                },
-                {
-                  "index": {
                     "name": "standing_league_id_idx_62f1be40"
                   },
                   "source": {
@@ -6209,6 +6194,21 @@
                     "columns": ["id"],
                     "namespaceId": "__unbound__",
                     "tableName": "league"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "standing_season_id_idx_b4a5a2c6"
+                  },
+                  "source": {
+                    "columns": ["season_id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "standing"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "season"
                   }
                 },
                 {
@@ -6434,21 +6434,6 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "team_manager_team_id_idx_d177da93"
-                  },
-                  "source": {
-                    "columns": ["team_id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "team_manager"
-                  },
-                  "target": {
-                    "columns": ["id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "team"
-                  }
-                },
-                {
-                  "index": {
                     "name": "team_manager_manager_id_idx_c3dee277"
                   },
                   "source": {
@@ -6460,6 +6445,21 @@
                     "columns": ["id"],
                     "namespaceId": "__unbound__",
                     "tableName": "manager"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "team_manager_team_id_idx_d177da93"
+                  },
+                  "source": {
+                    "columns": ["team_id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "team_manager"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "team"
                   }
                 }
               ],
@@ -6550,21 +6550,6 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "transfer_player_id_idx_9eca16c7"
-                  },
-                  "source": {
-                    "columns": ["player_id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "transfer"
-                  },
-                  "target": {
-                    "columns": ["id"],
-                    "namespaceId": "__unbound__",
-                    "tableName": "player"
-                  }
-                },
-                {
-                  "index": {
                     "name": "transfer_from_team_id_idx_d830a9f7"
                   },
                   "source": {
@@ -6576,6 +6561,21 @@
                     "columns": ["id"],
                     "namespaceId": "__unbound__",
                     "tableName": "team"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "transfer_player_id_idx_9eca16c7"
+                  },
+                  "source": {
+                    "columns": ["player_id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "transfer"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "__unbound__",
+                    "tableName": "player"
                   }
                 },
                 {
@@ -6796,10 +6796,10 @@
         "id": "__unbound__"
       }
     },
-    "storageHash": "8f55ee97e699f76ed1509ad028fba6a05e3b6342a8a06feaa4b3027ba45e444d"
+    "storageHash": "491527cde91f352866aba9ca516eb6aae73872c684b3660b58a9b9f09f97a12e"
   },
   "execution": {
-    "executionHash": "0a210cc50870aa9742fe9bda18b3e2bdb5de1059049f40be896be756e814baa0",
+    "executionHash": "fbfe6914bed874e1a81dae74874e3cb880e99ca6788cd2a29eb60f51432d93f0",
     "mutations": {
       "defaults": [
         {
@@ -7325,20 +7325,19 @@
       ]
     }
   },
-  "capabilities": {
-    "sql": {
-      "foreignKeys": true,
-      "insertOnConflictSkip": true,
-      "insertOnConflictTarget": true,
-      "insertOnConflictWithoutTarget": true,
-      "jsonAgg": true,
-      "jsonAggWithoutTruncation": true,
-      "limit": true,
-      "orderBy": true,
-      "outerReferencesInDerivedTables": true,
-      "returning": true
-    }
-  },
+  "requiredCapabilities": [
+    "conn.interactiveTransactions",
+    "db.foreignKeys",
+    "db.insertOnConflictSkip",
+    "db.insertOnConflictTarget",
+    "db.insertOnConflictWithoutTarget",
+    "db.jsonAgg",
+    "db.jsonAggWithoutTruncation",
+    "db.limit",
+    "db.orderBy",
+    "db.outerReferencesInDerivedTables",
+    "db.returning"
+  ],
   "extensions": {},
   "meta": {},
   "_generated": {

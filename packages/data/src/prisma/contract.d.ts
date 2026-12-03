@@ -16,11 +16,11 @@ import type {
 } from '@prisma/orm-sqlite/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'8f55ee97e699f76ed1509ad028fba6a05e3b6342a8a06feaa4b3027ba45e444d'>;
+  StorageHashBase<'491527cde91f352866aba9ca516eb6aae73872c684b3660b58a9b9f09f97a12e'>;
 export type ExecutionHash =
-  ExecutionHashBase<'0a210cc50870aa9742fe9bda18b3e2bdb5de1059049f40be896be756e814baa0'>;
+  ExecutionHashBase<'fbfe6914bed874e1a81dae74874e3cb880e99ca6788cd2a29eb60f51432d93f0'>;
 export type ProfileHash =
-  ProfileHashBase<'260b8608d1aacaf1f690779a6cff39a12947c599597c5ba464ca75b9e775df53'>;
+  ProfileHashBase<'357fbac0a0cecb0c2788ca86b5b7cbba92d4ecb7ea5d11531a4492675188cd2b'>;
 
 export type CodecTypes = SqliteTypes;
 export type LaneCodecTypes = CodecTypes;
@@ -1039,8 +1039,8 @@ type ContractBase = Omit<
               };
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [
-                { readonly columns: readonly ['name'] },
                 { readonly columns: readonly ['external_id'] },
+                { readonly columns: readonly ['name'] },
               ];
               indexes: readonly [];
               foreignKeys: readonly [];
@@ -1186,6 +1186,18 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'award_winner';
+                    readonly columns: readonly ['manager_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: '__unbound__' & NamespaceId;
+                    readonly tableName: 'manager';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: '__unbound__' & NamespaceId;
+                    readonly tableName: 'award_winner';
                     readonly columns: readonly ['player_id'];
                   };
                   readonly target: {
@@ -1203,18 +1215,6 @@ type ContractBase = Omit<
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'team';
-                    readonly columns: readonly ['id'];
-                  };
-                },
-                {
-                  readonly source: {
-                    readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'award_winner';
-                    readonly columns: readonly ['manager_id'];
-                  };
-                  readonly target: {
-                    readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'manager';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -1266,8 +1266,8 @@ type ContractBase = Omit<
               };
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [
-                { readonly columns: readonly ['name'] },
                 { readonly columns: readonly ['code'] },
+                { readonly columns: readonly ['name'] },
               ];
               indexes: readonly [];
               foreignKeys: readonly [];
@@ -1383,11 +1383,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'goal';
-                    readonly columns: readonly ['match_id'];
+                    readonly columns: readonly ['assist_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'match';
+                    readonly tableName: 'player';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -1395,11 +1395,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'goal';
-                    readonly columns: readonly ['team_id'];
+                    readonly columns: readonly ['match_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'team';
+                    readonly tableName: 'match';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -1419,11 +1419,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'goal';
-                    readonly columns: readonly ['assist_id'];
+                    readonly columns: readonly ['team_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'player';
+                    readonly tableName: 'team';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -1908,11 +1908,23 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'match';
-                    readonly columns: readonly ['venue_id'];
+                    readonly columns: readonly ['away_team_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'venue';
+                    readonly tableName: 'team';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: '__unbound__' & NamespaceId;
+                    readonly tableName: 'match';
+                    readonly columns: readonly ['home_team_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: '__unbound__' & NamespaceId;
+                    readonly tableName: 'team';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -1944,23 +1956,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'match';
-                    readonly columns: readonly ['home_team_id'];
+                    readonly columns: readonly ['venue_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'team';
-                    readonly columns: readonly ['id'];
-                  };
-                },
-                {
-                  readonly source: {
-                    readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'match';
-                    readonly columns: readonly ['away_team_id'];
-                  };
-                  readonly target: {
-                    readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'team';
+                    readonly tableName: 'venue';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -2085,18 +2085,6 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'match_event';
-                    readonly columns: readonly ['team_id'];
-                  };
-                  readonly target: {
-                    readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'team';
-                    readonly columns: readonly ['id'];
-                  };
-                },
-                {
-                  readonly source: {
-                    readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'match_event';
                     readonly columns: readonly ['player_id'];
                   };
                   readonly target: {
@@ -2114,6 +2102,18 @@ type ContractBase = Omit<
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'player';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: '__unbound__' & NamespaceId;
+                    readonly tableName: 'match_event';
+                    readonly columns: readonly ['team_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: '__unbound__' & NamespaceId;
+                    readonly tableName: 'team';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -2264,11 +2264,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'match_lineup';
-                    readonly columns: readonly ['team_id'];
+                    readonly columns: readonly ['player_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'team';
+                    readonly tableName: 'player';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -2276,11 +2276,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'match_lineup';
-                    readonly columns: readonly ['player_id'];
+                    readonly columns: readonly ['team_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'player';
+                    readonly tableName: 'team';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -2570,11 +2570,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'player';
-                    readonly columns: readonly ['nationality_id'];
+                    readonly columns: readonly ['current_team_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'country';
+                    readonly tableName: 'team';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -2582,11 +2582,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'player';
-                    readonly columns: readonly ['current_team_id'];
+                    readonly columns: readonly ['nationality_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'team';
+                    readonly tableName: 'country';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -3134,11 +3134,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'standing';
-                    readonly columns: readonly ['season_id'];
+                    readonly columns: readonly ['league_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'season';
+                    readonly tableName: 'league';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -3146,11 +3146,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'standing';
-                    readonly columns: readonly ['league_id'];
+                    readonly columns: readonly ['season_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'league';
+                    readonly tableName: 'season';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -3367,11 +3367,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'team_manager';
-                    readonly columns: readonly ['team_id'];
+                    readonly columns: readonly ['manager_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'team';
+                    readonly tableName: 'manager';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -3379,11 +3379,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'team_manager';
-                    readonly columns: readonly ['manager_id'];
+                    readonly columns: readonly ['team_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'manager';
+                    readonly tableName: 'team';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -3484,11 +3484,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'transfer';
-                    readonly columns: readonly ['player_id'];
+                    readonly columns: readonly ['from_team_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'player';
+                    readonly tableName: 'team';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -3496,11 +3496,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
                     readonly tableName: 'transfer';
-                    readonly columns: readonly ['from_team_id'];
+                    readonly columns: readonly ['player_id'];
                   };
                   readonly target: {
                     readonly namespaceId: '__unbound__' & NamespaceId;
-                    readonly tableName: 'team';
+                    readonly tableName: 'player';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -6317,20 +6317,19 @@ type ContractBase = Omit<
       };
     };
   };
-  readonly capabilities: {
-    readonly sql: {
-      readonly foreignKeys: true;
-      readonly insertOnConflictSkip: true;
-      readonly insertOnConflictTarget: true;
-      readonly insertOnConflictWithoutTarget: true;
-      readonly jsonAgg: true;
-      readonly jsonAggWithoutTruncation: true;
-      readonly limit: true;
-      readonly orderBy: true;
-      readonly outerReferencesInDerivedTables: true;
-      readonly returning: true;
-    };
-  };
+  readonly requiredCapabilities: readonly (
+    | 'conn.interactiveTransactions'
+    | 'db.foreignKeys'
+    | 'db.insertOnConflictSkip'
+    | 'db.insertOnConflictTarget'
+    | 'db.insertOnConflictWithoutTarget'
+    | 'db.jsonAgg'
+    | 'db.jsonAggWithoutTruncation'
+    | 'db.limit'
+    | 'db.orderBy'
+    | 'db.outerReferencesInDerivedTables'
+    | 'db.returning'
+  )[];
   readonly extensions: {};
   readonly execution: {
     readonly executionHash: ExecutionHash;
